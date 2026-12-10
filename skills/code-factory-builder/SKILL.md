@@ -1,13 +1,23 @@
 ---
 name: code-factory-builder
-description: Scaffold or revise a repository-specific delivery workflow for coding agents, including phase artifacts, review gates, and a fault-to-rule retrospective. Use when building the factory itself.
+description: Scaffold or revise a repository-specific delivery workflow for coding agents, including phase artifacts, review gates, and a fault-to-rule retrospective. Use to build a factory or route a ticket to the repository’s installed delivery skill.
 ---
 
 # Build a code factory
 
-Produce a project-specific factory skill and its run-folder reference in the target repository's existing skills layout. If the user asks only for a design, deliver the proposed files as a design. Building the factory and running a delivery ticket are separate requests.
+When invoked with a ticket to work, find the repository’s generated delivery skill for that project and ticket type. Invoke it with the original ticket key or URL and any supplied answers or run ID, using the current authorization. If several factories apply, resolve the project from the ticket and repository or ask which one. If none exists, explain what setup is missing and offer to generate it. An explicit request to build and then run authorizes both within the stated delivery boundary. A ticket supplied just as an example during setup stays an example.
+
+When invoked to build a factory, produce a project-specific factory skill and its run-folder reference in the target repository's existing skills layout. If the user asks only for a design, deliver the proposed files as a design. Building the factory and running a delivery ticket are separate requests.
 
 If the repository has no skills layout, select a discovery path supported by the intended client and state the assumption. Record the repository and base revision in the generated factory. Distinguish workflow definitions inspected in source, checks actually executed, and hosted settings you could not verify. Ground release boundaries in the project's real trigger (for example, a tag push).
+
+## Make the generated skill callable for each ticket
+
+Give the generated delivery skill an entry point that accepts one ticket key or URL. Include an invocation example using its actual name. Once installed, a developer can supply just the ticket; the skill resolves the checkout, current revision and existing delivery permissions from project context. Route the ticket through the project’s installed ticket-reading skill or connector (for example, a team's Jira skill). Discover the real invocation, supported inputs, and access boundary during setup. Put that binding in the generated skill. Where no reader is configured, support supplied ticket text and identify missing context explicitly. Keep provider-specific access private to the project.
+
+Carry the ticket intake, decision gates, and resume behavior from [the ticket workflow](references/ticket-workflow.md) into the generated factory and its own run-folder reference. The generated skill must remain usable on its own. Exercise both a straightforward ticket and a decision discovered after a first development pass. Verify that a resumed run can use an answer without repeating completed work.
+
+## Build and verify the phase contract
 
 1. Inspect the target repository's instructions, skill conventions, test commands, CI configuration, branch rules available to you, and installed hook interfaces. Identify the release owner and which action deploys the project. Mark unverified integrations as proposed. Preserve existing workflows, permissions, and release boundaries.
 2. Write the factory's phase contract. Map intake, planning, implementation, review rounds, delivery, monitoring, and retrospective to the project's own stages. For each, name the actor, inputs, exit artifact, acceptance evidence, and what happens on failure. In the plan connect each criterion to its ticket, documentation section or design frame and the test or review that verifies it. Give workers the worktree, branch, task, criteria, relevant skill paths, and a way to return evidence. The orchestrator alone writes canonical run history and shared memory.

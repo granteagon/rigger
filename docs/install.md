@@ -10,7 +10,7 @@ From the root of your target repository, run:
 npx skills add granteagon/shop-traveler --skill code-factory-builder -a codex
 ```
 
-This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill itself is Markdown. You can also copy its two files directly.
+This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill itself is Markdown. You can also copy its complete folder directly.
 
 ## By hand
 
@@ -29,8 +29,8 @@ Open a new project session. Select `code-factory-builder` in the skill picker or
 
 | Symptom | What to check |
 | --- | --- |
-| The builder is missing | Confirm the session opened in the target repository and that the skill directory contains `SKILL.md` and `references/run-folder.md`. Restart the project session after installation. |
-| The agent begins working on a ticket during setup | Specify that the deliverable is the factory skill and run-folder contract. Supply the ticket in a second task. |
+| The builder is missing | Confirm the session opened in the target repository and that the skill directory contains `SKILL.md` and the complete `references/` directory. Restart the project session after installation. |
+| The agent begins working on a ticket during setup | Specify that the deliverable is the factory skill and run-folder contract. When ready, invoke the generated skill with the ticket, or pass it to the builder to route to an existing factory. |
 | A gate is listed but never executes | Check its mechanism in the generated contract. Mark it instructional until a corresponding hook or required CI check is configured and tested. |
 
 [Read the skill source](../skills/code-factory-builder/SKILL.md) · [Run the Click example](../examples/click/README.md)

@@ -10,6 +10,7 @@ Create a distinct `data/runs/<ticket>/r<n>/` during intake. Allocate a fresh run
 | `review/round-<n>/findings.md` and `decisions.md` | At the close of each review round. Preserve earlier rounds and identify the reviewed revision. |
 | `ledger.jsonl` | Append a phase-completion event after its artifact is saved. On resume, reconcile the artifact and event before starting another phase. |
 | `faults.jsonl` | Append at discovery. Use a stable ID and source identifier. Append a linked update if attribution becomes clear later. Deduplicate repeated provider events. |
+| `questions/round-<n>.md` | When a material decision blocks the next action. Persist question IDs, evidence, affected criteria, checkpoint, replies and current disposition. Pair the file with wait/resume events in the ledger. |
 | `retro.md` | At closeout, account for all fault IDs and record the reasoning behind proposed process edits. |
 | `data/triage/<date>.md` | Outside the run folder, add a dated disposition for each fault, keyed by run and fault ID. |
 

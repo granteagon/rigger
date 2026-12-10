@@ -10,6 +10,16 @@ The **builder** inspects a repository once to create or revise its workflow. The
 | Deliver and monitor | What was handed off, who can release it, and which signals were actually observed. | [Local delivery](../examples/click/evidence/runs/2971/r1/delivery.md) and [monitor record](../examples/click/evidence/runs/2971/r1/monitor.md) |
 | Retrospective | Each fault's disposition and the evidence for any proposed process edit. | [Why the prefix finding led to no new rule](../examples/click/evidence/runs/2971/r1/retro.md) |
 
+## Hand a Jira ticket to the factory
+
+During setup, bind the generated skill to the Jira reader your team already uses. On a normal workday the developer invokes the generated skill with a ticket such as `$service-delivery APP-42`. The orchestrator reads the issue, comments and linked material, then advances through the configured gates.
+
+Suppose the ticket requests a **Retry** button for failed imports. The first implementation pass exposes a specific case: an import can fail after saving some rows. The tests can pass for fresh imports while the team still needs to decide what a retry means. After checking the ticket and prior decisions, the orchestrator saves the patch and sends the developer a question:
+
+> **Q1 · APP-42** — If an import fails after saving 30 of 100 rows, should Retry resume at row 31, or replay all 100 with duplicate protection? The answer determines which recovery test we need.
+
+The developer can forward that question as written. When they return with “Q1: resume at row 31,” the orchestrator opens the same run, records the decision, revises the acceptance criterion and verifies the partial-import case. If this class of omission recurs, the retrospective can propose an approved first-pass check for partially completed operations. The answer about row 31 stays scoped to this ticket. This example illustrates a team using Jira; the public Click replay uses a GitHub issue.
+
 ## Ownership and recovery
 
 Workers get a scoped task, worktree, branch, relevant skills, and a way to return evidence. The orchestrator writes the canonical run folder and shared memory. Save each phase output when the phase ends. Append a completion event after verifying the artifact. On resume, reconcile the latest event with its actual file and revision before dispatching another operation.
