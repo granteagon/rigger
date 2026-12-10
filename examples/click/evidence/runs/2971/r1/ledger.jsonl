@@ -1,0 +1,9 @@
+{"time": "2026-12-10T21:03:02.846943+00:00", "event": "run_opened", "run": "2971/r1", "ticket": "2971", "base": "fd183b2ced1cb5857784fe7fb22f4982f671f098"}
+{"time": "2026-12-10T21:03:02.847451+00:00", "event": "phase_complete", "run": "2971/r1", "phase": "intake", "artifact": "intake.md"}
+{"time": "2026-12-10T21:03:02.847752+00:00", "event": "phase_complete", "run": "2971/r1", "phase": "spec", "artifact": "spec-diff.md"}
+{"time": "2026-12-10T21:03:02.847956+00:00", "event": "phase_complete", "run": "2971/r1", "phase": "plan", "artifact": "plan.md"}
+{"time": "2026-12-10T21:03:37.227513+00:00", "event": "phase_complete", "run": "2971/r1", "phase": "implement", "artifact": "implementation.md"}
+{"time": "2026-12-10T21:03:37.228095+00:00", "event": "phase_complete", "run": "2971/r1", "phase": "review", "artifact": "review/round-1/decisions.md"}
+{"time": "2026-12-10T21:03:37.228226+00:00", "event": "phase_complete", "run": "2971/r1", "phase": "deliver", "artifact": "delivery.md"}
+{"time": "2026-12-10T21:03:37.228315+00:00", "event": "phase_complete", "run": "2971/r1", "phase": "monitor", "artifact": "monitor.md"}
+{"time": "2026-12-10T21:03:37.228496+00:00", "event": "phase_complete", "run": "2971/r1", "phase": "retro", "artifact": "retro.md"}

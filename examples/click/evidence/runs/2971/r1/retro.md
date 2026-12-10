@@ -1,0 +1,2 @@
+# Retrospective
+Local handoff complete on base fd183b2, patch SHA-256 0cd888143159b9a1f305db323fd5249b7d3c92a699c81658d1b6190e7c50490f. See implementation.md for actual commands and results, monitor.md for the limits of this run. The targeted test distinguishes a missing configuration from an explicit variable. Fault 2971-r1-f1 was triaged as out of scope. A future change to prefix-derived hints would need its own acceptance criteria. No shared skill rule was added. There is no upstream release task for the operator.

@@ -1,0 +1,2 @@
+{"time": "2026-12-10T21:03:37.227802+00:00", "event": "fault_found", "id": "2971-r1-f1", "source": "local-independent-review-1/advisory", "found_phase": "review", "revision": "0cd888143159b9a1f305db323fd5249b7d3c92a699c81658d1b6190e7c50490f", "summary": "Automatic envvar prefix produces a name in help while the invalid-value hint omits it."}
+{"time": "2026-12-10T21:03:37.228131+00:00", "event": "fault_triaged", "id": "2971-r1-f1", "expected_phase": null, "reason": "Outside agreed scope; no missed phase established.", "evidence": "review/round-1/decisions.md"}

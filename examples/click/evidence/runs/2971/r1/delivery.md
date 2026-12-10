@@ -1,0 +1,2 @@
+# Local handoff
+Fix option diagnostics for Click #2971 on 8.2.1. Patch SHA-256 0cd888143159b9a1f305db323fd5249b7d3c92a699c81658d1b6190e7c50490f. The regression test and CHANGES entry accompany the fix. The documented show_envvar option retains its existing purpose; no new public parameter or interface. No hosted PR, merge, publish, or release authorization. Distribution is a local example, not an upstream submission.

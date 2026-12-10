@@ -1,0 +1,2 @@
+# Independent local agent review
+Base 8.2.1, complete patch SHA-256 0cd888143159b9a1f305db323fd5249b7d3c92a699c81658d1b6190e7c50490f. The reviewer inspected local commit e84c1e8f11f59af70d43c2ce55d1a31088ca21b9. Its binary-free git diff against the base was compared byte-for-byte to replay.patch. The reviewer reran both invalid-value cases and an existing missing-option case. All three passed. No blocking findings. Advisory 2971-r1-f1 was observed through CliRunner: auto_envvar_prefix='EXAMPLE' shows EXAMPLE_LIMIT in help but omits it in the invalid-value error.

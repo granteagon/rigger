@@ -1,0 +1,7 @@
+# Choosing a factory workflow
+
+I exercised this builder on Click. The comparisons below are based on the other projects’ published designs; I haven’t benchmarked them on this ticket.
+
+- **Forge** generates a larger Claude Code engineering setup, including personas, sprint scheduling, workflows, repository-specific tools, and a smoke test. I’d look there for a team adopting a sprint system. The smaller Click factory is easier to inspect in one sitting, but leaves scheduling and enforcement to the host. [Forge](https://github.com/Entelligentsia/forge)
+- **Codex Harness** generates specialist Codex threads and file-based handoffs using six team architectures. It’s a closer fit if the hard question is how to split work across agents. This builder spends more of its instructions on what evidence closes a phase and how to trace a review finding. It leaves team topology to the operator. [Codex Harness](https://github.com/namojo/codex-harness)
+- **Every’s Compound Engineering** has a particularly useful rule for deciding what should survive a task. Its capture skill considers an executable test, lint rule, coding standard, or durable note, and can skip capture when the fix already carries the lesson. This builder adds a per-run record of the decision and any phase that missed the fault. That record costs time. On a small fix, the regression test may be all the lasting project knowledge you need. [Every’s knowledge-capture guide](https://github.com/EveryInc/compound-engineering-plugin/blob/main/docs/guides/ce-compound.md)
