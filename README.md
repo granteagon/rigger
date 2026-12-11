@@ -31,9 +31,9 @@ npx skills add granteagon/rigger -a codex
 
 Start a new Codex session in that repository and ask:
 
-> Use $code-factory-builder to build a delivery skill for this repo. Read our contributor guide and CI workflows. Show which tests and reviews close each phase. End at a locally reviewed patch.
+> Use $rigger to build a delivery skill for this repo. Read our contributor guide and CI workflows. Show which tests and reviews close each phase. End at a locally reviewed patch.
 
-Inspect the generated **delivery skill** and its **run-folder reference**. Then invoke the generated skill for each ticket. For example, if your project skill is named `service-delivery`, enter `$service-delivery APP-42`. You can also use `$code-factory-builder APP-42` to route to an existing factory. The factory uses your configured ticket reader and the project’s existing permissions. The builder’s name, `code-factory-builder`, stays the same across projects. The delivery skill it writes belongs to your project. [Manual installation and troubleshooting](docs/install.md)
+Inspect the generated delivery skill and its run-folder reference. For each new ticket, type `$rigger APP-42` in your project session, substituting the ticket key. Rigger routes it to the project’s delivery skill and configured ticket reader. [Manual installation and troubleshooting](docs/install.md)
 
 If the first development pass reveals a decision for the team, the skill saves the current run and gives you questions to forward. Bring the answers back with the same ticket to resume. [Ticket handoff and resume example](docs/workflow.md#hand-a-jira-ticket-to-the-factory)
 
@@ -55,4 +55,4 @@ Use Rigger when asking “did tests pass?” still leaves someone to reconstruct
 
 The output is a Markdown workflow. A phase instruction depends on the agent following it. Tests produce executable evidence when invoked. A required CI check or a hook needs configuration in its host. The generated skill identifies which of those mechanisms your repository actually has.
 
-[How a run works](docs/workflow.md) · [Read the builder itself](skills/code-factory-builder/SKILL.md) · [Compare Forge, Codex Harness, and Compound Engineering](docs/comparison.md)
+[How a run works](docs/workflow.md) · [Read the builder itself](skills/rigger/SKILL.md) · [Compare Forge, Codex Harness, and Compound Engineering](docs/comparison.md)

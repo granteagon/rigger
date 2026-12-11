@@ -18,14 +18,16 @@ Clone Rigger in a separate directory. In your target repository, run the followi
 
 ```sh
 mkdir -p .agents/skills
-test ! -e .agents/skills/code-factory-builder && cp -R /path/to/rigger/skills/code-factory-builder .agents/skills/
+test ! -e .agents/skills/rigger && cp -R /path/to/rigger/skills/rigger .agents/skills/
 ```
 
 For an existing installation, compare both the skill and its reference with the new version before updating. For another agent client, copy the complete folder into that client's documented skill-discovery directory.
 
+If you installed the previous `code-factory-builder` version, rerun the install command above to add the renamed skill. Open a new Codex session to use `$rigger`.
+
 ## Check the installation
 
-Open a new project session. Select `code-factory-builder` in the skill picker or explicitly ask to use it. A first request can be “Design a delivery factory for this repository. Show the phase contract and identify the release trigger.” To create the files, ask the agent to scaffold the factory in the target repository.
+Open a new project session. Select `rigger` in the skill picker or explicitly ask to use it. A first request can be “Design a delivery factory for this repository. Show the phase contract and identify the release trigger.” To create the files, ask the agent to scaffold the factory in the target repository.
 
 | Symptom | What to check |
 | --- | --- |
@@ -33,4 +35,4 @@ Open a new project session. Select `code-factory-builder` in the skill picker or
 | The agent begins working on a ticket during setup | Specify that the deliverable is the factory skill and run-folder contract. When ready, invoke the generated skill with the ticket, or pass it to the builder to route to an existing factory. |
 | A gate is listed but never executes | Check its mechanism in the generated contract. Mark it instructional until a corresponding hook or required CI check is configured and tested. |
 
-[Read the skill source](../skills/code-factory-builder/SKILL.md) · [Run the Click example](../examples/click/README.md)
+[Read the skill source](../skills/rigger/SKILL.md) · [Run the Click example](../examples/click/README.md)

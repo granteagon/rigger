@@ -12,7 +12,7 @@ The **builder** inspects a repository once to create or revise its workflow. The
 
 ## Hand a Jira ticket to the factory
 
-During setup, bind the generated skill to the Jira reader your team already uses. On a normal workday the developer invokes the generated skill with a ticket such as `$service-delivery APP-42`. The orchestrator reads the issue, comments and linked material, then advances through the configured gates.
+During setup, bind the generated skill to the Jira reader your team already uses. On a normal workday the developer invokes the generated skill with a ticket such as `$rigger APP-42`. The orchestrator reads the issue, comments and linked material, then advances through the configured gates.
 
 Suppose the ticket requests a **Retry** button for failed imports. The first implementation pass exposes a specific case: an import can fail after saving some rows. The tests can pass for fresh imports while the team still needs to decide what a retry means. After checking the ticket and prior decisions, the orchestrator saves the patch and sends the developer a question:
 
@@ -28,4 +28,4 @@ Workers get a scoped task, worktree, branch, relevant skills, and a way to retur
 
 A finding identifies where a problem surfaced. The retrospective asks which earlier phase had both the information and the responsibility to catch it. If planning missed a documented requirement, change the plan template. If the plan captured it but the test did not exercise it, strengthen verification. An approved skill edit carries the fault ID. An out-of-scope observation can close with a recorded decision.
 
-[Builder's example run-folder contract](../skills/code-factory-builder/references/run-folder.md) · [Click's generated contract](../examples/click/click-cli-delivery/references/run-folder.md)
+[Builder's example run-folder contract](../skills/rigger/references/run-folder.md) · [Click's generated contract](../examples/click/click-cli-delivery/references/run-folder.md)
