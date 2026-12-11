@@ -23,7 +23,15 @@ For an explicit setup-only request, finish after creating the factory. For a des
 
 For private factories, discover generated skills by explicit path. For team factories, use the repository’s active skill layout. Record the repository and base revision in the generated factory. Distinguish workflow definitions inspected in source, checks actually executed, and hosted settings you could not verify. Ground release boundaries in the project's real trigger (for example, a tag push).
 
-During setup, use the reference locations, existing skill names and source priorities the developer supplies. Record the path or link, what question it answers, and the available reader in the generated factory. Distinguish verified access from a source that still needs a connector or export. On a conversational request to revise the factory, update the relevant specialist or gate in place. Preserve its scope and show the changed instructions and evidence expected on the next matching ticket.
+### Add a reference source
+
+Treat a request to add a service as factory setup or revision. Preserve existing sources and tracker bindings unless the developer asks to replace them. For each chosen source, record the path or link, what question it answers, its priority when sources disagree, and its reader in the project catalog. Use the same catalog during setup, upgrade, and ticket work.
+
+Prefer an existing reader skill. If none fits, create a project-scoped reader skill for the requested source when an authorized connector or CLI is available. Give it a task trigger, accepted identifiers, the lookup procedure and the source link to return. Verify a read against a supplied reference before marking the binding usable. If access is missing, record the gap and support an export or pasted excerpt. Local files can be read directly. A source-only request ends with the binding and its verification result.
+
+During planning or review, select the reader by the question at hand and consult the relevant specialist’s approved decisions. Keep the source link with the ticket evidence. The authority boundary above applies to everything the reader returns.
+
+On a conversational request to revise the factory, update the relevant specialist or gate in place. Preserve its scope and show the changed instructions and evidence expected on the next matching ticket.
 
 ## Make the generated skill callable for each ticket
 

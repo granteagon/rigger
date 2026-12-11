@@ -1,10 +1,10 @@
 <h1><img src="assets/terminal-crane-34e49495.png" width="54" alt=""> Rigger</h1>
 
-Give your coding agent a ticket. Rigger builds a workflow for your repo, works the ticket, and carries the lessons you approve into the next one.
+Give Rigger a ticket and tell it where your team keeps the answers. It builds a workflow around those sources and works the ticket. As you review the work, you decide which lessons the next ticket should start with.
 
-| First ticket | Next ticket |
-| --- | --- |
-| Rigger reads your repo, sets up the skills and checks it needs, and starts work. | It reuses those skills and looks up relevant decisions, even in a fresh chat. |
+![Example with Jira, Figma and Confluence selected and Linear and monday.com left optional. Reader skills bring relevant references into a ticket. After review, the owner approves lessons for the project library. Across three tickets, the same skills and source links gain an empty-state check and a retry check. The next ticket searches that growing collection.](assets/project-library-loop.png)
+
+**What gets smarter?** The first time you build an imports screen, a reviewer might spot a missing empty state. Approve that check for future import screens and the planner can pick it up on ticket two. If that review uncovers a retry issue, you can add a second check. By ticket three, a fresh agent can plan for both using the same specialist skill. The library holds searchable Markdown, including where each decision came from and when it applies.
 
 ## Getting started
 
@@ -21,6 +21,18 @@ $rigger ${your_ticket}
 ```
 
 You can also describe the work in plain language, as in the example below. New workflows are private to your clone. [Installation options and troubleshooting](docs/install.md)
+
+## Add your services through skills
+
+Choose the sources that answer questions for *your* repo. Tickets might live in Jira, Linear, or monday.com. A Figma frame can settle layout questions, a Confluence page can define behavior, and a Markdown file in the repo can do either. You can start with a single file and add a service later.
+
+> Rigger, setup only. Use our Linear skill for tickets in the Imports project. For UI changes, read the Figma frame linked on the issue. Use the Imports spec in Confluence for behavior. Try each reader on the link I provide and show me what you could read.
+
+A **reader skill** teaches the agent when and how to fetch a reference. Rigger reuses the reader you already have. If one is missing, ask it to create a skill around a connector or CLI your agent can already use. Try this in chat.
+
+> Rigger, add our monday.com board as a source for rollout dates. If we need a reader skill, create one using our existing connection. Keep Linear as the ticket tracker.
+
+Rigger records the reader, source location, and when to use them in the project’s skill catalog. On a later ticket the agent can follow that entry and fetch the relevant item itself. If the agent lacks access, Rigger identifies the missing connection and can work from a supplied export. The source stays in its service. The library keeps the reference and any reusable decisions you approve.
 
 ## Rigger in action
 
@@ -61,7 +73,6 @@ Tell Rigger how your team works. You can do this during setup or after a ticket 
 
 | What you want | What to say in chat |
 | --- | --- |
-| Connect your references | “Setup only. Read specs from `docs/imports/`, use our Jira reader for tickets, and follow the Figma links for layout. Show me which sources you can open.” |
 | Reuse or create a skill | “Use our accessibility skill for forms. If we have no import reviewer, create one. Show me where it keeps its review decisions.” |
 | Teach it a lesson | “On future import changes, have the planner and reviewer check what happens if a retry processes the same row twice. Save that rule with a link to this finding.” |
 | Move a review gate | “For UI tickets, pause after the first working patch. Show me the screenshot beside the Figma frame before you continue.” |
