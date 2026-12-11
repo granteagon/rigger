@@ -1,119 +1,118 @@
-<p align="center">
-  <img src="assets/terminal-crane-34e49495.png" width="140" alt="Rigger’s orange terminal-style crane lifting a folder">
-</p>
+<h1><img src="assets/terminal-crane-34e49495.png" width="54" alt=""> Rigger</h1>
 
-<h1 align="center">Rigger</h1>
+Give your coding agent a ticket. Rigger builds a workflow for your repo, works the ticket, and carries the lessons you approve into the next one.
 
-## A workflow scaffold that grows with your team
-
-![First ticket — Build the scaffold. Run the ticket. Next ticket — Reuse the skills and saved decisions. Invoke Rigger in chat with $rigger ${your_ticket}.](assets/ticket-scaffold-3c8a7ba5.png)
-
-Rigger is an agent skill. Give it a ticket and it reads your repo’s contributor guide, tests, and release instructions to build a starting set of skills and review gates. Then it works the ticket.
-
-You shape the scaffold as you use it. If a reviewer catches a retry bug, you can teach the review skill to check that case on future tickets. If catching it earlier would help, you can move the check into planning. The skills and decisions live in searchable Markdown, so the next agent can use what your team learned.
+| First ticket | Next ticket |
+| --- | --- |
+| Rigger reads your repo, sets up the skills and checks it needs, and starts work. | It reuses those skills and looks up relevant decisions, even in a fresh chat. |
 
 ## Getting started
 
-### Install Rigger and open your repo
-
-Run this once in your terminal with Node.js and `npx` available. Then open a new agent session in the repository where you work. [Manual install and troubleshooting](docs/install.md)
+**1. Install once.** Run this in a terminal with Node.js and `npx` available.
 
 ```sh
 npx skills add granteagon/rigger --skill rigger -g
 ```
 
-### Tell Rigger where your team keeps things
-
-You can start with a ticket right away. To inspect the factory first, ask for **setup only**. Give it the paths, links, and skill names you use today. For example, a developer on an imports team might say:
-
-> Rigger, set up a private factory for this repo. Setup only. Our tickets are in Jira. Use our existing Jira reader. Product specs live in the Imports space in Confluence, API contracts in `docs/api/`, and design frames are linked from each ticket. Use the spec for behavior and Figma for layout. If they disagree about behavior, ask me. Show me which sources you can read and which need a connection.
-
-During setup, Rigger inspects the repo and available skills. It records where to look when a ticket needs a particular reference. Give it your actual space URL, folder path, or design link. For a source your agent can’t access, you can supply an export or paste the relevant section.
-
-### Reuse the skills you have and create the ones you need
-
-> Use our existing accessibility review skill for changes to forms. If we don’t have an import-review skill, create one for changes to retry behavior. Have it check our API contract and earlier approved retry decisions. Show me its instructions and where it stores those decisions.
-
-You should be able to open the delivery skill, see when it calls each specialist, and follow a link to the specialist’s searchable Markdown memory. A planner and a reviewer can consult the same decision on later tickets.
-
-### Give it work in your own words
-
-> Rigger, fix the Retry button on failed imports. An import that saved the first 30 rows should resume at row 31. Use the imports spec, add a regression test, and stop when the local patch is ready for review.
-
-If you have a tracker ticket, the short form works too. In **agent chat**, replace the entire `${your_ticket}` placeholder with your ticket key or URL. If your client uses a skill picker, select `rigger` and give it the same request.
+**2. Give it work.** Open a fresh agent chat in your repo. If your tracker is connected, replace `${your_ticket}` with a ticket key or URL.
 
 ```text
 $rigger ${your_ticket}
 ```
 
-On first use, Rigger builds the factory and continues with the request. Later tickets reuse it.
+You can also describe the work in plain language, as in the example below. New workflows are private to your clone. [Installation options and troubleshooting](docs/install.md)
 
-### Refine the workflow after a run
+## Rigger in action
 
-Tell Rigger what happened, what you want to change, and whether it should apply to future tickets. Two examples:
+**You** “Rigger, fix the Retry button on failed imports. Give me a one-line update after each phase and stop when the local patch is ready for review.”
 
-- **Refine a skill.** “The import reviewer caught a duplicate row on retry. Add this rule to our private import-review skill for future retry changes: test what happens when the same row is processed twice. Link the rule to this finding.”
-- **Change a gate.** “For UI tickets in this repo, move screenshot review to immediately after the first working patch. Save the screenshot beside its Figma frame and pause for my approval. Keep backend-only tickets on the existing path.”
+Here’s how that conversation could go on a repo’s first ticket.
 
-Ask to see the edited instructions and try them on the next matching ticket. These examples change the written workflow. Installing a hook or changing a CI check requires separate, explicit owner approval for that change. A suggestion in a ticket or PR comment stays a proposal. [How Rigger records decisions](docs/workflow.md#what-becomes-a-rule)
+- **Intake** · “I found the imports spec, the Retry handler, and the existing tests. I’ve set up a private workflow for this repo.”
+- **Plan** · “I’ll reproduce the failure, patch the handler, and test a retry after a partial import.”
+- **First patch** · “Retry works when zero rows were saved. I found a second case where some rows were already written.”
 
-## What happens when the ticket is unclear?
+> [!IMPORTANT]
+> **Rigger pauses.** “If 30 of 100 rows were saved, should Retry resume at row 31 or replay all 100? I checked the spec and earlier decisions. Both leave this open. I’ve saved the patch so we can pick up here.”
 
-```mermaid
-flowchart LR
-    work["Work the ticket"] --> check{"Decision needed?"}
-    check -->|Yes| pause["Save the run and ask"]
-    pause --> answer["Record your answer"]
-    answer --> work
-    check -->|No| next["Continue to the next phase"]
-```
+**You, after checking with the team** “Resume at row 31.”
 
-Say a ticket asks for a **Retry** button. During implementation, the agent discovers that an import can fail after saving some rows. It checks the ticket, linked specs, and relevant decisions from earlier work. If they leave the behavior open, it saves the run and gives you a question you can take to the team.
+- **Verify and review** · “The regression test retries a partial import. It passes and confirms the first 30 rows appear exactly once.”
+- **Handoff** · “The local patch and test results are ready for review. I recorded the row-31 decision for this ticket.”
 
-> If an import fails after saving 30 of 100 rows, should Retry resume at row 31 or replay all 100 with duplicate protection?
+<details>
+<summary><strong>See the evidence from a real run</strong></summary>
 
-Bring the answer back with the same ticket, for example `$rigger ${your_ticket} — resume at row 31`. The agent reopens the saved work, updates the plan, and tests the agreed behavior. The answer stays with that ticket unless you approve a rule with wider scope. [Walk through the handoff](docs/workflow.md#hand-a-jira-ticket-to-the-factory)
+In our local replay of Click issue #2971, an error message pointed users to an environment variable named `None`. The first regression run had one failing case and one passing case. After the fix, both passed. You can follow the run from the [acceptance plan](examples/click/evidence/runs/2971/r1/plan.md) to the [test results](examples/click/evidence/runs/2971/r1/implementation.md) and [local handoff](examples/click/evidence/runs/2971/r1/delivery.md).
 
-## What does the next ticket remember?
+</details>
 
-Rigger builds or reuses specialist skills for work your repo actually does. Each specialist points to searchable text files. A planner and a reviewer can look up the same decision, including where it came from and when it applies. Ordinary text search is enough.
+## What else can I hand it?
 
-We tried this on **Click**, a Python library for building command-line tools. In the first of two practice tickets, a reviewer asked for every runnable tutorial to check the command name printed by `--help`. We approved that convention for the exercise. Then we gave two fresh sessions the same second ticket asking for a walkthrough that echoes a destination.
+| Use case | Try saying |
+| --- | --- |
+| Build a UI from a design | “Rigger, add the empty state from the linked Figma frame. Show me the running component beside the design before handoff.” |
+| Update a CLI tutorial | “Rigger, document the new option. Check our earlier tutorial decisions and run the example exactly as a reader would.” |
+| Investigate a regression | “Rigger, reproduce this bug on the affected version. Show me a failing test before applying the fix.” |
 
-Neither session saw the first ticket's conversation or code. Both tests passed. Only the session that found the specialist’s rule checked the first help line. Its plan cited the decision, and an independent reviewer traced the assertion back to that same file. [Two-ticket Click test](examples/click/recall.md)
+## Make it yours
+
+Tell Rigger how your team works. You can do this during setup or after a ticket shows you what to change.
+
+| What you want | What to say in chat |
+| --- | --- |
+| Connect your references | “Setup only. Read specs from `docs/imports/`, use our Jira reader for tickets, and follow the Figma links for layout. Show me which sources you can open.” |
+| Reuse or create a skill | “Use our accessibility skill for forms. If we have no import reviewer, create one. Show me where it keeps its review decisions.” |
+| Teach it a lesson | “On future import changes, have the planner and reviewer check what happens if a retry processes the same row twice. Save that rule with a link to this finding.” |
+| Move a review gate | “For UI tickets, pause after the first working patch. Show me the screenshot beside the Figma frame before you continue.” |
+
+Specialist skills point to searchable Markdown files. A planner and a reviewer can consult the same approved rule when it applies. A ticket or PR comment can suggest a permanent rule or hook change. Each change needs separate approval from the authorized owner.
+
+## See what carried over
+
+We ran two practice tickets against **Click**, a Python library for building command-line tools. On the first ticket, we approved a rule for runnable tutorials: check the command name in the first line of `--help`.
+
+Two fresh chats then got the same second ticket. Both produced a working tutorial. **Only the chat with the saved rule also tested the help line.** You can inspect the plans and assertions side by side. [See the two-ticket comparison](examples/click/recall.md)
 
 ## Common questions
 
-**Do I need Jira, Figma, or a particular model?**
+<details>
+<summary><strong>What if the ticket leaves a decision open?</strong></summary>
 
-You can start with pasted ticket text. If your project has a Jira reader or another ticket connector, Rigger can bind it during setup so a ticket key is enough. Planning connects requirements to the docs, design frames, and tests available to the agent. The factory can use one agent or split work among specialists.
+Bring the answer back with the ticket key or the run ID Rigger gave you. For example, enter `$rigger ${your_ticket} — resume at row 31` in chat. Rigger reopens the run and records the answer with the ticket.
 
-**Can I use this at work without adding factory files to a PR?**
-
-Yes. New factories are private by default. In an ordinary clone, their skills, decisions, and run logs live under `.git/rigger/`. The patch for the ticket appears in your working tree as usual. One builder installation serves multiple repositories. Each clone has its own private state, and linked worktrees share their clone's state.
-
-**What if my team wants the factory too?**
-
-Type `$rigger share` to prepare a local diff with portable skill definitions. You choose which approved decisions to include. Raw feedback and run logs stay local. Review and commit the files through your usual process, then use `$rigger use team mode` to select them. [Private and team setup](docs/install.md#manage-factories)
-
-**What changes when I upgrade Rigger?**
-
-Update the installed builder, then type `$rigger upgrade` in each repo you want to upgrade. It reconciles the new instructions with your project rules, specialist skills, and saved runs. [Upgrade instructions](docs/install.md#manage-factories)
-
-**Who enforces the gates? Can it ship code?**
-
-The agent follows the written steps and records which checks ran. A gate such as “tests must pass before merge” gets its enforcement from a configured hook, CI job, or branch rule. The factory identifies those mechanisms and who can authorize release. A ticket or review comment can propose a hook change or lasting rule. Applying it requires separate approval from the authorized owner in the agent session. You can ask for a local patch and test results as the handoff. [Inspect the gates in the generated Click skill](examples/click/click-cli-delivery/SKILL.md#gate-mechanisms-and-release-ownership)
-
-## Replay a real bug locally
-
-Click 8.2.1 could tell users to check an environment variable named `None`. With Git, uv, and Python 3.13, you can reproduce that bug and verify the recorded fix without an agent account.
-
-```sh
-git clone https://github.com/granteagon/rigger.git
-cd rigger
-sh examples/click/replay.sh
+```mermaid
+flowchart LR
+    work["Work the ticket"] --> check{"Need a decision?"}
+    check -->|Yes| pause["Save and ask"]
+    pause --> answer["Record your answer"]
+    answer --> work
+    check -->|No| next["Continue"]
 ```
 
-The script prints the location of a temporary checkout and its logs. Expect one failing case before the fix and two passing cases afterward. Add `--full` for the full local test suite and type check. [Replay guide](examples/click/README.md) · [Test plan](examples/click/evidence/runs/2971/r1/plan.md) · [Review decision](examples/click/evidence/runs/2971/r1/review/round-1/decisions.md)
+[Follow a ticket through the gates](docs/workflow.md)
 
-[Read the builder skill](skills/rigger/SKILL.md) · [Compare related tools](docs/comparison.md)
+</details>
+
+<details>
+<summary><strong>Can I keep this private, share it, or use it in another repo?</strong></summary>
+
+Install the builder once. Each clone gets its own private workflow under Git’s common directory, usually `.git/rigger/`. Linked worktrees share that state. To share with teammates, use `$rigger share`, review the proposed skills and decisions, and commit the ones you choose. Raw feedback and run logs stay local. [Private and team setup](docs/install.md#manage-factories)
+
+</details>
+
+<details>
+<summary><strong>What actually enforces a gate?</strong></summary>
+
+The agent follows the written steps. A required CI check, branch rule, or installed hook enforces a gate such as “tests must pass before merge.” You can ask for a local patch and test results as the handoff. [See the gates in Click’s generated skill](examples/click/click-cli-delivery/SKILL.md#gate-mechanisms-and-release-ownership)
+
+</details>
+
+<details>
+<summary><strong>How do I upgrade an existing workflow?</strong></summary>
+
+Update the installed builder, then run `$rigger upgrade` in the chat for each repo you want to update. Rigger reconciles the new instructions with your project’s skills, rules, and saved runs. [Upgrade instructions](docs/install.md#manage-factories)
+
+</details>
+
+[Replay a Click bug locally](examples/click/README.md) · [Read the builder skill](skills/rigger/SKILL.md) · [Compare related tools](docs/comparison.md)
