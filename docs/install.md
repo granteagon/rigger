@@ -7,7 +7,7 @@ You can install the builder in one project. The Click replay is independent of t
 From the root of your target repository, run:
 
 ```sh
-npx skills add granteagon/rigger --skill code-factory-builder -a codex
+npx skills add granteagon/rigger -a codex
 ```
 
 This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill itself is Markdown. You can also copy its complete folder directly.

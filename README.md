@@ -26,7 +26,7 @@ Delivery  Locally reviewed patch
 From the repository you want to equip, install the skill for Codex:
 
 ```sh
-npx skills add granteagon/rigger --skill code-factory-builder -a codex
+npx skills add granteagon/rigger -a codex
 ```
 
 Start a new Codex session in that repository and ask:
