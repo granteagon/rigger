@@ -1,10 +1,14 @@
-# Shop Traveler
+<p align="center">
+  <img src="assets/rigger.png" width="200" alt="Rigger. An orange crane in the shape of the letter R.">
+</p>
 
-**Build a delivery skill for the repository your coding agent is working in.**
+# Rigger
 
-A shop traveler follows a job through a factory. It carries the instructions for each operation and a record of what passed inspection. Shop Traveler gives a coding ticket the same kind of record. Its builder reads your repository and writes a project-specific skill describing what to do, what evidence to save, and who can authorize delivery.
+**Build a code factory for your repo. Give it a ticket.**
 
-Here’s one completed traveler from a real CLI bug:
+Rigger reads your contributor guide, tests, and release workflow, then writes a delivery skill for your project. Give that skill a ticket and it works through the gates. When a decision needs the team, it saves the run, gives you the question, and picks up where it left off when you bring back the answer.
+
+Here’s what one run produced for a real Click bug.
 
 ```text
 Job       Pallets Click #2971 · an error named an environment variable “None”
@@ -22,7 +26,7 @@ Delivery  Locally reviewed patch
 From the repository you want to equip, install the skill for Codex:
 
 ```sh
-npx skills add granteagon/shop-traveler --skill code-factory-builder -a codex
+npx skills add granteagon/rigger --skill code-factory-builder -a codex
 ```
 
 Start a new Codex session in that repository and ask:
@@ -38,8 +42,8 @@ If the first development pass reveals a decision for the team, the skill saves t
 With Git, uv, and Python 3.13 available:
 
 ```sh
-git clone https://github.com/granteagon/shop-traveler.git
-cd shop-traveler
+git clone https://github.com/granteagon/rigger.git
+cd rigger
 sh examples/click/replay.sh
 ```
 
@@ -47,7 +51,7 @@ The replay checks out Click 8.2.1 in a fresh temporary directory and runs the sa
 
 ## When to use it
 
-Use Shop Traveler when asking “did tests pass?” still leaves someone to reconstruct **which revision was reviewed, which behavior was protected, or why a finding was deferred**. The orchestrator keeps those answers in one run folder. A worker can read the project’s shared facts and return evidence without rewriting another worker’s account of the run.
+Use Rigger when asking “did tests pass?” still leaves someone to reconstruct **which revision was reviewed, which behavior was protected, or why a finding was deferred**. The orchestrator keeps those answers in one run folder. A worker can read the project’s shared facts and return evidence without rewriting another worker’s account of the run.
 
 The output is a Markdown workflow. A phase instruction depends on the agent following it. Tests produce executable evidence when invoked. A required CI check or a hook needs configuration in its host. The generated skill identifies which of those mechanisms your repository actually has.
 

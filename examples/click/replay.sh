@@ -23,7 +23,7 @@ for tool in git uv; do
     fi
 done
 
-run_dir=$(mktemp -d "${TMPDIR:-/tmp}/shop-traveler.XXXXXX")
+run_dir=$(mktemp -d "${TMPDIR:-/tmp}/rigger.XXXXXX")
 echo "Replay checkout and test logs: $run_dir"
 base=fd183b2ced1cb5857784fe7fb22f4982f671f098
 test_node=tests/test_options.py::test_invalid_option_envvar_hint

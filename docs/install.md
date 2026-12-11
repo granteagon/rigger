@@ -7,18 +7,18 @@ You can install the builder in one project. The Click replay is independent of t
 From the root of your target repository, run:
 
 ```sh
-npx skills add granteagon/shop-traveler --skill code-factory-builder -a codex
+npx skills add granteagon/rigger --skill code-factory-builder -a codex
 ```
 
 This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill itself is Markdown. You can also copy its complete folder directly.
 
 ## By hand
 
-Clone Shop Traveler in a separate directory. In your target repository, run the following with the path to that clone. The final command copies only when the destination does not already exist.
+Clone Rigger in a separate directory. In your target repository, run the following with the path to that clone. The final command copies only when the destination does not already exist.
 
 ```sh
 mkdir -p .agents/skills
-test ! -e .agents/skills/code-factory-builder && cp -R /path/to/shop-traveler/skills/code-factory-builder .agents/skills/
+test ! -e .agents/skills/code-factory-builder && cp -R /path/to/rigger/skills/code-factory-builder .agents/skills/
 ```
 
 For an existing installation, compare both the skill and its reference with the new version before updating. For another agent client, copy the complete folder into that client's documented skill-discovery directory.

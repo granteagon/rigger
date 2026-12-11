@@ -4,7 +4,7 @@ Click 8.2.1 could print a hint naming an environment variable called `None`. Thi
 
 ## Run it
 
-From a Shop Traveler clone on macOS, Linux, or another POSIX shell with Git and uv:
+From a Rigger clone on macOS, Linux, or another POSIX shell with Git and uv:
 
 ```sh
 sh examples/click/replay.sh
@@ -20,7 +20,7 @@ To use the generated skill with an agent, copy `click-cli-delivery/` into `.agen
 
 ## Run each command yourself
 
-Use Git, uv, and CPython 3.13. The original run used CPython 3.13.18 on macOS. From the root of your Shop Traveler clone, choose an unused checkout name and run:
+Use Git, uv, and CPython 3.13. The original run used CPython 3.13.18 on macOS. From the root of your Rigger clone, choose an unused checkout name and run:
 
 ```sh
 git clone --depth 1 --branch 8.2.1 https://github.com/pallets/click.git click-replay
