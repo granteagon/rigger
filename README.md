@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="assets/rigger.png" width="140" alt="Rigger’s orange terminal-style crane lifting a folder">
+  <img src="assets/terminal-crane-34e49495.png" width="140" alt="Rigger’s orange terminal-style crane lifting a folder">
 </p>
 
 <h1 align="center">Rigger</h1>
 
 ## A workflow scaffold that grows with your team
 
-![First ticket — Build the scaffold. Run the ticket. Next ticket — Reuse the skills and saved decisions. Invoke Rigger in chat with $rigger ${your_ticket}.](assets/first-ticket.png)
+![First ticket — Build the scaffold. Run the ticket. Next ticket — Reuse the skills and saved decisions. Invoke Rigger in chat with $rigger ${your_ticket}.](assets/ticket-scaffold-3c8a7ba5.png)
 
 Rigger is an agent skill. Give it a ticket and it reads your repo’s contributor guide, tests, and release instructions to build a starting set of skills and review gates. Then it works the ticket.
 
