@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="assets/rigger.png" width="200" alt="An orange crane in the shape of the letter R">
+  <img src="assets/rigger.png" width="108" alt="Rigger crane mark">
 </p>
 
-# Rigger
+<h1 align="center">Rigger</h1>
 
-**Give your coding agent a ticket and a way to remember what your team taught it last time.**
+**Rigger builds a reusable ticket workflow for your coding agent.** Give it a ticket in your repository. On the first run, it reads your contributor guide, tests, and release instructions, then writes the skills your agent needs to plan, implement, and review the change. It starts the ticket in that same session.
 
-Rigger is an agent skill that builds a *code factory* for your repository. That's a set of Markdown instructions for taking a ticket from plan to tested patch, plus files that record what happened along the way. Rigger reads your contributor guide, tests, and release workflow to build it. You can open the files, edit the instructions, and decide which lessons the next ticket should inherit.
+![An orange crane lifting a file folder. On the first ticket, Rigger builds the repository’s workflow and runs it. On later tickets, it reuses the skills and saved decisions.](assets/first-ticket.png)
 
-[![In a two-ticket Click trial, both fresh sessions tested the destination echo. The session with an approved specialist rule also checked the first help line.](assets/click-recall.png)](examples/click/recall.md)
+The workflow lives in Markdown files you can read and edit. When a ticket leaves a decision open, your agent checks earlier answers before asking you. When you approve a lesson for future work, another agent can find it on the next ticket.
 
 ## Try it on your repo
 

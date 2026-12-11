@@ -2,6 +2,8 @@
 
 Two synthetic tickets ran against the real Click 8.2.1 checkout at `fd183b2ced1cb5857784fe7fb22f4982f671f098`. The convention and owner approval were test fixtures. They describe no Pallets policy.
 
+![Two fresh sessions implemented the same example. The session with an approved convention also verified the first help line.](../../assets/click-recall.png)
+
 ## What happened
 
 1. **First ticket.** CLICK-LAB-1 asked for a runnable example of a command with a team-name option. Rigger built a private delivery skill and a CLI-testing specialist. Planning found an empty decision store. The first example passed its focused test.
