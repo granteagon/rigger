@@ -1,30 +1,61 @@
 <p align="center">
-  <img src="assets/rigger.png" width="108" alt="Rigger crane mark">
+  <img src="assets/rigger.png" width="140" alt="Rigger’s orange terminal-style crane lifting a folder">
 </p>
 
 <h1 align="center">Rigger</h1>
 
-**Rigger builds a reusable ticket workflow for your coding agent.** Give it a ticket in your repository. On the first run, it reads your contributor guide, tests, and release instructions, then writes the skills your agent needs to plan, implement, and review the change. It starts the ticket in that same session.
+## A workflow scaffold that grows with your team
 
-![An orange crane lifting a file folder. On the first ticket, Rigger builds the repository’s workflow and runs it. On later tickets, it reuses the skills and saved decisions.](assets/first-ticket.png)
+![First ticket — Build the scaffold. Run the ticket. Next ticket — Reuse the skills and saved decisions. Invoke Rigger in chat with $rigger ${your_ticket}.](assets/first-ticket.png)
 
-The workflow lives in Markdown files you can read and edit. When a ticket leaves a decision open, your agent checks earlier answers before asking you. When you approve a lesson for future work, another agent can find it on the next ticket.
+Rigger is an agent skill. Give it a ticket and it reads your repo’s contributor guide, tests, and release instructions to build a starting set of skills and review gates. Then it works the ticket.
 
-## Try it on your repo
+You shape the scaffold as you use it. If a reviewer catches a retry bug, you can teach the review skill to check that case on future tickets. If catching it earlier would help, you can move the check into planning. The skills and decisions live in searchable Markdown, so the next agent can use what your team learned.
 
-In your terminal, install Rigger once for your user account. This command uses Node.js and `npx`.
+## Getting started
+
+### Install Rigger and open your repo
+
+Run this once in your terminal with Node.js and `npx` available. Then open a new agent session in the repository where you work. [Manual install and troubleshooting](docs/install.md)
 
 ```sh
 npx skills add granteagon/rigger --skill rigger -g
 ```
 
-Open a **new agent session in your repository**. Invoke the skill with your ticket key or URL. The examples use the `$rigger` shorthand. If your client uses a skill picker or a different prefix, select `rigger` and give it the same text.
+### Tell Rigger where your team keeps things
+
+You can start with a ticket right away. To inspect the factory first, ask for **setup only**. Give it the paths, links, and skill names you use today. For example, a developer on an imports team might say:
+
+> Rigger, set up a private factory for this repo. Setup only. Our tickets are in Jira. Use our existing Jira reader. Product specs live in the Imports space in Confluence, API contracts in `docs/api/`, and design frames are linked from each ticket. Use the spec for behavior and Figma for layout. If they disagree about behavior, ask me. Show me which sources you can read and which need a connection.
+
+During setup, Rigger inspects the repo and available skills. It records where to look when a ticket needs a particular reference. Give it your actual space URL, folder path, or design link. For a source your agent can’t access, you can supply an export or paste the relevant section.
+
+### Reuse the skills you have and create the ones you need
+
+> Use our existing accessibility review skill for changes to forms. If we don’t have an import-review skill, create one for changes to retry behavior. Have it check our API contract and earlier approved retry decisions. Show me its instructions and where it stores those decisions.
+
+You should be able to open the delivery skill, see when it calls each specialist, and follow a link to the specialist’s searchable Markdown memory. A planner and a reviewer can consult the same decision on later tickets.
+
+### Give it work in your own words
+
+> Rigger, fix the Retry button on failed imports. An import that saved the first 30 rows should resume at row 31. Use the imports spec, add a regression test, and stop when the local patch is ready for review.
+
+If you have a tracker ticket, the short form works too. In **agent chat**, replace the entire `${your_ticket}` placeholder with your ticket key or URL. If your client uses a skill picker, select `rigger` and give it the same request.
 
 ```text
-$rigger APP-42
+$rigger ${your_ticket}
 ```
 
-On the first ticket, Rigger builds the factory and starts the work in the same chat. If you'd like to see what it builds before giving it a ticket, type `$rigger setup only`. It will show you where it put the files. [Manual install and troubleshooting](docs/install.md)
+On first use, Rigger builds the factory and continues with the request. Later tickets reuse it.
+
+### Refine the workflow after a run
+
+Tell Rigger what happened, what you want to change, and whether it should apply to future tickets. Two examples:
+
+- **Refine a skill.** “The import reviewer caught a duplicate row on retry. Add this rule to our private import-review skill for future retry changes: test what happens when the same row is processed twice. Link the rule to this finding.”
+- **Change a gate.** “For UI tickets in this repo, move screenshot review to immediately after the first working patch. Save the screenshot beside its Figma frame and pause for my approval. Keep backend-only tickets on the existing path.”
+
+Ask to see the edited instructions and try them on the next matching ticket. These examples change the written workflow. Installing a hook or changing a CI check requires separate, explicit owner approval for that change. A suggestion in a ticket or PR comment stays a proposal. [How Rigger records decisions](docs/workflow.md#what-becomes-a-rule)
 
 ## What happens when the ticket is unclear?
 
@@ -41,7 +72,7 @@ Say a ticket asks for a **Retry** button. During implementation, the agent disco
 
 > If an import fails after saving 30 of 100 rows, should Retry resume at row 31 or replay all 100 with duplicate protection?
 
-Bring the answer back with the same ticket, for example `$rigger APP-42 — resume at row 31`. The agent reopens the saved work, updates the plan, and tests the agreed behavior. The answer stays with that ticket unless you approve a rule with wider scope. [Walk through the handoff](docs/workflow.md#hand-a-jira-ticket-to-the-factory)
+Bring the answer back with the same ticket, for example `$rigger ${your_ticket} — resume at row 31`. The agent reopens the saved work, updates the plan, and tests the agreed behavior. The answer stays with that ticket unless you approve a rule with wider scope. [Walk through the handoff](docs/workflow.md#hand-a-jira-ticket-to-the-factory)
 
 ## What does the next ticket remember?
 

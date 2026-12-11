@@ -44,7 +44,7 @@ Use `git rev-parse --path-format=absolute --git-common-dir` to find the private 
 
 ## Check the installation
 
-Open a new project session and enter `$rigger APP-42` with your ticket key. Rigger creates a missing delivery factory and starts the ticket in that session. If you want just the workflow design, ask explicitly for a design.
+Open a new project session and enter `$rigger ${your_ticket}`, replacing the placeholder with your ticket key or URL. The [getting-started walkthrough](../README.md#getting-started) also shows how to give Rigger work in plain language. Rigger creates a missing delivery factory and starts the ticket in that session. If you want just the workflow design, ask explicitly for a design.
 
 | Symptom | What to check |
 | --- | --- |
