@@ -1,16 +1,16 @@
 # Installation
 
-You can install the builder in one project. The Click replay is independent of the agent client and needs only the checkout and its test tools.
+Install the builder once per user or in an individual project. The Click replay is independent of the agent client and needs only the checkout and its test tools.
 
 ## With the skills CLI
 
-From the root of your target repository, run:
+For a user installation across repositories, run
 
 ```sh
-npx skills add granteagon/rigger -a codex
+npx skills add granteagon/rigger --skill rigger -a codex -g
 ```
 
-This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill itself is Markdown. You can also copy its complete folder directly.
+For an installation specific to one repository, omit `-g` and run the command at its root. That places installer files in the project. Pick the user installation for a private setup on a team repository. This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill itself is Markdown. You can also copy its complete folder directly.
 
 ## By hand
 
@@ -21,9 +21,26 @@ mkdir -p .agents/skills
 test ! -e .agents/skills/rigger && cp -R /path/to/rigger/skills/rigger .agents/skills/
 ```
 
-For an existing installation, compare both the skill and its reference with the new version before updating. For another agent client, copy the complete folder into that client's documented skill-discovery directory.
+For an existing installation, compare the complete skill directory with the new version before updating. For another agent client, copy the complete folder into that client's documented skill-discovery directory.
 
 If you installed the previous `code-factory-builder` version, rerun the install command above to add the renamed skill. Open a new Codex session to use `$rigger`.
+
+## Manage factories
+
+Start a chat in the target checkout. The installed builder is reusable across projects. Factory definitions and memory belong to each project.
+
+| Content | Private factory (default for new projects) | Team factory |
+| --- | --- | --- |
+| Delivery and specialist skills, catalog | Git common directory under `rigger/skills/` | Project skill directory, normally `.agents/skills/` |
+| Approved specialist decisions | Searchable Markdown in private storage | Team-approved entries can live alongside the tracked specialist. Private decisions use a local file. |
+| Raw feedback, run records and triage | Git common directory under `rigger/data/` | Same private location for new runs |
+| Factory selection and version | Private `rigger/factory.json` | Same local pointer, recreated from team definitions on a new clone |
+
+Use `git rev-parse --path-format=absolute --git-common-dir` to find the private directory. Linked worktrees of the same clone share it. Separate clones, including two checkouts with the same folder name elsewhere, have separate private state. Keep anything you need before deleting a clone. Inside another repository, run the same `$rigger` command. A new clone that contains team skills can discover them directly.
+
+**Upgrade.** For a user installation managed by the skills CLI, run `npx skills update rigger -g` after a new release. For a manual installation, update the complete builder directory. Then invoke `$rigger upgrade` in each project you want to migrate. Existing tickets keep using their recorded factory and run folder. The upgrade preserves project-specific rules, approved decisions and older runs. It reports new bindings and any conflict that needs your decision.
+
+**Share.** Use `$rigger setup only in team mode` to start with portable definitions, or `$rigger share` to prepare a private factory for team use later. Inspect the local changes, select any decisions suitable for the team, and use your normal review and commit process. Raw evidence stays local. After review, `$rigger use team mode` selects the team definitions. `$rigger use private mode` creates or reuses your private copy. Existing tracked files and Git history retain what was previously shared.
 
 ## Check the installation
 

@@ -1,19 +1,19 @@
 ---
 name: rigger
-description: Scaffold or revise a repository-specific delivery workflow for coding agents, including phase artifacts, review gates, and a fault-to-rule retrospective. Hand it a ticket key or URL to build the factory on first use and run the ticket, or reuse the existing factory.
+description: Build, upgrade, or share a repository-specific delivery workflow with specialist skills, searchable text memory, and review gates. Hand it a ticket key or URL to build the factory on first use and run the ticket, or reuse the existing factory.
 ---
 
 # Build a code factory
 
 A ticket invocation such as `$rigger APP-42` means “start or resume this ticket.” The same invocation covers first-time factory setup.
 
-1. Locate the delivery skill for this repository and ticket type. Exclude Rigger itself and example factories outside the project's active skills layout. Reuse a matching factory, including its project-specific rules. If several apply, use the ticket and repository context to resolve the match; ask only if the target is still ambiguous.
-2. If the factory is missing, scaffold it using the build contract below. If setup was interrupted, reconcile any partial files and preserve project edits. Verify that the written entry point and its run-folder reference can be read before starting ticket work.
+1. Resolve factory placement, repository identity, and lifecycle actions using [factory setup and upgrades](references/factory-lifecycle.md). Locate the delivery skill for this repository and ticket type. Exclude Rigger itself and example factories outside the project's active skills layout. Reuse a matching factory, including its project-specific rules. If several apply, use the ticket and repository context to resolve the match; ask only if the target is still ambiguous.
+2. If the factory is missing, scaffold it using the build contract below and [specialist skills and memory](references/specialist-memory.md). On explicit upgrade use both contracts to reconcile an existing factory. If setup was interrupted, reconcile any partial files and preserve project edits. Verify that the written entry point and its run-folder reference can be read before starting ticket work.
 3. In this same invocation, load the delivery skill and follow it with the original ticket key or URL, supplied answers or run ID, and existing permissions. If the host has not discovered the new skill yet, read its `SKILL.md` by path, resolve references relative to that file, and follow its instructions directly. Continue to the ticket’s delivery boundary or a genuine decision gate. Factory creation alone does not complete the ticket.
 
 For an explicit setup-only request, finish after creating the factory. For a design-only request, return the design. Treat a ticket mentioned solely as an illustration in either request as an example.
 
-If the repository has no skills layout, select a discovery path supported by the intended client and state the assumption. Record the repository and base revision in the generated factory. Distinguish workflow definitions inspected in source, checks actually executed, and hosted settings you could not verify. Ground release boundaries in the project's real trigger (for example, a tag push).
+For private factories, discover generated skills by explicit path. For team factories, use the repository’s active skill layout. Record the repository and base revision in the generated factory. Distinguish workflow definitions inspected in source, checks actually executed, and hosted settings you could not verify. Ground release boundaries in the project's real trigger (for example, a tag push).
 
 ## Make the generated skill callable for each ticket
 

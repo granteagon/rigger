@@ -1,6 +1,6 @@
 # Run-folder contract
 
-Adapt these example paths and fields to existing project conventions. Put the resulting contract alongside the generated factory skill. Paths below are relative to the repository root.
+Adapt these example paths and fields to existing project conventions. Put the resulting contract alongside the generated factory skill. Resolve the example data paths below under the factory’s private state directory by default, including in team mode. Preserve the recorded location of existing runs.
 
 Create a distinct `data/runs/<ticket>/r<n>/` during intake. Allocate a fresh run directory without overwriting another run. Resume an explicitly selected run in place. The orchestrator owns the following records:
 

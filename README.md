@@ -1,47 +1,75 @@
 <p align="center">
-  <img src="assets/rigger.png" width="200" alt="Rigger. An orange crane in the shape of the letter R.">
+  <img src="assets/rigger.png" width="200" alt="An orange crane in the shape of the letter R">
 </p>
 
 # Rigger
 
-**Build a code factory for your repo. Give it a ticket.**
+**Give your coding agent a ticket and a way to remember what your team taught it last time.**
 
-Rigger reads your contributor guide, tests, and release workflow, then writes a delivery skill for your project. Give that skill a ticket and it works through the gates. When a decision needs the team, it saves the run, gives you the question, and picks up where it left off when you bring back the answer.
+Rigger is a Codex skill that builds a *code factory* for your repository. That's a set of Markdown instructions for taking a ticket from plan to tested patch, plus files that record what happened along the way. Rigger reads your contributor guide, tests, and release workflow to build it. You can open the files, edit the instructions, and decide which lessons the next ticket should inherit.
 
-Here’s what one run produced for a real Click bug.
+## Try it on your repo
 
-```text
-Job       Pallets Click #2971 · an error named an environment variable “None”
-Plan      Omit the nonexistent name. Keep the explicitly configured name.
-Before    1 failing case · 1 passing case
-After     2 passing cases · 740 passed in the full local suite
-Review    Automatic prefixes raised a separate question. Recorded and deferred.
-Delivery  Locally reviewed patch
-```
-
-[Read the two-case plan](examples/click/evidence/runs/2971/r1/plan.md) · [See the review decision](examples/click/evidence/runs/2971/r1/review/round-1/decisions.md) · [Reproduce the result](examples/click/README.md)
-
-## Install and build your first factory
-
-From the repository you want to equip, install the skill for Codex:
+In your terminal, install Rigger once for your Codex user account. This command uses Node.js and `npx`.
 
 ```sh
-npx skills add granteagon/rigger -a codex
+npx skills add granteagon/rigger --skill rigger -a codex -g
 ```
 
-Open a new Codex session in that repository and give it a ticket:
+Open a **new Codex chat in the repository you want to work on**. Type this in chat, replacing the example with your ticket key or URL.
 
 ```text
 $rigger APP-42
 ```
 
-Substitute your ticket key or URL. On first use, Rigger builds the repository’s delivery skill and immediately uses it to work the ticket. Later tickets use the same factory. To inspect the factory before running a ticket, ask Rigger for setup only. [Manual installation and troubleshooting](docs/install.md)
+On the first ticket, Rigger builds the factory and starts the work in the same chat. If you'd like to see what it builds before giving it a ticket, type `$rigger setup only`. It will show you where it put the files. [Manual install and troubleshooting](docs/install.md)
 
-If the first development pass reveals a decision for the team, the skill saves the current run and gives you questions to forward. Bring the answers back with the same ticket to resume. [Ticket handoff and resume example](docs/workflow.md#hand-a-jira-ticket-to-the-factory)
+## What happens when the ticket is unclear?
 
-## Try the Click example
+Say a ticket asks for a **Retry** button. During implementation, the agent discovers that an import can fail after saving some rows. It checks the ticket, linked specs, and relevant decisions from earlier work. If they leave the behavior open, it saves the run and gives you a question you can take to the team.
 
-With Git, uv, and Python 3.13 available:
+> If an import fails after saving 30 of 100 rows, should Retry resume at row 31 or replay all 100 with duplicate protection?
+
+Bring the answer back with the same ticket, for example `$rigger APP-42 — resume at row 31`. The agent reopens the saved work, updates the plan, and tests the agreed behavior. The answer stays with that ticket unless you approve a rule with wider scope. [Walk through the handoff](docs/workflow.md#hand-a-jira-ticket-to-the-factory)
+
+## What does the next ticket remember?
+
+Rigger builds or reuses specialist skills for work your repo actually does. Each specialist points to searchable text files. A planner and a reviewer can look up the same decision, including where it came from and when it applies. Ordinary text search is enough.
+
+We tried this on **Click**, a Python library for building command-line tools. In the first of two practice tickets, a reviewer asked for every runnable tutorial to check the command name printed by `--help`. We approved that convention for the exercise. Then we gave two fresh sessions the same second ticket asking for a walkthrough that echoes a destination.
+
+| What the session could read | What it tested |
+| --- | --- |
+| The generated skills and an empty decision file | The command echoed the destination and exited successfully. |
+| The same skills and the approved convention with its source | The same behavior, plus a check that the first help line starts with `Usage: field-guide`. The plan cited the decision that prompted the extra test. |
+
+Neither session saw the first ticket's conversation or code. Both tests passed. You can inspect what differed and repeat the experiment. [Two-ticket Click test](examples/click/recall.md)
+
+## Common questions
+
+**Do I need Jira, Figma, or a particular model?**
+
+You can start in Codex with pasted ticket text. If your project has a Jira reader or another ticket connector, Rigger can bind it during setup so a ticket key is enough. Planning connects requirements to the docs, design frames, and tests available to the agent. The factory can use one agent or split work among specialists.
+
+**Can I use this at work without adding factory files to a PR?**
+
+Yes. New factories are private by default. In an ordinary clone, their skills, decisions, and run logs live under `.git/rigger/`. The patch for the ticket appears in your working tree as usual. One builder installation serves multiple repositories. Each clone has its own private state, and linked worktrees share their clone's state.
+
+**What if my team wants the factory too?**
+
+Type `$rigger share` to prepare a local diff with portable skill definitions. You choose which approved decisions to include. Raw feedback and run logs stay local. Review and commit the files through your usual process, then use `$rigger use team mode` to select them. [Private and team setup](docs/install.md#manage-factories)
+
+**What changes when I upgrade Rigger?**
+
+Update the installed builder, then type `$rigger upgrade` in each repo you want to upgrade. It reconciles the new instructions with your project rules, specialist skills, and saved runs. [Upgrade instructions](docs/install.md#manage-factories)
+
+**Who enforces the gates? Can it ship code?**
+
+The agent follows the written steps and records which checks ran. A gate such as “tests must pass before merge” gets its enforcement from a configured hook, CI job, or branch rule. The factory identifies those mechanisms and who can authorize release. You can ask for a local patch and test results as the handoff. [Inspect the gates in the generated Click skill](examples/click/click-cli-delivery/SKILL.md#gate-mechanisms-and-release-ownership)
+
+## Replay a real bug locally
+
+Click 8.2.1 could tell users to check an environment variable named `None`. With Git, uv, and Python 3.13, you can reproduce that bug and verify the recorded fix without an agent account.
 
 ```sh
 git clone https://github.com/granteagon/rigger.git
@@ -49,12 +77,6 @@ cd rigger
 sh examples/click/replay.sh
 ```
 
-The replay checks out Click 8.2.1 in a fresh temporary directory and runs the same test twice. The first run exposes the defect. The second verifies the repair. Add `--full` to run the full local tox suite and mypy. [See the generated Click skill and step-by-step replay](examples/click/README.md)
+The script prints the location of a temporary checkout and its logs. Expect one failing case before the fix and two passing cases afterward. Add `--full` for the full local test suite and type check. [Replay guide](examples/click/README.md) · [Test plan](examples/click/evidence/runs/2971/r1/plan.md) · [Review decision](examples/click/evidence/runs/2971/r1/review/round-1/decisions.md)
 
-## When to use it
-
-Use Rigger when asking “did tests pass?” still leaves someone to reconstruct **which revision was reviewed, which behavior was protected, or why a finding was deferred**. The orchestrator keeps those answers in one run folder. A worker can read the project’s shared facts and return evidence without rewriting another worker’s account of the run.
-
-The output is a Markdown workflow. A phase instruction depends on the agent following it. Tests produce executable evidence when invoked. A required CI check or a hook needs configuration in its host. The generated skill identifies which of those mechanisms your repository actually has.
-
-[How a run works](docs/workflow.md) · [Read the builder itself](skills/rigger/SKILL.md) · [Compare Forge, Codex Harness, and Compound Engineering](docs/comparison.md)
+[Read the builder skill](skills/rigger/SKILL.md) · [Compare related tools](docs/comparison.md)

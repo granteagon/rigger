@@ -10,7 +10,7 @@ Scope run identity to repository, tracker or site, and ticket. Reuse the active 
 
 ## Evaluate the gate after each phase
 
-Advance when the phase evidence supports the next action. After the first development pass, compare the actual implementation and tests with the ticket, decisions, and relevant shared notes. Check earlier answers before asking again. A new discrepancy that changes acceptance, design, or safe delivery is a reason to pause even if tests pass. Log an incidental improvement as a follow-up when it falls outside scope.
+Advance when the phase evidence supports the next action. After the first development pass, compare the actual implementation and tests with the ticket, decisions, and relevant shared notes. Search the applicable specialists’ approved text files through the generated catalog. Check earlier answers before asking again. Record the decision ID, source and effect on the criterion, or the unresolved question. A new discrepancy that changes acceptance, design, or safe delivery is a reason to pause even if tests pass. Log an incidental improvement as a follow-up when it falls outside scope.
 
 For a blocking decision, persist a waiting state before handing control to the developer. Save the ticket, run, phase, revision or patch identity, completed work, affected criteria and next action. Give each question an ID and write it so the developer can forward it unchanged. Include the concrete situation, the decision needed and the consequence of plausible answers. Group related questions. Return them to the developer and end the run invocation at that gate.
 

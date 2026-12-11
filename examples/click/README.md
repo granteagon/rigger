@@ -2,6 +2,8 @@
 
 Click 8.2.1 could print a hint naming an environment variable called `None`. This historical replay runs a regression test before and after a repair informed by the published upstream fix. Both invocations use the same option. One has an explicitly configured variable and one has none.
 
+A separate [two-ticket memory experiment](recall.md) exercises the revised builder with fresh sessions and an empty-store control.
+
 ## Run it
 
 From a Rigger clone on macOS, Linux, or another POSIX shell with Git and uv:
