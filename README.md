@@ -8,6 +8,8 @@
 
 Rigger is an agent skill that builds a *code factory* for your repository. That's a set of Markdown instructions for taking a ticket from plan to tested patch, plus files that record what happened along the way. Rigger reads your contributor guide, tests, and release workflow to build it. You can open the files, edit the instructions, and decide which lessons the next ticket should inherit.
 
+[![In a two-ticket Click trial, both fresh sessions tested the destination echo. The session with an approved specialist rule also checked the first help line.](assets/click-recall.png)](examples/click/recall.md)
+
 ## Try it on your repo
 
 In your terminal, install Rigger once for your user account. This command uses Node.js and `npx`.
@@ -26,6 +28,15 @@ On the first ticket, Rigger builds the factory and starts the work in the same c
 
 ## What happens when the ticket is unclear?
 
+```mermaid
+flowchart LR
+    work["Work the ticket"] --> check{"Decision needed?"}
+    check -->|Yes| pause["Save the run and ask"]
+    pause --> answer["Record your answer"]
+    answer --> work
+    check -->|No| next["Continue to the next phase"]
+```
+
 Say a ticket asks for a **Retry** button. During implementation, the agent discovers that an import can fail after saving some rows. It checks the ticket, linked specs, and relevant decisions from earlier work. If they leave the behavior open, it saves the run and gives you a question you can take to the team.
 
 > If an import fails after saving 30 of 100 rows, should Retry resume at row 31 or replay all 100 with duplicate protection?
@@ -38,12 +49,7 @@ Rigger builds or reuses specialist skills for work your repo actually does. Each
 
 We tried this on **Click**, a Python library for building command-line tools. In the first of two practice tickets, a reviewer asked for every runnable tutorial to check the command name printed by `--help`. We approved that convention for the exercise. Then we gave two fresh sessions the same second ticket asking for a walkthrough that echoes a destination.
 
-| What the session could read | What it tested |
-| --- | --- |
-| The generated skills and an empty decision file | The command echoed the destination and exited successfully. |
-| The same skills and the approved convention with its source | The same behavior, plus a check that the first help line starts with `Usage: field-guide`. The plan cited the decision that prompted the extra test. |
-
-Neither session saw the first ticket's conversation or code. Both tests passed. You can inspect what differed and repeat the experiment. [Two-ticket Click test](examples/click/recall.md)
+Neither session saw the first ticket's conversation or code. Both tests passed. Only the session that found the specialist’s rule checked the first help line. Its plan cited the decision, and an independent reviewer traced the assertion back to that same file. [Two-ticket Click test](examples/click/recall.md)
 
 ## Common questions
 
