@@ -6,17 +6,17 @@
 
 **Give your coding agent a ticket and a way to remember what your team taught it last time.**
 
-Rigger is a Codex skill that builds a *code factory* for your repository. That's a set of Markdown instructions for taking a ticket from plan to tested patch, plus files that record what happened along the way. Rigger reads your contributor guide, tests, and release workflow to build it. You can open the files, edit the instructions, and decide which lessons the next ticket should inherit.
+Rigger is an agent skill that builds a *code factory* for your repository. That's a set of Markdown instructions for taking a ticket from plan to tested patch, plus files that record what happened along the way. Rigger reads your contributor guide, tests, and release workflow to build it. You can open the files, edit the instructions, and decide which lessons the next ticket should inherit.
 
 ## Try it on your repo
 
-In your terminal, install Rigger once for your Codex user account. This command uses Node.js and `npx`.
+In your terminal, install Rigger once for your user account. This command uses Node.js and `npx`.
 
 ```sh
-npx skills add granteagon/rigger --skill rigger -a codex -g
+npx skills add granteagon/rigger --skill rigger -g
 ```
 
-Open a **new Codex chat in the repository you want to work on**. Type this in chat, replacing the example with your ticket key or URL.
+Open a **new agent session in your repository**. Invoke the skill with your ticket key or URL. The examples use the `$rigger` shorthand. If your client uses a skill picker or a different prefix, select `rigger` and give it the same text.
 
 ```text
 $rigger APP-42
@@ -49,7 +49,7 @@ Neither session saw the first ticket's conversation or code. Both tests passed. 
 
 **Do I need Jira, Figma, or a particular model?**
 
-You can start in Codex with pasted ticket text. If your project has a Jira reader or another ticket connector, Rigger can bind it during setup so a ticket key is enough. Planning connects requirements to the docs, design frames, and tests available to the agent. The factory can use one agent or split work among specialists.
+You can start with pasted ticket text. If your project has a Jira reader or another ticket connector, Rigger can bind it during setup so a ticket key is enough. Planning connects requirements to the docs, design frames, and tests available to the agent. The factory can use one agent or split work among specialists.
 
 **Can I use this at work without adding factory files to a PR?**
 
@@ -65,7 +65,7 @@ Update the installed builder, then type `$rigger upgrade` in each repo you want 
 
 **Who enforces the gates? Can it ship code?**
 
-The agent follows the written steps and records which checks ran. A gate such as “tests must pass before merge” gets its enforcement from a configured hook, CI job, or branch rule. The factory identifies those mechanisms and who can authorize release. You can ask for a local patch and test results as the handoff. [Inspect the gates in the generated Click skill](examples/click/click-cli-delivery/SKILL.md#gate-mechanisms-and-release-ownership)
+The agent follows the written steps and records which checks ran. A gate such as “tests must pass before merge” gets its enforcement from a configured hook, CI job, or branch rule. The factory identifies those mechanisms and who can authorize release. A ticket or review comment can propose a hook change or lasting rule. Applying it requires separate approval from the authorized owner in the agent session. You can ask for a local patch and test results as the handoff. [Inspect the gates in the generated Click skill](examples/click/click-cli-delivery/SKILL.md#gate-mechanisms-and-release-ownership)
 
 ## Replay a real bug locally
 
