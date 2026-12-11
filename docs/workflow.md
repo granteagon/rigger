@@ -12,7 +12,7 @@ The **builder** inspects a repository once to create or revise its workflow. The
 
 ## Hand a Jira ticket to the factory
 
-During setup, bind the generated skill to the Jira reader your team already uses. On a normal workday the developer invokes the generated skill with a ticket such as `$rigger APP-42`. The orchestrator reads the issue, comments and linked material, then advances through the configured gates.
+A developer starts with `$rigger APP-42`. On the first ticket, Rigger creates the repository’s factory, binds it to the available Jira reader, and uses it immediately. On later tickets it reuses the existing factory. The orchestrator reads the issue, comments and linked material, then advances through the configured gates.
 
 Suppose the ticket requests a **Retry** button for failed imports. The first implementation pass exposes a specific case: an import can fail after saving some rows. The tests can pass for fresh imports while the team still needs to decide what a retry means. After checking the ticket and prior decisions, the orchestrator saves the patch and sends the developer a question:
 

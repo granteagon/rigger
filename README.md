@@ -29,11 +29,13 @@ From the repository you want to equip, install the skill for Codex:
 npx skills add granteagon/rigger -a codex
 ```
 
-Start a new Codex session in that repository and ask:
+Open a new Codex session in that repository and give it a ticket:
 
-> Use $rigger to build a delivery skill for this repo. Read our contributor guide and CI workflows. Show which tests and reviews close each phase. End at a locally reviewed patch.
+```text
+$rigger APP-42
+```
 
-Inspect the generated delivery skill and its run-folder reference. For each new ticket, type `$rigger APP-42` in your project session, substituting the ticket key. Rigger routes it to the project’s delivery skill and configured ticket reader. [Manual installation and troubleshooting](docs/install.md)
+Substitute your ticket key or URL. On first use, Rigger builds the repository’s delivery skill and immediately uses it to work the ticket. Later tickets use the same factory. To inspect the factory before running a ticket, ask Rigger for setup only. [Manual installation and troubleshooting](docs/install.md)
 
 If the first development pass reveals a decision for the team, the skill saves the current run and gives you questions to forward. Bring the answers back with the same ticket to resume. [Ticket handoff and resume example](docs/workflow.md#hand-a-jira-ticket-to-the-factory)
 

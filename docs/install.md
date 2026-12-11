@@ -27,7 +27,7 @@ If you installed the previous `code-factory-builder` version, rerun the install 
 
 ## Check the installation
 
-Open a new project session. Select `rigger` in the skill picker or explicitly ask to use it. A first request can be “Design a delivery factory for this repository. Show the phase contract and identify the release trigger.” To create the files, ask the agent to scaffold the factory in the target repository.
+Open a new project session and enter `$rigger APP-42` with your ticket key. Rigger creates a missing delivery factory and starts the ticket in that session. If you want just the workflow design, ask explicitly for a design.
 
 | Symptom | What to check |
 | --- | --- |

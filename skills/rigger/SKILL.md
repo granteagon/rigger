@@ -1,13 +1,17 @@
 ---
 name: rigger
-description: Scaffold or revise a repository-specific delivery workflow for coding agents, including phase artifacts, review gates, and a fault-to-rule retrospective. Use to build a factory or route a ticket to the repository’s installed delivery skill.
+description: Scaffold or revise a repository-specific delivery workflow for coding agents, including phase artifacts, review gates, and a fault-to-rule retrospective. Hand it a ticket key or URL to build the factory on first use and run the ticket, or reuse the existing factory.
 ---
 
 # Build a code factory
 
-For a ticket invocation such as `$rigger APP-42`, find the repository’s generated delivery skill for that project and ticket type. Invoke it with the original ticket key or URL and any supplied answers or run ID, using the current authorization. If several factories apply, resolve the project from the ticket and repository or ask which one. If none exists, explain what setup is missing and offer to generate it. An explicit request to build and then run authorizes both within the stated delivery boundary. A ticket supplied just as an example during setup stays an example.
+A ticket invocation such as `$rigger APP-42` means “start or resume this ticket.” The same invocation covers first-time factory setup.
 
-When invoked to build a factory, produce a project-specific factory skill and its run-folder reference in the target repository's existing skills layout. If the user asks only for a design, deliver the proposed files as a design. Building the factory and running a delivery ticket are separate requests.
+1. Locate the delivery skill for this repository and ticket type. Exclude Rigger itself and example factories outside the project's active skills layout. Reuse a matching factory, including its project-specific rules. If several apply, use the ticket and repository context to resolve the match; ask only if the target is still ambiguous.
+2. If the factory is missing, scaffold it using the build contract below. If setup was interrupted, reconcile any partial files and preserve project edits. Verify that the written entry point and its run-folder reference can be read before starting ticket work.
+3. In this same invocation, load the delivery skill and follow it with the original ticket key or URL, supplied answers or run ID, and existing permissions. If the host has not discovered the new skill yet, read its `SKILL.md` by path, resolve references relative to that file, and follow its instructions directly. Continue to the ticket’s delivery boundary or a genuine decision gate. Factory creation alone does not complete the ticket.
+
+For an explicit setup-only request, finish after creating the factory. For a design-only request, return the design. Treat a ticket mentioned solely as an illustration in either request as an example.
 
 If the repository has no skills layout, select a discovery path supported by the intended client and state the assumption. Record the repository and base revision in the generated factory. Distinguish workflow definitions inspected in source, checks actually executed, and hosted settings you could not verify. Ground release boundaries in the project's real trigger (for example, a tag push).
 
@@ -15,7 +19,7 @@ If the repository has no skills layout, select a discovery path supported by the
 
 Use a project-specific name for the generated skill so `rigger` remains the entry point for routing tickets. Give the generated delivery skill an entry point that accepts one ticket key or URL. Include an invocation example using its actual name. Once installed, a developer can supply just the ticket; the skill resolves the checkout, current revision and existing delivery permissions from project context. Route the ticket through the project’s installed ticket-reading skill or connector (for example, a team's Jira skill). Discover the real invocation, supported inputs, and access boundary during setup. Put that binding in the generated skill. Where no reader is configured, support supplied ticket text and identify missing context explicitly. Keep provider-specific access private to the project.
 
-Carry the ticket intake, decision gates, and resume behavior from [the ticket workflow](references/ticket-workflow.md) into the generated factory and its own run-folder reference. The generated skill must remain usable on its own. Exercise both a straightforward ticket and a decision discovered after a first development pass. Verify that a resumed run can use an answer without repeating completed work.
+Carry the ticket intake, decision gates, and resume behavior from [the ticket workflow](references/ticket-workflow.md) into the generated factory and its own run-folder reference. The generated skill must remain usable on its own.
 
 ## Build and verify the phase contract
 
@@ -25,6 +29,6 @@ Carry the ticket intake, decision gates, and resume behavior from [the ticket wo
 4. For each gate, identify its mechanism: agent instruction, reminder, local tool interlock, or required CI/branch check. Implement executable gates only where requested and supported. Scope receipts to the active run and operation. A question gate can require a search of authorized history before asking for facts. A missing decision, inaccessible evidence, or required authorization still belongs to the user. A stop hook can detect a missing phase artifact; enforce ordering at phase transitions if timing matters.
 5. When configuring external review, bind evidence to the PR revision. Make retries idempotent and bounded across commits. A worker may repair an accepted finding within its authorized branch. Keep visual baseline acceptance, changes to required checks, and release authorization with their designated owners. Emit a concise run summary for monitoring and retrospective.
 6. Specify the learning loop. For each accepted PR finding, record a stable fault ID, discovery phase, evidence, and the earliest phase reasonably expected to catch it. Record the correction separately from a proposed process change. Triage every fault, including those needing no new rule. After owner approval, tag the resulting skill edit with its fault ID. Prefer an executable regression test when the behavior can be verified mechanically.
-7. Exercise the generated factory on a local fixture or tabletop ticket. Check an interrupted phase, a missing required artifact, and a late accepted finding. Trace the finding to its triage decision and proposed rule. Report which checks actually ran and which still rely on the orchestrator or external configuration.
+7. On first use with a real ticket, use that ticket as the functional exercise. For a standalone factory evaluation, use a local fixture or tabletop ticket. Check an interrupted phase, a missing required artifact, and a late accepted finding. Trace the finding to its triage decision and proposed rule. Report which checks actually ran and which still rely on the orchestrator or external configuration.
 
 When a real replay is requested, identify the historical base, acceptance criteria, reviewed revision or patch digest, reproducible commands, and observed results. Attribute any known upstream fix. Record an adjacent review observation as out of scope when the evidence supports that disposition. Assign a missed phase only when its inputs and responsibilities justify the attribution.
