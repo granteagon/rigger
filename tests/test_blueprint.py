@@ -20,6 +20,26 @@ class BlueprintTest(WorkspaceCase):
         preview = self.blueprint("preview", *args)
         return self.blueprint("apply", preview["digest"], *args)
 
+    def test_previous_core_starter_stays_pinned_until_opt_in(self):
+        core = self.pkg / "core.json"
+        installed = core.read_bytes()
+        core.write_text(json.dumps(dict(json.loads(installed), version="0.4.0")))
+        prior = deepcopy(self.pack)
+        prior["version"] = "1.0.0"
+        prior["core"]["before"] = "0.5.0"
+        self.packet["blueprints"] = [prior]
+        self.space = self.apply()["workspace"]
+        original = self.start("packing")
+        core.write_bytes(installed)
+        self.packet["blueprints"] = [self.pack]
+        args = ("--space", self.space)
+        report = self.blueprint("preview", *args)
+        self.assertEqual(report["plans"][0]["from"], "1.0.0")
+        self.assertEqual(self.start("packing")["selection"]["blueprint"]["version"], "1.0.0")
+        self.apply(*args)
+        self.assertEqual(self.start("packing")["selection"]["blueprint"]["version"], self.pack["version"])
+        self.assertEqual(self.call("resume", original["run"])["selection"], original["selection"])
+
     def test_examples_preview_and_explicit_import(self):
         for plan in self.packet["blueprints"]:
             self.assertTrue(self.blueprint("validate", data=plan)["valid"])
@@ -151,7 +171,7 @@ class BlueprintTest(WorkspaceCase):
         current = self.call("structure", space)["definition"]
         current["workflows"]["packing"]["specialists"] = []
         self.call("revise", space, 1, data=current)
-        self.pack["version"] = "1.0.1"
+        self.pack["version"] = "1.0.2"
         preview = self.blueprint("preview", "--space", space)
         self.assertFalse(preview["ready"])
         self.assertEqual(preview["missing_required"], ["table-reader"])

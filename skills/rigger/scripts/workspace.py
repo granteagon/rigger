@@ -116,6 +116,11 @@ def configure(args, spec, importing=False):
         for name, flow in previous["workflows"].items():
             require(name in spec["workflows"] and spec["workflows"][name]["factory"] == flow["factory"],
                     "keep existing workflow identities and factory assignments")
+        # Undo can retire a new route. Reusing its ID would reconnect pinned history.
+        added = spec["workflows"].keys() - previous["workflows"].keys()
+        if added and (base / "adoptions").exists():
+            for prior in versions(base / "layouts")[:-1]:
+                require(added.isdisjoint(read(prior)["workflows"]), "choose a fresh ID for a retired workflow")
         revision = number + 1
     publish(base / "layouts" / f"{revision:08d}.json", spec)
     return {"workspace": space, "revision": revision}
@@ -261,6 +266,10 @@ def run_folder(key):
 def check_knowledge(base, spec, start, writing=True):
     name = start["selection"]["workflow"]
     pinned = start["selection"]
+    if name not in spec["workflows"]:
+        require(not writing, "retired workflow, start a new run")
+        return {"context_changed": True, "knowledge": {"decisions": [], "conflicts": []},
+                "recheck": sorted(start.get("decisions", {}))}
     owner = spec["factories"][spec["workflows"][name]["factory"]]
     changed = (pinned["factory"] != spec["workflows"][name]["factory"]
                or pinned["owner"] != owner["owner"]

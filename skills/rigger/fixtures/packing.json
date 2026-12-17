@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "blueprint": "print-orders",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "synthetic": true,
   "authority": "draft-only",
   "sources": [

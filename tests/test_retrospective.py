@@ -1,0 +1,127 @@
+"""Run private retrospective journeys through an installed skill, without Git."""
+import json
+
+from test_workspace import WorkspaceCase
+
+
+class RetrospectiveTest(WorkspaceCase):
+    def setUp(self):
+        super().setUp()
+        self.env["PATH"] = ""
+        self.spec = {"name": "Engineering", "factories": {"dev": {"owner": "Local owner"}},
+                     "specialists": {"visual": "approved-visual-review"},
+                     "resources": {"brief": {"reference": "Private input", "revision": "a"}},
+                     "workflows": {"build": {"factory": "dev", "purpose": "Review changes",
+                                             "uses": {"brief": {"access": "read", "checks": ["source"]}}}}}
+
+    def finish(self, practice, workflow="build", **observations):
+        key = self.start(workflow, practice)["run"]
+        self.call("save", key, 1, "evidence", data="Private source details")
+        self.call("save", key, 2, "draft", data="Unshared draft")
+        review = {"summary": "Reviewed", "checks": {"brief": {"source": "Verified"}}}
+        self.call("save", key, 3, "reviewed", data=review if workflow == "build" else "Reviewed")
+        note = "Keep evidence separate.\nRigger observation " + json.dumps(dict(practice=practice, **observations))
+        self.call("save", key, 4, "learning", data=note)
+        return key
+
+    def pair(self, field, name="remedy"):
+        self.create(self.spec)
+        runs = [self.finish(practice, **{field: tag}) for practice, tag in
+                (("components", "design"), ("remediation", "inventory")) for _ in range(2)]
+        self.packet = dict(runs=runs, focus="remediation", name=name)
+        return runs
+
+    def retro(self, op="preview", *args, ok=True):
+        return self.call(op, self.space, *args, script="retrospective", data=self.packet, ok=ok)
+
+    def test_one_off_unreviewed_duplicate_and_foreign_runs(self):
+        self.create(self.spec)
+        key = self.finish("components", review="visual")
+        self.packet = dict(runs=[key], focus="components", name="visual")
+        self.assertIsNone(self.retro()["suggestion"])
+        self.retro("apply", "wrong", ok=False)
+        for runs in ([key, key], [self.start("build")["run"]], ["w-" + "a"*16 + "/" + "b"*16]):
+            self.packet["runs"] = runs
+            self.retro(ok=False)
+        self.assertEqual(self.call("structure", self.space)["revision"], 1)
+        self.assertFalse((self.base / "adoptions").exists())
+
+    def test_review_only_and_persistent_decline(self):
+        runs = self.pair("review", "visual")
+        view = self.retro()
+        self.assertEqual(view["suggestion"], "skill")
+        self.assertEqual(view["after"]["build"]["skills"], ["visual"])
+        self.assertEqual(view["before"]["build"]["skills"], [])
+        self.retro("decline", view["digest"])
+        runs.append(self.finish("components", review="design"))
+        self.assertEqual(self.retro()["reason"], "Previously declined.")
+        self.retro("apply", view["digest"], ok=False)
+        self.assertEqual(self.call("structure", self.space)["definition"], self.spec)
+
+    def test_distinct_evidence_preview_apply_undo_and_retired_history(self):
+        runs = self.pair("evidence")
+        view = self.retro()
+        self.assertEqual(view["suggestion"], "workflow")
+        self.assertEqual(view["differences"]["evidence"], {"components": "design", "remediation": "inventory"})
+        self.assertEqual(set(r["run"] for r in view["citations"]), set(runs))
+        self.assertNotIn("Private", json.dumps(view))
+        self.assertEqual(view["before"]["build"]["references"]["brief"]["access"], "read")
+        self.assertEqual(view["after"]["remedy"]["references"], {})
+        self.assertEqual(view["after"]["remedy"]["factory"], "dev")
+        self.assertEqual(view["new_access"], [])
+        self.assertEqual(self.call("structure", self.space)["definition"], self.spec)
+        original = self.call("resume", runs[0])
+        self.packet["name"] = "other"
+        self.retro("apply", view["digest"], ok=False)
+        self.packet["name"] = "remedy"
+        receipt = self.retro("apply", view["digest"])
+        self.assertEqual(receipt["revision"], 2)
+        new = self.start("remedy")
+        self.assertEqual(new["selection"]["resources"], {})
+        self.assertFalse(new["knowledge"]["decisions"])
+        revised = self.call("structure", self.space)["definition"]
+        self.assertEqual(self.retro("undo", receipt["adoption"])["revision"], 3)
+        self.assertEqual(self.call("structure", self.space)["definition"], self.spec)
+        self.assertEqual(self.call("resume", runs[0]), original)
+        self.assertTrue(self.call("resume", new["run"])["context_changed"])
+        self.call("save", new["run"], 1, "evidence", data="later", ok=False)
+        self.call("revise", self.space, 3, data=revised, ok=False)
+        self.retro("undo", receipt["adoption"], ok=False)
+
+    def test_permissions_choose_isolation_and_stale_undo_fails(self):
+        self.pair("permissions")
+        view = self.retro()
+        self.assertEqual(view["suggestion"], "factory")
+        self.assertEqual(view["after"]["remedy"]["factory"], "remedy")
+        self.assertFalse(view["after"]["remedy"]["skills"])
+        receipt = self.retro("apply", view["digest"])
+        spec = self.call("structure", self.space)["definition"]
+        spec["name"] = "Changed"
+        self.call("revise", self.space, 2, data=spec)
+        self.retro("undo", receipt["adoption"], ok=False)
+        self.assertEqual(self.call("structure", self.space)["definition"], spec)
+
+    def test_existing_factories_group_only_on_repeated_shared_label(self):
+        self.spec["factories"]["fixes"] = {"owner": "Quality"}
+        self.spec["workflows"]["fix"] = {"factory": "fixes", "purpose": "Remediation"}
+        self.create(self.spec)
+        runs = [self.finish(practice, flow, group="engineering") for practice, flow in
+                (("components", "build"), ("remediation", "fix")) for _ in range(2)]
+        self.packet = dict(runs=runs, focus="components", name="engineering")
+        preview = self.retro()
+        row = dict(id="checks", owner="dev", subject="evidence", value="Private decision",
+                   scope="shared", audience=["fix"], approval="owner", status="approved",
+                   evidence="Review", revision=1)
+        token = self.call("decide", self.space, data=row)["preview"]
+        self.call("decide", self.space, "--approve", token, "--broaden", data=row)
+        self.retro("apply", preview["digest"], ok=False)
+        preview = self.retro()
+        self.assertEqual(preview["decision_changes"], {"fix": "reader decisions change"})
+        self.assertNotIn("Private decision", json.dumps(preview))
+        self.assertEqual(preview["suggestion"], "discipline")
+        self.assertEqual(set(preview["runs_becoming_read_only"]), set(runs))
+        self.assertEqual(preview["context_changes"], ["build", "fix"])
+        self.retro("apply", preview["digest"])
+        self.assertTrue(self.call("resume", runs[0])["context_changed"])
+        self.retro("undo", preview["digest"])
+        self.assertEqual(self.call("structure", self.space)["definition"], self.spec)

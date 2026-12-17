@@ -1,5 +1,10 @@
 # Rigger changes
 
+## 0.5.0-dev.1 (unreleased)
+
+- [Compare repeated practices](skills/rigger/references/retrospectives.md) before changing a workspace. Review the impact, decline a recurring recommendation or undo an approved change.
+- Starter updates extend compatibility through Core 0.5. Existing selections stay pinned.
+
 ## 0.4.0 (2026-12-17)
 
 - Start with one task or opt into guided setup with private drafts, fresh previews and explicit confirmation.

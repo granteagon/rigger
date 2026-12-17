@@ -68,6 +68,8 @@ Use [shared knowledge](shared-knowledge.md) to check the selected workflow's aut
 3. Use `resume RUN` for the original selection and history. Never reroute it through the latest layout. After rechecking access, use `verify RUN` to compare Git revisions. Separately check local changes, actual permissions, project rules and non-Git sources. On drift hold the affected work until reconciled. Start a new run for a changed selection.
 4. Follow the [ordinary checkpoint sequence](ordinary-tasks.md) with **workspace.py** for `bind RUN INDEX` and `save RUN INDEX STEP`. Apply the existing delivery skill and project checks inside each selected checkout as applicable. Keep one coordinating run and link private local receipts. Record each result against its own revision. With resources, `reviewed` requires JSON covering every named check, for example `{"summary":"Reviewed both revisions","checks":{"ui":{"inventory":"Comparison at the UI revision"},"api":{"unit":"Test receipt at the API revision"}}}`. The helper checks completeness. Verify the actual outcomes before accepting a draft.
 
+At retrospective, use [repeated observations](retrospectives.md) when the owner wants to compare practices. Keep isolated tasks lightweight.
+
 Use `revise SPACE CURRENT_REVISION` with the complete updated definition only after a requested change. Keep stable workflow IDs bound to their original factories. New runs take the new layout. Moves of resource paths do not rename factories.
 
 ## Preview adoption

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "id": "print-support",
-  "version": "1.0.0",
-  "core": {"min": "0.4.0", "before": "0.5.0"},
+  "version": "1.0.1",
+  "core": {"min": "0.4.0", "before": "0.6.0"},
   "contract": 2,
   "visibility": "private",
   "required": ["table-reader"],
