@@ -1,0 +1,283 @@
+"""Opt-in local routing. Run with python3 -I -B. No workspace discovery."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from task import ID, NEXT, directory, history, publish, read, require, text, validate
+from bindings import assess
+
+SPACE = "w-" + ID
+
+
+def identifier(value):
+    return isinstance(value, str) and re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", value)
+
+
+def fields(obj, required, optional=()):
+    require(isinstance(obj, dict) and set(required) <= obj.keys() <= set(required) | set(optional),
+            "missing or unexpected fields")
+
+
+def mapping(obj):
+    require(isinstance(obj, dict) and all(map(identifier, obj)), "expected a map of stable IDs")
+    return obj
+
+
+def strings(items):
+    return isinstance(items, list) and all(map(text, items)) and len(items) == len(set(items))
+
+
+def layout(spec):
+    fields(spec, ["name", "factories", "workflows"], ["resources"])
+    require(text(spec["name"]) and spec["workflows"], "missing workspace or workflow")
+    for owner in mapping(spec["factories"]).values():
+        fields(owner, ["owner"])
+        require(text(owner["owner"]), "missing owner")
+    resources = mapping(spec.get("resources", {}))
+    for item in resources.values():
+        if isinstance(item, dict) and "checkout" in item:
+            fields(item, ["checkout"])
+            require(text(item["checkout"]) and Path(item["checkout"]).is_absolute(),
+                    "use an absolute checkout root")
+        else:
+            fields(item, ["reference", "revision"])
+            require(all(map(text, item.values())), "missing reference or revision")
+    for flow in mapping(spec["workflows"]).values():
+        fields(flow, ["factory", "purpose"], ["uses"])
+        require(identifier(flow["factory"]) and flow["factory"] in spec["factories"]
+                and text(flow["purpose"]), "unknown factory or missing purpose")
+        for key, binding in mapping(flow.get("uses", {})).items():
+            fields(binding, ["access", "checks"])
+            require(key in resources and binding["access"] in ("read", "propose", "edit")
+                    and strings(binding["checks"]) and binding["checks"], "invalid resource binding")
+    return spec
+
+
+def space_path(space, create=False):
+    require(re.fullmatch(SPACE, space), "invalid workspace ID")
+    home = Path.home()
+    require(home.is_absolute(), "expected an absolute home")
+    root = directory(directory(home / ".rigger", create) / "workspaces", create)
+    base = root / space
+    if create:
+        base.mkdir(mode=0o700)
+        for name in ("layouts", "runs"):
+            directory(base / name, True)
+    return directory(base)
+
+
+def versions(folder):
+    files = sorted(directory(folder).glob("*.json"))
+    require(all(p.name == f"{i:08d}.json" for i, p in enumerate(files, 1)), "missing revision")
+    return files
+
+
+def current(base):
+    files = versions(base / "layouts")
+    require(files, "missing workspace configuration")
+    return len(files), layout(read(files[-1]))
+
+
+def configure(args, spec):
+    layout(spec)
+    if args.command == "create":
+        space = "w-" + secrets.token_hex(8)
+        base = space_path(space, True)
+        revision = 1
+    else:
+        space = args.space
+        base = space_path(space)
+        number, previous = current(base)
+        require(args.revision == number, "stale configuration")
+        for name, flow in previous["workflows"].items():
+            require(name in spec["workflows"] and spec["workflows"][name]["factory"] == flow["factory"],
+                    "keep existing workflow identities and factory assignments")
+        revision = number + 1
+    publish(base / "layouts" / f"{revision:08d}.json", spec)
+    return {"workspace": space, "revision": revision}
+
+
+def select(spec, args):
+    flows = spec["workflows"]
+    if args.workflow:
+        require(args.workflow in flows, "unknown workflow")
+        candidates = [args.workflow]
+    else:
+        candidates = list(flows)
+    if args.factory:
+        candidates = [k for k in candidates if flows[k]["factory"] == args.factory]
+    if args.resource and not (args.workflow or args.factory):
+        candidates = [k for k in candidates if args.resource in flows[k].get("uses", {})]
+    require(candidates, "no matching workflow in this workspace")
+    return sorted(candidates)
+
+
+def git(root, *args):
+    # Ambient worktree overrides must never redirect a declared resource.
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    return subprocess.check_output(["git", "-C", str(root), "rev-parse", *args],
+                                   stderr=subprocess.DEVNULL, env=env, text=True).rstrip("\n")
+
+
+def checkout(location):
+    root = Path(location)
+    require(root.is_absolute() and root.resolve() == root and (root / ".git").exists(),
+            "expected a canonical Git checkout root")
+    require(Path(git(root, "--show-toplevel")).resolve() == root, "wrong checkout")
+    return root
+
+
+def snapshot(spec, name):
+    flow = spec["workflows"][name]
+    factory = flow["factory"]
+    resources = {}
+    for key, binding in flow.get("uses", {}).items():
+        item = dict(spec["resources"][key], **binding)
+        if "checkout" in item:
+            root = checkout(item["checkout"])
+            item["revision"] = git(root, "--verify", "HEAD^{commit}")
+        resources[key] = item
+    return {"factory": factory, "owner": spec["factories"][factory]["owner"],
+            "workflow": name, "purpose": flow["purpose"], "resources": resources}
+
+
+def adoption(factory):
+    if factory:
+        require(re.fullmatch(ID, factory), "invalid ordinary factory ID")
+        base = directory(directory(directory(Path.home() / ".rigger") / "tasks") / factory)
+        info = read(base / "factory.json")
+        require(info.get("id") == factory and info.get("format") == 1, "unknown task factory")
+        return {"existing": factory, "workflow": info["workflow"], "history": "keep in place"}
+    root = checkout(Path(git(Path.cwd(), "--show-toplevel")).resolve())
+    state = Path(git(root, "--path-format=absolute", "--git-common-dir")) / "rigger"
+    pointer = state / "factory.json"
+    require(not state.is_symlink() and not pointer.is_symlink() and pointer.is_file(),
+            "missing or linked factory pointer")
+    info = json.loads(pointer.read_bytes())
+    require(isinstance(info, dict) and info.get("mode") in ("team", "private")
+            and info.get("contract_version", 1) in (1, 2), "unsupported factory pointer")
+    return {"existing": str(root), "mode": info["mode"], "history": "keep in place",
+            "resource": {"checkout": str(root)}, "revision": git(root, "--verify", "HEAD^{commit}")}
+
+
+def begin(base, revision, spec, name, brief):
+    validate("start", brief)
+    selected = snapshot(spec, name)
+    key = base.name + "/" + secrets.token_hex(8)
+    folder = directory(base / "runs") / key.split("/")[1]
+    folder.mkdir(mode=0o700)
+    publish(folder / "00000000.json", {"run": key, "step": "start", "content": brief,
+                                      "layout": revision, "selection": selected})
+    return report(key, *history(folder, key))
+
+
+def report(key, records, allowed):
+    start = records[0]
+    result = {"run": key, "layout": start["layout"], "selection": start["selection"],
+              "index": len(records), "next": allowed}
+    if len(records) > 1 and isinstance(records[1]["content"], dict):
+        result["assessment"] = assess(records[1]["content"], start["content"]["sources"])
+    return result
+
+
+def run_folder(key):
+    require(re.fullmatch(SPACE + "/" + ID, key), "invalid workspace run")
+    space, run = key.split("/")
+    return directory(directory(space_path(space) / "runs") / run)
+
+
+def advance(args):
+    folder = run_folder(args.run)
+    records, allowed = history(folder, args.run)
+    if args.command == "verify":
+        result = {}
+        for name, item in records[0]["selection"]["resources"].items():
+            if "checkout" not in item:
+                result[name] = "check reference with its reader"
+                continue
+            try:
+                head = git(checkout(item["checkout"]), "--verify", "HEAD^{commit}")
+                result[name] = "unchanged" if head == item["revision"] else "changed"
+            except (ValueError, OSError, subprocess.CalledProcessError):
+                result[name] = "unavailable"
+        return {"run": args.run, "resources": result}
+    if args.command == "resume":
+        return dict(report(args.run, records, allowed), history=records)
+    require(args.index == len(records) and args.step in allowed, "stale or invalid step, resume first")
+    sources = records[0]["content"]["sources"]
+    resources = records[0]["selection"]["resources"]
+    record = {"run": args.run, "step": args.step}
+    if args.command == "bind":
+        content = json.load(sys.stdin)
+        require(isinstance(content, dict), "expected structured evidence")
+    elif args.step == "reviewed" and resources:
+        review = json.load(sys.stdin)
+        fields(review, ["summary", "checks"])
+        checks = review["checks"]
+        fields(checks, resources)
+        for resource, item in resources.items():
+            fields(checks[resource], item["checks"])
+            require(all(map(text, checks[resource].values())), "missing check receipt")
+        record["checks"] = checks
+        content = review["summary"]
+    else:
+        require(args.step != "evidence" or len(sources) == 1, "use bind for multi-source evidence")
+        content = sys.stdin.read().strip()
+    validate(args.step, content, sources)
+    publish(folder / f"{args.index:08d}.json", dict(record, content=content))
+    return report(args.run, *history(folder, args.run))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("create")
+    revise = sub.add_parser("revise")
+    revise.add_argument("space")
+    revise.add_argument("revision", type=int)
+    sub.add_parser("preview-adoption").add_argument("--task")
+    for command in ("route", "start"):
+        route = sub.add_parser(command)
+        route.add_argument("space")
+        route.add_argument("--factory")
+        route.add_argument("--workflow")
+        route.add_argument("--resource")
+    sub.add_parser("resume").add_argument("run")
+    sub.add_parser("verify").add_argument("run")
+    for command in ("bind", "save"):
+        step = sub.add_parser(command)
+        step.add_argument("run")
+        step.add_argument("index", type=int)
+        if command == "save":
+            step.add_argument("step", choices=list(NEXT)[1:])
+        else:
+            step.set_defaults(step="evidence")
+    args = parser.parse_args()
+    if args.command in ("create", "revise"):
+        return configure(args, json.load(sys.stdin))
+    if args.command == "preview-adoption":
+        return adoption(args.task)
+    if args.command in ("save", "resume", "bind", "verify"):
+        return advance(args)
+    base = space_path(args.space)
+    revision, spec = current(base)
+    candidates = select(spec, args)
+    if len(candidates) != 1:
+        return {"choose": candidates}
+    name = candidates[0]
+    if args.command == "route":
+        return {"workflow": name, "factory": spec["workflows"][name]["factory"], "layout": revision}
+    return begin(base, revision, spec, name, json.load(sys.stdin))
+
+
+if __name__ == "__main__":
+    try:
+        print(json.dumps(main()))
+    except (OSError, ValueError, OverflowError, RuntimeError, subprocess.CalledProcessError) as exc:
+        sys.exit(f"Workspace stopped: {exc}")

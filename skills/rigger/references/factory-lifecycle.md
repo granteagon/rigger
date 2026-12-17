@@ -2,6 +2,8 @@
 
 Treat setup, upgrade, and share as natural-language intents after `$rigger`. A bare ticket means build if missing, then run. Setup only builds. Upgrade only reconciles. Share prepares an inspectable local change for team use.
 
+For multiple practices sharing a checkout or work spanning several repositories, use the optional [workspace procedure](workspaces.md). A workspace does not replace this clone's pointer. Keep historical runs with their original factory.
+
 ## Resolve the factory
 
 Resolve paths from the target checkout. For Git use `git rev-parse --show-toplevel` and `git rev-parse --path-format=absolute --git-common-dir`. The private state directory is `<common-dir>/rigger/`. This is outside Git's tracked tree, shared by linked worktrees and isolated per clone, even for repositories with the same name or ticket key. Never search sibling repositories or register their specialist skills globally. For a new task from supplied material use [ordinary tasks](ordinary-tasks.md). Leave existing non-Git projects at their recorded private paths, including directories keyed by a digest of the canonical project path. Resolve worktree code and team skills from the active checkout on each invocation.
