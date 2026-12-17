@@ -18,16 +18,21 @@ VERSION = re.compile(r"(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}", re.ASCII)
 UNSAFE = re.compile(
     r"(?i)(?:[/\\`$<>]|(?:^|\s)~|\.{2}|\S+@\S+|[a-z0-9_-]{40,}|"
     r"\b(?:gh[pousr]_|github_pat_|sk-|xox[baprs]-|AKIA|ASIA)[a-z0-9_-]{8,}|"
+    r"\b(?:sk|rk|pk)_(?:live|test)_[a-z0-9]{8,}|\bbasic\s+[a-z0-9+]{6,}={1,2}|"
+    r"(?:authorization|proxy-authorization)\s*[:=]\s*\S+|"
     r"-----BEGIN|\bbearer\s+\S+|(?:secret|password|passwd|api[ _-]?key|token|credential)"
     r"[\s\x22']*[:=]|\b(?:https?|file|ssh|data):|[\x00-\x1f\x7f])")
 
 
 FORBIDDEN = {"shell", "exec", "execute", "command", "postinstall", "installer",
-             "hook", "hooks", "webhook", "deploy", "admin", "sudo", "write", "send"}
+             "hook", "hooks", "webhook", "deploy", "admin", "sudo", "write", "send",
+             "sh", "bash", "zsh", "dash", "fish", "powershell", "pwsh", "cmd", "python",
+             "python3", "node", "npm", "npx", "pip", "curl", "wget", "install", "preinstall"}
 
 
 def valid_capability(value):
-    return identifier(value) and not FORBIDDEN.intersection(re.split("[-_]", value))
+    return (identifier(value) and not FORBIDDEN.intersection(re.split("[-_]", value))
+            and re.sub("[-_]", "", value) not in FORBIDDEN)
 
 
 def version(value):
@@ -106,8 +111,9 @@ def compose(packet, space):
               "reused": {}, "preserved": [], "activations": []}
     seen = set()
     placeholders = {}
+    requested = {plan["id"] for plan in plans}
     for key, existing in imports.items():
-        if key not in {plan["id"] for plan in plans}:
+        if key not in requested:
             placeholders.update(existing["manifest"]["sources"])
     for plan in plans:
         key = plan["id"]
@@ -143,9 +149,6 @@ def compose(packet, space):
                     roles.setdefault(capability, skills[capability])
                 if capability in roles:
                     matched.append(capability)
-                    report["reused"][capability] = roles[capability]
-                else:
-                    report["missing_" + kind].append(capability)
         generated = {"factory": key, "purpose": plan["workflow"]["purpose"], "specialists": matched}
         if not prior:
             spec["factories"][key] = {"owner": "Local owner"}
@@ -161,6 +164,15 @@ def compose(packet, space):
                     report["preserved"].append(name + "." + field)
                     if value != baseline:
                         report["conflicts"].append("local and upstream changed: " + name + "." + field)
+        # A locally removed role must stay removed even if it is still in the catalog.
+        attached = spec["workflows"][name].get("specialists", [])
+        report["plans"][-1]["specialists"] = attached
+        for kind in ("required", "optional"):
+            for role in plan[kind]:
+                if role in attached and role in roles:
+                    report["reused"][role] = roles[role]
+                else:
+                    report["missing_" + kind].append(role)
         imports[key] = {"manifest": plan, "generated": deepcopy(generated)}
     for field in ("missing_connections", "missing_required", "missing_optional", "conflicts"):
         report[field] = sorted(set(report[field]))

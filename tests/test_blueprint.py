@@ -131,3 +131,34 @@ class BlueprintTest(WorkspaceCase):
         changed["blueprints"]["print-orders"]["manifest"]["version"] = "7.0.0"
         self.call("revise", space, 3, data=changed, ok=False)
         self.assertEqual(self.call("structure", space)["definition"], view)
+
+    def test_no_credential_or_executable_dependencies(self):
+        for sample in ["sk_" + "live_" + "a" * 24, "Authorization: Basic " + "example==",
+                       "rk_" + "test_" + "b" * 16, "access_token = sensitive"]:
+            with self.subTest(sample=sample[:3]):
+                error = self.blueprint("validate", data=dict(self.pack, examples=[sample]), ok=False)
+                self.assertNotIn(sample, error)
+        for dependency in ["bash", "post-install", "pre_install", "python3", "node", "powershell", "zsh"]:
+            with self.subTest(dependency=dependency):
+                self.blueprint("validate", data=dict(self.pack, required=[dependency]), ok=False)
+                self.blueprint("preview", data=dict(self.packet, skills={"table-reader": dependency}), ok=False)
+
+    def test_catalog_entry_cannot_override_local_removal(self):
+        self.packet["blueprints"] = [self.pack]
+        space = self.apply()["workspace"]
+        self.space = space
+        original = self.start("packing")
+        current = self.call("structure", space)["definition"]
+        current["workflows"]["packing"]["specialists"] = []
+        self.call("revise", space, 1, data=current)
+        self.pack["version"] = "1.0.1"
+        preview = self.blueprint("preview", "--space", space)
+        self.assertFalse(preview["ready"])
+        self.assertEqual(preview["missing_required"], ["table-reader"])
+        self.assertNotIn("table-reader", preview["reused"])
+        self.assertNotIn("digest", preview)
+        self.assertEqual(self.call("structure", space)["definition"], current)
+        self.call("start", space, "--workflow", "packing", data=self.brief, ok=False)
+        selection = self.call("resume", original["run"])["selection"]
+        self.assertEqual(selection["blueprint"]["required"], ["table-reader"])
+        self.assertEqual(selection["blueprint"]["optional"], ["stock-review"])

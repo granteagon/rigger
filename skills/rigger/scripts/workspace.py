@@ -164,8 +164,10 @@ def snapshot(spec, name):
     starter = spec.get("blueprints", {}).get(factory)
     guide = {}
     if starter and starter["manifest"]["workflow"]["id"] == name:
+        require(set(starter["manifest"]["required"]) <= set(flow.get("specialists", [])),
+                "required Blueprint capability missing from this workflow")
         guide["blueprint"] = {k: starter["manifest"][k] for k in
-                              ("id", "version", "sources", "learning", "verification")}
+                              ("id", "version", "required", "optional", "sources", "learning", "verification")}
     return {"factory": factory, **spec["factories"][factory], **guide,
             "specialists": {role: spec["specialists"][role] for role in flow.get("specialists", [])},
             "handoffs": flow.get("handoffs", {}),
