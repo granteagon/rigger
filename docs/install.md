@@ -43,7 +43,7 @@ Keep personal routing and standards in one optional Markdown file outside the pa
 
 Create the directory and file yourself with owner-only permissions (on Unix, 700 and 600 respectively). Use regular files and directories. Rigger skips an absent file and rejects symbolic links and unsafe write permissions on Unix. Keep secrets in your credential manager. The agent reads these instructions across projects. Put project-specific decisions in the factory instead.
 
-Core handles version, sharing and mode selection independently. For other work the agent consults the personal file before interpreting a task, while retaining Core's lifecycle commands and approval boundaries. Routing is instructional. The optional inspection helper reads text and never invokes a specialist. Rename the file to `extensions.disabled` and start a fresh session to disable it.
+Version, sharing, mode selection, release checks, notices, Core updates, rollback and factory previews bypass personal commands. The agent consults the personal file for ordinary tasks and setup. When applying a factory upgrade, keep applicable personal standards and approval boundaries in force. Routing is instructional. The optional inspection helper reads text and never invokes a specialist. Rename the file to `extensions.disabled` and start a fresh session to disable it.
 
 ### Moving existing customizations
 

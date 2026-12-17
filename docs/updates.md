@@ -17,7 +17,7 @@ Start a fresh session and ask for `$rigger version`. Verify a personal command w
 | `$rigger notices on` | Opt in to an anonymous weekly check during normal use |
 | `$rigger notices off` | Delete the local preference and cache, stopping checks |
 
-Notices are off by default. During ordinary work the agent checks at most once in seven days and shows a new release once. The user-wide cache is `~/.rigger/notices.json`. Nothing runs in the background. A network failure skips the reminder. Manual checks work independently. Release lookups use public GitHub endpoints without sending project information, personal instructions or credentials. GitHub can observe the request, including your IP address. A local or development build without a matching release cannot be verified automatically.
+Notices are off by default and require Unix file locking through Python’s `fcntl` module. During ordinary work the agent checks at most once in seven days and shows a new release once. The user-wide cache is `~/.rigger/notices.json`. Nothing runs in the background. A network failure skips the reminder. Manual checks work independently. Release lookups use public GitHub endpoints without sending project information, personal instructions or credentials. GitHub can observe the request, including your IP address. A local or development build without a matching release cannot be verified automatically.
 
 ## Replace Core
 
