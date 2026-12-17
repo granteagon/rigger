@@ -85,8 +85,8 @@ def replies(data):
     return drafts, holds
 
 
-def rehearse(plan, data):
-    validate(plan)
+def rehearse(plan, data, *, compatible=True):
+    validate(plan, compatible=compatible)
     portable(data)
     fields(data, BASE, ["metric", "limit", "as_of", "forecast", "max_age_minutes", "window_days"])
     require(type(data["schema"]) is int and data["schema"] == 1 and data["synthetic"] is True

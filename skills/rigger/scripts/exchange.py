@@ -16,17 +16,24 @@ from task import directory, publish, read, require, text
 from workspace import check_new_routes, configure, current, fields, identifier, space_path, versions
 
 
-def check(bundle):
+LIMIT = 256 * 1024
+
+
+def wire(data):
+    return (json.dumps(data, ensure_ascii=False) + "\n").encode("utf-8")
+
+
+def check(bundle, *, stored=False):
     fields(bundle, ["manifest", "fixture"], ["credit"])
     portable(bundle)
     require(not ACTIONS.search(json.dumps(bundle, ensure_ascii=False)), "remove action instructions")
-    plan = validate(bundle["manifest"])
+    plan = validate(bundle["manifest"], compatible=not stored)
     if "credit" in bundle:
         credit = bundle["credit"]
         fields(credit, ["blueprint", "version", "author", "terms", "origin"])
         require(all(map(text, credit.values())) and credit["blueprint"] == plan["id"]
                 and credit["version"] == plan["version"], "invalid credit")
-    return rehearse(plan, bundle["fixture"])
+    return rehearse(plan, bundle["fixture"], compatible=not stored)
 
 
 def diff(old, new):
@@ -55,7 +62,8 @@ def entry(key):
     if not files:
         return 0, None
     item = read(files[-1])
-    check(item)
+    # Older library entries must remain listable and replaceable after a Core upgrade.
+    check(item, stored=True)
     require(item["manifest"]["id"] == key, "library identity mismatch")
     return len(files), item
 
@@ -155,6 +163,7 @@ def export(space, workflow, edits, approval):
         if "credit" in bundle:
             bundle["credit"]["version"] = edits["version"]
     check(bundle)
+    require(len(wire(bundle)) <= LIMIT, "export exceeds recipient limit of 256 KiB")
     token = fingerprint([CORE, space, revision, spec, workflow, edits, bundle])
     if approval is None:
         # Review the complete outgoing payload, including unchanged starter fields.
@@ -167,6 +176,7 @@ def use(key, space, packet, approval):
     fields(packet, [], ["skills", "connections"])
     _, bundle = entry(key)
     require(bundle, "unknown local Blueprint")
+    check(bundle)
     report, spec = compose(dict(packet, blueprints=[bundle["manifest"]]), space)
     previous = current(space_path(space))[1] if space else {}
     if space:
@@ -203,8 +213,8 @@ def main():
         _, bundle = entry(args.key)
         require(bundle, "unknown local Blueprint")
         return check(bundle)
-    raw = sys.stdin.buffer.read(262145)
-    require(len(raw) <= 262144, "bundle exceeds 256 KiB")
+    raw = sys.stdin.buffer.read(LIMIT + 1)
+    require(len(raw) <= LIMIT, "bundle exceeds 256 KiB")
     packet = json.loads(raw.decode() if raw.strip() else "{}", object_pairs_hook=unique)
     if args.command == "export":
         return export(args.space, args.workflow, packet, args.apply)
@@ -215,6 +225,6 @@ def main():
 
 if __name__ == "__main__":
     try:
-        print(json.dumps(main(), ensure_ascii=False))
+        sys.stdout.buffer.write(wire(main()))
     except (OSError, ValueError, RuntimeError, OverflowError) as exc:
         sys.exit(f"Blueprint exchange stopped: {exc}")

@@ -1,5 +1,7 @@
 """Validate and compose private workflow templates. No execution or discovery."""
 import argparse
+import base64
+import binascii
 from copy import deepcopy
 import hashlib
 import json
@@ -19,6 +21,7 @@ UNSAFE = re.compile(
     r"(?i)(?:[/\\`$<>]|(?:^|\s)~|\.{2}|\S+@\S+|[a-z0-9_-]{40,}|"
     r"\b(?:gh[pousr]_|github_pat_|sk-|xox[baprs]-|AKIA|ASIA)[a-z0-9_-]{8,}|"
     r"\b(?:sk|rk|pk)_(?:live|test)_[a-z0-9]{8,}|\bbasic\s+[a-z0-9+]{6,}={1,2}|"
+    r"\b(?:AIza[a-z0-9_-]{35}|whsec_[a-z0-9_-]{16,})|"
     r"(?:authorization|proxy-authorization)\s*[:=]\s*\S+|"
     r"-----BEGIN|\bbearer\s+\S+|(?:secret|password|passwd|api[ _-]?key|token|credential)"
     r"[\s\x22']*[:=]|\b(?:https?|file|ssh|data):|[\x00-\x1f\x7f])")
@@ -48,6 +51,18 @@ def unique(pairs):
     return result
 
 
+def basic_credentials(value):
+    # Unpadded Basic authentication includes a colon after decoding. Avoid
+    # rejecting ordinary instructions such as "check the basic requirements".
+    for candidate in re.findall(r"(?i)\bbasic\s+([a-z0-9+]{4,})", value):
+        try:
+            if b":" in base64.b64decode(candidate + "=" * (-len(candidate) % 4), validate=True):
+                return True
+        except (ValueError, binascii.Error):
+            continue
+    return False
+
+
 def portable(value):
     if isinstance(value, dict):
         for key, item in value.items():
@@ -57,11 +72,11 @@ def portable(value):
         for item in value:
             portable(item)
     elif isinstance(value, str):
-        require(text(value) and len(value) <= 500 and not UNSAFE.search(value),
+        require(text(value) and len(value) <= 500 and not UNSAFE.search(value) and not basic_credentials(value),
                 "remove secrets, paths, links or unsafe text before importing")
 
 
-def validate(plan):
+def validate(plan, *, compatible=True):
     fields(plan, ["schema", "id", "version", "core", "contract", "visibility", "required",
                   "optional", "sources", "workflow", "learning", "examples", "verification"])
     portable(plan)
@@ -70,10 +85,10 @@ def validate(plan):
     version(plan["version"])
     fields(plan["core"], ["min", "before"])
     installed = version(CORE["version"].split("-")[0])
-    require(version(plan["core"]["min"]) <= installed < version(plan["core"]["before"]),
-            "incompatible Core version")
-    require(type(plan["contract"]) is int and plan["contract"] == CORE["factory_contract"],
-            "incompatible factory contract")
+    lower, upper = version(plan["core"]["min"]), version(plan["core"]["before"])
+    require(lower < upper and (not compatible or lower <= installed < upper), "incompatible Core version")
+    require(type(plan["contract"]) is int and plan["contract"] > 0 and
+            (not compatible or plan["contract"] == CORE["factory_contract"]), "incompatible factory contract")
     for name in ("required", "optional"):
         require(strings(plan[name]) and all(map(valid_capability, plan[name])), "invalid capability IDs")
     require(not set(plan["required"]).intersection(plan["optional"]), "ambiguous capability")

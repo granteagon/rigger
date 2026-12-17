@@ -118,6 +118,31 @@ class ExchangeTest(WorkspaceCase):
             self.assertFalse(run["selection"]["resources"])
             self.assertFalse(run["knowledge"]["decisions"])
 
+    def test_upgrade_can_replace_an_incompatible_pin_without_using_it(self):
+        self.bundle["manifest"]["core"]["before"] = "0.5.1"
+        self.accept("add", data=self.bundle)
+        core = self.pkg / "core.json"
+        core.write_text(json.dumps(dict(json.loads(core.read_bytes()), version="0.5.1")))
+        self.assertEqual(self.exchange("list")["local"], {"library": "1.0.0"})
+        self.exchange("demo", "library", ok=False)
+        self.exchange("use", "library", ok=False)
+        self.bundle["manifest"]["core"]["before"] = "0.6.0"
+        for item in self.bundle.values():
+            item["version"] = "1.0.1"
+        self.accept("update", data=self.bundle)
+        self.assertEqual(self.exchange("demo", "library")["first"]["draft"], ["Book A"])
+
+    def test_export_checks_actual_wire_size_before_approval(self):
+        packet = {"choice": {"starters": ["essentials"]}, "connections": ["notes"]}
+        token = self.call("preview", data=packet, script="setup")["digest"]
+        space = self.call("apply", token, data=packet, script="setup")["workspace"]
+        steps = [f"Check {i} " + "x " * 235 for i in range(540)]
+        edits = {"version": "1.2.0", "verification": steps}
+        while len(json.dumps(edits)) < 261650:
+            steps.append(f"Check {len(steps)} " + "x " * 150)
+        self.assertLess(len(json.dumps(edits)), 262144)
+        self.assertIn("recipient limit", self.exchange("export", space, "shortlist", data=edits, ok=False))
+
     def test_unpinned_and_unsafe_input(self):
         space = self.create(self.simple)
         args = ("export", space, "pack")
@@ -125,9 +150,11 @@ class ExchangeTest(WorkspaceCase):
         packet = {"template": self.bundle, "purpose": "Review overdue loans", "version": "1.1.0"}
         out = self.accept(*args, data=packet)
         self.assertEqual(out["credit"]["version"], "1.1.0")
-        for secret in ("password=canary", "/Users/canary/key", "Bearer canary", "Send canary automatically."):
+        for secret in ("AIza" + "x"*35, "whsec_" + "x"*32, "Basic dXNlcjpwYXNz", "password=canary", "/Users/canary/key", "Bearer canary", "Send canary automatically."):
             error = self.exchange(*args, data=dict(packet, purpose=secret), ok=False)
             self.assertNotIn("canary", error)
+            self.assertNotIn(secret, error)
+            self.exchange(*args, "--apply", "stale", data=dict(packet, purpose=secret), ok=False)
         self.exchange("add", data=dict(out, runs=[]), ok=False)
         self.exchange("add", data='{"manifest": {}, "manifest": {}}', ok=False)
         self.exchange("demo", "../private", ok=False)
