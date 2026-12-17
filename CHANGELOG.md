@@ -1,6 +1,6 @@
 # Rigger changes
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-12-17)
 
 - Start with one task or opt into guided setup with private drafts, fresh previews and explicit confirmation.
 - Try nine offline workflows, including a sensor-informed garden, and combine them into Solo Founder or independent print shop setups.
