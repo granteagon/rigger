@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0-dev.1",
+  "version": "0.4.0",
   "factory_contract": 2,
-  "changes": "Validate, combine and upgrade opt-in private workflow Blueprints."
+  "changes": "Choose optional guided setup, rehearse offline starters and combine versioned private Blueprints."
 }

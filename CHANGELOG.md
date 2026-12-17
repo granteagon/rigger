@@ -1,7 +1,11 @@
 # Rigger changes
 
-## 0.4.0-dev.1 (unreleased)
+## 0.4.0 (unreleased)
 
+- Start with one task or opt into guided setup with private drafts, fresh previews and explicit confirmation.
+- Try nine offline workflows, including a sensor-informed garden, and combine them into Solo Founder or independent print shop setups.
+- [Contribute a Blueprint](CONTRIBUTING.md) with a synthetic example and a local validator.
+- Keep factory contract 2. See [compatibility and rollback](docs/updates.md#moving-from-030) for workspaces using Blueprints.
 - Validate and combine private workflow Blueprints, preview missing capabilities and sources, and preserve local changes across upgrades.
 
 ## 0.3.0 (2026-12-17)

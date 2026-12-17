@@ -1,6 +1,12 @@
 # Updates and recovery
 
-Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 0.3.0 keeps repository factory contract 2.
+Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 0.4.0 keeps repository factory contract 2.
+
+## Moving from 0.3.0
+
+No migration is required. Existing tasks, workspaces, repository factories and personal extensions stay in place. Guided setup and [Blueprints](../skills/rigger/references/blueprints.md) are optional. Updating Core never imports a starter or changes a pinned workspace.
+
+Back up private state including `~/.rigger/setup/` and `~/.rigger/workspaces/` before making changes. Core rollback preserves those files. Version 0.3.0 cannot resume setup drafts or read layouts with Blueprint history. Restore compatible Core to use them again. Keep the original workspace intact. Never remove history to force compatibility.
 
 ## Moving from 0.2.0
 

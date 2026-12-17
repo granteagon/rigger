@@ -28,11 +28,17 @@ $rigger ${your_ticket}
 
 You can also describe the work in plain language, as in the example below. New repository workflows are private to your clone. [Installation options and troubleshooting](docs/install.md)
 
-## Try a starter in the development build
+## Try an optional starter
+
+Ask for `$rigger setup` to describe a repeatable outcome, browse starters or skip setup. [Save a private draft and resume later](skills/rigger/references/setup.md). You can always start with one task.
+
+> Rigger, show me how the garden example handles a frost forecast and an old sensor reading.
+
+[Run the offline examples](skills/rigger/references/starters.md) to see a first draft, one simulated approval and a second draft that explains each hold. Try Essentials, Solo Founder, a print shop or an individual workflow for engineering, marketing, strategy or product management. No live accounts are needed.
 
 > Rigger, preview packing and customer care together. I have an order export and a table reader. What else do I need?
 
-The two [Blueprints](skills/rigger/references/blueprints.md) can reuse the same reader. Customer care also needs a returns policy. The preview shows what's missing before you choose a setup. You can still start from a single task.
+The two [Blueprints](skills/rigger/references/blueprints.md) can reuse the same reader. Customer care also needs a returns policy. The preview shows what's missing before you choose a setup. Have a different use in mind? [Contribute a Blueprint](CONTRIBUTING.md) using a working library example.
 
 ## When one workflow becomes several
 
