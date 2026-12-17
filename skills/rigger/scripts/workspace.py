@@ -208,7 +208,8 @@ def handoff(key, target, brief):
     # One receiver per declared edge. A retry cannot launch another copy.
     token = hashlib.sha256((key + "/" + target).encode()).hexdigest()[:16]
     receipt = {"from": selected["workflow"], "deliverable": selected["handoffs"][target]}
-    return begin(base, revision, spec, target, brief, token, receipt)
+    child = begin(base, revision, spec, target, brief, token, receipt)
+    return {"run": child["run"], "target": target}
 
 
 def begin(base, revision, spec, name, brief, token=None, receipt=None):
@@ -249,6 +250,16 @@ def run_folder(key):
 
 def check_knowledge(base, spec, start, writing=True):
     name = start["selection"]["workflow"]
+    pinned = start["selection"]
+    owner = spec["factories"][spec["workflows"][name]["factory"]]
+    changed = (pinned["factory"] != spec["workflows"][name]["factory"]
+               or pinned["owner"] != owner["owner"]
+               or pinned.get("discipline") != owner.get("discipline")
+               or pinned["purpose"] != spec["workflows"][name]["purpose"])
+    if changed:
+        require(not writing, "reader context changed, start a new run")
+        return {"context_changed": True, "knowledge": {"decisions": [], "conflicts": []},
+                "recheck": sorted(start.get("decisions", {}))}
     view = knowledge.recall(spec, knowledge.journal(base)[0], name)
     recheck = knowledge.changes(start, view)
     if writing:

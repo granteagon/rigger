@@ -34,7 +34,7 @@ Use the sample as input to `create` only when requested. Replace the voice refer
 
 The example routes positioning to naming, the chosen name to design, artwork to web and social, and the reviewed page to search. Only declared, acyclic handoffs are valid. There is no automatic dispatch.
 
-After the sender's review, verify authorization and identify precisely what may be shared. Use `handoff RUN TARGET` with a fresh JSON task and source labels for the approved deliverable only. The receiver starts a separate run under its own owner, resources and permissions. A retry with the same inputs returns the existing run. If the layout changed, reconcile the handoff explicitly in a new run. Never paste the sender's history, private rationale or approvals into the brief.
+After the sender's review, verify authorization and identify precisely what may be shared. Use `handoff RUN TARGET` with a fresh JSON task and source labels for the approved deliverable only. The receiver starts a separate run under its own owner, resources and permissions. Return only the target and new run ID to the sender. Only the authorized receiver may resume it. A retry with the same inputs returns the existing receipt. If the layout changed, reconcile the handoff explicitly in a new run. Never paste the sender's history, private rationale or approvals into the brief.
 
 ## Two practices, one checkout
 
@@ -61,7 +61,7 @@ Omit resources and uses for a workflow without repositories or persistent source
 
 ## Route and resume
 
-Use [shared knowledge](shared-knowledge.md) to check the selected workflow's authorized decisions. Check `knowledge` on start and resume. Apply relevant decisions and cite the ID and revision in the run. Stop on conflicts or stale dependencies.
+Use [shared knowledge](shared-knowledge.md) to check the selected workflow's authorized decisions. Check `knowledge` on start and resume. Apply relevant decisions and cite the ID and revision in the run. Stop on conflicts, changed reader context or stale dependencies. Never use another owner’s run ID as permission to read their history.
 
 1. Use `route SPACE` with the explicit `--workflow ID` or `--factory ID` first. Otherwise narrow by a known `--resource ID` or an unambiguous match to the purpose. A `choose` result names the remaining candidates. Ask only when the intended outcome cannot distinguish them. Never guess, try another workspace or scan sibling repositories.
 2. Use `start SPACE` with the same selection and a brief such as `{"task":"Review the fix","sources":["approved brief"]}`. The helper reads Git HEAD only for selected checkout roots. Record the returned run ID. The first checkpoint pins the owner, workflow, layout revision, resources, revisions, access and checks.

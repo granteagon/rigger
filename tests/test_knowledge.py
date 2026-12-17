@@ -114,3 +114,26 @@ class KnowledgeTest(WorkspaceCase):
         event.rename(self.home / "outside")
         event.symlink_to(self.home / "outside")
         self.call("recall", self.space, "web", ok=False)
+
+    def test_previous_owner_cannot_read_new_approval_on_resume(self):
+        key = self.start("web")["run"]
+        self.spec["factories"]["site"]["owner"] = "Different publisher"
+        self.call("revise", self.space, 1, data=self.spec)
+        self.approve(self.rule)
+        self.assertEqual(self.recall("web")["decisions"][0]["value"], "Juniper Lane")
+        old = self.call("resume", key)
+        self.assertNotIn("Juniper Lane", json.dumps(old))
+        self.assertEqual(old["knowledge"], {"decisions": [], "conflicts": []})
+        self.assertTrue(old["context_changed"])
+        self.call("save", key, 1, "evidence", data="reuse", ok=False)
+
+    def test_handoff_receipt_keeps_receiver_context_private(self):
+        self.approve(dict(self.rule, audience=["search"]))
+        key = self.start("web")["run"]
+        self.review(key)
+        receipt = self.call("handoff", key, "search", data=self.brief)
+        self.assertNotIn("Juniper Lane", json.dumps(receipt))
+        self.assertEqual(set(receipt), {"run", "target"})
+        self.assertEqual(receipt["target"], "search")
+        self.assertEqual(self.call("resume", receipt["run"])["knowledge"]["decisions"][0]["value"],
+                         "Juniper Lane")
