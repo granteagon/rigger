@@ -2,7 +2,7 @@
 
 **Rigger turns AI skills into workflows that learn.**
 
-Connect the tools and references you already use. Rigger turns the corrections you approve into checks your whole team can use, so you spend less time fixing the same mistakes.
+Rigger is a skill for your AI assistant. Connect your tools and reference material, then turn the corrections you approve into checks your whole team can reuse.
 
 You shouldn’t have to write the perfect prompt every time you do the same job. Tell Rigger how you work, where to find the facts and what counts as done. Start with one task. Share the parts that work with other teams.
 

@@ -200,8 +200,8 @@ class SiteTest(unittest.TestCase):
                 pricing = re.search(r"<code>(.*?)</code>", briefs[0])[1]
                 readme = (SITE["ROOT"] / "README.md").read_text()
                 self.assertIn(pricing, readme)
-                intro = ("Connect the tools and references you already use. Rigger turns the corrections you approve "
-                         "into checks your whole team can use, so you spend less time fixing the same mistakes.")
+                intro = ("Rigger is a skill for your AI assistant. Connect your tools and reference material, "
+                         "then turn the corrections you approve into checks your whole team can reuse.")
                 self.assertIn(intro, html)
                 self.assertIn(intro, readme)
                 self.assertIn("You can also use Rigger for…", html)
