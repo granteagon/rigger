@@ -106,9 +106,11 @@ class SiteTest(unittest.TestCase):
 
         media, guide = get("/llms.txt")
         self.assertEqual(media, "text/plain; charset=utf-8")
-        self.assertTrue(guide.startswith("# Rigger\n\n> Rigger is an agent skill"))
+        self.assertTrue(guide.startswith("# Grant Eagon’s projects\n\n> Public documentation for Rigger"))
+        self.assertIn("Rigger is an agent skill", guide)
         urls = re.findall(r'\]\(([^)]+)\)', guide)
-        self.assertEqual(urls, [BASE + route for route in (
+        self.assertEqual(urls[-1], "https://granteagon.github.io/what-a-loser-support/")
+        self.assertEqual(urls[:-1], [BASE + route for route in (
             "", "guide/", "guide/learning/", "guide/disciplines/", "guide/memory/",
             "guide/skills/", "guide/blueprints/", "guide/ecosystem/", "guide/operations/",
             "examples/garden/", "examples/shop/")])
@@ -133,7 +135,21 @@ class SiteTest(unittest.TestCase):
                 self.assertIn("Your call", html)
             if route == "/rigger/":
                 headline = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1]
-                self.assertEqual(re.sub("<[^>]+>", "", headline), "I built a thing, but how do I sell it.")
+                self.assertEqual(re.sub("<[^>]+>", "", headline), "I wanted an AI team. I got five chats to manage.")
+                self.assertTrue(doc.find("a", href="#teams"))
+                self.assertTrue(doc.find("a", href="guide/skills/#reuse"))
+                briefs = re.findall(r'<details name="brief"[^>]*>(.*?)</details>', html, re.S)
+                self.assertEqual(len(briefs), 4)
+                for brief, role, source in zip(briefs,
+                        ("Marketing team", "Project manager", "Design team", "SEO team"),
+                        ("shop policy", "meeting notes", "brand guide", "customer questions")):
+                    self.assertIn(f"<summary>{role}</summary>", brief)
+                    prompt, = re.findall(r"<code>(.*?)</code>", brief)
+                    self.assertTrue(prompt.startswith("$rigger "))
+                    self.assertIn("skills", prompt)
+                    self.assertIn(source, prompt)
+                    self.assertTrue(prompt.endswith("Plan only."))
+                    self.assertEqual(len(Document(brief).find("button")), 1)
                 self.assertIn("What’s a factory?", html)
                 self.assertIn("Run the marketing example offline", html)
                 self.assertLess(html.index("learning loop"), html.index("Field guide"))
@@ -149,9 +165,13 @@ class SiteTest(unittest.TestCase):
             if route == "/rigger/guide/":
                 self.assertLess(html.index("npx skills add"), html.index(SITE["PROMPT"]))
                 self.assertIn("three replies", html)
+            if route == "/rigger/guide/skills/":
+                self.assertIn("price should stay unverified", html)
+                self.assertIn("Show the skill used", html)
+                self.assertTrue(doc.find("a", href="../../#teams"))
             if route.endswith("/garden/"):
                 self.assertIn("4 °C", html)
-        self.assertTrue(all(urlsplit(url).path in pages for url in urls))
+        self.assertTrue(all(urlsplit(url).path in pages for url in urls[:-1]))
         assets = set()
         for route, doc in pages.items():
             for tag, attrs in doc.tags:

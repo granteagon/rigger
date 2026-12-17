@@ -23,6 +23,7 @@ nav .button { padding:8px 16px; box-shadow:none; background:transparent }
 h1,h2,h3,p,dl,dd,figure { margin:0 }
 h1,h2,h3 { font-weight:800; letter-spacing:-.055em; line-height:1.04; text-wrap:balance }
 h1 { font-size:clamp(54px,6.4vw,88px); margin:18px 0 24px }
+h1 b { font-weight:inherit; white-space:nowrap }
 h1 span { background:linear-gradient(transparent 81%,var(--lime) 81%); white-space:nowrap }
 h2 { font-size:clamp(36px,4.1vw,56px); margin:13px 0 20px }
 h3 { font-size:26px; letter-spacing:-.035em }
@@ -57,17 +58,26 @@ footer { padding-block:36px }
 dt { margin-bottom:6px }
 dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line) }
 .links a, footer a { display:inline-block; padding-block:9px }
-.hero h1 { font-size:clamp(36px,5.05vw,65px) }
+.hero h1 { font-size:clamp(32px,4.55vw,59px) }
 .quoted { position:relative }
 .quoted::before { content:"“"; position:absolute; right:100%; top:0; letter-spacing:normal }
 .quoted::after { content:"”" }
 .trouble { padding-block:clamp(44px,6vw,80px) }
-.trouble details { border-top:1px solid var(--line); padding-block:20px }
+.teams { background:#ffecd7; border-bottom:1px solid var(--line) }
+.teams .split { align-items:start }
+.team-list { min-width:0; padding:clamp(16px,2vw,28px); border:2px solid; background:var(--paper); border-radius:15px; box-shadow:4px 4px var(--ink) }
+.team-list .kicker { margin-bottom:16px }
+.team-list details:last-child { padding-bottom:0 }
+.team-list details p { margin:12px 0 16px }
+.team-list .command { margin:0; color:var(--paper); align-items:flex-start; flex-direction:column }
+.team-list code { max-width:100%; font:inherit; font-size:16px; line-height:1.45 }
+.team-list button { align-self:flex-end }
+:is(.trouble,.team-list) details { border-top:1px solid var(--line); padding-block:20px }
 .trouble details:last-child { border-bottom:1px solid var(--line) }
-.trouble summary { display:flex; justify-content:space-between; gap:20px; align-items:center; cursor:pointer; list-style:none; font-size:clamp(19px,2vw,26px); font-weight:700; line-height:1.3; letter-spacing:-.03em }
-.trouble summary::-webkit-details-marker { display:none }
-.trouble summary::after { content:"+"; border:1.5px solid; border-radius:50%; font-size:24px; line-height:32px; min-width:32px; text-align:center }
-.trouble details[open] summary::after { content:"−"; background:var(--lime) }
+:is(.trouble,.team-list) summary { display:flex; justify-content:space-between; gap:20px; align-items:center; cursor:pointer; list-style:none; font-size:clamp(19px,2vw,26px); font-weight:700; line-height:1.3; letter-spacing:-.03em }
+:is(.trouble,.team-list) summary::-webkit-details-marker { display:none }
+:is(.trouble,.team-list) summary::after { content:"+"; border:1.5px solid; border-radius:50%; font-size:24px; line-height:32px; min-width:32px; text-align:center }
+:is(.trouble,.team-list) details[open] summary::after { content:"−"; background:var(--lime) }
 .trouble p:not(.kicker) { max-width:68ch; margin:12px 0 }
 .trouble a { font-weight:650 }
 @media(max-width:950px) {
@@ -84,7 +94,7 @@ dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line
  nav .button { padding:6px 10px }
  .hero,.start,.story,.demo .wrap { grid-template-columns:minmax(0,1fr); gap:28px; padding-block:38px }
  .hero .kicker { font-size:12px; letter-spacing:.05em }
- .hero h1 { font-size:clamp(29px,9.7vw,60px) }
+ .hero h1 { font-size:clamp(28px,8.95vw,58px) }
  .hero h1::before,.launch h2::before { transform:scaleX(.8); transform-origin:right }
  .hero img { max-width:420px; margin:auto }
  .demo div+div { border:none; padding-left:0 }
@@ -173,7 +183,7 @@ td:first-child { font-weight:600 }
 }
 @media(max-width:740px) {
  .split,.lesson { grid-template-columns:minmax(0,1fr); gap:0 }
- .map { margin-top:32px }
+ .team-list,.map { margin-top:32px }
  .lesson div+div { border-left:0; border-top:1px solid }
  .lesson div,.drafts article,.choices:not([hidden]) { padding:18px }
  .choices button { font-size:14px; padding:9px 11px }

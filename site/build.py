@@ -67,6 +67,10 @@ GUIDES = ("start", "learning", "disciplines", "memory", "skills", "blueprints", 
 PROMPT = "$rigger Run the marketing example offline. Show both drafts and explain what changed. Save nothing."
 
 
+def commands(body):
+    return re.sub(r"<pre>(.*?)</pre>", lambda m: command(m[1]), body, flags=re.S)
+
+
 def documentation(out, install, public):
     chapters = {}
     for slug in GUIDES:
@@ -94,7 +98,7 @@ def documentation(out, install, public):
             links.append('<a href="../../#examples">Explore examples →</a>')
         body = body.replace('href="@', f'href="{STABLE}')
         body = body.replace("{{install}}", command(install)).replace("{{task}}", command(PROMPT))
-        body = re.sub(r"<pre>(.*?)</pre>", lambda m: command(m[1]), body, flags=re.S)
+        body = commands(body)
         route = "guide/" if slug == "start" else f"guide/{slug}/"
         page(out, route, f"{heading} · Rigger v1.0.0 docs", answer,
              f"""<div class="wrap manual">
@@ -141,9 +145,9 @@ def build(origin, public=False):
 <p>2. Open a fresh chat with your AI assistant and paste this.</p>{command(PROMPT)}
 <p>Requires Python 3.9+. The example simulates feedback, saves nothing and never contacts a customer.</p></div></div></section>"""
     launch = (HERE / "launch.html").read_text(encoding="utf-8")
-    page(out, "", "Rigger · AI learning loops and shared memory across disciplines",
-         "Help your AI work like a team. See how one correction improves a shop’s ads and customer replies with shared skills, memory and a learning loop you control.",
-         launch + start + f"""<section class="wrap gallery" id="examples"><p class="kicker">Field guide</p>
+    page(out, "", "Rigger · Build an AI team with the skills you already use",
+         "Connect your existing AI skills into a team. Plan a campaign, inspect each handoff and share approved corrections through a learning loop you control.",
+         commands(launch) + start + f"""<section class="wrap gallery" id="examples"><p class="kicker">Field guide</p>
 <h2>You can also use Rigger for…</h2><p class="intro">Explore a print shop, a garden and five more ways to work. Replays use recorded results or offline examples. Concepts illustrate possible workflows.</p>
 <div class="grid">{''.join(cards)}
 <div class="invite"><h3>Bring your own workflow.</h3><p>A <a href="guide/blueprints/">Blueprint</a> is a starter others can try. Share the questions your skill asks and a synthetic example. Keep private records and credentials out.</p>
@@ -152,11 +156,15 @@ def build(origin, public=False):
         guide_links = "\n".join(
             f"- [{title}]({BASE}guide/{slug}/): {answer.split('. ')[0]}."
             for slug, (title, answer, _) in chapters.items() if slug != "start")
-        (origin / "llms.txt").write_text(f"""# Rigger
+        (origin / "llms.txt").write_text(f"""# Grant Eagon’s projects
 
-> Rigger is an agent skill for building learning loops and sharing approved decisions and skills across disciplines.
+> Public documentation for Rigger and support for the What a Loser app.
 
-## Getting started
+## Rigger
+
+Rigger is an agent skill that connects existing skills into workflows with learning loops and shared decisions.
+
+## Getting started with Rigger
 
 - [Rigger]({BASE}): Follow a portrait shop’s shipping policy from an ad to a customer reply.
 - [Quickstart]({BASE}guide/): Install Rigger and try an offline marketing review.
@@ -165,10 +173,14 @@ def build(origin, public=False):
 
 {guide_links}
 
-## Examples
+## Rigger examples
 
 - [Garden care]({BASE}examples/garden/): Review stale observations and the 4 °C frost threshold.
 - [Print shop]({BASE}examples/shop/): See which paid orders need a proof before packing.
+
+## What a Loser
+
+- [Support and FAQ](https://granteagon.github.io/what-a-loser-support/): Find answers about weight goals, manual entries and optional Apple Health access on iPhone and Apple Watch.
 """, encoding="utf-8")
 
 

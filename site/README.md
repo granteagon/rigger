@@ -24,7 +24,14 @@ python3 -I -B site/build.py "$candidate" --candidate
 python3 -B -m unittest discover -s tests -p test_site.py -v
 ```
 
-This only builds local files. The proposed canonical base is `https://granteagon.github.io/rigger/`. Only the contents of the generated `rigger/` directory belong in the project Pages artifact. The sibling `llms.txt` requires separate control of the host root. A copy under the project path cannot satisfy that requirement. If the host already serves other projects, coordinate a combined guide with the host owner. Preserve existing crawler policy. No root robots rules, domain bindings or deployment workflow are included.
+The build creates two separate publishing artifacts on disk. It makes no network requests.
+
+| Source in the candidate | GitHub Pages repository | Public destination |
+| --- | --- | --- |
+| Contents of `rigger/`, including `.nojekyll` | `granteagon/rigger` | [Rigger](https://granteagon.github.io/rigger/) |
+| Only `llms.txt` and an empty `.nojekyll` | `granteagon/granteagon.github.io` | [Shared guide](https://granteagon.github.io/llms.txt) |
+
+Use the root of a dedicated `gh-pages` branch in each repository. Keep the project files out of the account repository. Keep the guide at the account root. Review the current host guide against the generated copy before an update. Preserve other projects’ entries, including the [support site](https://granteagon.github.io/what-a-loser-support/), and check each external destination directly. Coordinate any new account entries with the host owner. Neither artifact sets crawler policy, changes domains or runs a custom deployment workflow.
 
 The test serves a disposable loopback origin with the proposed host header, direct UTF-8 text for the root guide and no extra crawler headers. It verifies internal links, assets, fragments, metadata and every guide destination. That local model cannot establish actual Pages routing. The site does not use a sitemap.
 

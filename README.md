@@ -40,6 +40,14 @@ Now the ad can say “See your portrait before we print it.” When a buyer asks
 
 That’s a **learning loop**. A **skill** gives your AI repeatable instructions, like how to check a promise. **Shared memory** is the specific decision you want other jobs to use. You can share either one without sharing the original customer conversation.
 
+## Can I use my existing skills?
+
+Yes. Tell Rigger what you need and name the skills you trust. One assistant can use your writing skill to draft an ad, then use your price checker to compare it with the catalog.
+
+> $rigger Plan a marketing team for my shop. Reuse my writing and review skills where they fit. Show what each one reads, what it produces, what’s missing and where I sign off. Plan only.
+
+Look for a clear handoff. If the catalog is missing, the reviewer should flag the price as unverified. Ask to see the instructions and evidence behind any step. [See how Rigger connects skills](skills/rigger/references/specialist-memory.md).
+
 ## What’s a factory?
 
 A **factory** is a set of instructions, tools and checks for work you do again and again. Think of your shop’s way of taking an order from a customer’s photo to an approved print. You can start with one job and run it yourself.
