@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from task import ID, NEXT, directory, history, publish, read, require, text, validate
 from bindings import assess
+import knowledge
 
 SPACE = "w-" + ID
 
@@ -203,6 +204,7 @@ def handoff(key, target, brief):
     base = folder.parent.parent
     revision, spec = current(base)
     require(revision == records[0]["layout"], "layout changed, reconcile before handoff")
+    check_knowledge(base, spec, records[0])
     # One receiver per declared edge. A retry cannot launch another copy.
     token = hashlib.sha256((key + "/" + target).encode()).hexdigest()[:16]
     receipt = {"from": selected["workflow"], "deliverable": selected["handoffs"][target]}
@@ -211,10 +213,13 @@ def handoff(key, target, brief):
 
 def begin(base, revision, spec, name, brief, token=None, receipt=None):
     validate("start", brief)
+    view = knowledge.recall(spec, knowledge.journal(base)[0], name)
+    require(not view["conflicts"], "conflicting decisions, use recall before starting")
     selected = snapshot(spec, name)
     key = base.name + "/" + (token or secrets.token_hex(8))
     folder = directory(base / "runs") / key.split("/")[1]
-    first = {"run": key, "step": "start", "content": brief, "layout": revision, "selection": selected}
+    first = {"run": key, "step": "start", "content": brief, "layout": revision, "selection": selected,
+             "decisions": knowledge.dependencies(view)}
     if receipt:
         first["handoff"] = receipt
     try:
@@ -224,7 +229,7 @@ def begin(base, revision, spec, name, brief, token=None, receipt=None):
         require(receipt and first == prior, "handoff already started with different inputs")
     else:
         publish(folder / "00000000.json", first)
-    return report(key, *history(folder, key))
+    return dict(report(key, *history(folder, key)), knowledge=view)
 
 
 def report(key, records, allowed):
@@ -242,6 +247,15 @@ def run_folder(key):
     return directory(directory(space_path(space) / "runs") / run)
 
 
+def check_knowledge(base, spec, start, writing=True):
+    name = start["selection"]["workflow"]
+    view = knowledge.recall(spec, knowledge.journal(base)[0], name)
+    recheck = knowledge.changes(start, view)
+    if writing:
+        require(not recheck and not view["conflicts"], "knowledge changed, resume and recheck")
+    return {"knowledge": view, "recheck": recheck}
+
+
 def advance(args):
     folder = run_folder(args.run)
     records, allowed = history(folder, args.run)
@@ -257,8 +271,10 @@ def advance(args):
             except (ValueError, OSError, subprocess.CalledProcessError):
                 result[name] = "unavailable"
         return {"run": args.run, "resources": result}
+    base = folder.parent.parent
+    status = check_knowledge(base, current(base)[1], records[0], args.command != "resume")
     if args.command == "resume":
-        return dict(report(args.run, records, allowed), history=records)
+        return dict(report(args.run, records, allowed), history=records, **status)
     require(args.index == len(records) and args.step in allowed, "stale or invalid step, resume first")
     sources = records[0]["content"]["sources"]
     resources = records[0]["selection"]["resources"]
@@ -294,6 +310,14 @@ def main():
     transfer = sub.add_parser("handoff")
     transfer.add_argument("run")
     transfer.add_argument("target")
+    decision = sub.add_parser("decide")
+    decision.add_argument("space")
+    decision.add_argument("--approve")
+    decision.add_argument("--broaden", action="store_true")
+    for command in ("recall", "impact"):
+        lookup = sub.add_parser(command)
+        lookup.add_argument("space")
+        lookup.add_argument("name")
     sub.add_parser("create")
     revise = sub.add_parser("revise")
     revise.add_argument("space")
@@ -328,6 +352,12 @@ def main():
         return advance(args)
     base = space_path(args.space)
     revision, spec = current(base)
+    if args.command == "decide":
+        return knowledge.decide(base, revision, spec, json.load(sys.stdin), args.approve, args.broaden)
+    if args.command == "recall":
+        return knowledge.recall(spec, knowledge.journal(base)[0], args.name)
+    if args.command == "impact":
+        return knowledge.impact(base, spec, knowledge.journal(base)[0], args.name)
     candidates = select(spec, args)
     if len(candidates) != 1:
         return {"choose": candidates}

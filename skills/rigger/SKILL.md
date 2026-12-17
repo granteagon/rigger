@@ -1,6 +1,6 @@
 ---
 name: rigger
-description: Run an ordinary task from a supplied source without a repository, or build, upgrade, or share a repository delivery workflow with specialist skills, searchable text memory, and review gates. Hand it a ticket key or URL to build the factory on first use and run the ticket, or reuse the existing factory. Check releases, update or roll back Core, preview factory upgrades, and use personal commands when configured.
+description: Run an ordinary task from a supplied source without a repository, or build, upgrade, or share a repository delivery workflow with specialist skills, searchable text memory, and review gates. Hand it a ticket key or URL to build the factory on first use and run the ticket, or reuse the existing factory. Route workspace runs across factories, show structure and recall approved decisions. Check releases, update or roll back Core and use personal commands when configured.
 ---
 
 # Rigger Core
@@ -16,7 +16,7 @@ Use the directory containing this installed SKILL.md as the base for package fil
 
 ## Choose the workflow
 
-After personal routing, honor an explicit workspace, workflow, or workspace run ID (`w-…/…`) first. Follow [workspace routing](references/workspaces.md) for a selected workspace or a request to organize multiple factories. Never discover candidates by scanning folders. If an established selection is missing or ambiguous, stay in that scope and clarify it. Do not fall through to a new ticket or factory.
+After personal routing, honor an explicit workspace, workflow, or workspace run ID (`w-…/…`) first. Follow [workspace routing](references/workspaces.md) for a selected workspace or a request to organize multiple factories. Use [shared knowledge](references/shared-knowledge.md) for workspace decisions, scoped recall and impact checks. A read-only lookup ends with the filtered result. Never discover candidates by scanning folders. If an established selection is missing or ambiguous, stay in that scope and clarify it. Do not fall through to a new ticket or factory.
 
 Otherwise use [ordinary tasks](references/ordinary-tasks.md) for a requested outcome from supplied material, such as drafting a packing plan from orders or recommending plant care. Also use it to resume a private task ID. Start directly, even if the working directory happens to be a checkout. A reference number in a source does not select a ticket. Do not inspect Git, scaffold a coding workflow or require onboarding for this path.
 

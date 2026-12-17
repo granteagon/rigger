@@ -61,6 +61,8 @@ Omit resources and uses for a workflow without repositories or persistent source
 
 ## Route and resume
 
+Use [shared knowledge](shared-knowledge.md) to check the selected workflow's authorized decisions. Check `knowledge` on start and resume. Apply relevant decisions and cite the ID and revision in the run. Stop on conflicts or stale dependencies.
+
 1. Use `route SPACE` with the explicit `--workflow ID` or `--factory ID` first. Otherwise narrow by a known `--resource ID` or an unambiguous match to the purpose. A `choose` result names the remaining candidates. Ask only when the intended outcome cannot distinguish them. Never guess, try another workspace or scan sibling repositories.
 2. Use `start SPACE` with the same selection and a brief such as `{"task":"Review the fix","sources":["approved brief"]}`. The helper reads Git HEAD only for selected checkout roots. Record the returned run ID. The first checkpoint pins the owner, workflow, layout revision, resources, revisions, access and checks.
 3. Use `resume RUN` for the original selection and history. Never reroute it through the latest layout. After rechecking access, use `verify RUN` to compare Git revisions. Separately check local changes, actual permissions, project rules and non-Git sources. On drift hold the affected work until reconciled. Start a new run for a changed selection.
