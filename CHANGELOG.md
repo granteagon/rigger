@@ -1,5 +1,9 @@
 # Rigger changes
 
+## 0.4.0-dev.1 (unreleased)
+
+- Validate and combine private workflow Blueprints, preview missing capabilities and sources, and preserve local changes across upgrades.
+
 ## 0.3.0 (2026-12-17)
 
 - Start a private task from an export or guide. Resume by ID, review drafts and preserve proposed lessons without a repository. Existing project tickets keep their delivery workflow.

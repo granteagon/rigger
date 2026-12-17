@@ -28,6 +28,12 @@ $rigger ${your_ticket}
 
 You can also describe the work in plain language, as in the example below. New repository workflows are private to your clone. [Installation options and troubleshooting](docs/install.md)
 
+## Try a starter in the development build
+
+> Rigger, preview packing and customer care together. I have an order export and a table reader. What else do I need?
+
+The two [Blueprints](skills/rigger/references/blueprints.md) can reuse the same reader. Customer care also needs a returns policy. The preview shows what's missing before you choose a setup. You can still start from a single task.
+
 ## When one workflow becomes several
 
 You can start with a single packing list. If customer support needs different checks, give it a separate workflow. If another person owns those decisions, give that work its own factory. Group related factories into disciplines only when the labels help.

@@ -1,0 +1,204 @@
+"""Validate and compose private workflow templates. No execution or discovery."""
+import argparse
+from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+from types import SimpleNamespace
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from task import require, text
+from workspace import configure, current, fields, identifier, layout, mapping, space_path, strings
+
+CORE = json.loads((Path(__file__).resolve().parents[1] / "core.json").read_bytes())
+VERSION = re.compile(r"(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}", re.ASCII)
+# Reject material that does not belong in portable, public examples. Never echo it.
+UNSAFE = re.compile(
+    r"(?i)(?:[/\\`$<>]|(?:^|\s)~|\.{2}|\S+@\S+|[a-z0-9_-]{40,}|"
+    r"\b(?:gh[pousr]_|github_pat_|sk-|xox[baprs]-|AKIA|ASIA)[a-z0-9_-]{8,}|"
+    r"-----BEGIN|\bbearer\s+\S+|(?:secret|password|passwd|api[ _-]?key|token|credential)"
+    r"[\s\x22']*[:=]|\b(?:https?|file|ssh|data):|[\x00-\x1f\x7f])")
+
+
+FORBIDDEN = {"shell", "exec", "execute", "command", "postinstall", "installer",
+             "hook", "hooks", "webhook", "deploy", "admin", "sudo", "write", "send"}
+
+
+def valid_capability(value):
+    return identifier(value) and not FORBIDDEN.intersection(re.split("[-_]", value))
+
+
+def version(value):
+    require(text(value) and VERSION.fullmatch(value), "expected a stable major.minor.patch version")
+    return tuple(map(int, value.split(".")))
+
+
+def unique(pairs):
+    result = {}
+    for name, value in pairs:
+        require(name not in result, "duplicate JSON key")
+        result[name] = value
+    return result
+
+
+def portable(value):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            portable(key)
+            portable(item)
+    elif isinstance(value, list):
+        for item in value:
+            portable(item)
+    elif isinstance(value, str):
+        require(text(value) and len(value) <= 500 and not UNSAFE.search(value),
+                "remove secrets, paths, links or unsafe text before importing")
+
+
+def validate(plan):
+    fields(plan, ["schema", "id", "version", "core", "contract", "visibility", "required",
+                  "optional", "sources", "workflow", "learning", "examples", "verification"])
+    portable(plan)
+    require(type(plan["schema"]) is int and plan["schema"] == 1, "unsupported Blueprint schema")
+    require(identifier(plan["id"]) and plan["visibility"] == "private", "invalid identity or visibility")
+    version(plan["version"])
+    fields(plan["core"], ["min", "before"])
+    installed = version(CORE["version"].split("-")[0])
+    require(version(plan["core"]["min"]) <= installed < version(plan["core"]["before"]),
+            "incompatible Core version")
+    require(type(plan["contract"]) is int and plan["contract"] == CORE["factory_contract"],
+            "incompatible factory contract")
+    for name in ("required", "optional"):
+        require(strings(plan[name]) and all(map(valid_capability, plan[name])), "invalid capability IDs")
+    require(not set(plan["required"]).intersection(plan["optional"]), "ambiguous capability")
+    require(all(map(text, mapping(plan["sources"]).values())), "invalid source placeholder")
+    fields(plan["workflow"], ["id", "purpose"])
+    require(identifier(plan["workflow"]["id"]) and text(plan["workflow"]["purpose"]),
+            "invalid workflow")
+    require(text(plan["learning"]) and all(strings(plan[k]) and plan[k] for k in ("examples", "verification")),
+            "provide learning, examples and verification")
+    return plan
+
+
+def fingerprint(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def compose(packet, space):
+    fields(packet, ["blueprints"], ["skills", "connections"])
+    require(isinstance(packet["blueprints"], list) and packet["blueprints"], "provide at least one Blueprint")
+    plans = [validate(item) for item in packet["blueprints"]]
+    skills = mapping(packet.get("skills", {}))
+    connections = packet.get("connections", [])
+    require(all(map(valid_capability, skills.values())) and strings(connections) and all(map(identifier, connections)),
+            "inventory must contain only approved local IDs")
+    portable([skills, connections])
+    if space:
+        revision, original = current(space_path(space))
+    else:
+        revision, original = 0, {"name": "Private workflows", "factories": {}, "workflows": {}}
+    spec = deepcopy(original)
+    roles = spec.setdefault("specialists", {})
+    imports = spec.setdefault("blueprints", {})
+    report = {"workspace": space, "revision": revision, "plans": [], "conflicts": [],
+              "missing_connections": [], "missing_required": [], "missing_optional": [],
+              "reused": {}, "preserved": [], "activations": []}
+    seen = set()
+    placeholders = {}
+    for key, existing in imports.items():
+        if key not in {plan["id"] for plan in plans}:
+            placeholders.update(existing["manifest"]["sources"])
+    for plan in plans:
+        key = plan["id"]
+        name = plan["workflow"]["id"]
+        prior = imports.get(key)
+        report["plans"].append({"id": key, "from": prior["manifest"]["version"] if prior else None,
+                                "to": plan["version"], "workflow": name,
+                                "purpose": plan["workflow"]["purpose"], "sources": plan["sources"],
+                                "verification": plan["verification"], "visibility": plan["visibility"]})
+        if key in seen:
+            report["conflicts"].append("duplicate Blueprint: " + key)
+            continue
+        seen.add(key)
+        if prior:
+            old = prior["manifest"]
+            require(version(plan["version"]) >= version(old["version"]), "Blueprint downgrade refused")
+            require(plan == old or plan["version"] != old["version"], "changed contents need a new version")
+            require(old["workflow"]["id"] == name, "workflow identity changed")
+        elif key in spec["factories"] or name in spec["workflows"]:
+            report["conflicts"].append("factory or workflow already owned: " + key + "/" + name)
+            continue
+        for source, question in plan["sources"].items():
+            if placeholders.setdefault(source, question) != question:
+                report["conflicts"].append("inconsistent source: " + source)
+            if source not in connections:
+                report["missing_connections"].append(source)
+        matched = []
+        for kind in ("required", "optional"):
+            for capability in plan[kind]:
+                if capability in roles and capability in skills and roles[capability] != skills[capability]:
+                    report["conflicts"].append("different specialist: " + capability)
+                if capability in skills:
+                    roles.setdefault(capability, skills[capability])
+                if capability in roles:
+                    matched.append(capability)
+                    report["reused"][capability] = roles[capability]
+                else:
+                    report["missing_" + kind].append(capability)
+        generated = {"factory": key, "purpose": plan["workflow"]["purpose"], "specialists": matched}
+        if not prior:
+            spec["factories"][key] = {"owner": "Local owner"}
+            spec["workflows"][name] = generated
+        else:
+            # Three-way comparison. Keep extra local fields and local deletions.
+            local = spec["workflows"][name]
+            for field, value in generated.items():
+                baseline = prior["generated"][field]
+                if local.get(field) == baseline:
+                    local[field] = value
+                elif local.get(field) != value:
+                    report["preserved"].append(name + "." + field)
+                    if value != baseline:
+                        report["conflicts"].append("local and upstream changed: " + name + "." + field)
+        imports[key] = {"manifest": plan, "generated": deepcopy(generated)}
+    for field in ("missing_connections", "missing_required", "missing_optional", "conflicts"):
+        report[field] = sorted(set(report[field]))
+    if not report["conflicts"]:
+        layout(spec)
+    report["changed"] = spec != original
+    report["ready"] = not (report["conflicts"] or report["missing_connections"] or report["missing_required"])
+    if report["ready"] and report["changed"]:
+        report["digest"] = fingerprint([space, revision, original, packet, spec, CORE])
+    return report, spec
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("validate")
+    sub.add_parser("preview").add_argument("--space")
+    apply = sub.add_parser("apply")
+    apply.add_argument("digest")
+    apply.add_argument("--space")
+    args = parser.parse_args()
+    raw = sys.stdin.buffer.read(262145)
+    require(len(raw) <= 262144, "Blueprint input too large")
+    packet = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+    if args.command == "validate":
+        item = validate(packet)
+        return {"valid": True, "id": item["id"], "version": item["version"]}
+    report, spec = compose(packet, args.space)
+    if args.command == "preview":
+        return report
+    require(report.get("digest") == args.digest, "blocked, unchanged or stale preview")
+    target = SimpleNamespace(command="revise" if args.space else "create",
+                             space=args.space, revision=report["revision"])
+    return configure(target, spec, importing=True)
+
+
+if __name__ == "__main__":
+    try:
+        print(json.dumps(main()))
+    except (OSError, ValueError, RuntimeError, OverflowError) as exc:
+        sys.exit(f"Blueprint stopped: {exc}")

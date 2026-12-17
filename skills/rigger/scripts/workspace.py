@@ -36,7 +36,7 @@ def strings(items):
 
 
 def layout(spec):
-    fields(spec, ["name", "factories", "workflows"], ["resources", "specialists"])
+    fields(spec, ["name", "factories", "workflows"], ["resources", "specialists", "blueprints"])
     require(text(spec["name"]) and spec["workflows"], "missing workspace or workflow")
     for owner in mapping(spec["factories"]).values():
         fields(owner, ["owner"], ["discipline"])
@@ -99,9 +99,10 @@ def current(base):
     return len(files), layout(read(files[-1]))
 
 
-def configure(args, spec):
+def configure(args, spec, importing=False):
     layout(spec)
     if args.command == "create":
+        require(importing or "blueprints" not in spec, "use the Blueprint preview for imports")
         space = "w-" + secrets.token_hex(8)
         base = space_path(space, True)
         revision = 1
@@ -110,6 +111,8 @@ def configure(args, spec):
         base = space_path(space)
         number, previous = current(base)
         require(args.revision == number, "stale configuration")
+        require(importing or spec.get("blueprints") == previous.get("blueprints"),
+                "preserve Blueprint history, use the Blueprint preview for upgrades")
         for name, flow in previous["workflows"].items():
             require(name in spec["workflows"] and spec["workflows"][name]["factory"] == flow["factory"],
                     "keep existing workflow identities and factory assignments")
@@ -158,7 +161,12 @@ def snapshot(spec, name):
             root = checkout(item["checkout"])
             item["revision"] = git(root, "--verify", "HEAD^{commit}")
         resources[key] = item
-    return {"factory": factory, **spec["factories"][factory],
+    starter = spec.get("blueprints", {}).get(factory)
+    guide = {}
+    if starter and starter["manifest"]["workflow"]["id"] == name:
+        guide["blueprint"] = {k: starter["manifest"][k] for k in
+                              ("id", "version", "sources", "learning", "verification")}
+    return {"factory": factory, **spec["factories"][factory], **guide,
             "specialists": {role: spec["specialists"][role] for role in flow.get("specialists", [])},
             "handoffs": flow.get("handoffs", {}),
             "workflow": name, "purpose": flow["purpose"], "resources": resources}

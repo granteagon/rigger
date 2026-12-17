@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "print-support",
+  "version": "1.0.0",
+  "core": {"min": "0.4.0", "before": "0.5.0"},
+  "contract": 2,
+  "visibility": "private",
+  "required": ["table-reader"],
+  "optional": ["voice-review"],
+  "sources": {"orders": "Which items are paid and waiting to ship?", "returns": "What are the return conditions?"},
+  "workflow": {"id": "customer-care", "purpose": "Draft a response to a return request"},
+  "learning": "Record confusing policy language for the owner to review.",
+  "examples": ["Draft a response for an unworn shirt purchased last week."],
+  "verification": ["Cite the selected policy.", "Flag missing dates.", "Leave the reply unsent."]
+}
