@@ -210,6 +210,11 @@ def structure(args):
     return {"workspace": args.space, "revision": revision, "definition": spec}
 
 
+def same_layout(base, original, revision, spec):
+    # An exact restoration can resume a handoff. Keep rejecting redirected routes.
+    return original == revision or read(directory(base / "layouts") / f"{original:08d}.json") == spec
+
+
 def handoff(key, target, brief):
     folder = run_folder(key)
     records, allowed = history(folder, key)
@@ -218,12 +223,13 @@ def handoff(key, target, brief):
     require(target in selected["handoffs"], "handoff not declared")
     base = folder.parent.parent
     revision, spec = current(base)
-    require(revision == records[0]["layout"], "layout changed, reconcile before handoff")
+    require(same_layout(base, records[0]["layout"], revision, spec),
+            "layout changed, reconcile before handoff")
     check_knowledge(base, spec, records[0])
     # One receiver per declared edge. A retry cannot launch another copy.
     token = hashlib.sha256((key + "/" + target).encode()).hexdigest()[:16]
     receipt = {"from": selected["workflow"], "deliverable": selected["handoffs"][target]}
-    child = begin(base, revision, spec, target, brief, token, receipt)
+    child = begin(base, records[0]["layout"], spec, target, brief, token, receipt)
     return {"run": child["run"], "target": target}
 
 

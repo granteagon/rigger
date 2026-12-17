@@ -71,6 +71,11 @@ class RetrospectiveTest(WorkspaceCase):
         self.assertEqual(view["new_access"], [])
         self.assertEqual(self.call("structure", self.space)["definition"], self.spec)
         original = self.call("resume", runs[0])
+        evidence = self.base / "runs" / runs[0].split("/")[1] / "00000001.json"
+        saved = evidence.read_bytes()
+        evidence.write_text(json.dumps(dict(json.loads(saved), content="Changed source")))
+        self.retro("apply", view["digest"], ok=False)
+        evidence.write_bytes(saved)
         self.packet["name"] = "other"
         self.retro("apply", view["digest"], ok=False)
         self.packet["name"] = "remedy"
@@ -87,6 +92,45 @@ class RetrospectiveTest(WorkspaceCase):
         self.call("save", new["run"], 1, "evidence", data="later", ok=False)
         self.call("revise", self.space, 3, data=revised, ok=False)
         self.retro("undo", receipt["adoption"], ok=False)
+
+    def test_handoff_pause_and_safe_reversal(self):
+        self.spec["workflows"]["review"] = {"factory": "dev", "purpose": "Check changes"}
+        self.spec["workflows"]["build"]["handoffs"] = {"review": "Reviewed result"}
+        runs = self.pair("work")
+        view = self.retro()
+        self.assertEqual(set(view["handoffs_paused"]), set(runs))
+        receipt = self.call("handoff", runs[0], "review", data=self.brief)
+        self.retro("apply", view["digest"])
+        self.call("handoff", runs[1], "review", data=self.brief, ok=False)
+        self.retro("undo", view["digest"])
+        self.assertEqual(self.call("handoff", runs[0], "review", data=self.brief), receipt)
+        self.assertEqual(self.call("handoff", runs[1], "review", data=self.brief)["target"], "review")
+
+    def test_regrouping_cannot_restore_external_reader_access(self):
+        self.spec["factories"]["dev"]["discipline"] = "engineering"
+        for key in ("fix", "publish"):
+            self.spec["factories"][key] = {"owner": key}
+            self.spec["workflows"][key] = {"factory": key, "purpose": key}
+        self.create(self.spec)
+        row = dict(id="name", owner="dev", subject="identity", value="Private value",
+                   scope="shared", audience=["publish"], approval="owner", status="approved",
+                   evidence="Review", revision=1)
+        token = self.call("decide", self.space, data=row)["preview"]
+        self.call("decide", self.space, "--approve", token, "--broaden", data=row)
+        del self.spec["factories"]["dev"]["discipline"]
+        self.call("revise", self.space, 1, data=self.spec)
+        reader = self.start("publish")
+        self.assertFalse(reader["knowledge"]["decisions"])
+        runs = [self.finish(flow, flow, group="engineering") for flow in ("build", "fix") for _ in range(2)]
+        self.packet = dict(runs=runs, focus="build", name="engineering")
+        preview = self.retro()
+        self.assertNotIn("digest", preview)
+        self.assertNotIn("Private value", json.dumps(preview))
+        self.assertEqual(preview["visibility_gains"], {"publish": ["name"]})
+        self.assertEqual(preview["runs_to_recheck"], [reader["run"]])
+        self.retro("apply", "wrong", ok=False)
+        self.assertEqual(self.call("structure", self.space)["revision"], 2)
+        self.call("save", reader["run"], 1, "evidence", data="Current")
 
     def test_permissions_choose_isolation_and_stale_undo_fails(self):
         self.pair("permissions")
@@ -116,7 +160,7 @@ class RetrospectiveTest(WorkspaceCase):
         self.call("decide", self.space, "--approve", token, "--broaden", data=row)
         self.retro("apply", preview["digest"], ok=False)
         preview = self.retro()
-        self.assertEqual(preview["decision_changes"], {"fix": "reader decisions change"})
+        self.assertEqual(preview["decision_changes"]["fix"]["lost"], ["checks"])
         self.assertNotIn("Private decision", json.dumps(preview))
         self.assertEqual(preview["suggestion"], "discipline")
         self.assertEqual(set(preview["runs_becoming_read_only"]), set(runs))

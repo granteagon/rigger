@@ -37,7 +37,7 @@ Compare two practices, each observed at least twice in a consistent workflow. A 
 | Permissions or relevant knowledge differ in one factory | Isolate the focused practice in a new factory and workflow | A fresh ID for both |
 | Two separate factories repeatedly use the same grouping label | Add a discipline without moving workflows | The observed group ID |
 
-Show the differences, citations, structure before and after, affected runs, resource IDs, checks, access and changes to decision visibility. A reused specialist applies to the whole workflow. If that would be inappropriate or no suitable specialist exists, keep the suggestion in the run for review. A new route starts empty. Select resources, handoffs, readers and permissions separately. Grouping can change reader context and make active runs read-only. Finish those first or plan to start fresh.
+Show the differences, citations, structure before and after, affected runs, resource IDs, checks, access and changes to decision visibility. A reused specialist applies to the whole workflow. If that would be inappropriate or no suitable specialist exists, keep the suggestion in the run for review. A new route starts empty. Select resources, handoffs, readers and permissions separately. Grouping can change reader context and make active runs read-only. Finish those first or plan to start fresh. Check readers outside the group too. A change that would restore access to decisions is blocked. Resolve the old grants with their owners separately and request a fresh preview. A changed layout pauses handoffs from the listed runs. Complete them before adopting or reconcile in a new run. Exact restoration allows the original handoff again if the knowledge checks still pass.
 
 ## Keep, decline or undo
 

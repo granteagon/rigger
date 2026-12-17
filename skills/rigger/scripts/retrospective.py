@@ -11,17 +11,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blueprint import fingerprint, unique
 import knowledge
 from task import ID, directory, history, publish, read, require
-from workspace import configure, current, fields, identifier, layout, space_path, strings
+from workspace import configure, current, fields, identifier, layout, same_layout, space_path, strings
 
 MARKER = "Rigger observation "
 AXES = ("permissions", "recall", "work", "evidence", "review")
 
 
-def observation(base, spec, run):
+def observation(base, spec, run, evidence):
     prefix, _, key = run.partition("/")
     require(prefix == base.name and re.fullmatch(ID, key), "select a run in this workspace")
     records, pending = history(directory(directory(base / "runs") / key), run)
     require(not pending, "finish the retrospective first")
+    evidence[run] = fingerprint(records)
     first = records[0]
     selected = first["selection"]
     flow = selected["workflow"]
@@ -115,7 +116,8 @@ def preview(base, packet):
     require(strings(runs) and 1 <= len(runs) <= 100 and identifier(focus) and identifier(name),
             "select unique run IDs, a practice and a proposed name")
     revision, spec = current(base)
-    rows = [observation(base, spec, run) for run in sorted(runs)]
+    evidence = {}
+    rows = [observation(base, spec, run, evidence) for run in sorted(runs)]
     match = compare(rows, focus) if all(rows) else None
     if not match:
         return {"suggestion": None, "reason": "No repeated boundary in these runs."}, None
@@ -135,27 +137,44 @@ def preview(base, packet):
     if kind == "discipline":
         names.update(k for k, v in spec["workflows"].items() if v["factory"] in factories)
     latest, count = knowledge.journal(base)
-    affected = {}
-    # A changed decision owner can affect readers outside the grouped factories.
+    affected, gains = {}, {}
+    # An authority change can alter recall even for readers outside the group.
     for key in spec["workflows"]:
-        if knowledge.recall(spec, latest, key) != knowledge.recall(after, latest, key):
-            affected[key] = "reader decisions change"
-    affected_runs = []
-    for folder in sorted(directory(base / "runs").iterdir()) if kind == "discipline" else ():
+        old = knowledge.recall(spec, latest, key)
+        new = knowledge.recall(after, latest, key)
+        if old != new:
+            before_ids, after_ids = knowledge.dependencies(old), knowledge.dependencies(new)
+            affected[key] = {"lost": sorted(before_ids.keys() - after_ids.keys()),
+                             "conflicts_changed": old["conflicts"] != new["conflicts"]}
+            if after_ids.keys() - before_ids.keys():
+                gains[key] = sorted(after_ids.keys() - before_ids.keys())
+    affected_runs, recheck, handoffs = [], [], []
+    for folder in sorted(directory(base / "runs").iterdir()):
         require(re.fullmatch(ID, folder.name), "unexpected run folder")
         start = read(directory(folder) / "00000000.json")
+        run = base.name + "/" + folder.name
+        require(start["run"] == run, "run header mismatch")
         workflow = start["selection"]["workflow"]
-        if workflow in names and workflow in spec["workflows"]:
-            if knowledge.context(spec, workflow) != knowledge.context(after, workflow):
-                affected_runs.append(base.name + "/" + folder.name)
+        if workflow not in spec["workflows"]:
+            continue
+        if knowledge.context(spec, workflow) != knowledge.context(after, workflow):
+            affected_runs.append(run)
+        if workflow in affected:
+            recheck.append(run)
+        if start["selection"].get("handoffs") and same_layout(base, start["layout"], revision, spec):
+            handoffs.append(run)
     report = {"suggestion": kind, "workspace": base.name, "revision": revision, "differences": delta,
               "citations": rows, "before": structure(spec, names), "after": structure(after, names),
-              "decision_changes": affected, "new_access": [], "history_moved": False,
+              "decision_changes": affected, "new_access": sorted(gains), "history_moved": False,
+              "visibility_gains": gains, "runs_to_recheck": recheck, "handoffs_paused": handoffs,
               "runs_becoming_read_only": affected_runs,
               "context_changes": sorted(k for k in names if k in spec["workflows"]
                                         and knowledge.context(spec, k) != knowledge.context(after, k)),
               "pattern": signature}
-    report["digest"] = fingerprint([report, spec, after, count, latest, packet])
+    if gains:
+        report["blocked"] = "Resolve restored decision access with the owners before changing the layout."
+        return report, None
+    report["digest"] = fingerprint([report, spec, after, count, latest, packet, evidence])
     return report, after
 
 
