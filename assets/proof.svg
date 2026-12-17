@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 354" width="860" height="354" role="img">
+<title>Paid custom order B, 12 shirts. From pack to proof after owner feedback.</title>
+<defs>
+  <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.3" fill="#62807e"/></pattern>
+  <g id="tee" stroke="#152f33" stroke-width="5" stroke-linejoin="round">
+    <path d="M0 22 42 0Q70 34 98 0L140 22 123 61 106 54V131H34V54L17 61Z" fill="#fffbef"/>
+    <path d="M70 40 78 57 97 60 83 73 86 92 70 83 54 92 57 73 43 60 62 57Z" fill="#ff7047"/>
+  </g>
+</defs>
+<rect width="860" height="354" fill="#152f33" rx="18"/>
+<rect width="860" height="354" fill="url(#grid)" rx="18"/>
+<g font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" fill="#152f33">
+  <text x="430" y="54" fill="#fffbef" font-size="35">12 custom shirts · Paid</text>
+  <rect x="36" y="82" width="350" height="242" rx="16" fill="#ffad8d"/>
+  <rect x="474" y="82" width="350" height="242" rx="16" fill="#dbf475"/>
+  <use href="#tee" x="141" y="108"/>
+  <use href="#tee" x="579" y="108"/>
+  <path d="M404 200h48m-18-20 21 20-21 20" fill="none" stroke="#fffbef" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(10 712 195)" stroke="#152f33" stroke-width="5">
+    <rect x="668" y="135" width="83" height="100" rx="6" fill="#fffbef"/>
+    <path d="M682 154h55m-55 14h32" fill="none"/>
+    <circle cx="709" cy="200" r="22" fill="#80c4ff"/>
+    <path d="m698 200 8 8 14-17" fill="none"/>
+  </g>
+  <text x="211" y="299" font-size="49">Pack</text>
+  <text x="649" y="299" font-size="49">Proof first</text>
+</g>
+</svg>
