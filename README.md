@@ -1,8 +1,10 @@
 # Rigger
 
-**Rigger is a skill that helps your AI work like a team.** Connect the skills you already use, check their work against sources you trust, and decide which corrections they should remember.
+**I built my app with AI. How do I get my first users?**
 
-If you’ve ever fixed the same mistake in three different chats, start here.
+Rigger turns the AI skills you already use into a team that actually works. When you catch a mistake in one draft, the whole team learns to catch it next time.
+
+You decide which jobs share a correction. Start with one assistant and the skills you already trust.
 
 ## Getting started
 
@@ -26,40 +28,36 @@ The example simulates that feedback. It saves no rule, contacts no one and spend
 
 [Installation help](docs/install.md) · [Try the garden example](skills/rigger/references/starters.md) · [See the sample data](skills/rigger/fixtures/marketing.json)
 
-## I moved the workshop to Sunday. Where else did I say Saturday?
+## Who would try your app this week?
 
-You fixed the booking page. Then you remembered the email scheduled for tonight.
+Try this launch brief in a fresh chat. It gives your assistant enough to draft an invitation without access to your contacts.
 
-Try this in a fresh chat. Everything your assistant needs for the first review is in the prompt.
+> $rigger I built an app that turns a voice memo into a draft email. You review it and send it yourself. I know five freelance designers who write recaps after client calls. Help me invite them to try it. Draft a personal note, suggest a first test and tell me what to ask afterward. Don’t send anything.
 
-> $rigger The workshop moved to Sunday. The booking page says “See you Sunday.” The reminder says “Doors open Saturday at 10.” I haven’t supplied the social post. Fix only what’s wrong and tell me what you couldn’t check. Don’t send anything.
-
-| Draft | What a careful review should tell you |
+| What you need | One possible answer |
 | --- | --- |
-| Booking page | Already correct. Leave it alone. |
-| Email | Change one word. “Doors open **Sunday** at 10.” |
-| Social post | Still unchecked. Ask for the draft. |
+| An invitation | “How long did it take you to write up your last client call? I built a little app for that. Would you try it this week?” |
+| A first test | Record “We picked the blue logo. I owe you two sizes by Friday.” Check who the draft says owes what to whom. |
+| A follow-up | “What would you change before sending this to a client?” |
 
-That last row is easy to miss. “Everything I saw was correct” and “I checked everything” mean very different things.
+## What happens when your AI promises a feature you haven’t built?
 
-## What happens the next time the date changes?
+Your landing page says “We’ll email your client as soon as you hang up.” You fix it. The next day a beta tester asks if the app might accidentally email a client. What will your AI say in a fresh chat?
 
-You could paste the same instructions into every chat. With Rigger, you can keep the part that worked.
-
-- **Reuse a skill.** Give the same date check to the people writing the page, email and social post. Your existing writing skill can still handle the wording.
-- **Share a decision.** In a workspace, approve Sunday as the date for those three jobs. If the date changes again, see which saved runs used the earlier decision.
-- **Close the learning loop.** If the review missed the social post, propose a check for missing drafts. Choose who should use it, then try it on another event. The next workshop might be on a Tuesday.
+- **Share the fact.** Approve “The app drafts the email. You review it and send it yourself.” Choose the page, ad and sales reply as readers in your workspace.
+- **Reuse the skill.** Give all three jobs the same reviewer. Have it check who takes the last step against the approved product facts.
+- **Test the learning loop.** Ask the beta tester’s question. A good reply explains that the user sends the email. A reply suggesting “Turn off automatic sending in Settings” just invented a second feature.
 
 One assistant can do all three jobs. Ask to see the instructions, sources, edits and open questions. [How skills fit together](skills/rigger/references/specialist-memory.md) · [How a decision travels](skills/rigger/references/shared-knowledge.md)
 
 ## What’s a factory?
 
-A **factory** is the way you do a recurring job, written down so your AI can follow it. Your first one might review workshop announcements. It can grow as the work does.
+A **factory** is the way you do a recurring job, written down so your AI can follow it. Your first one might check launch copy against release notes. It can grow as the work does.
 
 | When you need to… | Use |
 | --- | --- |
-| Review next month’s workshop | A new **run**, one attempt at the job |
-| Check registrations against the guest list | A separate **workflow**, the steps for one job |
+| Review the next release | A new **run**, one attempt at the job |
+| Answer a beta tester’s question | A separate **workflow**, the steps for one job |
 | Keep ad spending under a different person’s control | A separate **factory** with its own owner and permissions |
 | Group your ad and content factories under Marketing | A **discipline** |
 | Pass reviewed work between Marketing and Sales | A **workspace** with an explicit handoff |

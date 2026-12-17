@@ -1,8 +1,8 @@
 # Seven ways a workflow can learn
 
-Sometimes the most useful thing an assistant can tell you is which part of the job still needs you. Here are seven examples, from a print order that needs a second look to a software update that’s only half finished.
+Try a prompt with the facts supplied here. Each walkthrough shows one way to organize the work, the sources a reviewer would check and a sample result. You can start with one assistant. The prompts work without connecting any accounts.
 
-**Replay** means you can inspect a recorded trial or run a sample with fictional data. **Concept** means the story is illustrative. The links show how the underlying parts work. None of these examples uses a live account.
+**Replay** links to a recorded trial or an offline sample. The walkthroughs adapt those examples for reading. **Concept** shows a possible setup with fictional data. No example grants permission to publish, spend money or operate equipment.
 
 ## Print shop
 
@@ -12,13 +12,22 @@ Sometimes the most useful thing an assistant can tell you is which part of the j
 
 ### What changes when you order one more shirt?
 
-Eleven custom shirts can go straight to packing. Order twelve and the printer wants to see a proof first. Both orders are paid.
+At eleven shirts, a paid custom order can go straight to packing. At twelve, the printer needs to see a proof. Your packing list missed the cutoff.
 
-The first packing list missed that distinction. Order B, exactly twelve shirts, went straight to the packing queue. The owner had explained the rule while reviewing a different order for fifteen.
+> $rigger Make a packing list. I have paid custom orders for 11, 12 and 18 shirts, a paid order for 12 plain shirts and an unpaid custom order for 20. Hold unpaid orders. Paid custom orders of 12 or more need a proof first. Group the orders by what I should do next. Don’t release anything.
 
-Once the owner approved that rule for packing, a fresh review held the orders for twelve and eighteen shirts until the printer could check the proofs. The order for eleven stayed on the list. The unpaid one stayed on hold.
+#### Inside Rigger
 
-That middle result matters. Sending every custom order to the printer would have caught the mistake too, at the cost of reviewing work that was already good to go. The printer still decides when to release each held order.
+- **Operations → Order desk** The payment check puts the unpaid order aside before anyone looks at quantities.
+- **Production → Print review** The printer’s proof rule applies to custom work. The reviewer checks the order right at the cutoff and lists the orders that can go straight to packing.
+
+#### Sample packing list
+
+- **Pack now** 11 custom shirts and 12 plain shirts.
+- **Get a proof first** 12 custom shirts and 18 custom shirts. Wait for the printer’s approval.
+- **Hold for payment** 20 custom shirts. Check the proof requirement again once payment clears.
+
+The owner first caught this on an order for 15 shirts. In the recorded six-order trial, sharing that correction caught both the 12 and the 18 without holding up the plain shirts.
 
 ## Garden care
 
@@ -28,13 +37,22 @@ That middle result matters. Sending every custom order to the printer would have
 
 ### Which seedlings need a cover tonight?
 
-There’s frost in the forecast. The east bed reads 3 °C. In this garden, the rule is to cover seedlings at or below 4 °C, so start there.
+The west bed has the coldest reading in the garden. It’s also the only sensor that hasn’t reported in three hours.
 
-The first recommendation said to wait on both the west bed and the greenhouse. That left the gardener with a problem. Was it warm enough to leave them alone, or was something wrong with the readings?
+> $rigger Frost is forecast. Cover seedlings at or below 4 °C. Ignore readings older than 30 minutes. East bed 3 °C ten minutes ago, west bed 1 °C three hours ago, greenhouse 8 °C fifteen minutes ago. Where should I go first? Explain every hold. Advice only.
 
-The gardener asked for a reason beside each hold. The greenhouse was at 8 °C. The west sensor’s last reading was three hours old, well past the thirty minutes the guide allows. Leave the greenhouse alone and check the west bed again.
+#### Inside Rigger
 
-The example leaves the decision to you. It has no connection to your garden equipment.
+- **Garden care → Sensor checks** Compare each timestamp with the 30-minute limit. Pass the two current readings along and flag the west sensor for a manual check.
+- **Garden care → Frost watch** Apply the cover rule to the fresh readings. Keep the reason for each hold on the gardener’s list.
+
+#### Sample frost report
+
+- **East bed · Cover now** The current reading is 3 °C. Take a cover with you.
+- **West bed · Check now** The last reading was 1 °C three hours ago. Take a thermometer and a spare cover. If it’s still at or below 4 °C, cover the seedlings.
+- **Greenhouse · No cover needed** The reading was 8 °C fifteen minutes ago.
+
+The first report put the west bed and greenhouse on hold together. Asking for a reason beside each hold changes what you take with you on the way out the door.
 
 ## Brand launch
 
@@ -44,11 +62,22 @@ The example leaves the decision to you. It has no connection to your garden equi
 
 ### We changed the name. What still says Juniper Lane?
 
-You’ve settled on Willow Arc. The new sign looks great. The social profile still has the old name, and the homepage draft was approved last week.
+The new sign says Willow Arc. The homepage and social profile still use the name you approved last week. One old mention belongs there.
 
-A search for Juniper Lane will find the words. It won’t tell you which drafts relied on the old decision. Rigger can flag the web and social runs that used it when you approve the new name for those two jobs.
+> $rigger We renamed Juniper Lane to Willow Arc for web and social. Our homepage says “Welcome to Juniper Lane.” Our profile says “Juniper Lane · Handmade lighting.” The history page says “We opened as Juniper Lane in 2019.” Mark up the changes. Keep the history accurate. Don’t publish.
 
-That gives the designer a useful place to start. Try the full name on the sign and a WA monogram in the profile image at 32 pixels. Keep the naming discussion private. Review the artwork before either change goes live.
+#### Inside Rigger
+
+- **Brand → Naming** Check the approved name and its audience. In a workspace, the owner can also see which saved web and social drafts relied on the old decision.
+- **Marketing → Web and social** Compare the supplied lines with the naming decision. The editor distinguishes a current name from a historical reference.
+
+#### Sample copy review
+
+- **Homepage · Replace** “Welcome to Willow Arc.”
+- **Profile · Replace** “Willow Arc · Handmade lighting.”
+- **History · Keep** “We opened as Juniper Lane in 2019.”
+
+A global replacement would have rewritten the company’s history. Give the next review the same exception. Ask the designer for the profile image separately before signing off on the whole account.
 
 ## Search visibility
 
@@ -58,11 +87,21 @@ That gives the designer a useful place to start. Try the full name on the sign a
 
 ### If I order Friday morning, can I pick it up Monday?
 
-“Fast pickup” sounds good until you need an answer. The shop takes two business days for orders placed by noon. The cutoff is halfway down the page, below the products.
+Tuesday is the earliest pickup in a normal week. A customer reading “Fast pickup” at checkout has no way to work that out.
 
-Put the answer beside the order button. “Order by noon Friday for Tuesday pickup, assuming there’s no holiday.” Link the policy there so a customer can check it.
+> $rigger Our shop prepares orders in two business days, starting the next business day for orders in by noon. We’re open Monday through Friday except holidays. Someone ordering Friday at 10 am asks about Monday pickup. Write a short answer for checkout. Show the calculation and test a Monday holiday. Draft only.
 
-For the next page, ask the reviewer to try the same question with a holiday on Monday. Have the shop confirm the calendar before publishing. A useful answer is something we can check directly. Search rankings are a separate question.
+#### Inside Rigger
+
+- **Operations → Pickup desk** Use the order time and shop policy to count open days. Flag the holiday calendar as missing for any specific date.
+- **Marketing → Search content** Give the writer the customer’s exact question and the count. Put the answer beside the order button and check the holiday case before publishing.
+
+#### Sample checkout copy
+
+- **Can I pick it up Monday?** “Order by noon Friday for Tuesday pickup. If Monday is a holiday, the earliest pickup is Wednesday.”
+- **Reviewer’s note** In a normal week, Monday is day one and Tuesday is day two. With Monday closed, count Tuesday and Wednesday instead.
+
+Ask the shop to confirm any other closures before posting a date. Keep the calendar check for the next pickup page.
 
 ## Social campaign
 
@@ -72,13 +111,22 @@ For the next page, ask the reviewer to try the same question with a holiday on M
 
 ### Six seats left. As of when?
 
-You’ve written a Saturday workshop invitation for the newsletter. By the time the Instagram post goes out, half those seats might be gone.
+You had six seats left when you wrote the invitation on Tuesday. It’s Friday, and the workshop starts tomorrow.
 
-The first drafts repeated the same invitation everywhere. The organizer kept one check for all three channels. Confirm the seat count just before scheduling.
+> $rigger Draft an Instagram caption, a LinkedIn post and a short email to returning students for Saturday’s block printing workshop. Everyone will carve a stamp and print a tote. Booking is linked in our profile and at /workshops. Tuesday’s count was six seats. I don’t have today’s count. Don’t schedule anything.
 
-Everything else can suit the audience. Show the finished print on Instagram and put the booking link in the profile. On LinkedIn, explain the technique people will learn. Give returning students a short email with a way to reserve a place.
+#### Inside Rigger
 
-Until someone checks the booking page, leave the number out. The organizer still chooses the audience, timing and budget.
+- **Events → Booking desk** Check the date on the attendance report. Pass on the workshop details and flag the seat count as stale for every channel.
+- **Marketing → Social and email** Use the same offer in three drafts. The editor checks each call to action against the booking links and holds any claim about availability.
+
+#### Sample campaign drafts
+
+- **Instagram** “That pattern on the tote? You’ll carve the stamp yourself. Join us Saturday for block printing. Booking link in our profile.”
+- **LinkedIn** “See how a single hand-carved stamp becomes a repeating pattern. Spend Saturday printing your own tote in our block printing workshop. Details at /workshops.”
+- **Email** “Ready to print on fabric? Come back Saturday to carve a stamp and try it on a tote. Check availability at /workshops.”
+
+Have the organizer check bookings before scheduling. If the workshop has sold out, all three invitations need another look.
 
 ## Design systems
 
@@ -88,11 +136,22 @@ Until someone checks the booking page, leave the number out. The organizer still
 
 ### The tests passed. Did the button move?
 
-A spacing token changed. The build passed. The reviewer marked the change ready without seeing the button.
+A green build tells you the checks passed. To see what happened to the button, the designer still needs a screenshot.
 
-The designer wanted a screenshot whenever a passing change touched a design token. On the next review, that rule sent two changes, B and E, back for a visual check. A typo in the documentation could go ahead. The change with a failing test still needed a fix.
+> $rigger Sort these changes for review. A fixes a docs typo. B renames a spacing token. C and E update color tokens. D adds a color token. F updates a test fixture. Only C failed checks. Only D has a screenshot. Failures need fixes first. Passing token changes without screenshots need visual review. List what can proceed and what needs evidence. Don’t merge.
 
-The trial measures which changes got a second look. To find out whether the button moved, a designer still needs to compare the rendered states with the design. A maintainer decides what to merge.
+#### Inside Rigger
+
+- **Engineering → Component checks** Match each change with its test result. Send C to the fix queue before applying any visual review rules.
+- **Design → Visual review** Compare the passing changes with the screenshot list. The designer’s rule covers spacing and color tokens, so B and E both need images.
+
+#### Sample review queue
+
+- **Request screenshots · B and E** Capture the button before and after the change in the same state and at the same width.
+- **Fix first · C** Resolve the failed check and rerun it. Revisit the missing screenshot once it passes.
+- **Ready for maintainer review · A, D and F** D includes the requested evidence. A and F leave the design tokens alone.
+
+The recorded trial initially cleared B and E. Sharing the designer’s correction caught both on the next pass. The trial measured routing. Someone still has to compare the screenshots to tell whether the button moved.
 
 ## Repository maintenance
 
@@ -102,8 +161,18 @@ The trial measures which changes got a second look. To find out whether the butt
 
 ### One update, two repositories, one test result
 
-“Updated” was technically true. Both lockfiles changed. Only the web app finished its tests.
+Both lockfiles changed. The web app passed its tests. The worker timed out. Which maintainer can you ask for a review?
 
-The maintainers asked for the revision, the dependency change and the test result together for each repository. That made the next decision straightforward.
+> $rigger Prepare a review note for a dependency update from 2.3 to 2.4. The web lockfile changed at revision A and its tests passed there. The worker lockfile changed at revision B and its test run timed out. Tell me what’s verified in each repo and what to rerun. Don’t run commands, open a PR or merge.
 
-The web app at revision A passed and is ready for its owner to review. The worker at revision B timed out. Rerun the worker’s tests before asking its maintainer to merge. There’s no reason to rerun the web suite just to find out what happened to the worker.
+#### Inside Rigger
+
+- **Engineering → Web maintenance** Pair the web lockfile change with the passing test report for revision A. Hand that evidence to the web maintainer.
+- **Engineering → Worker maintenance** Check revision B against its own test log. The same review skill applies, but the web result can’t clear the worker.
+
+#### Sample maintainer notes
+
+- **Web · A · Ready for review** Dependency 2.3 → 2.4. Tests passed at A. No rerun needed for that revision.
+- **Worker · B · Verification pending** Dependency 2.3 → 2.4. The run timed out. Rerun the worker suite at B and attach the result before requesting review.
+
+Keep the revision beside every test result. If the worker changes again, the next reviewer can tell immediately which evidence needs refreshing.

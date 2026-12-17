@@ -77,7 +77,9 @@ class SiteTest(unittest.TestCase):
             examples.mkdir()
             (examples / "note.md").write_text("Evidence")
             intro = "## Shop\n\n![A shirt](shop.svg)\n\n**Concept** · [Read](note.md)\n\n"
-            story = "### One <two> & three\n\nA question\n\nA <script>draft</script>"
+            story = ("### One <two> & three\n\nA question\n\n> $rigger Check <this> & that"
+                     "\n\n#### Inside Rigger\n\n- **A → B** See <data>"
+                     "\n\n#### Sample <list>\n\n- **<script>** Test & verify\n\nA <script>draft</script>")
             source = examples / "README.md"
             with patch.dict(SITE["workflows"].__globals__, ROOT=root, EXAMPLES=examples):
                 for extra in ("", "\n\nOne more paragraph."):
@@ -85,7 +87,15 @@ class SiteTest(unittest.TestCase):
                     row, = SITE["workflows"]()
                     self.assertEqual(row[4], "One &lt;two&gt; &amp; three")
                     self.assertIn("&lt;script&gt;", row[6])
-                    self.assertEqual(row[6].count("<p>"), 1 + bool(extra))
+                    self.assertIn("$rigger Check &lt;this&gt; &amp; that", row[9])
+                    self.assertNotIn("<script>", row[6])
+                    self.assertIn("Sample &lt;list&gt;", row[6])
+                    self.assertIn("See &lt;data&gt;", row[6])
+                    self.assertEqual("One more paragraph." in row[6], bool(extra))
+                for token in ("> $rigger ", "#### Inside Rigger", "- **A → B** ", "#### Sample "):
+                    source.write_text("Intro\n" + intro + story.replace(token, "bad"))
+                    with self.assertRaises(ValueError):
+                        list(SITE["workflows"]())
                 source.write_text("Intro\n" + intro + "### Empty\n\nNo body")
                 with self.assertRaises(ValueError):
                     list(SITE["workflows"]())
@@ -152,29 +162,48 @@ class SiteTest(unittest.TestCase):
             self.assertTrue(all("alt" in img for img in doc.find("img")))
             if "/examples/" in route:
                 self.assertIn('class="story-copy"', html)
+                prompt, = re.findall(r"<code>(.*?)</code>", html)
+                self.assertTrue(prompt.startswith("$rigger "))
+                self.assertEqual(len(doc.find("button")), 1)
+                self.assertLess(html.index(prompt), html.index("<h2>Inside Rigger"))
+                self.assertLess(html.index("<h2>Inside Rigger"), html.index("<h2>Sample "))
+                steps, result = re.findall(r"<dl>(.*?)</dl>", html, re.S)
+                self.assertGreaterEqual(steps.count(" → "), 2)
+                self.assertGreaterEqual(result.count("<dt>"), 2)
+                expected = {"shop": "12 plain shirts", "garden": "West bed · Check now",
+                            "components": "B and E", "brand": "We opened as Juniper Lane",
+                            "maintenance": "Worker · B", "social": "Instagram", "search": "Wednesday"}
+                self.assertIn(expected[route.split("/")[-2]], result)
                 self.assertRegex(html, r"/ (Replay|Concept)</p>")
                 self.assertIn('class="caption"', html)
                 evidence = re.search(r'<p class="caption">[^<]+<a href="([^"]+)"', html)[1]
                 self.assertTrue(evidence.startswith(SITE["STABLE"]))
             if route == "/rigger/":
                 headline = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1]
-                self.assertEqual(re.sub("<[^>]+>", "", headline), "I wanted an AI team. I got five chats to manage.")
+                self.assertEqual(re.sub("<[^>]+>", "", headline), "I built my app with AI. How do I get my first users?")
                 self.assertTrue(doc.find("a", href="#teams"))
                 self.assertTrue(doc.find("a", href="guide/skills/#reuse"))
                 briefs = re.findall(r'<details name="brief"[^>]*>(.*?)</details>', html, re.S)
                 self.assertEqual(len(briefs), 4)
                 for brief, role, source, limit in zip(
                         briefs, ("Marketing team", "Project manager", "Design team", "SEO team"),
-                        ("Saturday at 10", "meeting notes", "brand guide", "two business days"),
-                        ("couldn’t check", "Don’t assign anyone", "Plan only", "before I publish")):
+                        ("five freelance designers", "meeting notes", "brand guide", "voice memo"),
+                        ("Don’t send anything", "Don’t assign anyone", "Plan only", "before I publish")):
                     self.assertIn(f"<summary>{role}</summary>", brief)
                     prompt, = re.findall(r"<code>(.*?)</code>", brief)
                     self.assertTrue(prompt.startswith("$rigger "))
                     self.assertIn(source, prompt)
                     self.assertIn(limit, prompt)
                     self.assertEqual(len(Document(brief).find("button")), 1)
-                workshop = re.search(r"<code>(.*?)</code>", briefs[0])[1]
-                self.assertIn(workshop, (SITE["ROOT"] / "README.md").read_text())
+                invite = re.search(r"<code>(.*?)</code>", briefs[0])[1]
+                readme = (SITE["ROOT"] / "README.md").read_text()
+                self.assertIn(invite, readme)
+                intro = ("Rigger turns the AI skills you already use into a team that actually works. "
+                         "When you catch a mistake in one draft, the whole team learns to catch it next time.")
+                self.assertIn(intro, html)
+                self.assertIn(intro, readme)
+                self.assertIn("You can also use Rigger for…", html)
+                self.assertEqual(len(doc.find("a", **{"class": "card"})), 7)
                 self.assertIn("What’s a factory?", html)
                 self.assertIn("Run the marketing example offline", html)
                 self.assertLess(html.index("learning loop"), html.index("Field guide"))

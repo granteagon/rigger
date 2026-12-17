@@ -1,5 +1,5 @@
 <svg viewBox="0 0 560 448" width="560" height="448" xmlns="http://www.w3.org/2000/svg">
-<title>A workshop crane lifts a pet portrait and a megaphone</title>
+<title>A workshop crane lifts a voice memo app and a megaphone</title>
 <defs>
  <pattern id="mesh" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#152f33" opacity=".27"/></pattern>
  <pattern id="stripe" width="21" height="21" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><rect width="10" height="22" fill="#152f33"/></pattern>
@@ -31,14 +31,11 @@
   <path d="M247 271v-20q0-12 12-12h189q12 0 12 12v20Z" fill="#9fd9ed"/>
   <circle cx="263" cy="255" r="3.5" fill="#ff7847"/><circle cx="278" cy="255" r="3.5" fill="#fffdf4"/>
   <circle cx="293" cy="255" r="3.5" fill="#dbf475"/>
-  <g transform="translate(323 325)">
-   <path d="M-30-30Q-49-29-55 5Q-58 23-39 19L-22 8M30-30Q49-29 55 5Q58 23 39 19L22 8" fill="#ff7847"/>
-   <path d="M-33-11Q-31-39 0-39T33-11L38 7Q43 33 0 34T-38 7Z" fill="#fffaf0"/>
-   <path d="M-32-12Q-30-37-7-37L-11-7Q-13 9-35 4Z" stroke="none" fill="#ffab76"/>
-   <path d="M-8 19V31a8 8 0 0 0 16 0V19" fill="#ff7847"/>
-   <g fill="#152f33"><circle cx="-16" cy="-7" r="2.6"/><circle cx="16" cy="-7" r="2.6"/>
-    <path d="M-6 5Q0 2 6 5Q0 17-6 5Z"/></g>
-   <path d="M0 10v5m-16 1q8 11 16-1 8 12 16 1" fill="none"/>
+  <g transform="translate(266 314)">
+   <circle cx="17" cy="0" r="19" fill="#ff7847"/>
+   <rect x="11" y="-6" width="12" height="12" rx="2" fill="#152f33" stroke="none"/>
+   <path d="M48-4v8m8-17v26m8-34v42m8-32v22m8-17v12m8-24v36m8-43v50m8-37v24m8-18v12m8-10v8" fill="none"/>
+   <path d="M0 39h85m12 0h15" stroke-width="6"/>
   </g>
  </g>
  <g transform="rotate(-14 436 338)">

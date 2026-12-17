@@ -13,6 +13,30 @@ STABLE = REPO + "/blob/v1.0.0/"
 BASE = "https://granteagon.github.io/rigger/"
 
 
+def entries(block):
+    """Render the field guide’s labeled list, keeping user-facing text literal."""
+    items = []
+    for line in block.splitlines():
+        match = re.fullmatch(r"- \*\*(.+?)\*\* (.+)", line)
+        if not match:
+            raise ValueError(f"Expected a labeled item: {line}")
+        label, text = match.groups()
+        items.append(f"<dt>{escape(label)}</dt><dd>{escape(text)}</dd>")
+    return "<dl>" + "".join(items) + "</dl>"
+
+
+def walkthrough(prompt, inside, steps, result, output, *notes):
+    if (not prompt.startswith("> $rigger ") or inside != "#### Inside Rigger"
+            or not result.startswith("#### Sample ") or not notes):
+        raise ValueError("Expected a Rigger prompt, steps, sample result and review note")
+    explanation = "".join(f"<p>{escape(note)}</p>" for note in notes)
+    return (f'<h2>What you ask</h2>{command(prompt[2:])}',
+            f'<h2>Inside Rigger</h2><p>One possible setup, organized by '
+            f'<a href="../../guide/disciplines/">discipline and factory</a>.</p>{entries(steps)}'
+            f'<section class="result"><h2>{escape(result[5:])}</h2>{entries(output)}</section>'
+            f'{explanation}')
+
+
 def workflows():
     """The public field guide is the only source for the seven examples."""
     for section in (EXAMPLES / "README.md").read_text(encoding="utf-8").split("\n## ")[1:]:
@@ -25,11 +49,11 @@ def workflows():
                 r"[a-zA-Z0-9_./-]+", str(source)) or not re.fullmatch("[a-z0-9-]*", fragment):
             raise ValueError(target)
         url = STABLE + source.as_posix() + ("#" + fragment if fragment else "")
-        if not heading.startswith("### ") or not heading[4:].strip() or not paragraphs:
+        if not heading.startswith("### ") or not heading[4:].strip() or len(paragraphs) < 6:
             raise ValueError(f"Missing headline or story in {title}")
-        body = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in paragraphs)
+        request, body = walkthrough(*paragraphs)
         yield (Path(filename).stem, escape(title), escape(alt), kind, escape(heading[4:]),
-               escape(lead), body, escape(label), url)
+               escape(lead), body, escape(label), url, request)
 
 
 def page(out, route, title, description, content, public):
@@ -120,19 +144,19 @@ def build(origin, public=False):
         shutil.copyfile(HERE / name, out / name)
     cards = []
     stories = list(workflows())
-    for i, (slug, title, alt, kind, heading, lead, body, label, url) in enumerate(stories):
+    for i, (slug, title, alt, kind, heading, lead, body, label, url, request) in enumerate(stories):
         shutil.copyfile(EXAMPLES / (slug + ".svg"), out / (slug + ".svg"))
         cards.append(f"""<a class="card" href="examples/{slug}/">
 <img src="{slug}.svg" alt="{alt}" width="420" height="236">
 <div><small>{title} / {kind}</small><h3>{heading} <span aria-hidden="true">↗</span></h3></div></a>""")
         following, name = stories[(i+1) % len(stories)][:2]
-        note = ("See the recorded results or run the sample with fictional data."
-                if kind == "Replay" else "This is an illustrative story. The link explains how the method works.")
+        note = ("This walkthrough adapts a recorded trial or offline sample."
+                if kind == "Replay" else "This example uses fictional data. Explore the underlying method.")
         page(out, f"examples/{slug}/", f"{heading} · {title} · Rigger", lead,
              f"""<article class="wrap story"><div><p class="kicker">{title} / {kind}</p>
-<h1>{heading}</h1>
-<img src="../../{slug}.svg" alt="{alt}" width="420" height="236"></div>
-<div class="story-copy"><p class="intro">{lead}</p>{body}
+<h1>{heading}</h1><p class="intro">{lead}</p>
+{request}<img src="../../{slug}.svg" alt="{alt}" width="420" height="236"></div>
+<div class="story-copy">{body}
 <p class="caption">{note} <a href="{url}">{label} ↗</a></p>
 <div class="row pager"><a href="../../#examples">All examples</a>
 <a href="../{following}/">Next · {name} →</a></div></div></article>""", public)
@@ -147,10 +171,10 @@ def build(origin, public=False):
 <p>2. Open a fresh chat with your AI assistant and paste this.</p>{command(PROMPT)}
 <p>Requires Python 3.9+. The example simulates feedback, saves nothing and never contacts a customer.</p></div></div></section>"""
     launch = (HERE / "launch.html").read_text(encoding="utf-8")
-    page(out, "", "Rigger · Build an AI team with the skills you already use",
-         "Connect your existing AI skills into a team. Plan a campaign, inspect each handoff and share approved corrections through a learning loop you control.",
+    page(out, "", "Rigger · Build an AI launch team for your indie app",
+         "Use your existing AI skills to plan an app launch, invite your first beta testers and share approved corrections across marketing, sales and product.",
          commands(launch) + start + f"""<section class="wrap gallery" id="examples"><p class="kicker">Field guide</p>
-<h2>You can also use Rigger for…</h2><p class="intro">Pick a problem you recognize. Replays let you inspect a trial or run a sample. Concepts show how you might put the same ideas to work elsewhere.</p>
+<h2>You can also use Rigger for…</h2><p class="intro">Pick a job to see what you’d ask, which skills and sources the team would use, and what you might get back.</p>
 <div class="grid">{''.join(cards)}
 <div class="invite"><h3>Have a method worth sharing?</h3><p>If you’ve figured out how to spot a mistake others keep making, turn your method into a <a href="guide/blueprints/">Blueprint</a>. Include a fictional example so someone else can try it safely.</p>
 <a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>""", public)
@@ -168,7 +192,7 @@ Rigger is an agent skill that connects existing skills into workflows with learn
 
 ## Getting started with Rigger
 
-- [Rigger]({BASE}): Follow a portrait shop’s shipping policy from an ad to a customer reply.
+- [Rigger]({BASE}): Plan an indie app launch and follow one feature correction through five jobs.
 - [Quickstart]({BASE}guide/): Install Rigger and try an offline marketing review.
 
 ## Core v1.0.0 documentation

@@ -37,10 +37,10 @@ def replay():
                 raise RuntimeError(f"{label} returned unexpected readers {visible}")
             print(label, ", ".join(visible) or "none")
 
-        rule = dict(id="shipping", owner="product", subject="shipping-window",
-                    value="We ship within two business days after you approve the proof.",
-                    rationale="private customer message", evidence="synthetic shop policy",
-                    approval="simulated print lead", audience=READERS, scope="shared")
+        rule = dict(id="drafts", owner="product", subject="email-sending",
+                    value="The app drafts the email. You review it and send it yourself.",
+                    rationale="private customer message", evidence="synthetic release notes",
+                    approval="simulated release lead", audience=READERS, scope="shared")
         check("Before approval:", [])
         runs = {}
         for revision, status in enumerate(("approved", "revoked"), 1):
@@ -51,7 +51,7 @@ def replay():
             check(f"Revision {revision} ({status}):", READERS if revision == 1 else [])
             if status == "approved":
                 for workflow in ("reply", "budget"):
-                    brief = {"task": layout["workflows"][workflow]["purpose"], "sources": ["shop brief"]}
+                    brief = {"task": layout["workflows"][workflow]["purpose"], "sources": ["app brief"]}
                     runs[workflow] = call("start", space, "--workflow", workflow, data=brief)["run"]
 
         affected = call("impact", space, rule["id"])["recheck"]

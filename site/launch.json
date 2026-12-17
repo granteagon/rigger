@@ -1,20 +1,20 @@
 {
-  "name": "Launch a pet portrait shop",
+  "name": "Launch a voice memo app",
   "factories": {
-    "product": {"owner": "Print lead", "discipline": "production"},
+    "product": {"owner": "Release lead", "discipline": "product"},
     "identity": {"owner": "Brand lead", "discipline": "branding"},
     "content": {"owner": "Editor", "discipline": "marketing"},
     "paid": {"owner": "Campaign lead", "discipline": "marketing"},
-    "deals": {"owner": "Shop owner", "discipline": "sales"},
+    "deals": {"owner": "Founder", "discipline": "sales"},
     "planning": {"owner": "Founder", "discipline": "strategy"}
   },
-  "specialists": {"claims": "Check promises against the approved shop policy. Flag any claim the policy does not support."},
+  "specialists": {"claims": "Check promises against the approved feature description. Flag any claim the policy does not support."},
   "workflows": {
-    "proof": {"factory": "product", "purpose": "Check proof approval before printing", "specialists": ["claims"]},
+    "features": {"factory": "product", "purpose": "Verify features against release notes", "specialists": ["claims"]},
     "positioning": {"factory": "identity", "purpose": "Describe the product in one line", "specialists": ["claims"]},
     "page": {"factory": "content", "purpose": "Draft a landing page", "specialists": ["claims"]},
     "ad": {"factory": "paid", "purpose": "Draft a search ad", "specialists": ["claims"]},
-    "reply": {"factory": "deals", "purpose": "Answer a buyer question", "specialists": ["claims"]},
+    "reply": {"factory": "deals", "purpose": "Answer a beta tester’s question", "specialists": ["claims"]},
     "segment": {"factory": "planning", "purpose": "Choose a customer segment to interview", "specialists": ["claims"]},
     "budget": {"factory": "planning", "purpose": "Review spending limits"}
   }
