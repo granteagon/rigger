@@ -2,6 +2,8 @@
 
 A Blueprint is an optional, versioned workflow template. Start ordinary tasks immediately without a template. A request to inspect or combine starters ends with a preview. Importing one creates only private workspace definitions. It never runs a task, calls a service, installs a dependency, publishes a decision or enables a hook.
 
+For portable bundles, local library versions or a reviewed export from one workflow, use [private Blueprint exchange](exchange.md).
+
 ## Try it
 
 > Rigger, preview the packing and customer care Blueprints together. I already have a table reader and an order export. What else would I need?
