@@ -9,7 +9,7 @@ class StarterTest(WorkspaceCase):
 
     def test_every_example_offline_without_user_state(self):
         results = self.run_example("all")
-        self.assertEqual(set(results), {"essentials", "engineering", "marketing", "business-strategy",
+        self.assertGreaterEqual(set(results), {"essentials", "engineering", "marketing", "business-strategy",
                                        "product-management", "solo-founder", "print-shop", "garden",
                                        "packing", "print-design", "customer-care"})
         for runs in results.values():

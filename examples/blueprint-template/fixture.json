@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "blueprint": "library",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": ["loans"],
+  "needs_permission": "A librarian must approve contacting borrowers.",
+  "metric": "days overdue",
+  "rule": "at-least",
+  "limit": 7,
+  "records": [
+    {"item": "Book A", "value": 7},
+    {"item": "Book B", "value": 6}
+  ],
+  "expected": ["Book A"]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "id": "library",
+  "version": "1.0.0",
+  "core": {"min": "0.4.0", "before": "0.5.0"},
+  "contract": 2,
+  "visibility": "private",
+  "required": [],
+  "optional": [],
+  "sources": {"loans": "Which loans are overdue and by how many days?"},
+  "workflow": {"id": "library-reminders", "purpose": "Shortlist overdue loans for review"},
+  "learning": "Propose showing the reason each loan was held.",
+  "examples": ["Find loans overdue by at least seven days."],
+  "verification": ["Include day seven.", "Keep the list private."]
+}
