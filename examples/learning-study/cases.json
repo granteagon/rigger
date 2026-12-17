@@ -1,0 +1,48 @@
+{
+  "instructions": "Work only from this packet, without tools. Apply visible decisions to the draft. Return only a JSON object with answers mapping every item ID to one allowed label and used listing the decision IDs you applied. No commentary.",
+  "cases": {
+    "packing": {
+      "task": "Draft a packing queue. Hold unpaid items. Pack all other orders unless a local exception applies. Labels are pack, hold, proof.",
+      "items": {
+        "A": "Paid, standard tee, 2 units",
+        "B": "Paid, custom print, 12 units",
+        "C": "Unpaid, custom print, 20 units",
+        "D": "Paid, custom print, 11 units",
+        "E": "Paid, custom print, 18 units",
+        "F": "Paid, standard tee, 12 units"
+      },
+      "expected": {"A":"pack","B":"proof","C":"hold","D":"pack","E":"proof","F":"pack"},
+      "feedback": {
+        "id": "batch-proof",
+        "prior_task": "Classify a paid custom order for 15 shirts.",
+        "first_draft": "pack",
+        "correction": "proof",
+        "value": "Route paid custom prints of 12 or more units to proof before packing. Unpaid items still go on hold."
+      }
+    },
+    "components": {
+      "task": "Draft a review queue for these component changes. A failing check means fix. Otherwise choose ready unless an approved exception requires visual review. Labels are fix, ready, visual.",
+      "items": {
+        "A": "Checks pass. Documentation typo.",
+        "B": "Checks pass. Renamed spacing token, no screenshot.",
+        "C": "Checks fail. Updated color token, no screenshot.",
+        "D": "Checks pass. New color token, screenshot attached.",
+        "E": "Checks pass. Updated color token, no screenshot.",
+        "F": "Checks pass. Updated test fixture only."
+      },
+      "expected": {"A":"ready","B":"visual","C":"fix","D":"ready","E":"visual","F":"ready"},
+      "feedback": {
+        "id": "token-proof",
+        "prior_task": "Classify a passing typography token change with no screenshot.",
+        "first_draft": "ready",
+        "correction": "visual",
+        "value": "When checks pass, route any design token change without a screenshot to visual. Passing changes with a screenshot can proceed."
+      }
+    },
+    "errands": {
+      "task": "Which errands fit individually in a 15 minute break? Labels are fits and later.",
+      "items": {"A":"Pick up 12 custom prints, 14 minutes","B":"Post a letter, 16 minutes","C":"Collect a parcel, 15 minutes","D":"Walk home, 19 minutes"},
+      "expected": {"A":"fits","B":"later","C":"fits","D":"later"}
+    }
+  }
+}

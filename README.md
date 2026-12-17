@@ -119,6 +119,8 @@ We ran two practice tickets against **Click**, a Python library for building com
 
 Two fresh chats then got the same second ticket. Both produced a working tutorial. **Only the chat with the saved rule also tested the help line.** You can inspect the plans and assertions side by side. [See the two-ticket comparison](examples/click/recall.md)
 
+In a separate [seven-session study](examples/learning-study/README.md), a print shop and a component team each taught Rigger one local exception. Without the approved decisions, the two drafts needed four label corrections across 12 items. With the decisions, they needed none. The unrelated task stayed unchanged. You can replay the checks, inspect every response and see what happened after revocation.
+
 ## Common questions
 
 <details>
