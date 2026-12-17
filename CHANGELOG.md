@@ -1,5 +1,9 @@
 # Rigger changes
 
+## 0.3.0-dev.1 (unreleased)
+
+- Start a private task from an export or guide. Resume by ID, review drafts and preserve proposed lessons without a repository. Existing project tickets keep their delivery workflow.
+
 ## 0.2.0 (2026-12-17)
 
 - Check the latest stable release, verify installed files and opt into a weekly reminder with `$rigger notices on`. Checks never install updates.

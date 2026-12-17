@@ -1,6 +1,6 @@
 <h1><img src="assets/terminal-crane-34e49495.png" width="54" alt=""> Rigger</h1>
 
-Give Rigger a ticket and tell it where your team keeps the answers. It builds a workflow around those sources and works the ticket. As you review the work, you decide which lessons the next ticket should start with.
+Give Rigger a task and a source you trust. It builds a workflow, checks the result against that source and suggests what to improve next time. You decide which lessons to keep.
 
 ![Example with Jira, Figma and Confluence selected and Linear and monday.com left optional. Reader skills bring relevant references into a ticket. After review, the owner approves lessons for the project library. Across three tickets, the same skills and source links gain an empty-state check and a retry check. The next ticket searches that growing collection.](assets/project-library-loop.png)
 
@@ -14,13 +14,19 @@ Give Rigger a ticket and tell it where your team keeps the answers. It builds a 
 npx skills add granteagon/rigger --skill rigger -g
 ```
 
-**2. Give it work.** Open a fresh agent chat in your repo. If your tracker is connected, replace `${your_ticket}` with a ticket key or URL.
+**2. Give it work.** Open a fresh chat. With the development build, attach an order export and try this without a repository.
+
+> Rigger, draft tomorrow’s packing list. Group items by size and color, hold unpaid orders and flag anything you can’t reconcile.
+
+You get the draft, the evidence behind any holds and an ID to resume privately. [Try a garden workflow or see how checkpoints work](skills/rigger/references/ordinary-tasks.md). Local checkpoints require Python 3.9 or newer.
+
+**Working in a repository?** Open your project and replace `${your_ticket}` with a ticket key or URL.
 
 ```text
 $rigger ${your_ticket}
 ```
 
-You can also describe the work in plain language, as in the example below. New workflows are private to your clone. [Installation options and troubleshooting](docs/install.md)
+You can also describe the work in plain language, as in the example below. New repository workflows are private to your clone. [Installation options and troubleshooting](docs/install.md)
 
 ## Add your services through skills
 

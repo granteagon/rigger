@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0-dev.1",
   "factory_contract": 2,
-  "changes": "Check stable releases, opt into weekly notices and recover Core or factory upgrades separately."
+  "changes": "Start and resume a private workflow from supplied material without a repository."
 }

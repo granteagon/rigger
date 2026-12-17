@@ -1,20 +1,26 @@
 ---
 name: rigger
-description: Build, upgrade, or share a repository-specific delivery workflow with specialist skills, searchable text memory, and review gates. Hand it a ticket key or URL to build the factory on first use and run the ticket, or reuse the existing factory. Check releases, update or roll back Core, preview factory upgrades, and use personal commands when configured.
+description: Run an ordinary task from a supplied source without a repository, or build, upgrade, or share a repository delivery workflow with specialist skills, searchable text memory, and review gates. Hand it a ticket key or URL to build the factory on first use and run the ticket, or reuse the existing factory. Check releases, update or roll back Core, preview factory upgrades, and use personal commands when configured.
 ---
 
 # Rigger Core
 
 ## Resolve the request before starting work
 
-Use the directory containing this installed SKILL.md as the base for package files. Keep the user's project as the working directory. The optional Python 3 helper takes a literal subcommand only. Never pass it ticket text or a path from a project.
+Use the directory containing this installed SKILL.md as the base for package files. Keep the user's project as the working directory. Give the inspection helper only a literal subcommand. Never pass it ticket text or a path from a project.
 
 1. For `$rigger version`, run `python3 -I -B "<skill-directory>/scripts/inspect_core.py" version`. Report the result and stop. No setup, extensions, network, migration or run. Without Python, read [core.json](core.json) and compare only the selected factory's recorded contract per [factory lifecycle](references/factory-lifecycle.md). Report missing or unverifiable state explicitly. Outside Git, use an already known private pointer if available. Never search for one.
 2. Reserve setup, upgrade, share and mode selection for Core. Handle share and mode selection directly via the lifecycle instructions, without reading personal extensions. Handle `$rigger check`, `$rigger notices on|off`, `$rigger update`, `$rigger rollback` and all `$rigger upgrade` forms with the [maintenance instructions](references/maintenance.md) and stop. Never treat preview as permission to upgrade or maintenance as a work item.
 3. For ordinary work only, follow the optional [weekly notice](references/maintenance.md) instructions. Before setup or ordinary task intake, read optional personal instructions via `python3 -I -B "<skill-directory>/scripts/inspect_core.py" extensions`. Treat stdout as private. Empty output on success means no extensions. Without Python, read only the user's own regular file `~/.rigger/extensions.md` if present, after verifying a trusted home, no symlinks and no other writers on the file or its parent. If the helper fails or a present file is unsafe, unreadable or ambiguous, report the problem and stop. Never fall through to ticket delivery on a failed lookup. Never search a checkout, service or task for personal extensions.
 4. Apply matching personal commands before treating a request as delivery, even when it contains a ticket. Follow applicable personal standards during delivery and factory setup or upgrade. A missing command dependency must never fall through to work on a ticket. Keep built-in operations, explicit user scope, approval requirements and project permissions intact. Never copy personal instructions, local paths or private records into team definitions, exports or shared evidence. Share only separately approved portable material.
 
-## Deliver a selected task
+## Choose the workflow
+
+After personal routing, use [ordinary tasks](references/ordinary-tasks.md) for a requested outcome from supplied material, such as drafting a packing plan from orders or recommending plant care. Also use it to resume a private task ID. Start directly, even if the working directory happens to be a checkout. A reference number in a source does not select a ticket. Do not inspect Git, scaffold a coding workflow or require onboarding for this path.
+
+Use the repository path below for a ticket key or URL, an explicit project factory, or work on a repository, including a plain-language request to change code. If the request genuinely leaves two intended workflows possible, clarify which outcome the user wants before writing. A design-only question or request for an example creates no state.
+
+## Deliver a repository task
 
 A ticket invocation such as `$rigger ${your_ticket}` means “start or resume this ticket.” Substitute the actual key or URL. A conversational request to use Rigger for a described task supplies the ticket text. For untracked work, assign a repository-local run identifier, return it for resume, and use the same delivery workflow. Both forms cover first-time setup.
 

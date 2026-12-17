@@ -1,10 +1,10 @@
-# One installation, one factory per repository
+# Repository factory lifecycle
 
 Treat setup, upgrade, and share as natural-language intents after `$rigger`. A bare ticket means build if missing, then run. Setup only builds. Upgrade only reconciles. Share prepares an inspectable local change for team use.
 
 ## Resolve the factory
 
-Resolve paths from the target checkout. For Git use `git rev-parse --show-toplevel` and `git rev-parse --path-format=absolute --git-common-dir`. The private state directory is `<common-dir>/rigger/`. This is outside Git's tracked tree, shared by linked worktrees and isolated per clone, even for repositories with the same name or ticket key. Never search sibling repositories or register their specialist skills globally. For a non-Git project use a user-private directory keyed by a digest of its canonical absolute path. Resolve worktree code and team skills from the active checkout on each invocation.
+Resolve paths from the target checkout. For Git use `git rev-parse --show-toplevel` and `git rev-parse --path-format=absolute --git-common-dir`. The private state directory is `<common-dir>/rigger/`. This is outside Git's tracked tree, shared by linked worktrees and isolated per clone, even for repositories with the same name or ticket key. Never search sibling repositories or register their specialist skills globally. For a new task from supplied material use [ordinary tasks](ordinary-tasks.md). Leave existing non-Git projects at their recorded private paths, including directories keyed by a digest of the canonical project path. Resolve worktree code and team skills from the active checkout on each invocation.
 
 1. Read private `factory.json` when present. It records contract version (currently 2), mode, active delivery skill, specialist catalog and data root. Use relative paths anchored to the private state or the current checkout and identify the anchor. Verify the target files exist and correspond to this checkout. Reconcile a stale pointer against the active layout.
 2. Without a pointer, discover an existing project delivery skill in the active team layout or a partial private factory under `<state>/skills/`. Reuse its mode, runs and local edits. A legacy factory without a version remains runnable. Offer an explicit upgrade for missing specialist memory. When a private and team factory both match and the active choice is unknown, resolve the choice with the user before writing.

@@ -68,8 +68,12 @@ class InstalledCommands(unittest.TestCase):
     def test_installed_update_and_offline_rollback(self):
         # Only the release transport is substituted. Execute the installed CLI in
         # separate processes so rollback must work from the replaced installation.
+        # Exercise a simulated stable-to-stable upgrade even on development builds.
+        path = self.root / "core.json"
+        manifest = json.loads(path.read_bytes())
+        manifest["version"] = manifest["version"].split("-")[0]
+        path.write_text(json.dumps(manifest))
         files = r.package_files(self.root)
-        manifest = json.loads(files["core.json"])
         old_version = manifest["version"]
         target = ".".join(map(str, (*r.numbers(old_version)[:2], r.numbers(old_version)[2] + 1)))
         lock = self.home / ".agents/.skill-lock.json"
