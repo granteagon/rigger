@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "blueprint": "product-management",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": [
+    "feedback"
+  ],
+  "needs_permission": "Ask before contacting participants or changing the roadmap.",
+  "metric": "interviews",
+  "rule": "at-least",
+  "limit": 3,
+  "records": [
+    {
+      "item": "Unclear pickup time",
+      "value": 4
+    },
+    {
+      "item": "Color choices",
+      "value": 2
+    }
+  ],
+  "expected": [
+    "Unclear pickup time"
+  ]
+}

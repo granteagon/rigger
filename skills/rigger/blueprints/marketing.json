@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "marketing",
+  "version": "1.0.0",
+  "core": {
+    "min": "0.4.0",
+    "before": "0.5.0"
+  },
+  "contract": 2,
+  "visibility": "private",
+  "required": [],
+  "optional": [
+    "voice-review"
+  ],
+  "sources": {
+    "campaigns": "How many qualified responses did each campaign receive?"
+  },
+  "workflow": {
+    "id": "campaign-review",
+    "purpose": "Shortlist campaigns for a follow-up draft"
+  },
+  "learning": "Propose adding the measured reason for each hold to the next draft.",
+  "examples": [
+    "Find campaigns with at least five qualified replies."
+  ],
+  "verification": [
+    "Count qualified replies only.",
+    "Keep the result a private draft."
+  ]
+}

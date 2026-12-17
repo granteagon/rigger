@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "print-design",
+  "version": "1.0.0",
+  "core": {
+    "min": "0.4.0",
+    "before": "0.5.0"
+  },
+  "contract": 2,
+  "visibility": "private",
+  "required": [],
+  "optional": [
+    "art-review"
+  ],
+  "sources": {
+    "proofs": "What is the thinnest line on each proof?"
+  },
+  "workflow": {
+    "id": "proof-review",
+    "purpose": "Compare successive print proofs against the shop minimum"
+  },
+  "learning": "Propose adding the measured reason for each hold to the next draft.",
+  "examples": [
+    "Review two revisions for a minimum line width of 300 microns."
+  ],
+  "verification": [
+    "Hold thin strokes even on a revised proof.",
+    "Keep the result a private draft."
+  ]
+}

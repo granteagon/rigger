@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "blueprint": "business-strategy",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": [
+    "offers"
+  ],
+  "needs_permission": "The owner approves prices and commitments.",
+  "metric": "margin percent",
+  "rule": "at-least",
+  "limit": 30,
+  "records": [
+    {
+      "item": "Local pickup",
+      "value": 30
+    },
+    {
+      "item": "Rush delivery",
+      "value": 19
+    }
+  ],
+  "expected": [
+    "Local pickup"
+  ]
+}

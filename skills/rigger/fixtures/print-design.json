@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "blueprint": "print-design",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": [
+    "proofs"
+  ],
+  "needs_permission": "The owner approves artwork and production.",
+  "metric": "microns",
+  "rule": "at-least",
+  "limit": 300,
+  "records": [
+    {
+      "item": "Heron proof one",
+      "value": 180
+    },
+    {
+      "item": "Heron proof two",
+      "value": 320
+    }
+  ],
+  "expected": [
+    "Heron proof two"
+  ]
+}

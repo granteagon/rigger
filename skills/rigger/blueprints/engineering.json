@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "engineering",
+  "version": "1.0.0",
+  "core": {
+    "min": "0.4.0",
+    "before": "0.5.0"
+  },
+  "contract": 2,
+  "visibility": "private",
+  "required": [],
+  "optional": [
+    "test-review"
+  ],
+  "sources": {
+    "checks": "Which required checks are still failing?"
+  },
+  "workflow": {
+    "id": "review-checks",
+    "purpose": "Draft a list of changes ready for human review"
+  },
+  "learning": "Propose adding the measured reason for each hold to the next draft.",
+  "examples": [
+    "Sort two changes by outstanding test failures."
+  ],
+  "verification": [
+    "Hold changes with any failing checks.",
+    "Keep the result a private draft."
+  ]
+}

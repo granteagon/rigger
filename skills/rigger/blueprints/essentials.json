@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "essentials",
+  "version": "1.0.0",
+  "core": {
+    "min": "0.4.0",
+    "before": "0.5.0"
+  },
+  "contract": 2,
+  "visibility": "private",
+  "required": [],
+  "optional": [],
+  "sources": {
+    "notes": "What tasks and time estimates did you supply?"
+  },
+  "workflow": {
+    "id": "shortlist",
+    "purpose": "Make a shortlist for a free half hour"
+  },
+  "learning": "Propose adding the measured reason for each hold to the next draft.",
+  "examples": [
+    "Find errands that fit individually in 30 minutes."
+  ],
+  "verification": [
+    "Check each estimate against the available time.",
+    "Keep the result a private draft."
+  ]
+}

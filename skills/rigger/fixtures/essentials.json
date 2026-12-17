@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "blueprint": "essentials",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": [
+    "notes"
+  ],
+  "needs_permission": "Confirm before making a booking.",
+  "metric": "minutes",
+  "rule": "at-most",
+  "limit": 30,
+  "records": [
+    {
+      "item": "Pick up prints",
+      "value": 20
+    },
+    {
+      "item": "Repair chair",
+      "value": 45
+    }
+  ],
+  "expected": [
+    "Pick up prints"
+  ]
+}

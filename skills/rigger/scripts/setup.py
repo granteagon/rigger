@@ -13,7 +13,10 @@ from task import ID, directory, publish, read, require, text
 from workspace import SPACE, configure, current, fields, identifier, space_path, strings
 
 ROOT = Path(__file__).resolve().parents[1]
-BUNDLES = {}
+BUNDLES = {
+    "solo-founder": ["business-strategy", "product-management", "engineering", "marketing"],
+    "print-shop": ["print-design", "packing", "customer-care"],
+}
 
 
 def catalog():

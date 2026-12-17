@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "blueprint": "marketing",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": [
+    "campaigns"
+  ],
+  "needs_permission": "Get approval for outreach or ad spending.",
+  "metric": "qualified replies",
+  "rule": "at-least",
+  "limit": 5,
+  "records": [
+    {
+      "item": "Workshop invitation",
+      "value": 7
+    },
+    {
+      "item": "Product update",
+      "value": 3
+    }
+  ],
+  "expected": [
+    "Workshop invitation"
+  ]
+}

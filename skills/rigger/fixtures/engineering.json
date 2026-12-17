@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "blueprint": "engineering",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": [
+    "checks"
+  ],
+  "needs_permission": "A maintainer must approve merging.",
+  "metric": "failed checks",
+  "rule": "at-most",
+  "limit": 0,
+  "records": [
+    {
+      "item": "Navigation fix",
+      "value": 0
+    },
+    {
+      "item": "Search update",
+      "value": 2
+    }
+  ],
+  "expected": [
+    "Navigation fix"
+  ]
+}

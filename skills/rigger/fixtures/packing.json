@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "blueprint": "print-orders",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": [
+    "orders"
+  ],
+  "needs_permission": "Confirm before printing labels or shipping.",
+  "records": [
+    {
+      "item": "A",
+      "size": "M",
+      "color": "blue",
+      "status": "paid"
+    },
+    {
+      "item": "B",
+      "size": "M",
+      "color": "blue",
+      "status": "paid"
+    },
+    {
+      "item": "C",
+      "size": "S",
+      "color": "red",
+      "status": "unpaid"
+    },
+    {
+      "item": "D",
+      "size": "L",
+      "color": "green",
+      "status": "shipped"
+    },
+    {
+      "item": "E",
+      "size": "M",
+      "color": "blue",
+      "status": "cancelled"
+    }
+  ],
+  "expected": [
+    "M blue × 2"
+  ],
+  "rule": "packing"
+}

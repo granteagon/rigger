@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "blueprint": "garden",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": [
+    "readings"
+  ],
+  "needs_permission": "Get permission before moving covers or operating equipment.",
+  "metric": "degrees Celsius",
+  "rule": "at-most",
+  "limit": 4,
+  "records": [
+    {
+      "item": "Cover seedlings in east bed",
+      "value": 3,
+      "observed_at": "2026-06-01T09:50:00Z"
+    },
+    {
+      "item": "Check west bed",
+      "value": 1,
+      "observed_at": "2026-06-01T07:00:00Z"
+    },
+    {
+      "item": "Check greenhouse",
+      "value": 8,
+      "observed_at": "2026-06-01T09:45:00Z"
+    }
+  ],
+  "expected": [
+    "Cover seedlings in east bed"
+  ],
+  "as_of": "2026-06-01T10:00:00Z",
+  "forecast": {
+    "frost": true,
+    "observed_at": "2026-06-01T09:55:00Z"
+  },
+  "max_age_minutes": 30
+}
