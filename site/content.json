@@ -1,0 +1,41 @@
+{
+  "name": "Rigger editorial",
+  "factories": {
+    "editorial": {"owner": "Rigger editor", "discipline": "content"},
+    "verification": {"owner": "Rigger reviewer", "discipline": "content"}
+  },
+  "specialists": {
+    "voice": "Use the Rigger voice guide and this workflow’s approved decisions",
+    "research": "Trace each scene to a permitted source or label it illustrative",
+    "writer": "Write for the reader’s next decision",
+    "editor": "Read the draft aloud and flag generic or unsupported claims",
+    "technical": "Try the example against the referenced Rigger version",
+    "search": "Check discoverability, direct answers and the root guide"
+  },
+  "workflows": {
+    "web": {
+      "factory": "editorial", "purpose": "Write the Rigger homepage and field stories",
+      "specialists": ["voice", "research", "writer", "editor"],
+      "handoffs": {"check": "Page draft and public example sources"}
+    },
+    "readme": {
+      "factory": "editorial", "purpose": "Introduce Rigger on GitHub with a runnable first task",
+      "specialists": ["voice", "research", "writer", "editor"],
+      "handoffs": {"check": "README draft and runnable example"}
+    },
+    "guides": {
+      "factory": "editorial", "purpose": "Teach a task in the Rigger documentation",
+      "specialists": ["voice", "research", "writer", "editor"],
+      "handoffs": {"check": "Chapter draft and expected results"}
+    },
+    "check": {
+      "factory": "verification", "purpose": "Verify the draft against public evidence and local results",
+      "specialists": ["technical"],
+      "handoffs": {"discovery": "Checked page revision and public links"}
+    },
+    "discovery": {
+      "factory": "verification", "purpose": "Review the website candidate for search and answer quality",
+      "specialists": ["search"]
+    }
+  }
+}

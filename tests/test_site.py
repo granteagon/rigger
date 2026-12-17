@@ -12,6 +12,7 @@ import runpy
 import tempfile
 import threading
 import unittest
+from unittest.mock import patch
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
 
@@ -68,6 +69,26 @@ class SiteTest(unittest.TestCase):
         self.assertTrue(recipes[0].startswith("npx skills add "))
         self.assertEqual(recipes[1], SITE["PROMPT"])
         self.assertLess(readme.index(recipes[1]), readme.index("## What’s a factory?"))
+
+    def test_stories_keep_their_own_shape_and_escape_text(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            examples = root / "examples"
+            examples.mkdir()
+            (examples / "note.md").write_text("Evidence")
+            intro = "## Shop\n\n![A shirt](shop.svg)\n\n**Concept** · [Read](note.md)\n\n"
+            story = "### One <two> & three\n\nA question\n\nA <script>draft</script>"
+            source = examples / "README.md"
+            with patch.dict(SITE["workflows"].__globals__, ROOT=root, EXAMPLES=examples):
+                for extra in ("", "\n\nOne more paragraph."):
+                    source.write_text("Intro\n" + intro + story + extra)
+                    row, = SITE["workflows"]()
+                    self.assertEqual(row[4], "One &lt;two&gt; &amp; three")
+                    self.assertIn("&lt;script&gt;", row[6])
+                    self.assertEqual(row[6].count("<p>"), 1 + bool(extra))
+                source.write_text("Intro\n" + intro + "### Empty\n\nNo body")
+                with self.assertRaises(ValueError):
+                    list(SITE["workflows"]())
 
     def test_marketing_quickstart(self):
         with tempfile.TemporaryDirectory() as home:
@@ -130,9 +151,11 @@ class SiteTest(unittest.TestCase):
             self.assertTrue(doc.find("meta", name="viewport"))
             self.assertTrue(all("alt" in img for img in doc.find("img")))
             if "/examples/" in route:
-                self.assertEqual(len(doc.find("dt")), 5)
-                self.assertIn("Approved feedback", html)
-                self.assertIn("Your call", html)
+                self.assertIn('class="story-copy"', html)
+                self.assertRegex(html, r"/ (Replay|Concept)</p>")
+                self.assertIn('class="caption"', html)
+                evidence = re.search(r'<p class="caption">[^<]+<a href="([^"]+)"', html)[1]
+                self.assertTrue(evidence.startswith(SITE["STABLE"]))
             if route == "/rigger/":
                 headline = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1]
                 self.assertEqual(re.sub("<[^>]+>", "", headline), "I wanted an AI team. I got five chats to manage.")
@@ -140,21 +163,23 @@ class SiteTest(unittest.TestCase):
                 self.assertTrue(doc.find("a", href="guide/skills/#reuse"))
                 briefs = re.findall(r'<details name="brief"[^>]*>(.*?)</details>', html, re.S)
                 self.assertEqual(len(briefs), 4)
-                for brief, role, source in zip(briefs,
-                        ("Marketing team", "Project manager", "Design team", "SEO team"),
-                        ("shop policy", "meeting notes", "brand guide", "customer questions")):
+                for brief, role, source, limit in zip(
+                        briefs, ("Marketing team", "Project manager", "Design team", "SEO team"),
+                        ("Saturday at 10", "meeting notes", "brand guide", "two business days"),
+                        ("couldn’t check", "Don’t assign anyone", "Plan only", "before I publish")):
                     self.assertIn(f"<summary>{role}</summary>", brief)
                     prompt, = re.findall(r"<code>(.*?)</code>", brief)
                     self.assertTrue(prompt.startswith("$rigger "))
-                    self.assertIn("skills", prompt)
                     self.assertIn(source, prompt)
-                    self.assertTrue(prompt.endswith("Plan only."))
+                    self.assertIn(limit, prompt)
                     self.assertEqual(len(Document(brief).find("button")), 1)
+                workshop = re.search(r"<code>(.*?)</code>", briefs[0])[1]
+                self.assertIn(workshop, (SITE["ROOT"] / "README.md").read_text())
                 self.assertIn("What’s a factory?", html)
                 self.assertIn("Run the marketing example offline", html)
                 self.assertLess(html.index("learning loop"), html.index("Field guide"))
                 self.assertEqual([a["id"] for a in doc.find("article")],
-                                 ["positioning", "page", "ad", "reply", "segment"])
+                                 ["reply", "ad", "page", "positioning", "segment"])
                 self.assertEqual(len(doc.find("del")), 5)
                 self.assertEqual(len(doc.find("strong")), 5)
             if "/guide/" in route:

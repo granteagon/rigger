@@ -1,8 +1,8 @@
 # Seven ways a workflow can learn
 
-Start with one job and a source you trust. Ask a skill to draft something you can inspect. A correction stays in that run until an owner approves the lesson and who can use it. Split workflows when the evidence, readers or person who can say yes changes.
+Sometimes the most useful thing an assistant can tell you is which part of the job still needs you. Here are seven examples, from a print order that needs a second look to a software update that’s only half finished.
 
-All records below are synthetic. **Replay** identifies recorded agent output or a runnable fixture. **Concept** means the drafts and approvals are illustrative. The linked mechanics can be tried separately. No live services are connected.
+**Replay** means you can inspect a recorded trial or run a sample with fictional data. **Concept** means the story is illustrative. The links show how the underlying parts work. None of these examples uses a live account.
 
 ## Print shop
 
@@ -10,11 +10,15 @@ All records below are synthetic. **Replay** identifies recorded agent output or 
 
 **Replay** · [Compare packing trials p0 and p1](../learning-study/README.md)
 
-- **Input** — Order B is paid. It calls for 12 custom shirts. The packing skill checks payment, print type and quantity.
-- **First pass** — Pack B. The draft treats it like an ordinary paid order.
-- **Approved feedback** — After reviewing a 15-shirt order, the owner requires a proof for paid custom orders of 12 or more. Only packing gets this rule.
-- **Next pass** — Send B and the 18-shirt order E to proof. Pack the 11-shirt order. Keep the unpaid order on hold.
-- **Your call** — The printer signs off on artwork and releases the shipment. A proof request authorizes neither.
+### What changes when you order one more shirt?
+
+Eleven custom shirts can go straight to packing. Order twelve and the printer wants to see a proof first. Both orders are paid.
+
+The first packing list missed that distinction. Order B, exactly twelve shirts, went straight to the packing queue. The owner had explained the rule while reviewing a different order for fifteen.
+
+Once the owner approved that rule for packing, a fresh review held the orders for twelve and eighteen shirts until the printer could check the proofs. The order for eleven stayed on the list. The unpaid one stayed on hold.
+
+That middle result matters. Sending every custom order to the printer would have caught the mistake too, at the cost of reviewing work that was already good to go. The printer still decides when to release each held order.
 
 ## Garden care
 
@@ -22,11 +26,15 @@ All records below are synthetic. **Replay** identifies recorded agent output or 
 
 **Replay** · [Run the offline garden starter](../../skills/rigger/references/starters.md)
 
-- **Input** — Frost is forecast. The garden skill checks readings against 4 °C and a 30-minute freshness limit.
-- **First pass** — Cover the east seedlings. Hold the west bed and greenhouse.
-- **Approved feedback** — The simulated gardener asks for a reason beside each hold in this example.
-- **Next pass** — East is at 3 °C. Request a new west reading because it is three hours old. The greenhouse is at 8 °C, above the threshold.
-- **Your call** — The gardener decides whether to act. The example cannot switch on equipment.
+### Which seedlings need a cover tonight?
+
+There’s frost in the forecast. The east bed reads 3 °C. The garden guide says to cover seedlings below 4 °C, so that’s where to start.
+
+The first recommendation said to wait on both the west bed and the greenhouse. That left the gardener with a problem. Was it warm enough to leave them alone, or was something wrong with the readings?
+
+The gardener asked for a reason beside each hold. The greenhouse was at 8 °C. The west sensor’s last reading was three hours old, well past the thirty minutes the guide allows. One can wait. The other needs a fresh reading.
+
+The example leaves the decision to you. It has no connection to your garden equipment.
 
 ## Brand launch
 
@@ -34,56 +42,68 @@ All records below are synthetic. **Replay** identifies recorded agent output or 
 
 **Concept** · [Try the shared naming decision](../../skills/rigger/references/shared-knowledge.md#brand-change-example)
 
-- **Input** — A naming brief, a sign mockup and a square profile image go to the identity team.
-- **First pass** — Web and social drafts use Juniper Lane. Its wide lettering crowds the avatar.
-- **Approved feedback** — The owner approves Willow Arc for web and social. The designer asks for a compact mark at avatar size.
-- **Next pass** — Flag both old drafts. Show Willow Arc on the sign and test a WA monogram at 32 pixels. Search receives no private naming notes.
-- **Your call** — Design signs off on the mark. The owner approves publication and any wider sharing separately.
+### We changed the name. What still says Juniper Lane?
+
+You’ve settled on Willow Arc. The new sign looks great. The social profile still has the old name, and the homepage draft was approved last week.
+
+A search for Juniper Lane will find the words. It won’t tell you which drafts relied on the old decision. Rigger can flag the web and social runs that used it when you approve the new name for those two jobs.
+
+That gives the designer a useful place to start. Try the full name on the sign and a WA monogram in the profile image at 32 pixels. Keep the naming discussion private. Review the artwork before either change goes live.
 
 ## Search visibility
 
 ![A magnifier checking a short answer against a source page](search.svg)
 
-**Concept** · [Explore source checks in an ordinary task](../../skills/rigger/references/ordinary-tasks.md)
+**Concept** · [Explore how to check a source](../../skills/rigger/references/ordinary-tasks.md)
 
-- **Input** — A shop policy says orders placed by noon take two business days. A customer asks when a Friday morning order will be ready.
-- **First pass** — The draft says “Fast pickup” in the title and buries the cutoff below the product grid.
-- **Approved feedback** — The editor asks the SEO and GEO reviewer to quote the cutoff beside the answer and link the current policy.
-- **Next pass** — “Order before noon Friday for Tuesday pickup, assuming no holidays.” The draft links the policy and flags the holiday calendar for review.
-- **Your call** — Operations verifies dates and the editor approves publishing. Rankings and AI citations are separate observations.
+### If I order Friday morning, can I pick it up Monday?
+
+“Fast pickup” sounds good until you need an answer. The shop takes two business days for orders placed by noon. The cutoff is halfway down the page, below the products.
+
+Put the answer beside the order button. “Order by noon Friday for Tuesday pickup, assuming there’s no holiday.” Link the policy there so a customer can check it.
+
+For the next page, ask the reviewer to try the same question with a holiday on Monday. Have the shop confirm the calendar before publishing. A useful answer is something we can check directly. Search rankings are a separate question.
 
 ## Social campaign
 
 ![One campaign notice adapted for a phone and a newsletter](social.svg)
 
-**Concept** · [See how explicit handoffs work](../../skills/rigger/references/workspaces.md)
+**Concept** · [See how to pass work between teams](../../skills/rigger/references/workspaces.md)
 
-- **Input** — A workshop brief lists six seats, a Saturday session and an approved booking page.
-- **First pass** — The campaign skill drafts the same long invitation for Instagram, LinkedIn and email.
-- **Approved feedback** — The organizer wants one action per channel and a fresh capacity check before scheduling.
-- **Next pass** — Instagram opens with the finished print and points to the profile link. LinkedIn leads with the technique and links to booking. Email asks past attendees to reserve a seat. All three wait for a count.
-- **Your call** — The organizer confirms seats and approves each audience, send time and spend.
+### Six seats left. As of when?
+
+You’ve written a Saturday workshop invitation for the newsletter. By the time the Instagram post goes out, half those seats might be gone.
+
+The first drafts repeated the same invitation everywhere. The organizer kept one check for all three channels. Confirm the seat count just before scheduling.
+
+Everything else can suit the audience. Show the finished print on Instagram and put the booking link in the profile. On LinkedIn, explain the technique people will learn. Give returning students a short email with a way to reserve a place.
+
+Until someone checks the booking page, leave the number out. The organizer still chooses the audience, timing and budget.
 
 ## Design systems
 
 ![A spacing measurement between two states of a button](components.svg)
 
-**Replay** · [Inspect the token review in c0 and c1](../learning-study/README.md)
+**Replay** · [Inspect the component reviews c0 and c1](../learning-study/README.md)
 
-- **Input** — Start with a design frame and documented spacing token. Build the button states and compare screenshots with the frame. The recorded trial begins at review, with passing checks and a renamed token but no screenshot for B.
-- **First pass** — Mark B ready on the strength of the automated checks.
-- **Approved feedback** — A designer requires visual review for any passing token change without a screenshot.
-- **Next pass** — Route B and E to visual review. Request before and after images. The documentation typo stays ready and the failing change goes back for a fix.
-- **Your call** — A designer checks the rendered states and a maintainer approves merge. The replay measures routing only.
+### The tests passed. Did the button move?
+
+A spacing token changed. The build passed. The reviewer marked the change ready without seeing the button.
+
+The designer wanted a screenshot whenever a passing change touched a design token. On the next review, that rule sent two changes, B and E, back for a visual check. A typo in the documentation could go ahead. The change with a failing test still needed a fix.
+
+The trial measures which changes got a second look. To find out whether the button moved, a designer still needs to compare the rendered states with the design. A maintainer decides what to merge.
 
 ## Repository maintenance
 
 ![Two separate repository branches with independent check marks](maintenance.svg)
 
-**Concept** · [Inspect the two-checkout routing test](../../tests/test_workspace.py)
+**Concept** · [Inspect the two-repository test](../../tests/test_workspace.py)
 
-- **Input** — A dependency inventory names two repositories. The maintenance skill reads each lockfile, target revision and test command.
-- **First pass** — One summary says “updated” after only the web suite passes.
-- **Approved feedback** — Maintainers require a revision, dependency change and test result for each checkout. A green neighbor cannot clear a missing result.
-- **Next pass** — Web at revision A has a lockfile diff and passing tests. Worker at revision B has a diff but its suite timed out. Hold Worker and request a rerun.
-- **Your call** — Each repository owner reviews its own diff and checks before merging. Design sign-off from the component workflow grants no merge rights here.
+### One update, two repositories, one test result
+
+“Updated” was technically true. Both lockfiles changed. Only the web app finished its tests.
+
+The maintainers asked for the revision, the dependency change and the test result together for each repository. That made the next decision straightforward.
+
+The web app at revision A passed and is ready for its owner to review. The worker at revision B timed out. Rerun the worker’s tests before asking its maintainer to merge. There’s no reason to rerun the web suite just to find out what happened to the worker.

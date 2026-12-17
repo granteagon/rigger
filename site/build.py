@@ -16,20 +16,20 @@ BASE = "https://granteagon.github.io/rigger/"
 def workflows():
     """The public field guide is the only source for the seven examples."""
     for section in (EXAMPLES / "README.md").read_text(encoding="utf-8").split("\n## ")[1:]:
-        title, image, evidence, steps = section.strip().split("\n\n")
+        title, image, evidence, heading, lead, *paragraphs = section.strip().split("\n\n")
         alt, filename = re.fullmatch(r"!\[([^\]]+)\]\(([a-z]+\.svg)\)", image).groups()
-        kind, link, target = re.fullmatch(r"\*\*(Replay|Concept)\*\* · \[(.+)\]\((.+)\)", evidence).groups()
+        kind, label, target = re.fullmatch(r"\*\*(Replay|Concept)\*\* · \[(.+)\]\((.+)\)", evidence).groups()
         path, _, fragment = target.partition("#")
         source = (EXAMPLES / path).resolve(strict=True).relative_to(ROOT)
         if source.parts[0] not in ("examples", "skills", "tests") or not re.fullmatch(
                 r"[a-zA-Z0-9_./-]+", str(source)) or not re.fullmatch("[a-z0-9-]*", fragment):
             raise ValueError(target)
         url = STABLE + source.as_posix() + ("#" + fragment if fragment else "")
-        rows = [re.fullmatch(r"- \*\*(.+?)\*\* — (.+)", row).groups() for row in steps.splitlines()]
-        if [name for name, _ in rows] != ["Input", "First pass", "Approved feedback", "Next pass", "Your call"]:
-            raise ValueError(title)
-        body = "".join(f"<dt>{escape(k)}</dt><dd>{escape(v)}</dd>" for k, v in rows)
-        yield Path(filename).stem, escape(title), escape(alt), kind, body, escape(link), url
+        if not heading.startswith("### ") or not heading[4:].strip() or not paragraphs:
+            raise ValueError(f"Missing headline or story in {title}")
+        body = "".join(f"<p>{escape(paragraph)}</p>" for paragraph in paragraphs)
+        yield (Path(filename).stem, escape(title), escape(alt), kind, escape(heading[4:]),
+               escape(lead), body, escape(label), url)
 
 
 def page(out, route, title, description, content, public):
@@ -120,26 +120,28 @@ def build(origin, public=False):
         shutil.copyfile(HERE / name, out / name)
     cards = []
     stories = list(workflows())
-    for i, (slug, title, alt, kind, body, label, url) in enumerate(stories):
+    for i, (slug, title, alt, kind, heading, lead, body, label, url) in enumerate(stories):
         shutil.copyfile(EXAMPLES / (slug + ".svg"), out / (slug + ".svg"))
         cards.append(f"""<a class="card" href="examples/{slug}/">
 <img src="{slug}.svg" alt="{alt}" width="420" height="236">
-<div><small>0{i+1} / {kind}</small><h3>{title} <span aria-hidden="true">↗</span></h3></div></a>""")
+<div><small>{title} / {kind}</small><h3>{heading} <span aria-hidden="true">↗</span></h3></div></a>""")
         following, name = stories[(i+1) % len(stories)][:2]
-        page(out, f"examples/{slug}/", f"{title} workflow example · Rigger",
-             f"See how feedback changes a {title.lower()} draft, what evidence the skill uses and which actions still need human approval.",
-             f"""<article class="wrap story"><div><p class="kicker">{kind} · Synthetic example</p>
-<h1>{title}</h1><p>{'A recorded trial or offline fixture demonstrates the review step.' if kind == 'Replay' else 'An illustrative scenario with imagined approvals. The linked guide or test shows the underlying mechanics.'}</p>
-<img src="../../{slug}.svg" alt="{alt}" width="420" height="236">
-<div class="actions"><a href="{url}">{label} ↗</a></div></div>
-<div><dl>{body}</dl><div class="row"><a href="../../#examples">All examples</a>
+        note = ("See the recorded results or run the sample with fictional data."
+                if kind == "Replay" else "This is an illustrative story. The link explains how the method works.")
+        page(out, f"examples/{slug}/", f"{heading} · {title} · Rigger", lead,
+             f"""<article class="wrap story"><div><p class="kicker">{title} / {kind}</p>
+<h1>{heading}</h1>
+<img src="../../{slug}.svg" alt="{alt}" width="420" height="236"></div>
+<div class="story-copy"><p class="intro">{lead}</p>{body}
+<p class="caption">{note} <a href="{url}">{label} ↗</a></p>
+<div class="row pager"><a href="../../#examples">All examples</a>
 <a href="../{following}/">Next · {name} →</a></div></div></article>""", public)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     install = re.search(r"```sh\n(npx skills add [^\n]+)\n```", readme)[1]
     chapters = documentation(out, install, public)
     start = f"""<section id="start" class="dark"><div class="wrap start"><div>
-<small>Quickstart / Marketing</small><h2>Try a learning loop.</h2>
-<p>One campaign qualifies. The other falls short. Watch the second draft explain why after one piece of feedback.</p>
+<small>Quickstart / Marketing</small><h2>Why did one idea get cut?</h2>
+<p>Two campaigns, enough time to follow up on one. Try the sample and see what the second draft tells you about the idea that didn’t make the cut.</p>
 <p><a href="guide/">See the expected result →</a></p></div>
 <div><p>1. Install with Node.js and npx in your terminal.</p>{command(install)}
 <p>2. Open a fresh chat with your AI assistant and paste this.</p>{command(PROMPT)}
@@ -148,9 +150,9 @@ def build(origin, public=False):
     page(out, "", "Rigger · Build an AI team with the skills you already use",
          "Connect your existing AI skills into a team. Plan a campaign, inspect each handoff and share approved corrections through a learning loop you control.",
          commands(launch) + start + f"""<section class="wrap gallery" id="examples"><p class="kicker">Field guide</p>
-<h2>You can also use Rigger for…</h2><p class="intro">Explore a print shop, a garden and five more ways to work. Replays use recorded results or offline examples. Concepts illustrate possible workflows.</p>
+<h2>You can also use Rigger for…</h2><p class="intro">Pick a problem you recognize. Replays let you inspect a trial or run a sample. Concepts show how you might put the same ideas to work elsewhere.</p>
 <div class="grid">{''.join(cards)}
-<div class="invite"><h3>Bring your own workflow.</h3><p>A <a href="guide/blueprints/">Blueprint</a> is a starter others can try. Share the questions your skill asks and a synthetic example. Keep private records and credentials out.</p>
+<div class="invite"><h3>Have a method worth sharing?</h3><p>If you’ve figured out how to spot a mistake others keep making, turn your method into a <a href="guide/blueprints/">Blueprint</a>. Include a fictional example so someone else can try it safely.</p>
 <a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>""", public)
     if public:
         guide_links = "\n".join(

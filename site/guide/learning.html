@@ -8,6 +8,12 @@ A learning loop turns a correction into a check your AI can use next time. You d
 <li><b>Choose who learns.</b> This correction stays in the current job until you share it. In a workspace, the owner can approve the policy for the page, ad and sales teams. Review the exact wording and list of recipients first.</li>
 <li><b>Test a new question.</b> Ask sales, “If I order today, will it arrive by Friday?” Look for the approval step and a request for the destination. Ask which policy revision it used. Check that a budget review gets no shipping rule.</li></ol>
 <p>Keep the run ID to resume one job. To reuse approved facts across jobs, <a href="../memory/">set up shared memory</a>. Rigger supplies the relevant decisions when your AI works. The underlying model stays the same.</p>
+<h2 id="editorial">How we review our own writing</h2>
+<p>Our first set of examples opened with a list of inputs. It made the software easy to test and the stories hard to read. Here’s the difference in one of them.</p>
+<div class="answer"><b>First draft</b><p>The garden skill checks readings against 4 °C and a 30-minute freshness limit.</p><p><b>Current opening</b></p><p>Which seedlings need a cover tonight?</p></div>
+<p>The new version still needs both numbers. The gardener has a reason to care about them now. <a href="../../examples/garden/">Read the garden example</a> and see if you can tell which bed needs another reading.</p>
+<p>We use the same voice guide for the website, README and documentation. We keep the original line, our proposed edit and the reason together. Changing a line doesn’t automatically make it a rule. We try the idea on another page and ask the owner before saving a new preference.</p>
+<pre>$rigger Compare “The garden skill checks readings against 4 °C and a 30-minute freshness limit” with “Which seedlings need a cover tonight?” for a gardener expecting frost. What decision can the reader make? Which facts still need to appear in the story? Propose one edit. Don’t save a rule.</pre>
 <h2 id="evidence">What changed in a measured run?</h2>
 <p>In a synthetic study, a designer required screenshots for passing design-token changes. A print shop required proofs for large custom orders. Fresh sessions reviewed the same queues with and without the approved decisions.</p>
 <table><thead><tr><th>Queue</th><th>Before</th><th>With feedback</th></tr></thead><tbody>

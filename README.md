@@ -1,10 +1,12 @@
 # Rigger
 
-**Rigger is a skill that helps your AI work like a team.** A writer drafts your pitch. A reviewer catches a promise you can’t keep. Approve the correction and sales can use it in the next customer reply.
+**Rigger is a skill that helps your AI work like a team.** Connect the skills you already use, check their work against sources you trust, and decide which corrections they should remember.
+
+If you’ve ever fixed the same mistake in three different chats, start here.
 
 ## Getting started
 
-Try a marketing review with sample data. You’ll need an AI assistant that supports skills, Node.js with `npx`, and Python 3.9 or newer.
+You have time to follow up on one campaign. Which would you pick, and why? Try it with sample data. You’ll need an AI assistant that supports skills, Node.js with `npx`, and Python 3.9 or newer.
 
 **1. Install Rigger** in your terminal. Choose your assistant if prompted.
 
@@ -18,70 +20,78 @@ npx skills add granteagon/rigger --skill rigger -g
 $rigger Run the marketing example offline. Show both drafts and explain what changed. Save nothing.
 ```
 
-**The first draft** recommends a workshop invitation and puts a product update on hold. The second tells you why it missed the cutoff. It got three qualified replies and needed five. The example simulates feedback without saving a rule, contacting customers or spending money.
+Both drafts recommend the workshop invitation. **The difference is what you learn about the campaign that didn’t make the cut.** The first draft puts the product update on hold. After a request to explain each hold, the second tells you it got three qualified replies and needed five.
+
+The example simulates that feedback. It saves no rule, contacts no one and spends nothing.
 
 [Installation help](docs/install.md) · [Try the garden example](skills/rigger/references/starters.md) · [See the sample data](skills/rigger/fixtures/marketing.json)
 
-## “My AI keeps missing important details.”
+## I moved the workshop to Sunday. Where else did I say Saturday?
 
-Imagine you sell pet portraits. Buyers approve a preview called a proof before you print. Your AI writes **“Delivered in two days.”** Your shop policy says **“Ships within two business days after you approve the proof.”** A customer buying a birthday gift cares about the difference.
+You fixed the booking page. Then you remembered the email scheduled for tonight.
 
-Try this in your assistant.
+Try this in a fresh chat. Everything your assistant needs for the first review is in the prompt.
 
-> $rigger Check this ad against our policy. The ad says “Delivered in two days.” We ship within two business days after proof approval. Rewrite the ad, show what you corrected and propose a check for future drafts. Don’t publish or save a rule.
+> $rigger The workshop moved to Sunday. The booking page says “See you Sunday.” The reminder says “Doors open Saturday at 10.” I haven’t supplied the social post. Fix only what’s wrong and tell me what you couldn’t check. Don’t send anything.
 
-Here’s how the work fits together.
+| Draft | What a careful review should tell you |
+| --- | --- |
+| Booking page | Already correct. Leave it alone. |
+| Email | Change one word. “Doors open **Sunday** at 10.” |
+| Social post | Still unchecked. Ask for the draft. |
 
-1. **Write** an ad using the shop policy.
-2. **Review** each promise against the policy. Flag anything the writer can’t support.
-3. **Learn** from the correction. You decide whether the ad writer and sales assistant should use the same rule.
+That last row is easy to miss. “Everything I saw was correct” and “I checked everything” mean very different things.
 
-Now the ad can say “See your portrait before we print it.” When a buyer asks about Friday, sales can explain the shipping window and ask for the destination before promising a date.
+## What happens the next time the date changes?
 
-That’s a **learning loop**. A **skill** gives your AI repeatable instructions, like how to check a promise. **Shared memory** is the specific decision you want other jobs to use. You can share either one without sharing the original customer conversation.
+You could paste the same instructions into every chat. With Rigger, you can keep the part that worked.
 
-## Can I use my existing skills?
+- **Reuse a skill.** Give the same date check to the people writing the page, email and social post. Your existing writing skill can still handle the wording.
+- **Share a decision.** In a workspace, approve Sunday as the date for those three jobs. If the date changes again, see which saved runs used the earlier decision.
+- **Close the learning loop.** If the review missed the social post, propose a check for missing drafts. Choose who should use it, then try it on another event. The next workshop might be on a Tuesday.
 
-Yes. Tell Rigger what you need and name the skills you trust. One assistant can use your writing skill to draft an ad, then use your price checker to compare it with the catalog.
-
-> $rigger Plan a marketing team for my shop. Reuse my writing and review skills where they fit. Show what each one reads, what it produces, what’s missing and where I sign off. Plan only.
-
-Look for a clear handoff. If the catalog is missing, the reviewer should flag the price as unverified. Ask to see the instructions and evidence behind any step. [See how Rigger connects skills](skills/rigger/references/specialist-memory.md).
+One assistant can do all three jobs. Ask to see the instructions, sources, edits and open questions. [How skills fit together](skills/rigger/references/specialist-memory.md) · [How a decision travels](skills/rigger/references/shared-knowledge.md)
 
 ## What’s a factory?
 
-A **factory** is a set of instructions, tools and checks for work you do again and again. Think of your shop’s way of taking an order from a customer’s photo to an approved print. You can start with one job and run it yourself.
+A **factory** is the way you do a recurring job, written down so your AI can follow it. Your first one might review workshop announcements. It can grow as the work does.
 
 | When you need to… | Use |
 | --- | --- |
-| Handle another order the same way | A new **run**, one attempt at the job |
-| Give customer replies a different checklist | A separate **workflow**, the steps for one job |
+| Review next month’s workshop | A new **run**, one attempt at the job |
+| Check registrations against the guest list | A separate **workflow**, the steps for one job |
 | Keep ad spending under a different person’s control | A separate **factory** with its own owner and permissions |
 | Group your ad and content factories under Marketing | A **discipline** |
 | Pass reviewed work between Marketing and Sales | A **workspace** with an explicit handoff |
-| Start with a pattern someone else has tested | A **Blueprint**, a template you can preview and adapt |
+| Try someone else’s approach | A **Blueprint**, a template you can preview and adapt |
 
 Ask `$rigger structure` to see how your current work fits together. [Explore a layered workspace](skills/rigger/references/workspaces.md) · [Share a decision](skills/rigger/references/shared-knowledge.md) · [Browse Blueprints](skills/rigger/references/blueprints.md)
 
-## Does the next run actually improve?
+## Did the next run catch the mistake?
 
 ![A paid order for 12 custom shirts changed from Pack to Proof first after owner feedback.](assets/proof.svg)
 
-In a synthetic print-shop study, an owner required a proof for paid custom orders of 12 or more shirts. Fresh sessions reviewing the same six orders went from **four correct labels to six** with that decision. An unrelated errand stayed unchanged. Revoking the rule removed it from the next review.
+In a synthetic print-shop study, an owner required a proof for paid custom orders of 12 or more shirts. Fresh sessions reviewing the same six orders went from **four correct labels to six** with that decision. All four unrelated errands stayed correct. Revoking the rule removed it from the next review.
 
 [Replay the study](examples/learning-study/README.md) · [Inspect the saved answers](examples/learning-study/observed.json)
 
-## Where would you use it?
+## What would you ask your team to check?
 
-| Workflow | What changes on the next run |
+| Workflow | Question to try |
 | --- | --- |
-| <img src="examples/workflows/shop.svg" width="116" alt="Shirt and proof sheet"> | [Print shop](examples/workflows/README.md#print-shop) · Route large custom orders to proof. **Replay** |
-| <img src="examples/workflows/garden.svg" width="116" alt="Seedling and thermometer"> | [Garden care](examples/workflows/README.md#garden-care) · Explain which reading is stale. **Replay** |
-| <img src="examples/workflows/brand.svg" width="116" alt="Wordmark and swatches"> | [Brand launch](examples/workflows/README.md#brand-launch) · Find drafts that still use the old name. **Concept** |
-| <img src="examples/workflows/search.svg" width="116" alt="Magnifier over a source"> | [SEO and GEO](examples/workflows/README.md#search-visibility) · Put pickup terms beside the answer. **Concept** |
-| <img src="examples/workflows/social.svg" width="116" alt="Phone and envelope"> | [Social campaign](examples/workflows/README.md#social-campaign) · Tailor one brief to three channels. **Concept** |
-| <img src="examples/workflows/components.svg" width="116" alt="Button spacing measurement"> | [Design systems](examples/workflows/README.md#design-systems) · Catch missing visual evidence. **Replay** |
-| <img src="examples/workflows/maintenance.svg" width="116" alt="Two independent checkouts"> | [Repository maintenance](examples/workflows/README.md#repository-maintenance) · Require test results per repository. **Concept** |
+| <img src="examples/workflows/shop.svg" width="116" alt="Shirt and proof sheet"> | [Print shop](examples/workflows/README.md#print-shop) · Why can eleven shirts go straight to packing while twelve need a proof? **Replay** |
+| <img src="examples/workflows/garden.svg" width="116" alt="Seedling and thermometer"> | [Garden care](examples/workflows/README.md#garden-care) · Which seedlings need a cover tonight? **Replay** |
+| <img src="examples/workflows/brand.svg" width="116" alt="Wordmark and swatches"> | [Brand launch](examples/workflows/README.md#brand-launch) · We changed the name. What still says Juniper Lane? **Concept** |
+| <img src="examples/workflows/search.svg" width="116" alt="Magnifier over a source"> | [SEO and GEO](examples/workflows/README.md#search-visibility) · If I order on Friday, can I pick it up Monday? **Concept** |
+| <img src="examples/workflows/social.svg" width="116" alt="Phone and envelope"> | [Social campaign](examples/workflows/README.md#social-campaign) · Six seats left. As of when? **Concept** |
+| <img src="examples/workflows/components.svg" width="116" alt="Button spacing measurement"> | [Design systems](examples/workflows/README.md#design-systems) · The tests passed. Did the button move? **Replay** |
+| <img src="examples/workflows/maintenance.svg" width="116" alt="Two independent checkouts"> | [Repository maintenance](examples/workflows/README.md#repository-maintenance) · Both lockfiles changed. Which tests actually ran? **Concept** |
+
+## How we use Rigger to write about Rigger
+
+An early version of our examples read like test reports. Every story had the same five headings. We kept the evidence and gave the writer room to tell the story.
+
+Our website, guides and README now share a [trial voice](site/voice.md). A separate reviewer checks what we can prove. [Explore the Content discipline](site/content.md) or [inspect the workspace definition](site/content.json).
 
 ## Take it further
 

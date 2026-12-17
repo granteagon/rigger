@@ -1,6 +1,6 @@
 # Preview the Rigger site
 
-Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates the homepage, eight documentation chapters and seven [field guide](../examples/workflows/README.md) pages. The install command comes from the [README](../README.md). Keep the seven example sections and their five labels in order. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v1.0.0. Review those links when changing the version.
+Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates the homepage, eight documentation chapters and seven [field guide](../examples/workflows/README.md) pages. The install command comes from the [README](../README.md). Follow the [Content discipline](content.md) and [trial voice](voice.md). Each example has a topic, illustration, evidence link, story headline, opening paragraph and as much explanation as the decision needs. Keep the evidence type and the limits of each example clear. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v1.0.0. Review those links when changing the version.
 
 ```sh
 preview=$(mktemp -d)
