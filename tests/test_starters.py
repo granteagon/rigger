@@ -28,6 +28,16 @@ class StarterTest(WorkspaceCase):
         self.assertIn("14 day", care["first"]["draft"][0])
         self.assertEqual(care["later"]["hold_reasons"]["C"], "request purchase date")
 
+    def test_frost_threshold_includes_four_degrees(self):
+        path = self.pkg / "fixtures/garden.json"
+        data = json.loads(path.read_bytes())
+        for degrees, expected in ((4, ["Cover seedlings in east bed"]), (5, [])):
+            with self.subTest(degrees=degrees):
+                data["records"][0]["value"] = degrees
+                data["expected"] = expected
+                path.write_text(json.dumps(data))
+                self.assertEqual(self.run_example("garden")[0]["later"]["draft"], expected)
+
     def test_weather_recomputes_from_both_timestamps_and_frost(self):
         path = self.pkg / "fixtures/garden.json"
         data = json.loads(path.read_bytes())

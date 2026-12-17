@@ -195,7 +195,7 @@ class SiteTest(unittest.TestCase):
                 self.assertIn("Show the skill used", html)
                 self.assertTrue(doc.find("a", href="../../#teams"))
             if route.endswith("/garden/"):
-                self.assertIn("4 °C", html)
+                self.assertIn("at or below 4 °C", html)
         self.assertTrue(all(urlsplit(url).path in pages for url in urls[:-1]))
         assets = set()
         for route, doc in pages.items():

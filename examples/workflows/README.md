@@ -28,11 +28,11 @@ That middle result matters. Sending every custom order to the printer would have
 
 ### Which seedlings need a cover tonight?
 
-There’s frost in the forecast. The east bed reads 3 °C. The garden guide says to cover seedlings below 4 °C, so that’s where to start.
+There’s frost in the forecast. The east bed reads 3 °C. In this garden, the rule is to cover seedlings at or below 4 °C, so start there.
 
 The first recommendation said to wait on both the west bed and the greenhouse. That left the gardener with a problem. Was it warm enough to leave them alone, or was something wrong with the readings?
 
-The gardener asked for a reason beside each hold. The greenhouse was at 8 °C. The west sensor’s last reading was three hours old, well past the thirty minutes the guide allows. One can wait. The other needs a fresh reading.
+The gardener asked for a reason beside each hold. The greenhouse was at 8 °C. The west sensor’s last reading was three hours old, well past the thirty minutes the guide allows. Leave the greenhouse alone and check the west bed again.
 
 The example leaves the decision to you. It has no connection to your garden equipment.
 
