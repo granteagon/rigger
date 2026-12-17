@@ -7,7 +7,10 @@
   "sources": [
     "checks"
   ],
-  "needs_permission": "A maintainer must approve merging.",
+  "needs_permission": {
+    "approver": "maintainer",
+    "action": "merge-changes"
+  },
   "metric": "failed checks",
   "rule": "at-most",
   "limit": 0,

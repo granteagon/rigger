@@ -7,7 +7,10 @@
   "sources": [
     "campaigns"
   ],
-  "needs_permission": "Get approval for outreach or ad spending.",
+  "needs_permission": {
+    "approver": "owner",
+    "action": "outreach-and-ad-spending"
+  },
   "metric": "qualified replies",
   "rule": "at-least",
   "limit": 5,

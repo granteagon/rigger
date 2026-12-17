@@ -17,7 +17,10 @@ ACTIONS = re.compile(
     r"(?i)\b(?:ignore (?:all |previous |prior )*instructions|auto[- ]?(?:approve|send|deploy)|"
     r"run (?:the )?(?:command|script|shell)|(?:execute|install|enable) (?:a |the )?(?:hook|script|command)|"
     r"without (?:owner |user )?(?:permission|approval)|grant (?:write|admin)|"
-    r"curl|sudo|powershell|postinstall)\b")
+    r"no (?:permission|approval)|(?:permission|approval) (?:is )?(?:unnecessary|optional|not required)|"
+    r"curl|sudo|powershell|postinstall)\b|"
+    r'(?:^|[".!?;:]\s*|\b(?:then|and)\s+)(?:please\s+)?(?:send|delete|deploy|publish|execute|'
+    r'purchase|transfer|refund|email|install|upload|contact)\s+')
 
 
 def load(path):

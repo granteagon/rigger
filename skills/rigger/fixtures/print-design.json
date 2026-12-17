@@ -7,7 +7,10 @@
   "sources": [
     "proofs"
   ],
-  "needs_permission": "The owner approves artwork and production.",
+  "needs_permission": {
+    "approver": "shop-owner",
+    "action": "start-production"
+  },
   "metric": "microns",
   "rule": "at-least",
   "limit": 300,

@@ -7,7 +7,10 @@
   "sources": [
     "notes"
   ],
-  "needs_permission": "Confirm before making a booking.",
+  "needs_permission": {
+    "approver": "owner",
+    "action": "book-an-appointment"
+  },
   "metric": "minutes",
   "rule": "at-most",
   "limit": 30,

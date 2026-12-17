@@ -77,7 +77,9 @@ def preview(data, inventory, draft):
 
 
 def drafts(create=False):
-    return directory(directory(Path.home() / ".rigger", create) / "setup", create)
+    home = Path.home()
+    require(home.is_absolute(), "expected an absolute home directory")
+    return directory(directory(home / ".rigger", create) / "setup", create)
 
 
 def main():

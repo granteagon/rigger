@@ -7,7 +7,10 @@
   "sources": [
     "readings"
   ],
-  "needs_permission": "Get permission before moving covers or operating equipment.",
+  "needs_permission": {
+    "approver": "gardener",
+    "action": "operate-equipment"
+  },
   "metric": "degrees Celsius",
   "rule": "at-most",
   "limit": 4,

@@ -10,7 +10,7 @@ from bindings import freshness, timestamp
 from blueprint import compose, portable, unique, validate
 from setup import ROOT, catalog, expand, manifest
 from task import require, text
-from workspace import fields, strings
+from workspace import fields, identifier, strings
 
 BASE = ["schema", "blueprint", "version", "synthetic", "authority", "sources",
         "needs_permission", "rule", "records", "expected"]
@@ -90,8 +90,11 @@ def rehearse(plan, data):
     portable(data)
     fields(data, BASE, ["metric", "limit", "as_of", "forecast", "max_age_minutes", "window_days"])
     require(type(data["schema"]) is int and data["schema"] == 1 and data["synthetic"] is True
-            and data["authority"] == "draft-only" and text(data["needs_permission"]),
+            and data["authority"] == "draft-only",
             "require synthetic, draft-only examples with a permission boundary")
+    boundary = data["needs_permission"]
+    fields(boundary, ["approver", "action"])
+    require(all(map(identifier, boundary.values())), "identify the approver and action")
     require(data["blueprint"] == plan["id"] and data["version"] == plan["version"]
             and strings(data["sources"]) and set(data["sources"]) == set(plan["sources"]),
             "fixture does not match the Blueprint")
@@ -109,7 +112,8 @@ def rehearse(plan, data):
     first = {"draft": selected, "held": list(holds)}
     return {"id": plan["id"], "task": plan["examples"][0], "first": first,
             "simulated_approval": "Show why each item was held in the next draft of this example only.",
-            "later": {"draft": selected, "hold_reasons": holds}, "needs_permission": data["needs_permission"],
+            "later": {"draft": selected, "hold_reasons": holds}, "needs_permission": {
+                "approval_required": True, **boundary},
             "action_authorized": False}
 
 

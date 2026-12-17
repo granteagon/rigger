@@ -8,7 +8,10 @@
     "orders",
     "returns"
   ],
-  "needs_permission": "A person approves sending replies and issuing refunds.",
+  "needs_permission": {
+    "approver": "shop-owner",
+    "action": "replies-and-refunds"
+  },
   "records": [
     {
       "item": "A",

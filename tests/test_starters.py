@@ -17,7 +17,7 @@ class StarterTest(WorkspaceCase):
                 self.assertTrue(run["first"]["draft"])
                 self.assertTrue(run["simulated_approval"])
                 self.assertEqual(run["first"]["held"], list(run["later"]["hold_reasons"]))
-                self.assertTrue(run["needs_permission"])
+                self.assertIs(run["needs_permission"]["approval_required"], True)
                 self.assertFalse(run["action_authorized"])
         self.assertFalse((self.home / ".rigger").exists())
         self.assertEqual(len(results["solo-founder"]), 4)

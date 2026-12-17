@@ -7,7 +7,10 @@
   "sources": [
     "offers"
   ],
-  "needs_permission": "The owner approves prices and commitments.",
+  "needs_permission": {
+    "approver": "owner",
+    "action": "set-prices"
+  },
   "metric": "margin percent",
   "rule": "at-least",
   "limit": 30,

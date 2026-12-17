@@ -7,7 +7,10 @@
   "sources": [
     "feedback"
   ],
-  "needs_permission": "Ask before contacting participants or changing the roadmap.",
+  "needs_permission": {
+    "approver": "product-owner",
+    "action": "contact-participants"
+  },
   "metric": "interviews",
   "rule": "at-least",
   "limit": 3,

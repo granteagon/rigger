@@ -45,6 +45,13 @@ class SetupTest(WorkspaceCase):
         result = self.setup_cli("apply", report["digest"], "--draft", key, data=inventory)
         self.assertEqual(result["revision"], 1)
 
+    def test_relative_home_never_touches_checkout(self):
+        self.env["HOME"] = "."
+        self.assertIn("absolute home", self.setup_cli("pause", data={"outcome": "Private"}, ok=False))
+        for action in ("resume", "cancel"):
+            self.assertIn("absolute home", self.setup_cli(action, "a" * 16, ok=False))
+        self.assertFalse((self.home / ".rigger").exists())
+
     def test_free_text_then_optional_discipline(self):
         packet = {"choice": {"outcome": "Make a menu from pantry notes"}}
         report = self.setup_cli("preview", data=packet)
@@ -56,4 +63,9 @@ class SetupTest(WorkspaceCase):
         spec["factories"]["personal"]["discipline"] = "home"
         self.call("revise", self.space, 1, data=spec)
         self.assertEqual(self.call("structure", self.space)["definition"], spec)
-        self.assertEqual(self.call("resume", run["run"])["selection"], run["selection"])
+        old = self.call("resume", run["run"])
+        self.assertEqual(old["selection"], run["selection"])
+        self.assertTrue(old["context_changed"])
+        self.assertIn("reader context changed", self.call("save", run["run"], 1, "evidence",
+                                                          data="Notes", ok=False))
+        self.assertEqual(self.start("first-task")["selection"]["discipline"], "home")
