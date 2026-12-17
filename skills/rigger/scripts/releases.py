@@ -165,13 +165,20 @@ def check(root):
     print(f"Latest stable: {stable} · https://github.com/{REPO}/releases/tag/v{stable}")
     try:
         old = numbers(local)
-        _, original = release(local)
+        sha, original = release(local)
         changed = compare(root, original)
         if changed:
             print("Local modifications:", ", ".join(changed))
             print("Preserve and reconcile local edits before updating.")
             return 1
         print("Installed files match the published release.")
+        from core_update import verified_entry
+        try:
+            entry = verified_entry(root, sha, original)
+        except ValueError as exc:
+            print("Installer conflict:", exc)
+            return 1
+        print("Installer record verified." if entry else "No installer entry. Verified by release contents.")
         if numbers(stable) > old:
             _, target = release(stable)
             contract = manifest(target["core.json"])["factory_contract"]

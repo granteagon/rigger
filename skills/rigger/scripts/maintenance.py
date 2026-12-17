@@ -7,15 +7,22 @@ from zipfile import BadZipFile
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import releases
+import core_update
 
 
 def main(root):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("check")
+    sub.add_parser("update").add_argument("--apply", metavar="REVIEWED_COMMIT")
+    sub.add_parser("rollback")
     sub.add_parser("notice")
     sub.add_parser("notices").add_argument("setting", choices=["on", "off"])
     args = parser.parse_args()
+    if args.command == "update":
+        return core_update.update(root, args.apply)
+    if args.command == "rollback":
+        return core_update.rollback(root)
     if args.command == "check":
         return releases.check(root)
     if args.command == "notice":

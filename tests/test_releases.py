@@ -15,6 +15,8 @@ import releases as r
 
 def package(version):
     files = {key: b"sample" for key in r.REQUIRED}
+    files["SKILL.md"] = b"---\nname: rigger\n---\n"
+    files["scripts/inspect_core.py"] = b"pass"
     files["core.json"] = json.dumps({"version": version, "factory_contract": 2}).encode()
     return files
 
