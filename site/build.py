@@ -56,7 +56,32 @@ def workflows():
                escape(lead), body, escape(label), url, request)
 
 
-def page(out, route, title, description, content, public):
+def social_tags(out, route, title, description, public, image_alt):
+    """Serve static metadata to link crawlers without loading images in the page."""
+    name = (route.rstrip("/").replace("/", "-") or "home") + ".png"
+    image = BASE + "social/" + name
+    source = HERE / "social" / name
+    # A preview can bootstrap cards for new pages before the artwork exists.
+    if public or source.exists():
+        shutil.copyfile(source, out / "social" / name)
+    return f'''<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rigger">
+<meta property="og:url" content="{BASE}{route}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{image_alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{image}">
+<meta name="twitter:image:alt" content="{image_alt}">'''
+
+
+def page(out, route, title, description, content, public, *, image_alt):
     rel = "../" * route.count("/") or "./"
     folder = out / route
     folder.mkdir(parents=True, exist_ok=True)
@@ -68,6 +93,7 @@ def page(out, route, title, description, content, public):
 <meta name="description" content="{description}">
 <meta name="robots" content="{'index,follow' if public else 'noindex,nofollow'}">
 <link rel="canonical" href="{BASE}{route}">
+{social_tags(out, route, title, description, public, image_alt)}
 <link rel="icon" href="{rel}mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{rel}style.css">
 <script defer src="{rel}preview.js"></script></head>
@@ -130,7 +156,8 @@ def documentation(out, install, public):
 <div class="chapters" id="chapters"><p class="kicker">Docs / v1.0.0</p>{menu}</div></aside>
 <article class="chapter" id="article"><div class="row"><small>Docs / {i+1:02} of {len(GUIDES):02}</small><a class="jump" href="#chapters">All chapters ↓</a></div>
 <h1>{heading}</h1><p class="intro">{answer}</p>{body}
-<div class="row pager">{''.join(links)}</div></article></div>""", public)
+<div class="row pager">{''.join(links)}</div></article></div>""", public,
+             image_alt=f"Rigger docs, chapter {i+1:02} — {heading}")
     return chapters
 
 
@@ -140,6 +167,7 @@ def build(origin, public=False, *, account_guide=False):
     out = origin / "rigger"
     out.mkdir(parents=True)
     (out / ".nojekyll").touch()
+    (out / "social").mkdir()
     for name in ("preview.js", "style.css", "rig.svg", "mark.svg", "launch.json"):
         shutil.copyfile(HERE / name, out / name)
     cards = []
@@ -159,7 +187,8 @@ def build(origin, public=False, *, account_guide=False):
 <div class="story-copy">{body}
 <p class="caption">{note} <a href="{url}">{label} ↗</a></p>
 <div class="row pager"><a href="../../#examples">All examples</a>
-<a href="../{following}/">Next · {name} →</a></div></div></article>""", public)
+<a href="../{following}/">Next · {name} →</a></div></div></article>""", public,
+             image_alt=f"Rigger — {title}. {heading}. {alt}.")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     install = re.search(r"```sh\n(npx skills add [^\n]+)\n```", readme)[1]
     chapters = documentation(out, install, public)
@@ -177,7 +206,8 @@ def build(origin, public=False, *, account_guide=False):
 <h2>You can also use Rigger for…</h2><p class="intro">A jammed lid. A surprising lab result. A sensor that went quiet. Try a prompt and see how one small correction can change the next run.</p>
 <div class="grid">{''.join(cards)}
 <div class="invite"><h3>Have a method worth sharing?</h3><p>If you’ve figured out how to spot a mistake others keep making, turn your method into a <a href="guide/blueprints/">Blueprint</a>. Include a fictional example so someone else can try it safely.</p>
-<a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>""", public)
+<a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>""", public,
+         image_alt="Rigger — AI workflows that learn from mistakes. A crane lifts a checklist and a megaphone.")
     if public and account_guide:
         write_account_guide(origin, chapters)
 

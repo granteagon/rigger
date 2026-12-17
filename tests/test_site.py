@@ -1,11 +1,13 @@
 """Exercise the local origin without relying on a network service or JS."""
 from functools import partial
+from html import unescape
 from html.parser import HTMLParser
 from http.client import HTTPConnection
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json
 import re
+import struct
 import subprocess
 import sys
 import runpy
@@ -134,15 +136,55 @@ class SiteTest(unittest.TestCase):
                 finally:
                     server.shutdown()
 
+    def test_missing_card_blocks_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "social").mkdir()
+            with self.assertRaises(FileNotFoundError):
+                SITE["social_tags"](out, "guide/missing/", "Missing", "Test", True, "Missing card")
+
+    def check_social_card(self, html, doc, route, images, get):
+        def meta(key):
+            attr = "property" if key.startswith("og:") else "name"
+            tag, = doc.find("meta", **{attr: key})
+            return tag["content"]
+
+        self.assertEqual(meta("og:type"), "website")
+        self.assertEqual(meta("og:site_name"), "Rigger")
+        self.assertEqual(meta("og:url"), urljoin(BASE, route))
+        self.assertEqual(meta("twitter:card"), "summary_large_image")
+        title = unescape(re.search(r"<title>(.*?)</title>", html)[1])
+        description = doc.find("meta", name="description")[0]["content"]
+        for prefix in ("og:", "twitter:"):
+            self.assertEqual(meta(prefix + "title"), title)
+            self.assertEqual(meta(prefix + "description"), description)
+            self.assertIn("Rigger", meta(prefix + "image:alt"))
+        self.assertEqual(meta("og:image:alt"), meta("twitter:image:alt"))
+        self.assertIn(title.split(" · ")[0], meta("og:image:alt"))
+        image = meta("og:image")
+        self.assertEqual(image, meta("twitter:image"))
+        self.assertTrue(image.startswith(BASE + "social/") and image.endswith(".png"))
+        self.assertIn(f'property="og:image" content="{image}"', html.split("</head>")[0])
+        media, png = get(urlsplit(image).path, binary=True)
+        self.assertEqual(media, "image/png")
+        self.assertEqual(media, meta("og:image:type"))
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        size = struct.unpack(">II", png[16:24])
+        self.assertEqual(size, (1200, 630))
+        self.assertEqual(size, (int(meta("og:image:width")), int(meta("og:image:height"))))
+        self.assertNotIn(png, images)
+        images.add(png)
+
     def check_origin(self, server, origin):
-        def get(route):
+        def get(route, *, binary=False):
             client = HTTPConnection(*server.server_address, timeout=5)
             try:
                 client.request("GET", route, headers={"Host": urlsplit(BASE).netloc})
                 response = client.getresponse()
                 self.assertEqual(response.status, 200, route)
                 self.assertIsNone(response.getheader("X-Robots-Tag"))
-                return response.getheader("Content-Type"), response.read().decode("utf-8")
+                body = response.read()
+                return response.getheader("Content-Type"), body if binary else body.decode("utf-8")
             finally:
                 client.close()
 
@@ -159,6 +201,7 @@ class SiteTest(unittest.TestCase):
         self.assertIn("4 °C", guide)
         self.assertFalse((origin / "rigger/llms.txt").exists())
         pages = {}
+        images = set()
         for file in origin.rglob("index.html"):
             route = "/" + file.parent.relative_to(origin).as_posix() + "/"
             media, html = get(route)
@@ -170,6 +213,7 @@ class SiteTest(unittest.TestCase):
             self.assertEqual(doc.find("link", rel="canonical")[0]["href"], urljoin(BASE, route))
             self.assertTrue(doc.find("meta", name="robots", content="index,follow"))
             self.assertTrue(doc.find("meta", name="viewport"))
+            self.check_social_card(html, doc, route, images, get)
             self.assertTrue(all("alt" in img for img in doc.find("img")))
             if "/examples/" in route:
                 self.assertIn('class="story-copy"', html)
@@ -286,6 +330,7 @@ class SiteTest(unittest.TestCase):
                 self.assertTrue(doc.find("a", href="../../#teams"))
             if route.endswith("/garden/"):
                 self.assertIn("at or below 4 °C", html)
+        self.assertEqual(len(images), len(pages))
         self.assertTrue(all(urlsplit(url).path in pages for url in urls[:-1]))
         assets = set()
         for route, doc in pages.items():

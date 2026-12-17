@@ -16,6 +16,20 @@ The first two lines of each chapter in `guide/` are its title and direct answer.
 
 Run `python3 -I -B site/replay.py` to verify the audiences in the illustrative launch. It uses `launch.json` and disposable Core state. Expect no initial readers, then checkout, page, ad, design and reply, then none after revocation. Only the support reply needs review on resume. The budget job never received the pricing decision.
 
+## Refresh link previews
+
+Every page includes Open Graph and large-image card metadata in its HTML. The site build copies the committed 1200 × 630 PNGs from [social](social/). It needs no network connection, Node installation or image library.
+
+After adding a page or changing a title, chapter order or illustration, regenerate the previews from the repository root. The [renderer](cards.cjs) uses Node.js 22+, the existing SVG artwork and Inter ExtraBold. Install its tools in a temporary directory.
+
+```sh
+tools=$(mktemp -d)
+npm install --prefix "$tools" --ignore-scripts @resvg/resvg-js@2.6.2 @expo-google-fonts/inter@0.4.3
+NODE_PATH="$tools/node_modules" node site/cards.cjs
+```
+
+Review the changed PNGs at thumbnail size and commit them with the page edits. The public build fails when an image is missing. After publishing, check each page’s `og:image` URL for a direct PNG response under the project path.
+
 ## Review an indexable candidate
 
 ```sh
