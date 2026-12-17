@@ -1,6 +1,6 @@
 # Preview the Rigger site
 
-Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates nine static pages from the [field guide](../examples/workflows/README.md) and the two commands in the [README](../README.md). Keep the seven example sections and their five labels in order. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v1.0.0. Review those links when changing the version.
+Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates the homepage, eight documentation chapters and seven [field guide](../examples/workflows/README.md) pages. The install command comes from the [README](../README.md). Keep the seven example sections and their five labels in order. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v1.0.0. Review those links when changing the version.
 
 ```sh
 preview=$(mktemp -d)
@@ -8,7 +8,13 @@ python3 -I -B site/build.py "$preview"
 python3 -m http.server 8742 --bind 127.0.0.1 --directory "$preview"
 ```
 
-Open [the project preview](http://127.0.0.1:8742/rigger/). The default build marks all pages noindex and omits the public guide. JavaScript adds copy buttons. The text and navigation work without it.
+Open [the project preview](http://127.0.0.1:8742/rigger/). The default build marks all pages noindex and omits the public guide. JavaScript adds copy buttons and a launch example switcher. Without it, all five drafts appear in order. The text and navigation work without it.
+
+## Edit and test the guides
+
+The first two lines of each chapter in `guide/` are its title and direct answer. The rest is trusted HTML. Put plain text prompts in `<pre>` elements to get copy controls. A link beginning with `@` points into the pinned release. Keep chapter order in `GUIDES` in the builder. Check the generated guide links after changing any heading or summary.
+
+Run `python3 -I -B site/replay.py` to verify the audiences in the illustrative launch. It uses `launch.json` and disposable Core state. Expect no initial readers, then positioning, page, ad, reply and segment, then none after revocation.
 
 ## Review an indexable candidate
 

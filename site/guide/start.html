@@ -1,0 +1,17 @@
+Quickstart
+Run a marketing review offline and watch one correction change the second draft. You need an agent that supports skills, Node.js with npx and Python 3.9 or newer.
+<h2>Try a learning loop</h2>
+<p>In your terminal, install Rigger for your user account. Choose your agent if the installer asks.</p>
+{{install}}
+<p>Open a new chat with that agent and paste this prompt.</p>
+{{task}}
+<div class="answer"><b>What you should see</b><p>The workshop invitation makes the shortlist with seven qualified replies. The product update stays on hold. After simulated feedback, the second draft explains why it fell short. It received three replies and needed five.</p></div>
+<p>The sample saves no rules, sends no messages and spends nothing. The owner’s feedback is part of the fixture. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/fixtures/marketing.json">Inspect the sample data</a>.</p>
+<h2>Give it a real job</h2>
+<p>Start with a few lines of product information you can share. Replace the facts below with your own. A single ordinary task needs no repository or onboarding.</p>
+<pre>$rigger Draft a two-sentence product announcement from this release note. The app drafts a changelog from merged pull requests. An editor publishes it. Check every claim against the note. Draft only.</pre>
+<p>Look for a draft, the evidence behind it and a private run ID. Keep that ID to resume this attempt. For new release notes, ask for a fresh run in the same factory. A local checkpoint requires private storage with hard links.</p>
+<h2>Choose your next step</h2>
+<ul><li><a href="learning/">Correct a recurring mistake</a> and test the next draft.</li><li><a href="disciplines/">Organize your launch</a> when one job grows into several.</li><li><a href="blueprints/">Try a Blueprint</a> for a ready-made example.</li></ul>
+<h2>If your agent can’t find Rigger</h2>
+<p>Start a new chat after installation and ask for <code>$rigger version</code>. The result should name Core and the supported factory contract. A missing factory outside a project is expected. Check the selected client and install location in the <a href="@docs/install.md">installation guide</a>. The unpinned installer follows the repository’s default branch.</p>

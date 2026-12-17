@@ -1,0 +1,15 @@
+The Rigger ecosystem
+Rigger is a skill for your existing AI agent. The agent uses the tools you already authorize. Rigger organizes the steps, the evidence and what the next run should remember.
+<pre>$rigger Sketch a launch workspace from this brief. Strategy chooses an audience, design prepares artwork, marketing writes a page and sales drafts a reply. Show owners, shared skills, sources and each handoff. Design only.</pre>
+<p>Look for a plan identifying what each owner receives and decides. A diagram is enough at this stage. No workspace or service access is needed.</p>
+<h2>What connects to what?</h2>
+<dl><dt>Agent and Core</dt><dd>Your agent interprets requests and performs the work. The installed Core skill supplies instructions and local Python helpers for records, previews and recovery.</dd>
+<dt>Tools and readers</dt><dd>A connector can fetch a design or issue. A reader skill knows which frame or field answers a question. A file you provide can work just as well.</dd>
+<dt>Workflows and factories</dt><dd>A workflow combines skills, inputs and checks. A factory sets ownership and learning boundaries. Group factories into disciplines when the names help you navigate.</dd>
+<dt>Workspaces and memory</dt><dd>A workspace connects the selected factories. Approved decisions cross boundaries only for named readers. Handoffs move reviewed work between workflows.</dd>
+<dt>Blueprints and contributors</dt><dd>Blueprints package reusable definitions and examples. A recipient supplies local sources, access and approvals. Contributors can share a method without distributing their run history.</dd></dl>
+<h2>Follow a handoff</h2>
+<p>The brand lead chooses a name. Design receives the name and usage notes, then prepares artwork. After review, the web and social owners each receive a separate brief. The search reviewer receives the reviewed web page. Nobody needs the naming team’s private discussion.</p>
+<pre>$rigger Preview the design-to-web handoff. Show exactly which artwork and usage notes would go to the web producer. Leave the design history private and stop before sending.</pre>
+<p>Declare the route in the workspace first. After review and permission, the receiving workflow gets its own run with its own checks. Handoffs do not dispatch themselves. A reminder in a skill relies on the agent following it. Use service permissions or required checks to enforce a hard boundary.</p>
+<p><a href="@skills/rigger/references/brand-launch.json">Inspect the brand launch layout</a> · <a href="@skills/rigger/references/workspaces.md#pass-work-to-another-owner">Handoff mechanics</a></p>

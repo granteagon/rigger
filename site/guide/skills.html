@@ -1,0 +1,15 @@
+Shared skills and sources
+A skill tells the agent how to do a job. Memory tells it which decisions apply here. Share a skill across disciplines when the method is the same, even if the evidence differs.
+<pre>$rigger Compare the headline and the sales reply with this product note. Flag unsupported verbs and show a corrected line for each. Product note: people publish drafts. Headline: Publish on every merge. Reply: You can edit before publishing.</pre>
+<p>The reviewer should flag “Publish on every merge.” The product note also says nothing about editing. Ask for evidence before keeping that promise.</p>
+<h2>Build one reviewer, use it in three places</h2>
+<table><thead><tr><th>Workflow</th><th>Give the reviewer</th><th>Ask it to return</th></tr></thead><tbody>
+<tr><td>Engineering</td><td>Test results and release notes</td><td>Each claim and its supporting check</td></tr>
+<tr><td>Marketing</td><td>Approved facts and a headline</td><td>The strongest accurate wording</td></tr>
+<tr><td>Sales</td><td>Approved facts and a buyer’s question</td><td>A draft reply with open questions flagged</td></tr></tbody></table>
+<p>In a workspace, reference the same specialist ID in each workflow. Resolve that ID to a trusted skill in your catalog. Give it only the selected workflow’s view of the evidence. A shared reviewer never inherits another reader’s account or conversation.</p>
+<h2>Connect the right source</h2>
+<p>For a component, a design frame answers “How should it look?” The written specification answers “How should it behave?” A browser screenshot answers “What did we ship?” A reader skill uses an authorized connector, CLI or supplied export to retrieve each answer.</p>
+<pre>$rigger Which source supports each claim? Show the revision or date, what you could verify, and where the sources disagree. Use only the files I supplied.</pre>
+<p>If a design link is inaccessible, ask for an export. If an old price sheet disagrees with a current plan, hold the price claim until the owner identifies the right source. Keep credentials in the existing connection.</p>
+<p><a href="@skills/rigger/references/source-bindings.md">Record evidence and freshness</a> · <a href="@skills/rigger/references/specialist-memory.md">Specialist memory and catalogs</a></p>

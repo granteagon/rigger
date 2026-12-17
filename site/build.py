@@ -50,11 +50,11 @@ def page(out, route, title, description, content, public):
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap"><nav aria-label="Main">{logo}
-<div class="links"><a href="{rel}#examples">Examples</a><a href="{rel}guide/">Guides</a>
+<div class="links"><a href="{rel}#examples">Examples</a><a href="{rel}guide/">Docs</a>
 <a href="{REPO}">GitHub ↗</a><a class="button" href="{rel}#start">Get started</a></div></nav></header>
 <main id="main">{content}</main>
 <footer class="wrap">{logo}<div class="links"><a href="{REPO}/releases">Releases</a>
-<a href="{STABLE}CONTRIBUTING.md">Contribute</a><a href="{rel}guide/">Core v1.0.0 guide</a></div></footer>
+<a href="{STABLE}CONTRIBUTING.md">Contribute</a><a href="{rel}guide/">Core v1.0.0 docs</a></div></footer>
 </body></html>""", encoding="utf-8")
 
 
@@ -63,13 +63,56 @@ def command(text):
             '<button hidden data-copy aria-live="polite">Copy</button></div>')
 
 
+GUIDES = ("start", "learning", "disciplines", "memory", "skills", "blueprints", "ecosystem", "operations")
+PROMPT = "$rigger Run the marketing example offline. Show both drafts and explain what changed. Save nothing."
+
+
+def documentation(out, install, public):
+    chapters = {}
+    for slug in GUIDES:
+        source = (HERE / "guide" / (slug + ".html")).read_text(encoding="utf-8")
+        heading, answer, body = source.split("\n", 2)
+        chapters[slug] = (escape(heading), escape(answer), body)
+
+    for i, (slug, (heading, answer, body)) in enumerate(chapters.items()):
+        root = "./" if slug == "start" else "../"
+
+        def chapter_link(key, label):
+            path = root if key == "start" else root + key + "/"
+            current = ' aria-current="page"' if key == slug else ""
+            return f'<a href="{path}"{current}>{label}</a>'
+
+        menu = "".join(chapter_link(k, v[0]) for k, v in chapters.items())
+        links = []
+        if i:
+            prev = GUIDES[i-1]
+            links.append(chapter_link(prev, "← " + chapters[prev][0]))
+        if i + 1 < len(GUIDES):
+            nxt = GUIDES[i+1]
+            links.append(chapter_link(nxt, chapters[nxt][0] + " →"))
+        else:
+            links.append('<a href="../../#examples">Explore examples →</a>')
+        body = body.replace('href="@', f'href="{STABLE}')
+        body = body.replace("{{install}}", command(install)).replace("{{task}}", command(PROMPT))
+        body = re.sub(r"<pre>(.*?)</pre>", lambda m: command(m[1]), body, flags=re.S)
+        route = "guide/" if slug == "start" else f"guide/{slug}/"
+        page(out, route, f"{heading} · Rigger v1.0.0 docs", answer,
+             f"""<div class="wrap manual">
+<aside><a class="skip" href="#article">Skip chapter list</a>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.0.0</p>{menu}</div></aside>
+<article class="chapter" id="article"><div class="row"><small>Docs / {i+1:02} of {len(GUIDES):02}</small><a class="jump" href="#chapters">All chapters ↓</a></div>
+<h1>{heading}</h1><p class="intro">{answer}</p>{body}
+<div class="row pager">{''.join(links)}</div></article></div>""", public)
+    return chapters
+
+
 def build(origin, public=False):
     if origin.exists() and any(origin.iterdir()):
         raise ValueError("Choose an empty output directory")
     out = origin / "rigger"
     out.mkdir(parents=True)
     (out / ".nojekyll").touch()
-    for name in ("preview.js", "style.css", "rig.svg", "mark.svg"):
+    for name in ("preview.js", "style.css", "rig.svg", "mark.svg", "launch.json"):
         shutil.copyfile(HERE / name, out / name)
     cards = []
     stories = list(workflows())
@@ -88,50 +131,39 @@ def build(origin, public=False):
 <div><dl>{body}</dl><div class="row"><a href="../../#examples">All examples</a>
 <a href="../{following}/">Next · {name} →</a></div></div></article>""", public)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    install, prompt = re.findall(r"```(?:sh|text)\n([^\n]+)\n```", readme)
+    install = re.search(r"```sh\n(npx skills add [^\n]+)\n```", readme)[1]
+    chapters = documentation(out, install, public)
     start = f"""<section id="start" class="dark"><div class="wrap start"><div>
-<small>First task / Garden care</small><h2>Try a frost check.</h2>
-<p>No account or project files needed. The offline example uses Python 3.9+. It simulates feedback and never operates equipment.</p></div>
+<small>Quickstart / Marketing</small><h2>Try a learning loop.</h2>
+<p>One campaign qualifies. The other falls short. Watch the second draft explain why after one piece of feedback.</p>
+<p><a href="guide/">See the expected result →</a></p></div>
 <div><p>1. Install with Node.js and npx in your terminal.</p>{command(install)}
-<p>2. Open a fresh agent chat and paste this.</p>{command(prompt)}
-<p>Look for a stale west bed reading and a greenhouse above 4 °C. <a href="./examples/garden/">See the expected result</a></p></div></div></section>"""
-    page(out, "", "Rigger · Teach your AI agent a repeatable workflow",
-         "Turn trusted sources and approved feedback into repeatable agent workflows. Try a garden check offline and explore seven examples from print shops to code review.",
-         f"""<section class="wrap hero"><div><p class="kicker">A skill for AI agents</p>
-<h1>Teach your agent<br><span>what works.</span></h1>
-<p class="intro">Rigger turns a task and your trusted sources into a repeatable workflow. Review the draft and choose which lessons your agent can use next time.</p>
-<div class="actions"><a class="button" href="#start">Try it offline <span aria-hidden="true">↓</span></a>
-<a href="#examples">Explore examples</a></div></div>
-<img src="rig.svg" width="560" height="448" alt="A workshop crane lowers an approved proof onto a stack of custom shirts."></section>
-<section class="demo" aria-label="Print shop replay"><div class="wrap">
-<div><small>01 / First draft</small>Pack 12 paid custom shirts. The packing skill missed a proof check.</div>
-<div><small>02 / Owner feedback</small>For paid custom runs of 12 or more, get a proof before packing.</div>
-<div><small>03 / Next draft</small>Two orders go to proof. Correct labels rise from 4 to 6 out of 6. <a href="{STABLE}examples/learning-study/README.md">See the synthetic trial ↗</a></div></div></section>
-<section class="wrap gallery" id="examples"><p class="kicker">Field guide</p>
-<h2>What would you teach it?</h2><p class="intro">Replays show recorded results or runnable examples. Concepts show how you could adapt a workflow.</p>
+<p>2. Open a fresh agent chat and paste this.</p>{command(PROMPT)}
+<p>Requires Python 3.9+. The example simulates feedback, saves nothing and never contacts a customer.</p></div></div></section>"""
+    launch = (HERE / "launch.html").read_text(encoding="utf-8")
+    page(out, "", "Rigger · AI learning loops and shared memory across disciplines",
+         "Give each AI workflow a learning loop. Share approved decisions and skills across engineering, marketing and sales. Try a local example and follow a product launch.",
+         launch + start + f"""<section class="wrap gallery" id="examples"><p class="kicker">Field guide</p>
+<h2>You can also use Rigger for…</h2><p class="intro">Explore a print shop, a garden and five more ways to work. Replays use recorded results or offline examples. Concepts illustrate possible workflows.</p>
 <div class="grid">{''.join(cards)}
-<div class="invite"><h3>Bring your own workflow.</h3><p>A Blueprint is a starter others can try. Share the questions your skill asks and a synthetic example. Keep private records and credentials out.</p>
-<a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>{start}""", public)
-    page(out, "guide/", "Get started with Rigger Core v1.0.0 · Installation and updates",
-         "Install Rigger, try a garden task, separate workflows with different owners and preview Core updates before applying them.",
-         f"""<article class="wrap story"><div><p class="kicker">Core v1.0.0</p><h1>Start with one task.</h1>
-<p class="intro">A workflow is a set of steps for one job. A factory groups workflows under an owner. Add a separate factory when ownership or permissions change.</p>
-<div class="actions"><a class="button" href="../#start">Try the garden task ↓</a></div></div>
-<div><dl><dt>Install</dt><dd>Use the <a href="{STABLE}docs/install.md">v1.0.0 installation guide</a>. The unpinned installer follows the default branch. Check the version in chat with <code>$rigger version</code>.</dd>
-<dt>Try another starter</dt><dd>Use <a href="{STABLE}skills/rigger/references/starters.md">the offline examples</a> before connecting your own sources. A draft gives no permission to act.</dd>
-<dt>Decide what carries over</dt><dd>Review a correction, its scope and its readers. A shared skill grants no additional readers. <a href="{STABLE}skills/rigger/references/shared-knowledge.md">Read the sharing guide</a>.</dd>
-<dt>Update safely</dt><dd>Use <code>$rigger check</code> for a read-only check and <code>$rigger update</code> for a preview. A factory upgrade is separate. Read <a href="{STABLE}docs/updates.md">updates and rollback</a> before replacing files.</dd></dl>
-<a href="{REPO}/releases/tag/v1.0.0">Read the v1.0.0 release notes ↗</a></div></article>""", public)
+<div class="invite"><h3>Bring your own workflow.</h3><p>A <a href="guide/blueprints/">Blueprint</a> is a starter others can try. Share the questions your skill asks and a synthetic example. Keep private records and credentials out.</p>
+<a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>""", public)
     if public:
-        # Host controls are separate from the project artifact and require root routing.
+        guide_links = "\n".join(
+            f"- [{title}]({BASE}guide/{slug}/): {answer.split('. ')[0]}."
+            for slug, (title, answer, _) in chapters.items() if slug != "start")
         (origin / "llms.txt").write_text(f"""# Rigger
 
-> Rigger is an agent skill for repeatable workflows using trusted sources and owner-approved feedback.
+> Rigger is an agent skill for building learning loops and sharing approved decisions and skills across disciplines.
 
 ## Getting started
 
-- [Rigger]({BASE}): Install the skill, try an offline garden task and explore the field guide.
-- [Core v1.0.0 guide]({BASE}guide/): Learn how workflows, factories, permissions and updates fit together.
+- [Rigger]({BASE}): Follow a developer from a product correction to a sales reply.
+- [Quickstart]({BASE}guide/): Install Rigger and try an offline marketing review.
+
+## Core v1.0.0 documentation
+
+{guide_links}
 
 ## Examples
 

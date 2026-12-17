@@ -1,0 +1,19 @@
+Learning loops
+A learning loop turns a correction into a check your agent can use on the next run. Start by asking it to show what it missed and where the correction belongs.
+<pre>$rigger Review the last draft against the release note. Show the unsupported claim, suggest one check that would catch it next time and tell me which workflows need it. Keep this a proposal.</pre>
+<h2>From one edit to a reusable check</h2>
+<ol><li><b>Draft from evidence.</b> The release note says the app prepares a changelog. The draft promises automatic publication.</li>
+<li><b>Correct the draft.</b> Replace “publishes” with “drafts.” Ask the reviewer to point to the product behavior behind each verb.</li>
+<li><b>Separate the fact from the skill.</b> “A person publishes” is a product decision. Checking verbs against evidence is a skill other workflows can reuse.</li>
+<li><b>Choose who learns.</b> A finding stays in its run. In a workspace, review the proposed decision, scope and named readers. Only an authorized owner can approve that exact change.</li>
+<li><b>Try a different input.</b> Start a new landing page draft. Ask which decision revision it used and check its answer against the release note. Test an unrelated workflow too.</li></ol>
+<p>In a single task, keeping the run ID lets you resume the work. To reuse approved facts across workflows, <a href="../memory/">set up shared memory</a>. Rigger supplies relevant context to the agent. It does not retrain the model.</p>
+<h2 id="evidence">What changed in a measured run?</h2>
+<p>In a synthetic study, a designer required screenshots for passing design-token changes. A print shop required proofs for large custom orders. Fresh sessions reviewed the same queues with and without the approved decisions.</p>
+<table><thead><tr><th>Queue</th><th>Before</th><th>With feedback</th></tr></thead><tbody>
+<tr><td>Component review</td><td>4 of 6 correct</td><td>6 of 6 correct</td></tr>
+<tr><td>Packing</td><td>4 of 6 correct</td><td>6 of 6 correct</td></tr>
+<tr><td>Unrelated errands</td><td>4 of 4 correct</td><td>4 of 4 correct</td></tr></tbody></table>
+<p>The result measures routing on these examples. Revoking the packing rule removed it from the next run. From a Rigger checkout, replay the saved answers and verify retrieval and scoring without calling a model.</p>
+<pre>python3 -I -B examples/learning-study/replay.py</pre>
+<p>Compare p0 with p1, c0 with c1 and e0 with e1. <a href="@examples/learning-study/README.md">Read the protocol and limitations</a>.</p>

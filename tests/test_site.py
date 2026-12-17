@@ -4,7 +4,10 @@ from html.parser import HTMLParser
 from http.client import HTTPConnection
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+import json
 import re
+import subprocess
+import sys
 import runpy
 import tempfile
 import threading
@@ -44,11 +47,31 @@ class SiteTest(unittest.TestCase):
             SITE["build"](origin)
             self.assertFalse((origin / "llms.txt").exists())
             pages = list(origin.rglob("index.html"))
-            self.assertEqual(len(pages), 9)
+            self.assertEqual(len(pages), 16)
             for page in pages:
                 self.assertIn('content="noindex,nofollow"', page.read_text())
             with self.assertRaises(ValueError):
                 SITE["build"](origin, public=True)
+
+    def test_launch_recall_in_disposable_workspace(self):
+        result = subprocess.check_output(
+            [sys.executable, "-I", "-B", SITE["HERE"] / "replay.py"], text=True)
+        self.assertEqual(result.splitlines(), [
+            "Before approval: none",
+            "Revision 1 (approved): positioning, page, ad, reply, segment",
+            "Revision 2 (revoked): none"])
+
+    def test_marketing_quickstart(self):
+        with tempfile.TemporaryDirectory() as home:
+            script = SITE["ROOT"] / "skills/rigger/scripts/examples.py"
+            data = subprocess.check_output([sys.executable, "-I", "-B", script, "marketing"],
+                                           env={"HOME": home}, cwd=home)
+            demo, = json.loads(data)
+            self.assertEqual(demo["first"]["draft"], ["Workshop invitation"])
+            self.assertEqual(demo["first"]["held"], ["Product update"])
+            self.assertIn("3 qualified replies", demo["later"]["hold_reasons"]["Product update"])
+            self.assertFalse(demo["action_authorized"])
+            self.assertEqual(list(Path(home).iterdir()), [])
 
     def test_public_candidate_and_root_guide(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -77,7 +100,10 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(media, "text/plain; charset=utf-8")
         self.assertTrue(guide.startswith("# Rigger\n\n> Rigger is an agent skill"))
         urls = re.findall(r'\]\(([^)]+)\)', guide)
-        self.assertEqual(urls, [BASE + route for route in ("", "guide/", "examples/garden/", "examples/shop/")])
+        self.assertEqual(urls, [BASE + route for route in (
+            "", "guide/", "guide/learning/", "guide/disciplines/", "guide/memory/",
+            "guide/skills/", "guide/blueprints/", "guide/ecosystem/", "guide/operations/",
+            "examples/garden/", "examples/shop/")])
         self.assertIn("4 °C", guide)
         self.assertFalse((origin / "rigger/llms.txt").exists())
         pages = {}
@@ -98,8 +124,20 @@ class SiteTest(unittest.TestCase):
                 self.assertIn("Approved feedback", html)
                 self.assertIn("Your call", html)
             if route == "/rigger/":
-                self.assertIn("4 to 6 out of 6", html)
-                self.assertIn("Run the garden example offline", html)
+                self.assertIn("Run the marketing example offline", html)
+                self.assertLess(html.index("learning loop"), html.index("Field guide"))
+                self.assertEqual([a["id"] for a in doc.find("article")],
+                                 ["positioning", "page", "ad", "reply", "segment"])
+                self.assertEqual(len(doc.find("del")), 5)
+                self.assertEqual(len(doc.find("strong")), 5)
+            if "/guide/" in route:
+                self.assertEqual(len(doc.find("a", **{"aria-current": "page"})), 1)
+                self.assertTrue(doc.find("button"))
+                self.assertNotRegex(html, r"\{\{|href=\"@|<pre>")
+                self.assertIn("v1.0.0", html)
+            if route == "/rigger/guide/":
+                self.assertLess(html.index("npx skills add"), html.index(SITE["PROMPT"]))
+                self.assertIn("three replies", html)
             if route.endswith("/garden/"):
                 self.assertIn("4 °C", html)
         self.assertTrue(all(urlsplit(url).path in pages for url in urls))
@@ -115,6 +153,10 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(url.netloc, urlsplit(BASE).netloc)
                 self.assertTrue(url.path.startswith("/rigger/"))
                 if tag == "a":
+                    if url.path == "/rigger/launch.json":
+                        layout = json.loads(get(url.path)[1])
+                        self.assertEqual(layout["workflows"]["ad"]["specialists"], ["claims"])
+                        continue
                     self.assertIn(url.path, pages)
                     if url.fragment:
                         self.assertTrue(any(a.get("id") == url.fragment for _, a in pages[url.path].tags))

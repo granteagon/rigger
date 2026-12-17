@@ -1,0 +1,21 @@
+{
+  "name": "Launch a release notes app",
+  "factories": {
+    "product": {"owner": "Product lead", "discipline": "engineering"},
+    "identity": {"owner": "Brand lead", "discipline": "branding"},
+    "content": {"owner": "Editor", "discipline": "marketing"},
+    "paid": {"owner": "Campaign lead", "discipline": "marketing"},
+    "deals": {"owner": "Account lead", "discipline": "sales"},
+    "planning": {"owner": "Founder", "discipline": "strategy"}
+  },
+  "specialists": {"claims": "Check promises against the approved product description. Flag any claim the description does not support."},
+  "workflows": {
+    "release": {"factory": "product", "purpose": "Check release claims against tested behavior", "specialists": ["claims"]},
+    "positioning": {"factory": "identity", "purpose": "Describe the product in one line", "specialists": ["claims"]},
+    "page": {"factory": "content", "purpose": "Draft a landing page", "specialists": ["claims"]},
+    "ad": {"factory": "paid", "purpose": "Draft a search ad", "specialists": ["claims"]},
+    "reply": {"factory": "deals", "purpose": "Answer a buyer question", "specialists": ["claims"]},
+    "segment": {"factory": "planning", "purpose": "Choose a customer segment to interview", "specialists": ["claims"]},
+    "budget": {"factory": "planning", "purpose": "Review spending limits"}
+  }
+}

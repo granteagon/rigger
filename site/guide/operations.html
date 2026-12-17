@@ -1,0 +1,17 @@
+Updates and recovery
+Check the installed Core version before changing anything. Updating Core, upgrading a repository factory and adopting a new Blueprint are separate decisions.
+<pre>$rigger version</pre>
+<p>Core 1.0.0 supports factory contract 2. A missing selection outside a project is normal. The version check works offline and creates no run.</p>
+<h2>Choose the right operation</h2>
+<table><thead><tr><th>In your agent chat</th><th>What happens</th></tr></thead><tbody>
+<tr><td><code>$rigger check</code></td><td>Checks the stable release and local differences without installing anything.</td></tr>
+<tr><td><code>$rigger notices on</code></td><td>Opts into a weekly check during use. Turn it off with <code>$rigger notices off</code>.</td></tr>
+<tr><td><code>$rigger update</code></td><td>Previews the package change and gives the exact commit to review.</td></tr>
+<tr><td><code>$rigger upgrade --preview</code></td><td>Shows a private diff for the selected repository factory. No changes are applied.</td></tr>
+<tr><td><code>$rigger rollback</code></td><td>Restores the previous verified Core package and installer entry for a recorded update.</td></tr></tbody></table>
+<h2>Protect work in progress</h2>
+<p>Back up the installed package, installer entry and private state. Review the proposed changes. Only when you want to replace Core, use the exact apply command from the preview. Restart your agent, verify the version and try a known workflow.</p>
+<p>A Core rollback leaves later run records and factory changes in place. If an older version cannot read them, return to a compatible version. Preserve the records. A manual installation needs its own matching backup.</p>
+<h2>Where does the work live?</h2>
+<p>Ordinary tasks and workspaces use private directories under your home directory. A private repository factory uses Git’s common directory, so linked worktrees share it. Review any proposed team definitions before committing. Personal commands stay outside Core.</p>
+<p><a href="@docs/compatibility.md">Compatibility promise</a> · <a href="@docs/updates.md">Recovery procedures</a> · <a href="@docs/releases.md">Maintainer checks</a></p>
