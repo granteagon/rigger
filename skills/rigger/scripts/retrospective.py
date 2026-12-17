@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blueprint import fingerprint, unique
 import knowledge
 from task import ID, directory, history, publish, read, require
-from workspace import configure, current, fields, identifier, layout, same_layout, space_path, strings
+from workspace import check_new_routes, configure, current, fields, identifier, layout, same_layout, space_path, strings
 
 MARKER = "Rigger observation "
 AXES = ("permissions", "recall", "work", "evidence", "review")
@@ -130,6 +130,7 @@ def preview(base, packet):
             require(read(path) == {"declined": signature}, "invalid decline record")
             return {"suggestion": None, "reason": "Previously declined."}, None
     after = propose(spec, rows, focus, name, kind)
+    check_new_routes(base, spec, after)
     if after == spec:
         return {"suggestion": None, "reason": "Already in place."}, None
     factories = {r["factory"] for r in rows}

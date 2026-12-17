@@ -46,6 +46,14 @@ class RetrospectiveTest(WorkspaceCase):
         self.assertEqual(self.call("structure", self.space)["revision"], 1)
         self.assertFalse((self.base / "adoptions").exists())
 
+    def test_repeat_without_a_difference_is_still_one_workflow(self):
+        self.create(self.spec)
+        runs = [self.finish(practice, review="same") for practice in ("components", "remediation")
+                for _ in range(2)]
+        self.packet = dict(runs=runs, focus="remediation", name="visual")
+        self.assertIsNone(self.retro()["suggestion"])
+        self.assertEqual(self.call("structure", self.space)["revision"], 1)
+
     def test_review_only_and_persistent_decline(self):
         runs = self.pair("review", "visual")
         view = self.retro()
@@ -91,6 +99,10 @@ class RetrospectiveTest(WorkspaceCase):
         self.assertTrue(self.call("resume", new["run"])["context_changed"])
         self.call("save", new["run"], 1, "evidence", data="later", ok=False)
         self.call("revise", self.space, 3, data=revised, ok=False)
+        receipts = list((self.base / "adoptions").iterdir())
+        self.assertIn("retired workflow", self.retro(ok=False))
+        self.retro("apply", receipt["adoption"], ok=False)
+        self.assertEqual(list((self.base / "adoptions").iterdir()), receipts)
         self.retro("undo", receipt["adoption"], ok=False)
 
     def test_handoff_pause_and_safe_reversal(self):

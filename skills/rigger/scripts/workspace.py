@@ -99,6 +99,14 @@ def current(base):
     return len(files), layout(read(files[-1]))
 
 
+def check_new_routes(base, previous, spec):
+    # Undo can retire a new route. Reusing its ID would reconnect pinned history.
+    added = spec["workflows"].keys() - previous["workflows"].keys()
+    if added and (base / "adoptions").exists():
+        for prior in versions(base / "layouts")[:-1]:
+            require(added.isdisjoint(read(prior)["workflows"]), "choose a fresh ID for a retired workflow")
+
+
 def configure(args, spec, importing=False):
     layout(spec)
     if args.command == "create":
@@ -116,11 +124,7 @@ def configure(args, spec, importing=False):
         for name, flow in previous["workflows"].items():
             require(name in spec["workflows"] and spec["workflows"][name]["factory"] == flow["factory"],
                     "keep existing workflow identities and factory assignments")
-        # Undo can retire a new route. Reusing its ID would reconnect pinned history.
-        added = spec["workflows"].keys() - previous["workflows"].keys()
-        if added and (base / "adoptions").exists():
-            for prior in versions(base / "layouts")[:-1]:
-                require(added.isdisjoint(read(prior)["workflows"]), "choose a fresh ID for a retired workflow")
+        check_new_routes(base, previous, spec)
         revision = number + 1
     publish(base / "layouts" / f"{revision:08d}.json", spec)
     return {"workspace": space, "revision": revision}
