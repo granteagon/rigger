@@ -42,4 +42,4 @@ Give Rigger a task and a source you trust. Group workflows into a factory when t
 
 [Installation](docs/install.md) · [Workflow walkthrough](docs/walkthrough.md) · [Offline starters](skills/rigger/references/starters.md) · [Updates and rollback](docs/updates.md) · [Releases](https://github.com/granteagon/rigger/releases)
 
-**Building something different?** [Contribute a Blueprint](CONTRIBUTING.md) with a synthetic example others can try. [Core 1.0 compatibility](docs/compatibility.md) is a release candidate.
+**Building something different?** [Contribute a Blueprint](CONTRIBUTING.md) with a synthetic example others can try. [See what stays compatible in Core 1.x](docs/compatibility.md).

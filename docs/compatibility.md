@@ -1,6 +1,6 @@
 # What survives a Rigger upgrade?
 
-Core 1.0 is a release candidate. It keeps repository factory contract 2 and Blueprint schema 1. A Core update replaces the installed skill. It never upgrades a factory, subscribes you to notices, changes a pinned starter or approves a new reader.
+Core 1.0 keeps repository factory contract 2 and Blueprint schema 1. A Core update replaces the installed skill. It never upgrades a factory, subscribes you to notices, changes a pinned starter or approves a new reader.
 
 | Surface | Supported behavior in Core 1.x | If it does not match |
 | --- | --- | --- |
@@ -33,4 +33,4 @@ The first command prints the exact commit and package tree. It supplies local Gi
 | Contributor installation, offline use, pinning and restoration | [Contribution](../tests/test_contribute.py), [exchange](../tests/test_exchange.py) and [Blueprint upgrades](../tests/test_blueprint.py) |
 | Approved learning, unrelated readers, revocation and reversal | [Learning study](../examples/learning-study/README.md), [isolation](../tests/test_knowledge.py) and [retrospectives](../tests/test_retrospective.py) |
 
-These checks cover a local macOS candidate. Linux, third-party clients, live release metadata, fresh public tag installs and real project upgrades remain separate verification targets. Record them against the exact candidate before claiming coverage. A failed or rate-limited lookup must leave the installed package intact. See [recovery](updates.md) and [release checks](releases.md).
+The automated checks cover local macOS installations. Linux, third-party clients, live release metadata, fresh public tag installs and real project upgrades remain separate verification targets. Record them against the exact candidate before claiming coverage. A failed or rate-limited lookup must leave the installed package intact. See [recovery](updates.md) and [release checks](releases.md).

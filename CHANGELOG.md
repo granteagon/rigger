@@ -1,9 +1,10 @@
 # Rigger changes
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-17)
 
 - [Check compatibility](docs/compatibility.md) and reproduce direct upgrades from earlier packages. Factory contract 2 and Blueprint schema 1 stay current.
 - Bundled starter revision 1.0.2 adds Core 1.x compatibility. Previously selected workflows remain pinned.
+- [Explore seven illustrated workflows](examples/workflows/README.md) or try the offline garden example from the [quick start](README.md#getting-started).
 
 ## 0.5.0 (2026-12-17)
 

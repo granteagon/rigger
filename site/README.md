@@ -1,6 +1,6 @@
 # Preview the Rigger site
 
-Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates nine static pages from the [field guide](../examples/workflows/README.md) and the two commands in the [README](../README.md). Keep the seven example sections and their five labels in order. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v0.5.0. Review those links when changing the version.
+Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates nine static pages from the [field guide](../examples/workflows/README.md) and the two commands in the [README](../README.md). Keep the seven example sections and their five labels in order. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v1.0.0. Review those links when changing the version.
 
 ```sh
 preview=$(mktemp -d)

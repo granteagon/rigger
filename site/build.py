@@ -9,7 +9,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 EXAMPLES = ROOT / "examples/workflows"
 REPO = "https://github.com/granteagon/rigger"
-STABLE = REPO + "/blob/v0.5.0/"
+STABLE = REPO + "/blob/v1.0.0/"
 BASE = "https://granteagon.github.io/rigger/"
 
 
@@ -54,7 +54,7 @@ def page(out, route, title, description, content, public):
 <a href="{REPO}">GitHub ↗</a><a class="button" href="{rel}#start">Get started</a></div></nav></header>
 <main id="main">{content}</main>
 <footer class="wrap">{logo}<div class="links"><a href="{REPO}/releases">Releases</a>
-<a href="{STABLE}CONTRIBUTING.md">Contribute</a><a href="{rel}guide/">Core v0.5.0 guide</a></div></footer>
+<a href="{STABLE}CONTRIBUTING.md">Contribute</a><a href="{rel}guide/">Core v1.0.0 guide</a></div></footer>
 </body></html>""", encoding="utf-8")
 
 
@@ -112,16 +112,16 @@ def build(origin, public=False):
 <div class="grid">{''.join(cards)}
 <div class="invite"><h3>Bring your own workflow.</h3><p>A Blueprint is a starter others can try. Share the questions your skill asks and a synthetic example. Keep private records and credentials out.</p>
 <a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>{start}""", public)
-    page(out, "guide/", "Get started with Rigger Core v0.5.0 · Installation and updates",
+    page(out, "guide/", "Get started with Rigger Core v1.0.0 · Installation and updates",
          "Install Rigger, try a garden task, separate workflows with different owners and preview Core updates before applying them.",
-         f"""<article class="wrap story"><div><p class="kicker">Core v0.5.0</p><h1>Start with one task.</h1>
+         f"""<article class="wrap story"><div><p class="kicker">Core v1.0.0</p><h1>Start with one task.</h1>
 <p class="intro">A workflow is a set of steps for one job. A factory groups workflows under an owner. Add a separate factory when ownership or permissions change.</p>
 <div class="actions"><a class="button" href="../#start">Try the garden task ↓</a></div></div>
-<div><dl><dt>Install</dt><dd>Use the <a href="{STABLE}docs/install.md">v0.5.0 installation guide</a>. The unpinned installer follows the default branch. Check the version in chat with <code>$rigger version</code>.</dd>
+<div><dl><dt>Install</dt><dd>Use the <a href="{STABLE}docs/install.md">v1.0.0 installation guide</a>. The unpinned installer follows the default branch. Check the version in chat with <code>$rigger version</code>.</dd>
 <dt>Try another starter</dt><dd>Use <a href="{STABLE}skills/rigger/references/starters.md">the offline examples</a> before connecting your own sources. A draft gives no permission to act.</dd>
 <dt>Decide what carries over</dt><dd>Review a correction, its scope and its readers. A shared skill grants no additional readers. <a href="{STABLE}skills/rigger/references/shared-knowledge.md">Read the sharing guide</a>.</dd>
 <dt>Update safely</dt><dd>Use <code>$rigger check</code> for a read-only check and <code>$rigger update</code> for a preview. A factory upgrade is separate. Read <a href="{STABLE}docs/updates.md">updates and rollback</a> before replacing files.</dd></dl>
-<a href="{REPO}/releases/tag/v0.5.0">Read the v0.5.0 release notes ↗</a></div></article>""", public)
+<a href="{REPO}/releases/tag/v1.0.0">Read the v1.0.0 release notes ↗</a></div></article>""", public)
     if public:
         # Host controls are separate from the project artifact and require root routing.
         (origin / "llms.txt").write_text(f"""# Rigger
@@ -131,7 +131,7 @@ def build(origin, public=False):
 ## Getting started
 
 - [Rigger]({BASE}): Install the skill, try an offline garden task and explore the field guide.
-- [Core v0.5.0 guide]({BASE}guide/): Learn how workflows, factories, permissions and updates fit together.
+- [Core v1.0.0 guide]({BASE}guide/): Learn how workflows, factories, permissions and updates fit together.
 
 ## Examples
 
