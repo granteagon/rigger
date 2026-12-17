@@ -1,0 +1,29 @@
+# Preview the Rigger site
+
+Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates nine static pages from the [field guide](../examples/workflows/README.md) and the two commands in the [README](../README.md). Keep the seven example sections and their five labels in order. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v0.5.0. Review those links when changing the version.
+
+```sh
+preview=$(mktemp -d)
+python3 -I -B site/build.py "$preview"
+python3 -m http.server 8742 --bind 127.0.0.1 --directory "$preview"
+```
+
+Open [the project preview](http://127.0.0.1:8742/rigger/). The default build marks all pages noindex and omits the public guide. JavaScript adds copy buttons. The text and navigation work without it.
+
+## Review an indexable candidate
+
+```sh
+candidate=$(mktemp -d)
+python3 -I -B site/build.py "$candidate" --candidate
+python3 -B -m unittest discover -s tests -p test_site.py -v
+```
+
+This only builds local files. The proposed canonical base is `https://granteagon.github.io/rigger/`. Only the contents of the generated `rigger/` directory belong in the project Pages artifact. The sibling `llms.txt` requires separate control of the host root. A copy under the project path cannot satisfy that requirement. If the host already serves other projects, coordinate a combined guide with the host owner. Preserve existing crawler policy. No root robots rules, domain bindings or deployment workflow are included.
+
+The test serves a disposable loopback origin with the proposed host header, direct UTF-8 text for the root guide and no extra crawler headers. It verifies internal links, assets, fragments, metadata and every guide destination. That local model cannot establish actual Pages routing. The site does not use a sitemap.
+
+## Launch decision
+
+Keep publication on hold until the owner confirms the canonical host, routing and publication scope. If the host changes, update the base, rebuild and repeat the checks. Record the commit and artifact digest, intended indexing, rendered desktop and phone results, external destinations and owner in the release review. Inspect titles, descriptions, canonicals, page answers and source evidence. Check the anonymous HTTP status and headers including X-Robots-Tag, robots.txt, page directives and bot-specific controls. Verify a direct 200 and UTF-8 text or Markdown at the actual host root `/llms.txt`, then check its content and every linked canonical destination. A failed or unverified root needs a HOLD or an explicit owner exception with reason and scope.
+
+After separate launch authorization, repeat those requests live, compare the deployed guide to the reviewed bytes and verify the install, example and contribution paths. If the release fails, restore the previous site artifact and corresponding root guide under the host owner's release process. Site publication is independent of Core tagging and upgrades.

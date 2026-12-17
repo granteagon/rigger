@@ -1,0 +1,47 @@
+<svg viewBox="0 0 560 448" width="560" height="448" xmlns="http://www.w3.org/2000/svg">
+<title>A workshop crane lowers a proof sheet onto a stack of custom T-shirts</title>
+<defs>
+ <pattern id="mesh" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#152f33" opacity=".27"/></pattern>
+ <pattern id="stripe" width="21" height="21" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><rect width="10" height="22" fill="#152f33"/></pattern>
+ <g id="shirt" stroke="#152f33" stroke-width="4" stroke-linejoin="round">
+  <path d="M0 31 58 0q36 41 71 0l59 31-22 51-25-10v106H47V72L22 82Z" fill="#fffdf4"/>
+  <path d="M57 2q36 64 73 0M6 29l22 48m133 0 21-48M48 165h92" fill="none" stroke-width="3"/>
+ </g>
+</defs>
+<circle cx="274" cy="226" r="209" fill="#ffe2c6"/>
+<circle cx="274" cy="226" r="209" fill="url(#mesh)"/>
+<g stroke="#152f33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M31 405h494M59 422h183m87 0h148" fill="none"/>
+ <path d="M111 92 152 22l121 63M152 22l293 64" fill="none"/>
+ <path d="M118 386V88l34-66 27 66v298Z" fill="#ff7847"/>
+ <path d="M133 368V101h31v267Z" fill="#fff8e6"/>
+ <path d="M134 103l29 29-29 29 29 29-29 29 29 29-29 29 29 29-29 29 29 29M110 135h77m-77 55h77m-77 58h77m-77 57h77" fill="none"/>
+ <path d="M62 82h388l42 29H62Z" fill="#ff7847"/>
+ <path d="M92 110l32-27 32 27 32-27 32 27 32-27 32 27 32-27 32 27 32-27 32 27 32-27" fill="none"/>
+ <rect x="45" y="75" width="65" height="56" rx="5" fill="#ff7847"/>
+ <rect x="53" y="86" width="49" height="33" rx="2" fill="url(#stripe)" stroke="none"/>
+ <path d="M167 121h55l19 37v44h-74Z" fill="#ff7847"/>
+ <path d="M179 132h35l13 26h-48Z" fill="#9fd9ed"/>
+ <path d="M184 179h19M353 110v40m24-40v40" fill="none"/>
+ <path d="M343 143h44v19l-15 15h-15l-14-15Z" fill="#ff7847"/>
+ <path d="M365 177v11c-24 13 8 35 13 11" fill="none" stroke-width="7"/>
+ <path d="M356 203l-64 46m72-37 67 35" fill="none"/>
+ <path d="M84 368h134l17 37H70Z" fill="#152f33"/>
+ <path d="M95 374h108l10 25H84Z" fill="#ff7847"/>
+ <path d="M95 374h108l10 25H84Z" fill="url(#stripe)"/>
+ <g transform="translate(251 231) rotate(-7 94 89) scale(.91)">
+  <use href="#shirt" y="15"/><use href="#shirt" y="7"/><use href="#shirt"/>
+  <path d="m95 55 12 24 26 3-19 19 5 27-24-13-24 13 5-27-19-19 26-3Z" fill="#ff7847"/>
+ </g>
+ <g transform="rotate(9 429 301)">
+  <rect x="393" y="244" width="117" height="139" rx="8" fill="#152f33"/>
+  <rect x="387" y="238" width="117" height="139" rx="8" fill="#fffdf4"/>
+  <path d="M403 265h81m-81 16h56m-56 78h25"/>
+  <rect x="419" y="227" width="53" height="22" rx="5" fill="#ff7847"/>
+  <circle cx="448" cy="325" r="33" fill="#dbf475"/>
+  <path d="m431 325 12 12 22-26" fill="none" stroke-width="7"/>
+ </g>
+ <path d="M272 147l7 23 22 7-22 7-7 22-7-22-22-7 22-7ZM477 127l6 17 16 6-16 6-6 16-5-16-17-6 17-6Z" fill="#dbf475"/>
+ <path d="M23 232h38m-19-19v38m436-52h29m-14-14v28M276 34h20m-10-10v20"/>
+</g>
+</svg>
