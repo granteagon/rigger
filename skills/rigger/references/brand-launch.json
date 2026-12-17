@@ -1,0 +1,22 @@
+{
+  "name": "Brand launch",
+  "factories": {
+    "brand": {"owner": "Brand lead", "discipline": "strategy"},
+    "studio": {"owner": "Creative director", "discipline": "creative"},
+    "site": {"owner": "Web producer", "discipline": "publishing"},
+    "campaigns": {"owner": "Campaign lead", "discipline": "publishing"}
+  },
+  "specialists": {"voice": "Brand voice reviewer in the approved specialist catalog"},
+  "workflows": {
+    "strategy": {"factory": "brand", "purpose": "Define audience and positioning",
+                 "handoffs": {"naming": "Positioning brief"}},
+    "naming": {"factory": "brand", "purpose": "Choose a public name", "specialists": ["voice"],
+               "handoffs": {"design": "Approved name and usage notes"}},
+    "design": {"factory": "studio", "purpose": "Prepare the visual identity",
+               "handoffs": {"web": "Web artwork", "social": "Campaign artwork"}},
+    "web": {"factory": "site", "purpose": "Draft launch pages", "specialists": ["voice"],
+            "handoffs": {"search": "Reviewed page draft"}},
+    "search": {"factory": "site", "purpose": "Review discoverability"},
+    "social": {"factory": "campaigns", "purpose": "Draft launch posts", "specialists": ["voice"]}
+  }
+}

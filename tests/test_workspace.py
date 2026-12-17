@@ -60,7 +60,7 @@ class RoutingTest(WorkspaceCase):
         self.ui, self.ui_sha = self.repo("ui")
         self.api, self.api_sha = self.repo("api")
         return {"name": "Engineering",
-                "factories": {"components": {"owner": "Design system"}, "remedy": {"owner": "Quality"}},
+                "factories": {"components": {"owner": "Design system", "discipline": "engineering"}, "remedy": {"owner": "Quality", "discipline": "engineering"}},
                 "resources": {"ui": {"checkout": str(self.ui)}, "api": {"checkout": str(self.api)}},
                 "workflows": {
                     "build": {"factory": "components", "purpose": "Build from frames",
@@ -145,3 +145,66 @@ class RoutingTest(WorkspaceCase):
         self.assertEqual(result["workflow"], "Packing")
         self.assertEqual(files, {p: p.read_bytes() for p in old.rglob("*") if p.is_file()})
         self.assertFalse((self.home / ".rigger/workspaces").exists())
+
+
+class StructureTest(WorkspaceCase):
+    def setUp(self):
+        super().setUp()
+        self.brand = json.loads((self.pkg / "references/brand-launch.json").read_bytes())
+
+    def test_simple_and_layered_read_only(self):
+        self.assertEqual(self.call("structure")["path"], ["factory", "workflow", "run"])
+        self.assertFalse((self.home / ".rigger").exists())
+        task = self.call("start", script="task", data=dict(self.brief, workflow="Basil"))
+        self.assertEqual(self.call("structure", "--task", task["factory"]["id"])["workflow"], "Basil")
+        space = self.create(self.brand)
+        view = self.call("structure", space)["definition"]
+        self.assertEqual(view, self.brand)
+        self.assertEqual(set(view["workflows"]), {"strategy", "naming", "design", "web", "search", "social"})
+        self.assertEqual(set(view["specialists"]), {"voice"})
+        self.assertFalse(list((self.base / "runs").iterdir()))
+        web = self.start("web")["selection"]
+        social = self.start("social")["selection"]
+        self.assertEqual(web["specialists"], social["specialists"])
+        self.assertNotEqual(web["owner"], social["owner"])
+        self.assertEqual(web["discipline"], social["discipline"])
+
+    def test_reject_cycles_unknown_roles_and_inherited_permissions(self):
+        for changes in [dict(handoffs={"strategy": "loop"}), dict(handoffs={"web": "loop"}),
+                        dict(handoffs={"unknown": "draft"}), dict(specialists=["other"])]:
+            original = self.brand["workflows"]["web"]
+            self.brand["workflows"]["web"] = dict(original, **changes)
+            self.call("create", data=self.brand, ok=False)
+            self.brand["workflows"]["web"] = original
+        self.brand["factories"]["site"]["access"] = "edit"
+        self.call("create", data=self.brand, ok=False)
+        self.assertFalse((self.home / ".rigger").exists())
+
+    def test_only_reviewed_explicit_handoff_and_no_implicit_grants(self):
+        self.brand["resources"] = {"brief": {"reference": "Restricted brief", "revision": "1"}}
+        self.brand["workflows"]["web"]["uses"] = {"brief": {"access": "edit", "checks": ["voice"]}}
+        self.create(self.brand)
+        key = self.start("web")["run"]
+        self.call("handoff", key, "search", data=self.brief, ok=False)
+        self.review(key, dict(summary="ready", checks={"brief": {"voice": "passed"}}))
+        self.call("handoff", key, "social", data=self.brief, ok=False)
+        child = self.call("handoff", key, "search", data=self.brief)
+        self.assertEqual(child["selection"]["resources"], {})
+        self.assertEqual(child["selection"]["specialists"], {})
+        self.assertEqual(child["run"], self.call("handoff", key, "search", data=self.brief)["run"])
+        self.call("handoff", key, "search", data=dict(self.brief, task="different"), ok=False)
+        view = self.call("resume", child["run"])
+        self.assertEqual(view["history"][0]["handoff"]["deliverable"], "Reviewed page draft")
+        self.assertNotIn("Private working draft", json.dumps(view))
+        self.assertNotIn("Restricted brief", json.dumps(view))
+
+    def test_layout_change_cannot_redirect_or_change_active_work(self):
+        space = self.create(self.brand)
+        active = self.start("design")
+        self.review(active["run"])
+        self.brand["workflows"]["design"]["handoffs"] = {"search": "Changed"}
+        self.call("revise", space, 1, data=self.brand)
+        self.assertEqual(self.call("resume", active["run"])["selection"], active["selection"])
+        for target in ("search", "web"):
+            self.call("handoff", active["run"], target, data=self.brief, ok=False)
+        self.assertEqual(len(list((self.base / "runs").iterdir())), 1)

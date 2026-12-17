@@ -1,5 +1,6 @@
 """Opt-in local routing. Run with python3 -I -B. No workspace discovery."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -34,11 +35,14 @@ def strings(items):
 
 
 def layout(spec):
-    fields(spec, ["name", "factories", "workflows"], ["resources"])
+    fields(spec, ["name", "factories", "workflows"], ["resources", "specialists"])
     require(text(spec["name"]) and spec["workflows"], "missing workspace or workflow")
     for owner in mapping(spec["factories"]).values():
-        fields(owner, ["owner"])
+        fields(owner, ["owner"], ["discipline"])
+        require("discipline" not in owner or identifier(owner["discipline"]), "invalid discipline")
         require(text(owner["owner"]), "missing owner")
+    specialists = mapping(spec.get("specialists", {}))
+    require(all(map(text, specialists.values())), "missing specialist reference")
     resources = mapping(spec.get("resources", {}))
     for item in resources.values():
         if isinstance(item, dict) and "checkout" in item:
@@ -49,13 +53,23 @@ def layout(spec):
             fields(item, ["reference", "revision"])
             require(all(map(text, item.values())), "missing reference or revision")
     for flow in mapping(spec["workflows"]).values():
-        fields(flow, ["factory", "purpose"], ["uses"])
+        fields(flow, ["factory", "purpose"], ["uses", "specialists", "handoffs"])
+        roles = flow.get("specialists", [])
+        require(strings(roles) and set(roles) <= specialists.keys(), "unknown specialist")
+        for target, output in mapping(flow.get("handoffs", {})).items():
+            require(target in spec["workflows"] and text(output), "invalid handoff")
         require(identifier(flow["factory"]) and flow["factory"] in spec["factories"]
                 and text(flow["purpose"]), "unknown factory or missing purpose")
         for key, binding in mapping(flow.get("uses", {})).items():
             fields(binding, ["access", "checks"])
             require(key in resources and binding["access"] in ("read", "propose", "edit")
                     and strings(binding["checks"]) and binding["checks"], "invalid resource binding")
+    # Groups never nest. Only directed workflow handoffs can form a cycle.
+    pending = {name: set(flow.get("handoffs", {})) for name, flow in spec["workflows"].items()}
+    while pending:
+        leaves = {name for name, edges in pending.items() if not edges}
+        require(leaves, "cyclic handoff")
+        pending = {name: edges - leaves for name, edges in pending.items() if name not in leaves}
     return spec
 
 
@@ -143,7 +157,9 @@ def snapshot(spec, name):
             root = checkout(item["checkout"])
             item["revision"] = git(root, "--verify", "HEAD^{commit}")
         resources[key] = item
-    return {"factory": factory, "owner": spec["factories"][factory]["owner"],
+    return {"factory": factory, **spec["factories"][factory],
+            "specialists": {role: spec["specialists"][role] for role in flow.get("specialists", [])},
+            "handoffs": flow.get("handoffs", {}),
             "workflow": name, "purpose": flow["purpose"], "resources": resources}
 
 
@@ -166,14 +182,48 @@ def adoption(factory):
             "resource": {"checkout": str(root)}, "revision": git(root, "--verify", "HEAD^{commit}")}
 
 
-def begin(base, revision, spec, name, brief):
+def structure(args):
+    if not args.space:
+        require(not (args.task and args.checkout), "choose one factory")
+        if args.task or args.checkout:
+            return adoption(args.task)
+        return {"mode": "single", "path": ["factory", "workflow", "run"],
+                "optional": ["workspace", "discipline"]}
+    require(not (args.task or args.checkout), "choose one workspace")
+    revision, spec = current(space_path(args.space))
+    return {"workspace": args.space, "revision": revision, "definition": spec}
+
+
+def handoff(key, target, brief):
+    folder = run_folder(key)
+    records, allowed = history(folder, key)
+    require(not allowed or allowed == ["learning"], "review the source draft before handoff")
+    selected = records[0]["selection"]
+    require(target in selected["handoffs"], "handoff not declared")
+    base = folder.parent.parent
+    revision, spec = current(base)
+    require(revision == records[0]["layout"], "layout changed, reconcile before handoff")
+    # One receiver per declared edge. A retry cannot launch another copy.
+    token = hashlib.sha256((key + "/" + target).encode()).hexdigest()[:16]
+    receipt = {"from": selected["workflow"], "deliverable": selected["handoffs"][target]}
+    return begin(base, revision, spec, target, brief, token, receipt)
+
+
+def begin(base, revision, spec, name, brief, token=None, receipt=None):
     validate("start", brief)
     selected = snapshot(spec, name)
-    key = base.name + "/" + secrets.token_hex(8)
+    key = base.name + "/" + (token or secrets.token_hex(8))
     folder = directory(base / "runs") / key.split("/")[1]
-    folder.mkdir(mode=0o700)
-    publish(folder / "00000000.json", {"run": key, "step": "start", "content": brief,
-                                      "layout": revision, "selection": selected})
+    first = {"run": key, "step": "start", "content": brief, "layout": revision, "selection": selected}
+    if receipt:
+        first["handoff"] = receipt
+    try:
+        folder.mkdir(mode=0o700)
+    except FileExistsError:
+        prior = read(directory(folder) / "00000000.json")
+        require(receipt and first == prior, "handoff already started with different inputs")
+    else:
+        publish(folder / "00000000.json", first)
     return report(key, *history(folder, key))
 
 
@@ -237,6 +287,13 @@ def advance(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    view = sub.add_parser("structure")
+    view.add_argument("space", nargs="?")
+    view.add_argument("--task")
+    view.add_argument("--checkout", action="store_true")
+    transfer = sub.add_parser("handoff")
+    transfer.add_argument("run")
+    transfer.add_argument("target")
     sub.add_parser("create")
     revise = sub.add_parser("revise")
     revise.add_argument("space")
@@ -259,6 +316,10 @@ def main():
         else:
             step.set_defaults(step="evidence")
     args = parser.parse_args()
+    if args.command == "structure":
+        return structure(args)
+    if args.command == "handoff":
+        return handoff(args.run, args.target, json.load(sys.stdin))
     if args.command in ("create", "revise"):
         return configure(args, json.load(sys.stdin))
     if args.command == "preview-adoption":
