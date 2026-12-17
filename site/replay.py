@@ -42,12 +42,26 @@ def replay():
                     rationale="private customer message", evidence="synthetic shop policy",
                     approval="simulated print lead", audience=READERS, scope="shared")
         check("Before approval:", [])
+        runs = {}
         for revision, status in enumerate(("approved", "revoked"), 1):
             row = dict(rule, revision=revision, status=status)
             preview = call("decide", space, data=row)
             extra = ["--broaden"] if preview["broader_sharing"] else []
             call("decide", space, "--approve", preview["preview"], *extra, data=row)
             check(f"Revision {revision} ({status}):", READERS if revision == 1 else [])
+            if status == "approved":
+                for workflow in ("reply", "budget"):
+                    brief = {"task": layout["workflows"][workflow]["purpose"], "sources": ["shop brief"]}
+                    runs[workflow] = call("start", space, "--workflow", workflow, data=brief)["run"]
+
+        affected = call("impact", space, rule["id"])["recheck"]
+        if [(row["run"], row["used_revision"]) for row in affected] != [(runs["reply"], 1)]:
+            raise RuntimeError("Expected only the sales reply to depend on revision 1")
+        for workflow, run in runs.items():
+            expected = [rule["id"]] if workflow == "reply" else []
+            if call("resume", run)["recheck"] != expected:
+                raise RuntimeError(f"Unexpected review on resume for {workflow}")
+        print("Recheck after revocation: reply only")
 
 
 if __name__ == "__main__":

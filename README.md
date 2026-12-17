@@ -1,6 +1,6 @@
 # Rigger
 
-**Rigger helps your AI work like a team.** Give it a job, show it what good work looks like, and choose which lessons it should remember for next time.
+**Rigger is a skill that helps your AI work like a team.** A writer drafts your pitch. A reviewer catches a promise you can’t keep. Approve the correction and sales can use it in the next customer reply.
 
 ## Getting started
 
@@ -24,13 +24,17 @@ $rigger Run the marketing example offline. Show both drafts and explain what cha
 
 ## “My AI keeps missing important details.”
 
-Imagine you sell pet portraits. Your AI writes **“Delivered in two days.”** Your shop policy says **“Ships within two business days after you approve the proof.”** A customer buying a birthday gift cares about the difference.
+Imagine you sell pet portraits. Buyers approve a preview called a proof before you print. Your AI writes **“Delivered in two days.”** Your shop policy says **“Ships within two business days after you approve the proof.”** A customer buying a birthday gift cares about the difference.
 
-With Rigger, you can give your AI three jobs.
+Try this in your assistant.
 
-1. **Write** the product page using the shop policy.
+> $rigger Check this ad against our policy. The ad says “Delivered in two days.” We ship within two business days after proof approval. Rewrite the ad, show what you corrected and propose a check for future drafts. Don’t publish or save a rule.
+
+Here’s how the work fits together.
+
+1. **Write** an ad using the shop policy.
 2. **Review** each promise against the policy. Flag anything the writer can’t support.
-3. **Learn** from your correction. You decide whether the ad writer and sales assistant should use the same rule.
+3. **Learn** from the correction. You decide whether the ad writer and sales assistant should use the same rule.
 
 Now the ad can say “See your portrait before we print it.” When a buyer asks about Friday, sales can explain the shipping window and ask for the destination before promising a date.
 

@@ -9,8 +9,8 @@ Shared memory lets you give several jobs the same approved fact. Your ad writer 
 <h2 id="experiment">Test who remembers</h2>
 <p>From a checkout containing this guide, run this local experiment. It creates a temporary workspace and uses synthetic approvals. It needs Python 3.9+ and makes no network requests.</p>
 <pre>python3 -I -B site/replay.py</pre>
-<div class="answer"><b>Expected result</b><p>Before approval, no workflow receives the fact. After approval, five workflows see revision 1. Budget sees nothing even though it shares a factory with strategy. After revocation, none of the five see the fact.</p></div>
-<p>The experiment checks the actual workspace helper. The marketing and sales drafts on the homepage illustrate how an agent might use that knowledge.</p>
+<div class="answer"><b>Expected result</b><p>Before approval, no workflow receives the fact. After approval, five workflows see revision 1. Budget sees nothing even though it shares a factory with strategy. After revocation, none of the five see the fact. Of the two jobs started while the policy was active, only the sales reply needs another review. The budget review can continue.</p></div>
+<p>The experiment uses the workspace helper to check who receives the policy and which saved jobs depend on it. It checks both the owner’s impact report and the result of resuming each job. The marketing and sales drafts on the homepage illustrate how an agent might use that knowledge.</p>
 <h2>Change a decision without losing history</h2>
 <p>If the shop changes its shipping window, have the owner preview a new revision. Check which prior drafts used the old one. Start a new run for changed evidence. Revising a fact never edits a published page or sends a correction for you.</p>
 <pre>$rigger Show which runs used the earlier shipping policy. List the drafts that need review. Do not reopen them or contact anyone.</pre>

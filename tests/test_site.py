@@ -59,7 +59,8 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(result.splitlines(), [
             "Before approval: none",
             "Revision 1 (approved): positioning, page, ad, reply, segment",
-            "Revision 2 (revoked): none"])
+            "Revision 2 (revoked): none",
+            "Recheck after revocation: reply only"])
 
     def test_readme_quickstart_matches_guide(self):
         readme = (SITE["ROOT"] / "README.md").read_text()

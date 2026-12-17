@@ -14,7 +14,7 @@ Open [the project preview](http://127.0.0.1:8742/rigger/). The default build mar
 
 The first two lines of each chapter in `guide/` are its title and direct answer. The rest is trusted HTML. Put plain text prompts in `<pre>` elements to get copy controls. A link beginning with `@` points into the pinned release. Keep chapter order in `GUIDES` in the builder. Check the generated guide links after changing any heading or summary.
 
-Run `python3 -I -B site/replay.py` to verify the audiences in the illustrative launch. It uses `launch.json` and disposable Core state. Expect no initial readers, then positioning, page, ad, reply and segment, then none after revocation.
+Run `python3 -I -B site/replay.py` to verify the audiences in the illustrative launch. It uses `launch.json` and disposable Core state. Expect no initial readers, then positioning, page, ad, reply and segment, then none after revocation. Only the sales reply needs review on resume. The budget job never received the shipping policy.
 
 ## Review an indexable candidate
 

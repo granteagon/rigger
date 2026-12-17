@@ -83,6 +83,7 @@ dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line
  .links { font-size:14px; gap:14px }
  nav .button { padding:6px 10px }
  .hero,.start,.story,.demo .wrap { grid-template-columns:minmax(0,1fr); gap:28px; padding-block:38px }
+ .hero .kicker { font-size:12px; letter-spacing:.05em }
  .hero h1 { font-size:clamp(29px,9.7vw,60px) }
  .hero h1::before,.launch h2::before { transform:scaleX(.8); transform-origin:right }
  .hero img { max-width:420px; margin:auto }
