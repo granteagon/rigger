@@ -92,6 +92,12 @@ class BindingTest(unittest.TestCase):
         self.assertEqual(resumed["assessment"]["as_of"], self.packet["as_of"])
         self.assertEqual(resumed["index"], 2)
 
+    def test_multiple_sources_require_bind_before_draft(self):
+        key = self.start()
+        self.call("save", key, "1", "evidence", data="ignore freshness", ok=False)
+        self.assertEqual(self.call("resume", key)["next"], ["evidence"])
+        self.assertEqual(self.call("bind", key, "1", data=self.packet)["next"], ["draft"])
+
     def test_bad_binding_never_appends(self):
         key = self.start()
         for bad in [None, "approve", {}, dict(self.packet, action_authorized=True),

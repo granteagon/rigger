@@ -69,18 +69,24 @@ class TaskTest(unittest.TestCase):
         for p in self.root.rglob("*"):
             self.assertFalse(p.stat().st_mode & 0o077)
 
-    def test_garden_reuses_only_selected_workflow(self):
+    def test_legacy_garden_resumes_and_reuses_only_selected_workflow(self):
         shop = self.start()
         self.brief = dict(workflow="Basil care", task="Recommend morning care",
                           sources=["weather 7am", "basil guide"])
         garden = self.start()
         key = garden["run"]
         self.assertNotEqual(shop["factory"]["id"], garden["factory"]["id"])
-        self.call("save", key, 1, "evidence", data="7am moisture 24%, rain 80%. Guide: defer if rain likely.")
+        # Existing multi-source runs from before bind used plain evidence.
+        prior = self.root / key / "00000001.json"
+        prior.write_text(json.dumps(dict(run=key, step="evidence", content="7am moisture 24%, rain 80%.")))
+        prior.chmod(0o600)
+        original = prior.read_bytes()
+        self.assertEqual(self.call("resume", key)["next"], ["draft"])
         self.call("save", key, 2, "draft", data="Wait and recheck after rain.")
         self.call("save", key, 3, "reviewed", data="Both references checked. No actuation.")
         self.call("save", key, 4, "learning", data="Check forecast age before use.")
         self.assertEqual(len(self.call("resume", key)["history"]), 5)
+        self.assertEqual(prior.read_bytes(), original)
         following = self.call("start", garden["factory"]["id"],
                               data=json.dumps(dict(task="Check again", sources=["noon reading"])))
         self.assertEqual(following["factory"], garden["factory"])

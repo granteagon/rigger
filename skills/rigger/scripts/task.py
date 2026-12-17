@@ -131,10 +131,13 @@ def main():
     records, allowed = history(directory(folder), key)
     if args.action in ("save", "bind"):
         require(args.index == len(records) and args.step in allowed, "stale or invalid step, resume first")
+        sources = records[0]["content"]["sources"]
+        if args.step == "evidence" and len(sources) > 1:
+            require(args.action == "bind", "use bind for multi-source evidence")
         content = json.load(sys.stdin) if args.action == "bind" else sys.stdin.read().strip()
         if args.action == "bind":
             require(isinstance(content, dict), "expected a source record")
-        validate(args.step, content, records[0]["content"]["sources"])
+        validate(args.step, content, sources)
         publish(folder / f"{args.index:08d}.json", {"run": key, "step": args.step, "content": content})
         records, allowed = history(folder, key)
     result = {"factory": info, "run": key, "index": len(records), "next": allowed}
