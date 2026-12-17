@@ -1,5 +1,10 @@
 # Rigger changes
 
+## 1.0.0 (unreleased)
+
+- [Check compatibility](docs/compatibility.md) and reproduce direct upgrades from earlier packages. Factory contract 2 and Blueprint schema 1 stay current.
+- Bundled starter revision 1.0.2 adds Core 1.x compatibility. Previously selected workflows remain pinned.
+
 ## 0.5.0 (2026-12-17)
 
 - [Review and export a Blueprint](skills/rigger/references/exchange.md) without moving workspace history or local access. Add and update private library entries independently of active runs.

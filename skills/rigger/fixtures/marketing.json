@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "blueprint": "marketing",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "synthetic": true,
   "authority": "draft-only",
   "sources": [

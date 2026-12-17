@@ -124,7 +124,7 @@ class BlueprintTest(WorkspaceCase):
 
     def test_refuse_unsupported_or_unsafe_input_without_writes(self):
         for change in (dict(schema=True), dict(schema=2), dict(contract=3), dict(version="1.02.0"),
-                       dict(core={"min": "1.0.0", "before": "2.0.0"}), dict(visibility="public"),
+                       dict(core={"min": "2.0.0", "before": "3.0.0"}), dict(visibility="public"),
                        dict(required=["run-shell"]), dict(optional=["../bad"]), dict(hooks=["start"]),
                        dict(permissions=["send"]), dict(dependencies=["remote-installer"]),
                        dict(examples=["password=private-example"]), dict(learning="Bearer private-example"),
@@ -171,7 +171,7 @@ class BlueprintTest(WorkspaceCase):
         current = self.call("structure", space)["definition"]
         current["workflows"]["packing"]["specialists"] = []
         self.call("revise", space, 1, data=current)
-        self.pack["version"] = "1.0.2"
+        self.pack["version"] = "1.0.3"
         preview = self.blueprint("preview", "--space", space)
         self.assertFalse(preview["ready"])
         self.assertEqual(preview["missing_required"], ["table-reader"])

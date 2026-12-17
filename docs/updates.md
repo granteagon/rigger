@@ -1,6 +1,12 @@
 # Updates and recovery
 
-Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 0.5.0 keeps repository factory contract 2.
+Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 1.0.0 keeps repository factory contract 2.
+
+## Moving from 0.5.0
+
+No factory migration is required. Back up your installer entry and private Rigger state. Existing workspace selections stay pinned. An older local Blueprint may exclude Core 1.0 in its compatibility range. You can still list or replace it. Ask its author for a tested revision before using or importing it. See [supported versions and recovery](compatibility.md).
+
+If a public GitHub check is rate limited, keep the current installation and retry after the quota resets. A failed check cannot establish that a package is current. Do not disable provenance checks or put credentials in a Blueprint.
 
 ## Moving from 0.4.0
 

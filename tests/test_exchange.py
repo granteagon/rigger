@@ -119,14 +119,14 @@ class ExchangeTest(WorkspaceCase):
             self.assertFalse(run["knowledge"]["decisions"])
 
     def test_upgrade_can_replace_an_incompatible_pin_without_using_it(self):
-        self.bundle["manifest"]["core"]["before"] = "0.5.1"
+        self.bundle["manifest"]["core"]["before"] = "1.0.1"
         self.accept("add", data=self.bundle)
         core = self.pkg / "core.json"
-        core.write_text(json.dumps(dict(json.loads(core.read_bytes()), version="0.5.1")))
+        core.write_text(json.dumps(dict(json.loads(core.read_bytes()), version="1.0.1")))
         self.assertEqual(self.exchange("list")["local"], {"library": "1.0.0"})
         self.exchange("demo", "library", ok=False)
         self.exchange("use", "library", ok=False)
-        self.bundle["manifest"]["core"]["before"] = "0.6.0"
+        self.bundle["manifest"]["core"]["before"] = "2.0.0"
         for item in self.bundle.values():
             item["version"] = "1.0.1"
         self.accept("update", data=self.bundle)

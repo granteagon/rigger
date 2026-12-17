@@ -1,0 +1,36 @@
+# What survives a Rigger upgrade?
+
+Core 1.0 is a release candidate. It keeps repository factory contract 2 and Blueprint schema 1. A Core update replaces the installed skill. It never upgrades a factory, subscribes you to notices, changes a pinned starter or approves a new reader.
+
+| Surface | Supported behavior in Core 1.x | If it does not match |
+| --- | --- | --- |
+| Core | A clean, stable 0.2.0 through 0.5.0 installation can preview a direct update. Canonical GitHub installs use a global v3 or project v2 installer record. Clean manual copies are supported. | For 0.1.0 use [manual replacement](updates.md#first-update-from-010). Preserve edits and reconcile pinned, shared or ambiguous installs manually. |
+| Factory | Contract 2 is current. Unversioned and contract 1 pointers with unambiguous private or team bindings can be previewed and migrated separately. | Leave newer contracts, missing catalogs and ambiguous paths untouched. Keep a complete backup. |
+| Personal commands | The optional owner-controlled `~/.rigger/extensions.md` entry point remains outside Core. Personal commands precede ticket intake. Built-in maintenance and explicit owner permissions retain priority. | An unsafe or unreadable file stops routing. Fix its ownership or permissions before retrying. |
+| Blueprints | Schema 1, contract 2, private visibility. Core must be at least the manifest minimum and strictly below its upper bound. Bundled 1.0.2 starters cover Core 0.4 through 1.x. | No silent range widening. List or replace incompatible library entries. Reject future schemas, contracts, downgrades and unresolved conflicts. |
+| Tasks and workspaces | Existing task checkpoints and workspace runs keep their original selections. Reader context, conflicts and revoked decisions are checked again. | Preserve newer state on rollback. Use the compatible Core before resuming library or retired workflow operations. |
+
+## Deprecation policy
+
+During 1.x, preserve these supported entry points and readable formats. Announce a planned removal in the changelog and the affected guide at least one minor release before removal. Include the replacement, migration preview, recovery instructions and last compatible version. Remove a supported interface only in a new major version. Reject unsafe input immediately and document any stricter validation. Never repoint a released tag. The compatibility promise covers the documented interfaces above. It does not guarantee the private JSON implementation, a particular agent response or continued availability of a third-party service.
+
+## Reproduce the checks
+
+Use a full Git clone with the five original tags, Python 3.9 or newer, owner-only storage, hard links and atomic directory exchange. The commands use disposable homes. The first command tests **committed HEAD** in a new local clone. It rejects moved tags.
+
+```sh
+python3 -I -B tools/verify_compatibility.py
+python3 -B -m unittest discover -s tests -v
+```
+
+The first command prints the exact commit and package tree. It supplies local Git objects in place of release metadata and downloads. The original 0.2–0.5 updaters switch real files and installer records. The candidate rolls back offline. For 0.3–0.5 the trial also resumes an unfinished task, saves new evidence and verifies it survives rollback. The 0.1 trial keeps a complete prior copy for manual restoration.
+
+| Additional behavior | Regression evidence |
+| --- | --- |
+| Interrupted switch, later edits, independent offline recovery, global and project locks | [Core recovery](../tests/test_updates.py) |
+| Private, team, legacy, customized and future-format pointers | [Factory upgrades](../tests/test_factory_upgrade.py) and [offline inspection](../tests/test_core.py) |
+| Cross-repository checks and isolated tasks without Git | [Workspace journeys](../tests/test_workspace.py) and [ordinary tasks](../tests/test_tasks.py) |
+| Contributor installation, offline use, pinning and restoration | [Contribution](../tests/test_contribute.py), [exchange](../tests/test_exchange.py) and [Blueprint upgrades](../tests/test_blueprint.py) |
+| Approved learning, unrelated readers, revocation and reversal | [Learning study](../examples/learning-study/README.md), [isolation](../tests/test_knowledge.py) and [retrospectives](../tests/test_retrospective.py) |
+
+These checks cover a local macOS candidate. Linux, third-party clients, live release metadata, fresh public tag installs and real project upgrades remain separate verification targets. Record them against the exact candidate before claiming coverage. A failed or rate-limited lookup must leave the installed package intact. See [recovery](updates.md) and [release checks](releases.md).
