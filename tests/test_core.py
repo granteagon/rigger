@@ -97,6 +97,7 @@ class CoreTest(unittest.TestCase):
         self.assertEqual("", self.inspect("extensions"))
         self.extension.parent.mkdir(mode=0o700)
         self.extension.write_text("For $rigger forecast, read the weather report and stop.")
+        self.extension.chmod(0o600)
         expected = self.extension.read_text() + "\n"
         self.assertEqual(expected, self.inspect("extensions"))
         self.package.rename(self.home / "old-core")
@@ -115,6 +116,10 @@ class CoreTest(unittest.TestCase):
         self.extension.unlink()
         self.extension.touch()
         self.assertEqual("", self.inspect("extensions", success=False))
+
+    @unittest.skipUnless(hasattr(os, "getuid"), "requires POSIX ownership and permissions")
+    def test_other_writers_are_rejected(self):
+        self.extension.parent.mkdir(mode=0o700)
         self.extension.write_text("private")
         self.extension.chmod(0o666)
         self.assertEqual("", self.inspect("extensions", success=False))
