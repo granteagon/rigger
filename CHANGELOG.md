@@ -1,6 +1,6 @@
 # Rigger changes
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-17)
 
 - Start a private task from an export or guide. Resume by ID, review drafts and preserve proposed lessons without a repository. Existing project tickets keep their delivery workflow.
 - Bind sources to questions and check the freshness of observations or revisions. Record gaps alongside usable evidence and keep permission to act separate.
