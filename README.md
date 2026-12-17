@@ -28,6 +28,12 @@ $rigger ${your_ticket}
 
 You can also describe the work in plain language, as in the example below. New repository workflows are private to your clone. [Installation options and troubleshooting](docs/install.md)
 
+## When sources disagree
+
+> Rigger, use this morning’s forecast, the sensor export and the basil guide. Should I water now? Recommend only.
+
+A stale sensor reading leaves a gap. Rigger can still cite the rain forecast and show when the guide calls for another measurement. If a design service is unavailable, it can review a supplied frame against the selected version of a component guide. [See how Rigger checks sources and keeps actions separate](skills/rigger/references/source-bindings.md).
+
 ## Add your services through skills
 
 Choose the sources that answer questions for *your* repo. Tickets might live in Jira, Linear, or monday.com. A Figma frame can settle layout questions, a Confluence page can define behavior, and a Markdown file in the repo can do either. You can start with a single file and add a service later.

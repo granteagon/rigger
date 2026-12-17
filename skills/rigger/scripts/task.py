@@ -9,6 +9,9 @@ import stat
 import sys
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bindings import assess
+
 ID = r"[0-9a-f]{16}"
 NEXT = {"start": ["evidence"], "evidence": ["draft"], "draft": ["revise", "reviewed"],
         "revise": ["draft"], "reviewed": ["learning"], "learning": []}
@@ -54,12 +57,14 @@ def text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
-def validate(phase, content):
+def validate(phase, content, sources=None):
     if phase == "start":
         require(isinstance(content, dict) and set(content) == {"task", "sources"}
                 and text(content["task"]) and isinstance(content["sources"], list)
                 and content["sources"] and all(map(text, content["sources"])),
                 "provide a task and a nonempty list of source references")
+    elif phase == "evidence" and isinstance(content, dict):
+        assess(content, sources)
     else:
         require(text(content), "empty checkpoint")
 
@@ -72,7 +77,7 @@ def history(folder, key):
         item = read(path)
         require(isinstance(item, dict) and item.get("run") == key
                 and item.get("step") in allowed, "wrong run or step")
-        validate(item["step"], item.get("content"))
+        validate(item["step"], item.get("content"), records[0]["content"]["sources"] if records else None)
         records.append(item)
         allowed = NEXT[item["step"]]
     require(records, "missing task brief")
@@ -84,6 +89,10 @@ def main():
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("start").add_argument("factory", nargs="?")
     commands.add_parser("resume").add_argument("run")
+    bind = commands.add_parser("bind")
+    bind.add_argument("run")
+    bind.add_argument("index", type=int)
+    bind.set_defaults(step="evidence")
     save = commands.add_parser("save")
     save.add_argument("run")
     save.add_argument("index", type=int)
@@ -120,13 +129,17 @@ def main():
         folder.mkdir(mode=0o700)
         publish(folder / "00000000.json", {"run": key, "step": "start", "content": brief})
     records, allowed = history(directory(folder), key)
-    if args.action == "save":
+    if args.action in ("save", "bind"):
         require(args.index == len(records) and args.step in allowed, "stale or invalid step, resume first")
-        content = sys.stdin.read().strip()
-        validate(args.step, content)
+        content = json.load(sys.stdin) if args.action == "bind" else sys.stdin.read().strip()
+        if args.action == "bind":
+            require(isinstance(content, dict), "expected a source record")
+        validate(args.step, content, records[0]["content"]["sources"])
         publish(folder / f"{args.index:08d}.json", {"run": key, "step": args.step, "content": content})
         records, allowed = history(folder, key)
     result = {"factory": info, "run": key, "index": len(records), "next": allowed}
+    if len(records) > 1 and isinstance(records[1]["content"], dict):
+        result["assessment"] = assess(records[1]["content"], records[0]["content"]["sources"])
     if args.action == "resume":
         result["history"] = records
     print(json.dumps(result))
@@ -135,5 +148,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, RuntimeError) as exc:
+    except (OSError, ValueError, RuntimeError, OverflowError) as exc:
         sys.exit(f"Task stopped: {exc}")

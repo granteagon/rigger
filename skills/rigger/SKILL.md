@@ -20,6 +20,8 @@ After personal routing, use [ordinary tasks](references/ordinary-tasks.md) for a
 
 Use the repository path below for a ticket key or URL, an explicit project factory, or work on a repository, including a plain-language request to change code. If the request genuinely leaves two intended workflows possible, clarify which outcome the user wants before writing. A design-only question or request for an example creates no state.
 
+Use [source bindings](references/source-bindings.md) for services, multiple sources, changing observations, design reviews and conflicting evidence in either workflow. Apply the read, propose and act boundaries on intake, review and resume. A request to review supplied material is ordinary work even if it includes a design link.
+
 ## Deliver a repository task
 
 A ticket invocation such as `$rigger ${your_ticket}` means “start or resume this ticket.” Substitute the actual key or URL. A conversational request to use Rigger for a described task supplies the ticket text. For untracked work, assign a repository-local run identifier, return it for resume, and use the same delivery workflow. Both forms cover first-time setup.
@@ -42,7 +44,7 @@ For private factories, discover generated skills by explicit path. For team fact
 
 ### Add a reference source
 
-Treat a request to add a service as factory setup or revision. Preserve existing sources and tracker bindings unless the developer asks to replace them. For each chosen source, record the path or link, what question it answers, its priority when sources disagree, and its reader in the project catalog. Use the same catalog during setup, upgrade, and ticket work.
+Treat a request to add a service as factory setup or revision. Preserve existing sources and tracker bindings unless the developer asks to replace them. Use the [source binding procedure](references/source-bindings.md) to record each question, locator, reader, permitted scope, freshness rule and conflict policy. Keep evidence from each read in the private run. Use the same catalog during setup, upgrade, and ticket work.
 
 Prefer an existing reader skill. If none fits, create a project-scoped reader skill for the requested source when an authorized connector or CLI is available. Give it a task trigger, accepted identifiers, the lookup procedure and the source link to return. Verify a read against a supplied reference before marking the binding usable. If access is missing, record the gap and support an export or pasted excerpt. Local files can be read directly. A source-only request ends with the binding and its verification result.
 
