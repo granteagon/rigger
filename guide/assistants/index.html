@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Rigger with ChatGPT and Claude · Rigger v1.0.0 docs</title>
+<meta name="description" content="For work that needs local files, Git or saved runs, use Codex or Claude Code on your computer. In ChatGPT or Claude on the web, start with a sample and check which tools your workspace lets the skill use.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://granteagon.github.io/rigger/guide/assistants/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../preview.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
+<a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
+<main id="main"><div class="wrap manual">
+<aside><a class="skip" href="#article">Skip chapter list</a>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.0.0</p><a href="../">Quickstart</a><a href="../assistants/" aria-current="page">Use Rigger with ChatGPT and Claude</a><a href="../learning/">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
+<article class="chapter" id="article"><div class="row"><small>Docs / 02 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
+<h1>Use Rigger with ChatGPT and Claude</h1><p class="intro">For work that needs local files, Git or saved runs, use Codex or Claude Code on your computer. In ChatGPT or Claude on the web, start with a sample and check which tools your workspace lets the skill use.</p><h2>First, choose a source you trust</h2>
+<p>Pick a task you already know how to judge. For a price check, bring an approved offer and a test checkout. For a design review, bring a Figma frame and a screenshot. A pasted excerpt works for the first run. <a href="../skills/#sources">Connect a live source</a> when freshness matters.</p>
+<h2>Codex and Claude Code</h2>
+<p>Install Node.js with npx and Python 3.9 or later. Run this in a terminal and select your client when the installer asks.</p>
+<div class="command"><code>npx skills add granteagon/rigger --skill rigger -g</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<dl><dt>Codex</dt><dd>Open a fresh session in your project. Type <code>$</code> and select Rigger. Try the prompt below. If you installed by hand, check <code>~/.agents/skills/rigger/SKILL.md</code> for a user install. <a href="https://learn.chatgpt.com/docs/build-skills">Codex skill discovery</a></dd>
+<dt>Claude Code</dt><dd>Open your project and type <code>/rigger</code>. Use that in place of <code>$rigger</code> at the start of each example. A personal install belongs under <code>~/.claude/skills/rigger/</code>. <a href="https://code.claude.com/docs/en/skills">Claude Code skill discovery</a></dd></dl>
+<div class="command"><code>$rigger version</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<div class="command"><code>/rigger version</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>Check the reported Core version and factory contract. If the skill is missing, check the selected client, restart it and try again. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/docs/install.md">Manual installation and troubleshooting</a></p>
+<h2>ChatGPT and Claude on the web</h2>
+<p>A local install doesn’t install the skill in a browser workspace. If your workspace allows custom skills, review the <a href="https://github.com/granteagon/rigger/tree/v1.0.0/skills/rigger">complete Rigger folder</a> first. Keep its scripts, references, fixtures and Blueprints together. To make a ZIP from a trusted checkout, run this inside the repository’s <code>skills</code> directory.</p>
+<div class="command"><code>zip -r rigger.zip rigger</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<dl><dt>ChatGPT</dt><dd>Open Skills, choose Add, then upload the skill from your computer. After the scan, select Rigger with <code>@</code> in a new chat. <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">ChatGPT skill settings</a></dd>
+<dt>Claude</dt><dd>Enable code execution if your workspace permits it. Open Skills, choose the upload option, add the ZIP and enable Rigger. Ask Claude to use Rigger by name. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude skill settings</a></dd></dl>
+<h2>Verify your first run</h2>
+<p>Select the skill, then give it the following task.</p>
+<div class="command"><code>Run the marketing example offline. Show both drafts and explain what changed. Save nothing.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<div class="answer"><b>Look for the reason behind the decision</b><p>Both drafts favor the workshop. The second explains that the product update got three qualified replies and needed five. Ask which fixture and command produced the answer.</p></div>
+<p>If the assistant can’t run the bundled Python scripts, treat its answer as a walkthrough. Use a local client for a verifiable run. For saved work, confirm that you can resume the same run in a new session. Your Git checkout, private memory and service connections don’t automatically travel between clients.</p>
+
+<div class="row pager"><a href="../">← Quickstart</a><a href="../learning/">Learning loops →</a></div></article></div></main>
+<footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
+<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+</body></html>

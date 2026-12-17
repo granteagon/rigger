@@ -1,0 +1,20 @@
+{
+  "name": "Change a subscription price",
+  "factories": {
+    "planning": {"owner": "Founder", "discipline": "strategy"},
+    "billing": {"owner": "Developer", "discipline": "engineering"},
+    "content": {"owner": "Editor", "discipline": "marketing"},
+    "paid": {"owner": "Campaign lead", "discipline": "marketing"},
+    "interface": {"owner": "Designer", "discipline": "design"},
+    "help": {"owner": "Support lead", "discipline": "support"}
+  },
+  "specialists": {"claims": "Check the plan, audience, amount and billing period against the approved offer. Flag missing evidence."},
+  "workflows": {
+    "checkout": {"factory": "billing", "purpose": "Verify the checkout reached from the signup button", "specialists": ["claims"]},
+    "page": {"factory": "content", "purpose": "Check the pricing page", "specialists": ["claims"]},
+    "ad": {"factory": "paid", "purpose": "Review the ad and its destination", "specialists": ["claims"]},
+    "design": {"factory": "interface", "purpose": "Check the mobile price card", "specialists": ["claims"]},
+    "reply": {"factory": "help", "purpose": "Answer a subscriber question", "specialists": ["claims"]},
+    "budget": {"factory": "planning", "purpose": "Review spending limits"}
+  }
+}

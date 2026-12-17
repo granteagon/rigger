@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch a silent leak sensor before you leave town · Whole-house monitoring · Rigger</title>
+<meta name="description" content="The house dashboard says “No leaks.” The sensor under the washing machine hasn’t checked in since Tuesday.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://granteagon.github.io/rigger/examples/house/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../preview.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
+<a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
+<main id="main"><article class="wrap story"><div><p class="kicker">Whole-house monitoring / Concept</p>
+<h1>Catch a silent leak sensor before you leave town</h1><p class="intro">The house dashboard says “No leaks.” The sensor under the washing machine hasn’t checked in since Tuesday.</p>
+<h2>What you ask</h2><div class="command"><code>$rigger It’s Friday at noon. My leak sensors should report every hour. The kitchen reported dry at 11:45 today, the basement reported dry at 11:30 today and the laundry room last reported dry on Tuesday. Draft my pre-trip checklist. Flag reports older than an hour. Don’t operate any devices.</code><button hidden data-copy aria-live="polite">Copy</button></div><img src="../../house.svg" alt="A house with a water sensor and a missing status signal" width="420" height="236"></div>
+<div class="story-copy"><h2>Inside Rigger</h2><p>One possible setup, organized by <a href="../../guide/disciplines/">discipline and factory</a>.</p><dl><dt>Home care → Sensor review</dt><dd>Compare each timestamp with the reporting interval before reading the wet or dry value.</dd><dt>Home care → Departure checklist</dt><dd>Put rooms with missing or stale readings on the walkthrough list. Keep device health separate from evidence of a leak.</dd></dl><section class="result"><h2>Sample departure checklist</h2><dl><dt>Check the laundry room</dt><dd>Tuesday’s reading can’t tell you whether the floor is dry today. Inspect the area and check why the sensor stopped reporting.</dd><dt>Kitchen and basement</dt><dd>Both reported dry within the last hour. Keep the timestamps beside the readings.</dd></dl></section><p>Next time, ask the dashboard and departure checklist to share the same freshness rule. A silent sensor should show up as “unknown” in both places.</p>
+<p class="caption">This example uses fictional data. Explore the underlying method. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/source-bindings.md">See how to check the age of a reading ↗</a></p>
+<div class="row pager"><a href="../../#examples">All examples</a>
+<a href="../shop/">Next · Print shop →</a></div></div></article></main>
+<footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
+<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+</body></html>

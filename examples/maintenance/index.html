@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify dependency updates across repositories · Repository maintenance · Rigger</title>
+<meta name="description" content="Both lockfiles changed. The web app passed its tests. The worker timed out. Which maintainer can you ask for a review?">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://granteagon.github.io/rigger/examples/maintenance/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../preview.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
+<a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
+<main id="main"><article class="wrap story"><div><p class="kicker">Repository maintenance / Concept</p>
+<h1>Verify dependency updates across repositories</h1><p class="intro">Both lockfiles changed. The web app passed its tests. The worker timed out. Which maintainer can you ask for a review?</p>
+<h2>What you ask</h2><div class="command"><code>$rigger Prepare a review note for a dependency update from 2.3 to 2.4. The web lockfile changed at revision A and its tests passed there. The worker lockfile changed at revision B and its test run timed out. Tell me what’s verified in each repo and what to rerun. Don’t run commands, open a PR or merge.</code><button hidden data-copy aria-live="polite">Copy</button></div><img src="../../maintenance.svg" alt="Two separate repository branches with independent check marks" width="420" height="236"></div>
+<div class="story-copy"><h2>Inside Rigger</h2><p>One possible setup, organized by <a href="../../guide/disciplines/">discipline and factory</a>.</p><dl><dt>Engineering → Web maintenance</dt><dd>Pair the web lockfile change with the passing test report for revision A. Hand that evidence to the web maintainer.</dd><dt>Engineering → Worker maintenance</dt><dd>Check revision B against its own test log. The same review skill applies, but the web result can’t clear the worker.</dd></dl><section class="result"><h2>Sample maintainer notes</h2><dl><dt>Web · A · Ready for review</dt><dd>Dependency 2.3 → 2.4. Tests passed at A. No rerun needed for that revision.</dd><dt>Worker · B · Verification pending</dt><dd>Dependency 2.3 → 2.4. The run timed out. Rerun the worker suite at B and attach the result before requesting review.</dd></dl></section><p>Keep the revision beside every test result. If the worker changes again, the next reviewer can tell immediately which evidence needs refreshing.</p>
+<p class="caption">This example uses fictional data. Explore the underlying method. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/tests/test_workspace.py">Inspect the two-repository test ↗</a></p>
+<div class="row pager"><a href="../../#examples">All examples</a>
+<a href="../printer/">Next · 3D printing →</a></div></div></article></main>
+<footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
+<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+</body></html>

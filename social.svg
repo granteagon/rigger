@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" width="420" height="236" role="img">
+<title>One invitation in three formats</title>
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#152f33" opacity=".24"/></pattern></defs>
+<rect width="420" height="236" fill="#ffc6d7"/>
+<rect width="420" height="236" fill="url(#dots)"/>
+<g stroke="#152f33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 37V22h15m346 0h15v15M22 199v15h15m346 0h15v-15" fill="none" stroke-width="2"/>
+<rect x="86" y="68" width="154" height="119" rx="8" fill="#152f33"/>
+<rect x="80" y="62" width="154" height="119" rx="8" fill="#fffbef"/>
+<path d="M82 66l75 63 75-63M82 177l52-65m95 65-51-65" fill="none" />
+<rect x="212" y="32" width="100" height="171" rx="15" fill="#152f33"/>
+<rect x="206" y="26" width="100" height="171" rx="15" fill="#fffbef"/>
+<rect x="217" y="57" width="78" height="83" rx="8" fill="#dbf475"/>
+<path d="M234 93l18-1 26-16v42l-26-13h-18Zm4 13 4 15h11l-4-15Z" fill="#ff7047" />
+<path d="M246 42h19m-43 112h66m-66 14h39m64-75h26m-30-14 21-16m-21 45 21 16" fill="none" />
+</g>
+</svg>

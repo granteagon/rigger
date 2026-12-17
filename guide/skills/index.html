@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared skills and sources · Rigger v1.0.0 docs</title>
+<meta name="description" content="A skill gives your AI a method it can reuse. Connect it to the source that can answer the question, and ask the reviewer to show what it checked.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://granteagon.github.io/rigger/guide/skills/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../preview.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
+<a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
+<main id="main"><div class="wrap manual">
+<aside><a class="skip" href="#article">Skip chapter list</a>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.0.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/" aria-current="page">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
+<article class="chapter" id="article"><div class="row"><small>Docs / 06 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
+<h1>Shared skills and sources</h1><p class="intro">A skill gives your AI a method it can reuse. Connect it to the source that can answer the question, and ask the reviewer to show what it checked.</p><div class="command"><code>$rigger The approved monthly price for new customers is $29.99. My page says $29.99. I haven’t supplied checkout evidence. Which claim can you verify? What should I provide next? Don’t change anything.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>The page matches the offer. Checkout still needs a test session, a current export or an authorized read of the price the button uses.</p>
+<h2 id="reuse">Can I use a skill I already have?</h2>
+<p>Yes. Name the skills you trust and the job you want done. One assistant can follow several skills. Ask Rigger to show you the plan before it sets anything up.</p>
+<div class="command"><code>$rigger Plan a team for my shop. I have a brand voice skill and a price checker. Show where each fits, the sources it needs, what it hands over and what happens if a source is missing. Plan only.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<table><thead><tr><th>Who</th><th>What they use</th><th>What you can inspect</th></tr></thead><tbody>
+<tr><td>Writer</td><td>Your voice guide and product brief</td><td>A draft ad and the phrases borrowed from your brief</td></tr>
+<tr><td>Price checker</td><td>Your current catalog</td><td>Each advertised price and its matching catalog entry</td></tr>
+<tr><td>You</td><td>The draft and the comparison</td><td>A list of promises you can approve or send back</td></tr></tbody></table>
+<p>Try removing the catalog from the brief. The price should stay unverified. If the checker is unavailable, ask for a manual comparison or supply a trusted skill. Naming a role gives it no access to your accounts.</p>
+<h2>Look inside the factory</h2>
+<p>Ask for <code>$rigger structure</code> in your selected project to see how the work is organized. For a closer look, ask to see the skill instructions, sources and review record you have permission to read.</p>
+<div class="command"><code>$rigger Walk me through the last review I selected. Show the skill used, the source and date for each claim, anything it couldn’t verify and the next decision that needs me. Change nothing.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>For a repository factory, the specialist catalog connects a job to a skill, its owner and the decisions it may read. You can reuse a skill across projects and keep each project’s decisions separate. <a href="../../#teams">Try another team brief</a>.</p>
+<h2 id="proof">How do I know it’s done?</h2>
+<p>Decide what evidence would convince you. A saved draft proves the reply is ready. To say it went out, you need a matching record from the mail service.</p>
+<div class="command"><code>$rigger Review this activity log. 9 am, reply drafted. 9:15 am, manager approved it. Which steps can you verify? What evidence is missing? Don’t send or retry anything.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<div class="answer"><b>Expected review</b><p>Drafted and approved. Sending remains unverified. Check the sent folder or a matching message ID and send status before taking action.</p></div>
+<p>For a code change, ask for the exact revision, command, exit status and failing checks. A passing test on yesterday’s revision leaves today’s change unverified.</p>
+<h2>Build one reviewer, use it in three places</h2>
+<table><thead><tr><th>Workflow</th><th>Give the reviewer</th><th>Ask it to return</th></tr></thead><tbody>
+<tr><td>Engineering</td><td>Test results and release notes</td><td>Each claim and its supporting check</td></tr>
+<tr><td>Marketing</td><td>Approved facts and a headline</td><td>The strongest accurate wording</td></tr>
+<tr><td>Sales</td><td>Approved facts and a buyer’s question</td><td>A draft reply with open questions flagged</td></tr></tbody></table>
+<p>In a workspace, reference the same specialist ID in each workflow. Resolve that ID to a trusted skill in your catalog. Give it only the selected workflow’s view of the evidence. A shared reviewer never inherits another reader’s account or conversation.</p>
+<h2 id="sources">Connect the right source</h2>
+<p>Pick one question, name the trusted source and give your assistant the minimum access it needs. Use a connector, a read-only API or a dated export. Keep secrets in the connection settings. Rigger can use tools your assistant can reach.</p>
+<table><thead><tr><th>Question</th><th>Source</th><th>Evidence to request</th></tr></thead><tbody>
+<tr><td>What did we agree to build?</td><td>Jira ticket and Confluence reference</td><td>Acceptance criteria and the document revision</td></tr>
+<tr><td>Does the result match?</td><td>Figma and Chromatic</td><td>The frame, build and affected screenshots</td></tr>
+<tr><td>What will a new subscriber pay?</td><td>Test checkout and Stripe</td><td>Plan, amount, currency and billing interval</td></tr>
+<tr><td>Can we pack Friday’s orders?</td><td>Read-only inventory database or API</td><td>Available stock, reserved units and timestamp</td></tr></tbody></table>
+<div class="command"><code>$rigger Plan a source check for my workflow. For each claim, name the tool, the access it needs and the evidence it should return. If a source is missing or stale, stop that check and tell me what to supply. Read only.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>For a component, a design frame answers “How should it look?” The written specification answers “How should it behave?” A browser screenshot answers “What did we ship?” A reader skill uses an authorized connector, CLI or supplied export to retrieve each answer.</p>
+<div class="command"><code>$rigger Which source supports each claim? Show the revision or date, what you could verify, and where the sources disagree. Use only the files I supplied.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>If a design link is inaccessible, ask for an export. If an old price sheet disagrees with a current plan, hold the price claim until the owner identifies the right source. Keep credentials in the existing connection.</p>
+<p><a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/source-bindings.md">Record evidence and freshness</a> · <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/specialist-memory.md">Specialist memory and catalogs</a></p>
+
+<div class="row pager"><a href="../memory/">← Shared memory</a><a href="../blueprints/">Blueprints →</a></div></article></div></main>
+<footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
+<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+</body></html>

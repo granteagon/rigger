@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" width="420" height="236" role="img">
+<title>Check a silent water sensor</title>
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#152f33" opacity=".24"/></pattern></defs>
+<rect width="420" height="236" fill="#ffe4a4"/>
+<rect width="420" height="236" fill="url(#dots)"/>
+<g stroke="#152f33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 37V22h15m346 0h15v15M22 199v15h15m346 0h15v-15" fill="none" stroke-width="2"/>
+<path d="M79 104 191 36l111 68v91H79Z" fill="#fffbef"/>
+<path d="M243 67V34h31v49" fill="#9fd9ed"/>
+<path d="m54 102 137-83 137 83-10 16-127-77-127 77Z" fill="#ff7847"/>
+<rect x="102" y="112" width="60" height="52" rx="3" fill="#9fd9ed"/>
+<path d="M132 113v50m-29-25h58" fill="none"/>
+<rect x="185" y="96" width="79" height="99" rx="5" fill="#dbf475"/>
+<path d="M186 118h77m-65-11h12m34 0h4" fill="none" stroke-width="4"/>
+<circle cx="225" cy="155" r="25" fill="#9fd9ed"/>
+<path d="M202 154q12-8 23 0t23 0" fill="none" stroke-width="3"/>
+<rect x="275" y="166" width="82" height="33" rx="13" fill="#fffbef"/>
+<path d="M298 182h12m23 0h1" fill="none"/>
+<path d="M284 140q31-25 63 0m-51 13q19-15 39 0" fill="none" stroke-dasharray="5 8"/>
+<path d="m346 86 22 22m0-22-22 22" stroke="#a63a13" stroke-width="7"/>
+</g>
+</svg>

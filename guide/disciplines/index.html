@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disciplines and layered factories · Rigger v1.0.0 docs</title>
+<meta name="description" content="A factory is the way you do a recurring job, written down so your AI can follow it. A discipline groups related factories. The people who write your product pages and run your ads might both work in Marketing.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://granteagon.github.io/rigger/guide/disciplines/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../preview.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
+<a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
+<main id="main"><div class="wrap manual">
+<aside><a class="skip" href="#article">Skip chapter list</a>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.0.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/">Learning loops</a><a href="../disciplines/" aria-current="page">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
+<article class="chapter" id="article"><div class="row"><small>Docs / 04 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
+<h1>Disciplines and layered factories</h1><p class="intro">A factory is the way you do a recurring job, written down so your AI can follow it. A discipline groups related factories. The people who write your product pages and run your ads might both work in Marketing.</p><p>Start with one job. For example, compare the promises on your landing page with the features in your release notes. The steps you follow are the <b>workflow</b>. Each time you follow them for a new release, that’s a <b>run</b>. One person can own the whole factory.</p>
+<div class="command"><code>$rigger structure</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>Ask in the project or workspace you want to inspect. This read-only view shows the selected structure. With no selection, Rigger won’t search your other projects.</p>
+<h2>When should I split the work?</h2>
+<table><thead><tr><th>What changed?</th><th>What to add</th></tr></thead><tbody>
+<tr><td>Another release</td><td>A new <b>run</b> of the same page review.</td></tr>
+<tr><td>Beta questions need a different review from landing pages</td><td>A <b>workflow</b> with its own sources, steps and checks.</td></tr>
+<tr><td>Only the campaign lead may approve ad spend</td><td>A <b>factory</b> with separate ownership, permissions and lessons.</td></tr>
+<tr><td>The page and ad teams want to organize their work together</td><td>A <b>discipline</b> called Marketing for those two factories.</td></tr>
+<tr><td>Product, marketing and sales need to coordinate</td><td>A <b>workspace</b> to connect independent factories and declare handoffs.</td></tr></tbody></table>
+<h2>Two factories, one discipline</h2>
+<p>Inside Engineering, a component factory reads design frames and documentation, builds a component and requests a visual comparison. A maintenance factory reads an inventory across repositories and needs a test result from each checkout. Both can use the same UI repository and a code-review skill.</p>
+<p>The component team can approve a screenshot without gaining merge rights in a second repository. Discipline labels organize the view. They grant no access or automatic memory sharing.</p>
+<div class="command"><code>$rigger Compare the completed runs I select for component delivery and maintenance. Show where evidence, reviewers or permissions differ. Recommend the smallest split and preview its effect on readers. Change nothing.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>Use several representative runs you’re authorized to compare. One unusual job may need only an extra check. If the pattern recurs, review the proposed layout and reader changes before applying it. Older runs keep their original selection.</p>
+<h2>See the layers in a price change</h2>
+<p>Open the <a href="../../launch.json">sample workspace definition</a>. Try the <a href="../../#launch">five reviews</a> in turn. Pick Pricing page, then Ad campaign. You’ve changed factories but stayed inside Marketing. Pick Customer reply and you’ve crossed into Support.</p>
+<h2>How do skills share memories?</h2>
+<p>The ad writer and the support writer need the same answer to “Who pays $29.99?” Approve the offer for both workflows. Each writer can use that memory. Both can also call the same review skill to check what they wrote.</p>
+<p>In Support, the reviewer can use the customer’s question. In Marketing, it can use the ad draft. Reusing the skill gives the ad writer no access to the support conversation. If the ad is missing, the reviewer can explain the offer but can’t clear the ad.</p>
+<p>Now suppose the next offer bills annually. Revise the shared decision once. The review skill still checks the billing period. Follow the <a href="../memory/#experiment">memory experiment</a> to see who receives the revision and which jobs need another look.</p>
+<p><a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/workspaces.md">Workspace commands and layout format</a> · <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/retrospectives.md">Compare completed runs</a></p>
+
+<div class="row pager"><a href="../learning/">← Learning loops</a><a href="../memory/">Shared memory →</a></div></article></div></main>
+<footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
+<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+</body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protect seedlings with timely frost checks · Garden care · Rigger</title>
+<meta name="description" content="The west bed has the coldest reading in the garden. It’s also the only sensor that hasn’t reported in three hours.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://granteagon.github.io/rigger/examples/garden/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../preview.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
+<a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
+<main id="main"><article class="wrap story"><div><p class="kicker">Garden care / Replay</p>
+<h1>Protect seedlings with timely frost checks</h1><p class="intro">The west bed has the coldest reading in the garden. It’s also the only sensor that hasn’t reported in three hours.</p>
+<h2>What you ask</h2><div class="command"><code>$rigger Frost is forecast. Cover seedlings at or below 4 °C. Ignore readings older than 30 minutes. East bed 3 °C ten minutes ago, west bed 1 °C three hours ago, greenhouse 8 °C fifteen minutes ago. Where should I go first? Explain every hold. Advice only.</code><button hidden data-copy aria-live="polite">Copy</button></div><img src="../../garden.svg" alt="A seedling under a frost alert beside a thermometer" width="420" height="236"></div>
+<div class="story-copy"><h2>Inside Rigger</h2><p>One possible setup, organized by <a href="../../guide/disciplines/">discipline and factory</a>.</p><dl><dt>Garden care → Sensor checks</dt><dd>Compare each timestamp with the 30-minute limit. Pass the two current readings along and flag the west sensor for a manual check.</dd><dt>Garden care → Frost watch</dt><dd>Apply the cover rule to the fresh readings. Keep the reason for each hold on the gardener’s list.</dd></dl><section class="result"><h2>Sample frost report</h2><dl><dt>East bed · Cover now</dt><dd>The current reading is 3 °C. Take a cover with you.</dd><dt>West bed · Check now</dt><dd>The last reading was 1 °C three hours ago. Take a thermometer and a spare cover. If it’s still at or below 4 °C, cover the seedlings.</dd><dt>Greenhouse · No cover needed</dt><dd>The reading was 8 °C fifteen minutes ago.</dd></dl></section><p>The first report put the west bed and greenhouse on hold together. Asking for a reason beside each hold changes what you take with you on the way out the door.</p>
+<p class="caption">This walkthrough adapts a recorded trial or offline sample. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/starters.md">Run the offline garden starter ↗</a></p>
+<div class="row pager"><a href="../../#examples">All examples</a>
+<a href="../lab/">Next · Physics lab →</a></div></div></article></main>
+<footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
+<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+</body></html>

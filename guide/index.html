@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quickstart · Rigger v1.0.0 docs</title>
+<meta name="description" content="Try a marketing review with sample data. Both drafts pick the same campaign. Only the second explains why the other one fell short.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://granteagon.github.io/rigger/guide/">
+<link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<script defer src="../preview.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><nav aria-label="Main"><a class="logo" href="../"><img src="../mark.svg" alt="">Rigger</a>
+<div class="links"><a href="../#examples">Examples</a><a href="../guide/">Docs</a>
+<a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../#start">Get started</a></div></nav></header>
+<main id="main"><div class="wrap manual">
+<aside><a class="skip" href="#article">Skip chapter list</a>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.0.0</p><a href="./" aria-current="page">Quickstart</a><a href="./assistants/">Use Rigger with ChatGPT and Claude</a><a href="./learning/">Learning loops</a><a href="./disciplines/">Disciplines and layered factories</a><a href="./memory/">Shared memory</a><a href="./skills/">Shared skills and sources</a><a href="./blueprints/">Blueprints</a><a href="./ecosystem/">The Rigger ecosystem</a><a href="./operations/">Updates and recovery</a></div></aside>
+<article class="chapter" id="article"><div class="row"><small>Docs / 01 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
+<h1>Quickstart</h1><p class="intro">Try a marketing review with sample data. Both drafts pick the same campaign. Only the second explains why the other one fell short.</p><h2>Choose your assistant and a source</h2>
+<p>The sample includes its own data. For real work, bring the document, ticket, API or export your AI should check against. A writing skill can improve your ad. To verify a price, it also needs the approved offer and a checkout result.</p>
+<p><a href="assistants/">Set up ChatGPT, Codex or Claude</a> · <a href="skills/#sources">Connect a source</a></p>
+<h2>Which campaign deserves a follow-up?</h2>
+<p>You’ll need an AI assistant that supports skills, Node.js with npx and Python 3.9 or newer. For a local setup, paste this into your terminal to install Rigger. Choose your assistant if prompted.</p>
+<div class="command"><code>npx skills add granteagon/rigger --skill rigger -g</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>In Codex, open a new chat and paste this prompt. In Claude Code, replace the first word with <code>/rigger</code>.</p>
+<div class="command"><code>$rigger Run the marketing example offline. Show both drafts and explain what changed. Save nothing.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<div class="answer"><b>What you should see</b><p>The workshop invitation earned seven qualified replies. The product update went on hold. The reviewer asked for a reason beside each hold. Now you can see the gap. The update got three replies and needed five.</p></div>
+<p>That request for an explanation is part of the sample. No rules are saved, no one gets an email and no money changes hands. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/fixtures/marketing.json">Inspect the sample data</a>.</p>
+<h2>Give it a real job</h2>
+<p>Now try a job you can come back to. Give your assistant a source, a question and a limit on what it may do. You can use this example as written.</p>
+<div class="command"><code>$rigger New subscribers pay $29.99 a month. The landing page says $29.99. Test checkout shows $19. Check both against the approved offer and give me a review note. Change nothing.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>Look for a match on the page and a hold on checkout. Ask the reviewer to repeat the check after a fix.</p>
+<h2 id="resume">Pick up a job in a new chat</h2>
+<p>Keep the run ID that comes with the draft. In a fresh chat on the same machine and account, replace RUN below with that ID.</p>
+<div class="command"><code>$rigger Resume RUN. Show me what you checked, what’s still open and which facts need another look. Don’t send anything.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>Rigger reads the saved steps. It can’t recover the rest of a long conversation. If the policy changed, start a new run with the updated policy. Check for a receipt before repeating any outside action.</p>
+<p>The offline practice run saves nothing. A real job needs private storage that supports hard links to save a checkpoint. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/ordinary-tasks.md">See what gets saved and how to resume by ID</a>.</p>
+<h2>Choose your next step</h2>
+<ul><li><a href="learning/">Correct a recurring mistake</a> and test the next draft.</li><li><a href="disciplines/">Organize your launch</a> when one job grows into several.</li><li><a href="blueprints/">Try a Blueprint</a> for a ready-made example.</li></ul>
+<h2>If your agent can’t find Rigger</h2>
+<p>Start a new chat after installation and ask for <code>$rigger version</code>. The result should name Core and the supported factory contract. A missing factory outside a project is expected. Check the selected client and install location in the <a href="https://github.com/granteagon/rigger/blob/v1.0.0/docs/install.md">installation guide</a>. The unpinned installer follows the repository’s default branch.</p>
+
+<div class="row pager"><a href="./assistants/">Use Rigger with ChatGPT and Claude →</a></div></article></div></main>
+<footer class="wrap"><a class="logo" href="../"><img src="../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
+<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../guide/">Core v1.0.0 docs</a></div></footer>
+</body></html>

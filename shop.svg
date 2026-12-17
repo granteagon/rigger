@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" width="420" height="236" role="img">
+<title>A proof before packing</title>
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#152f33" opacity=".24"/></pattern></defs>
+<rect width="420" height="236" fill="#ffad8d"/>
+<rect width="420" height="236" fill="url(#dots)"/>
+<g stroke="#152f33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 37V22h15m346 0h15v15M22 199v15h15m346 0h15v-15" fill="none" stroke-width="2"/>
+<rect x="111" y="55" width="142" height="141" rx="8" fill="#152f33"/>
+<rect x="104" y="47" width="142" height="141" rx="8" fill="#fffbef"/>
+<path d="M141 69h69m-69 14h39" fill="none" />
+<path d="M89 105l42-22q28 34 54 0l42 22-14 34-19-6v66H121v-66l-18 6z" fill="#dbf475" />
+<path d="M155 127l6 14 16 2-12 11 3 16-13-8-14 8 3-16-12-11 17-2Z" fill="#ff7047" />
+<circle cx="281" cy="111" r="56" fill="#152f33"/>
+<circle cx="276" cy="105" r="56" fill="#fffbef"/>
+<circle cx="276" cy="105" r="42" fill="#ff7047"/>
+<path d="M254 105l15 15 30-32" fill="none" stroke-width="9"/>
+</g>
+</svg>

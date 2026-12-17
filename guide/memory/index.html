@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared memory · Rigger v1.0.0 docs</title>
+<meta name="description" content="Shared memory lets you change a price once and choose which jobs should use it. Your ad writer can see the decision without seeing the customer’s message.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://granteagon.github.io/rigger/guide/memory/">
+<link rel="icon" href="../../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+<script defer src="../../preview.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
+<a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
+<main id="main"><div class="wrap manual">
+<aside><a class="skip" href="#article">Skip chapter list</a>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.0.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/" aria-current="page">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
+<article class="chapter" id="article"><div class="row"><small>Docs / 05 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
+<h1>Shared memory</h1><p class="intro">Shared memory lets you change a price once and choose which jobs should use it. Your ad writer can see the decision without seeing the customer’s message.</p><div class="command"><code>$rigger Preview a shared pricing decision owned by planning for checkout, page, ad, design and reply in the selected launch workspace. New subscribers pay $29.99 a month. Existing subscriptions stay at their current price. Show the owner, exact readers and any new access. Do not apply it.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>This prompt assumes the <a href="../../launch.json">sample launch layout</a>. In your own workspace, substitute its workflow IDs and confirm who owns the fact.</p>
+<h2>Who else needs to know?</h2>
+<dl><dt>Run finding</dt><dd>“This draft overpromises.” The reviewer records the mistake in one run. Other workflows receive nothing.</dd>
+<dt>Discipline decision</dt><dd>“Use the approved product name in ads.” The owner names specific workflows within the same discipline. Other members receive nothing by default.</dd>
+<dt>Shared decision</dt><dd>“New subscribers pay $29.99 a month. Existing subscriptions stay at their current price.” The founder can approve the offer for specific jobs in engineering, marketing, design and support. Readers receive the decision and its revision without the private source discussion.</dd></dl>
+<h2 id="experiment">Test who remembers</h2>
+<p>From a checkout containing this guide, run this local experiment. It creates a temporary workspace and uses synthetic approvals. It needs Python 3.9+ and makes no network requests.</p>
+<div class="command"><code>python3 -I -B site/replay.py</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<div class="answer"><b>Expected result</b><p>Before approval, no workflow receives the fact. After approval, five workflows see revision 1. Budget sees nothing even though the strategy team owns both the decision and the budget review. After revocation, none of the five see the fact. Of the two jobs started while the decision was active, only the support reply needs another review. The budget review can continue.</p></div>
+<p>The experiment uses the workspace helper to check who receives the decision and which saved jobs depend on it. It checks both the owner’s impact report and the result of resuming each job. The marketing and support drafts on the homepage illustrate how an agent might use that knowledge.</p>
+<h2 id="team">Give teammates the same head start</h2>
+<p>A developer finds that a shared spacing change broke another screen. The team agrees to check every affected screen. Put that lesson in the team’s review process so the next developer gets the check with the project.</p>
+<div class="command"><code>$rigger share</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>In your repository, ask Rigger to prepare the team files for review. It shares definitions by default. Explicitly approve the exact lesson and its team audience if you want it included. Inspect the diff for private notes, credentials and paths that only work on your computer.</p>
+<p>Commit the reviewed files through your normal process. Teammates pick up the check when they pull the change and use the team factory with the required skills. Test it in a fresh clone. A private workspace decision stays local, and a commit won’t update someone else’s checkout by itself.</p>
+<p><a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/factory-lifecycle.md#share-with-the-team">How team sharing works</a></p>
+<h2>Change a decision without losing history</h2>
+<p>If you change the price again, have the owner preview a new revision. Check which prior drafts used the old one. Start a new run for changed evidence. Revising a fact never edits a published page or sends a correction for you.</p>
+<div class="command"><code>$rigger Show which runs used the earlier pricing decision. List the drafts that need review. Do not reopen them or contact anyone.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>Conflicting decisions on the same subject are withheld until the owner resolves the conflict. Widening the audience needs fresh approval. Revocation stops future recall but cannot retract copies already sent elsewhere.</p>
+<p>These controls filter context for a local agent. People sharing an operating-system account can access the same files. Use separate accounts for mutually untrusted users. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/shared-knowledge.md">Decision format and authorization rules</a>.</p>
+
+<div class="row pager"><a href="../disciplines/">← Disciplines and layered factories</a><a href="../skills/">Shared skills and sources →</a></div></article></div></main>
+<footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
+<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+</body></html>
