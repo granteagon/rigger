@@ -48,7 +48,7 @@ class SiteTest(unittest.TestCase):
             SITE["build"](origin)
             self.assertFalse((origin / "llms.txt").exists())
             pages = list(origin.rglob("index.html"))
-            self.assertEqual(len(pages), 17)
+            self.assertEqual(len(pages), 21)
             for page in pages:
                 self.assertIn('content="noindex,nofollow"', page.read_text())
             with self.assertRaises(ValueError):
@@ -112,10 +112,19 @@ class SiteTest(unittest.TestCase):
             self.assertFalse(demo["action_authorized"])
             self.assertEqual(list(Path(home).iterdir()), [])
 
-    def test_public_candidate_and_root_guide(self):
+    def test_pages_candidate_contains_only_the_project(self):
         with tempfile.TemporaryDirectory() as tmp:
             origin = Path(tmp)
             SITE["build"](origin, public=True)
+            self.assertEqual(list(origin.iterdir()), [origin / "rigger"])
+            self.assertFalse(list(origin.rglob("llms.txt")))
+            self.assertTrue((origin / "rigger/.nojekyll").is_file())
+            self.assertIn('content="index,follow"', (origin / "rigger/index.html").read_text())
+
+    def test_public_candidate_and_optional_root_guide(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            origin = Path(tmp)
+            SITE["build"](origin, public=True, account_guide=True)
             with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=tmp)) as server:
                 threading.Thread(target=server.serve_forever, daemon=True).start()
                 try:
@@ -171,10 +180,17 @@ class SiteTest(unittest.TestCase):
                 steps, result = re.findall(r"<dl>(.*?)</dl>", html, re.S)
                 self.assertGreaterEqual(steps.count(" → "), 2)
                 self.assertGreaterEqual(result.count("<dt>"), 2)
-                expected = {"shop": "12 plain shirts", "garden": "West bed · Check now",
+                expected = {"printer": "Try 2.2 mm", "lab": "1.6 seconds per swing",
+                            "house": "Check the laundry room", "network": "wired stream continued",
+                            "shop": "12 plain shirts", "garden": "West bed · Check now",
                             "components": "B and E", "brand": "We opened as Juniper Lane",
                             "maintenance": "Worker · B", "social": "Instagram", "search": "Wednesday"}
-                self.assertIn(expected[route.split("/")[-2]], result)
+                slug = route.split("/")[-2]
+                self.assertIn(expected[slug], result)
+                if slug in ("printer", "lab", "network", "house"):
+                    self.assertIn("Next time,", html.split("</dl></section>")[1])
+                    self.assertIn("fictional data", html)
+                    self.assertIn(" / Concept", html)
                 self.assertRegex(html, r"/ (Replay|Concept)</p>")
                 self.assertIn('class="caption"', html)
                 evidence = re.search(r'<p class="caption">[^<]+<a href="([^"]+)"', html)[1]
@@ -205,7 +221,26 @@ class SiteTest(unittest.TestCase):
                 self.assertIn(intro, html)
                 self.assertIn(intro, readme)
                 self.assertIn("You can also use Rigger for…", html)
-                self.assertEqual(len(doc.find("a", **{"class": "card"})), 7)
+                cards = doc.find("a", **{"class": "card"})
+                self.assertEqual(len(cards), 11)
+                self.assertEqual([c["href"] for c in cards[:5]], [
+                    f"examples/{name}/" for name in ("printer", "garden", "lab", "network", "house")])
+                for slug, title, _, _, heading, *_ in SITE["workflows"]():
+                    self.assertIn("examples/workflows/" + slug + ".svg", readme)
+                    self.assertIn("README.md#" + title.lower().replace(" ", "-"), readme)
+                    self.assertIn(heading, readme)
+                self.assertLess(html.index("Layered factories"), html.index('id="teams"'))
+                self.assertIn("same review skill", html)
+                self.assertIn("Layered factories and shared memory", readme)
+                self.assertIn("budget review never receives", readme)
+                self.assertLess(len(html.split('<aside class="built">')[1].split('</aside>')[0].split()), 60)
+                layout = json.loads(get("/rigger/launch.json")[1])
+                for name, article in re.findall(r'<article id="(.*?)">(.*?)</article>', html, re.S):
+                    workflow = layout["workflows"][name]
+                    self.assertEqual(workflow["specialists"], ["claims"])
+                    factory = layout["factories"][workflow["factory"]]
+                    self.assertIn(factory["discipline"].title() + " discipline", article)
+                    self.assertIn("factory</small>", article)
                 self.assertIn("What’s a factory?", html)
                 self.assertEqual(len(doc.find("svg", **{"aria-hidden": "true"})), 3)
                 self.assertIn("Stripe still charges $19", html)
@@ -235,6 +270,10 @@ class SiteTest(unittest.TestCase):
                 self.assertIn("If the assistant can’t run", html)
                 self.assertIn("ChatGPT", html)
                 self.assertIn("Claude Code", html)
+            if route == "/rigger/guide/disciplines/":
+                self.assertIn("How do skills share memories?", html)
+                self.assertIn("no access to the support conversation", html)
+                self.assertTrue(doc.find("a", href="../../#launch"))
             if route == "/rigger/guide/memory/":
                 self.assertIn("$rigger share", html)
                 self.assertIn("when they pull", html)

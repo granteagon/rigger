@@ -45,7 +45,7 @@ h3 { font-size:26px; letter-spacing:-.035em }
 .card img { display:block; width:100%; height:auto; border-bottom:2px solid }
 .card div { padding:18px 20px 23px }
 .card h3 { margin-top:10px; display:flex; justify-content:space-between; gap:10px; line-height:1.13 }
-.invite { grid-column:span 2; background:var(--lime); padding:clamp(24px,4vw,56px); align-content:center }
+.invite { background:var(--lime); padding:clamp(20px,2.4vw,32px); align-content:center }
 .invite h3 { font-size:36px; margin-bottom:12px }
 .invite a { display:inline-block; margin-top:20px; font-weight:700 }
 .dark { background:var(--ink); color:var(--paper) }
@@ -82,7 +82,7 @@ dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line
 .quoted::before { content:"“"; position:absolute; right:100%; top:0; letter-spacing:normal }
 .quoted::after { content:"”" }
 .trouble { padding-block:clamp(44px,6vw,80px) }
-.teams { background:#ffecd7; border-bottom:1px solid var(--line) }
+.teams { background:var(--paper); border-bottom:1px solid var(--line) }
 .teams .split { align-items:start }
 .team-list { min-width:0; padding:clamp(16px,2vw,28px); border:2px solid; background:var(--paper); border-radius:15px; box-shadow:4px 4px var(--ink) }
 .team-list .kicker { margin-bottom:16px }
@@ -101,7 +101,6 @@ dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line
 .trouble a { font-weight:650 }
 @media(max-width:950px) {
  .grid { grid-template-columns:repeat(2,1fr) }
- .invite { grid-column:span 1 }
  .start,.story { grid-template-columns:1fr 1fr; gap:28px }
  .actions,.links { gap:16px }
 }
@@ -142,6 +141,7 @@ dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line
 .launch .intro { max-width:66ch }
 .launch .intro+.intro { margin-top:14px }
 .built { background:#eff9be; border-top:1px solid var(--line) }
+.built p { max-width:82ch; padding-block:28px; margin-inline:auto }
 .built a { font-weight:700 }
 .lesson,.split { display:grid; grid-template-columns:1fr 1fr; gap:36px }
 .lesson { gap:0; margin-top:32px; background:var(--lime); border:2px solid; border-bottom:0; border-radius:16px 16px 0 0 }
@@ -156,12 +156,12 @@ dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line
 .drafts article { padding:28px 32px }
 .drafts article+article { border-top:1px solid var(--line) }
 .choices:not([hidden])+.drafts article { border-top:none }
-.drafts h3 { margin-bottom:8px }
+.drafts small { display:block; margin:8px 0 14px; color:#465e60 }
 .drafts del,.drafts strong { display:block; max-width:48ch; font-size:clamp(19px,2vw,26px); line-height:1.3 }
 .drafts del { margin-top:22px; color:#655951; text-decoration-color:#bb4724 }
 .drafts strong { margin:6px 0 20px }
 .caption { font-size:15px; margin-top:21px }
-.structure { border-top:1px solid var(--line); background:#ffecd7 }
+.structure { border-block:1px solid var(--line); background:#ffecd7 }
 .split { padding-block:clamp(44px,6vw,76px); align-items:center; gap:7% }
 .map { border:2px solid; border-radius:14px; background:var(--paper); box-shadow:4px 4px var(--ink); overflow:hidden }
 .map figcaption,.map p,.map div { padding:14px 24px }
@@ -170,7 +170,8 @@ dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line
 .map div+div,.map p { border-top:1px solid var(--line) }
 .map span { grid-column:2 }
 .map i { font-style:normal; color:#a2401c }
-.map p { font-size:14px; font-weight:650 }
+.map div:first-of-type { background:#eff9be; font-weight:700 }
+.map p { font-size:16px }
 .invite p a { display:inline; margin:0 }
 .split p+p,.start p+p { margin-top:16px }
 

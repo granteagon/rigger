@@ -1,33 +1,32 @@
-# Seven ways a workflow can learn
+# Eleven ways a workflow can learn
 
 Try a prompt with the facts supplied here. Each walkthrough shows one way to organize the work, the sources a reviewer would check and a sample result. You can start with one assistant. The prompts work without connecting any accounts.
 
 **Replay** links to a recorded trial or an offline sample. The walkthroughs adapt those examples for reading. **Concept** shows a possible setup with fictional data. No example grants permission to publish, spend money or operate equipment.
 
-## Print shop
+## 3D printing
 
-![A folded shirt and a proof sheet stamped for review](shop.svg)
+![A printer nozzle building a bracket beside a small test piece](printer.svg)
 
-**Replay** · [Compare packing trials p0 and p1](../learning-study/README.md)
+**Concept** · [See how to keep lessons with the right workflow](../../skills/rigger/references/shared-knowledge.md)
 
-### Fulfill orders more reliably with learning loops
+### Check the fit before you spend six hours printing
 
-At eleven shirts, a paid custom order can go straight to packing. At twelve, the printer needs to see a proof. Your packing list missed the cutoff.
+The bracket looks perfect. The lid won’t slide in. You’ve already printed a little test piece that would have told you why.
 
-> $rigger Make a packing list. I have paid custom orders for 11, 12 and 18 shirts, a paid order for 12 plain shirts and an unpaid custom order for 20. Hold unpaid orders. Paid custom orders of 12 or more need a proof first. Group the orders by what I should do next. Don’t release anything.
+> $rigger My last six-hour print used a 2.0 mm slot. The lid jammed. I tested the same lid on three short samples with the same printer, filament and settings. It jammed at 2.0 mm, slid smoothly at 2.2 mm and rattled at 2.4 mm. The new bracket still says 2.0 mm. Review it and suggest a check for future prints. Leave the file and printer alone.
 
 #### Inside Rigger
 
-- **Operations → Order desk** The payment check puts the unpaid order aside before anyone looks at quantities.
-- **Production → Print review** The printer’s proof rule applies to custom work. The reviewer checks the order right at the cutoff and lists the orders that can go straight to packing.
+- **Workshop → Fit tests** Match the printer, material and settings to the sample notes. Find the slot that let this lid slide without rattling.
+- **Design → Model review** Compare that result with the dimension in the new drawing. Pass the discrepancy to the person who owns the model.
 
-#### Sample packing list
+#### Sample print review
 
-- **Pack now** 11 custom shirts and 12 plain shirts.
-- **Get a proof first** 12 custom shirts and 18 custom shirts. Wait for the printer’s approval.
-- **Hold for payment** 20 custom shirts. Check the proof requirement again once payment clears.
+- **Hold the long print** The drawing still calls for the 2.0 mm slot that jammed.
+- **Try 2.2 mm** That sample slid smoothly. Confirm the revised drawing before starting the printer.
 
-The owner first caught this on an order for 15 shirts. In the recorded six-order trial, sharing that correction caught both the 12 and the 18 without holding up the plain shirts.
+Next time, give the reviewer the fit notes with the drawing. If you switch filament, have it ask for a fresh test piece before it recommends a dimension.
 
 ## Garden care
 
@@ -53,6 +52,103 @@ The west bed has the coldest reading in the garden. It’s also the only sensor 
 - **Greenhouse · No cover needed** The reading was 8 °C fifteen minutes ago.
 
 The first report put the west bed and greenhouse on hold together. Asking for a reason beside each hold changes what you take with you on the way out the door.
+
+## Physics lab
+
+![A pendulum swinging beside a stopwatch and a lab notebook](lab.svg)
+
+**Concept** · [See how workflows check their sources](../../skills/rigger/references/source-bindings.md)
+
+### Catch a counting error before it becomes a discovery
+
+One pendulum appears to swing twice as slowly as the others. Then you notice a pencil mark in the margin of the lab notebook.
+
+> $rigger Review our pendulum results. We timed 10 full swings in 16 seconds for A, 20 in 32 seconds for B and an unknown count in 16 seconds for C. The spreadsheet divides every time by 10. Compare seconds per swing, flag missing evidence and suggest a check for the next lab. Keep the raw notes intact.
+
+#### Inside Rigger
+
+- **Physics → Lab notebook** Match each trial to its own swing count. The note beside B says 20. Leave C’s missing count blank.
+- **Analysis → Results review** Divide elapsed time by the recorded count for each trial. Check the spreadsheet formula against the notebook before explaining the difference.
+
+#### Sample lab notes
+
+- **A and B agree** Both took 1.6 seconds per swing. The spreadsheet reports 3.2 for B because it divides by 10.
+- **Leave C out for now** Look for the count in the original record. The elapsed time alone can’t tell you how many swings someone counted.
+
+Next time, have the recording and analysis skills share one rule. A trial needs both a time and a count before it can go on the graph.
+
+## Home network
+
+![A Wi-Fi router connected to a television and laptop](network.svg)
+
+**Concept** · [Explore checks for missing evidence](../../skills/rigger/references/ordinary-tasks.md)
+
+### Find the pattern behind movie night dropouts
+
+The picture freezes halfway through the movie. By the time you find the router password, everything works again.
+
+> $rigger Compare my notes. Friday at 8:12 the TV and a Wi-Fi laptop lost their streams. A wired laptop kept streaming. Saturday at 9:03 the TV froze and nobody checked anything else. Draft a short checklist for the next freeze. Don’t change any network settings.
+
+#### Inside Rigger
+
+- **Home network → Incident log** Group observations by time and connection type. Keep the two nights separate.
+- **Home network → Troubleshooting** Compare the affected devices with one that kept working. Flag incomplete comparisons before drawing conclusions.
+
+#### Sample troubleshooting note
+
+- **Friday** Both Wi-Fi streams stopped while the wired stream continued. Start with the wireless connection. The evidence doesn’t identify the cause.
+- **Saturday** Only the TV has a recorded result. We can’t tell whether Friday’s problem came back.
+
+Next time, have the logging skill prompt you for one wired and one wireless result while the picture is still frozen. The reviewer gets a comparison it can actually use.
+
+## Whole-house monitoring
+
+![A house with a water sensor and a missing status signal](house.svg)
+
+**Concept** · [See how to check the age of a reading](../../skills/rigger/references/source-bindings.md)
+
+### Catch a silent leak sensor before you leave town
+
+The house dashboard says “No leaks.” The sensor under the washing machine hasn’t checked in since Tuesday.
+
+> $rigger It’s Friday at noon. My leak sensors should report every hour. The kitchen reported dry at 11:45 today, the basement reported dry at 11:30 today and the laundry room last reported dry on Tuesday. Draft my pre-trip checklist. Flag reports older than an hour. Don’t operate any devices.
+
+#### Inside Rigger
+
+- **Home care → Sensor review** Compare each timestamp with the reporting interval before reading the wet or dry value.
+- **Home care → Departure checklist** Put rooms with missing or stale readings on the walkthrough list. Keep device health separate from evidence of a leak.
+
+#### Sample departure checklist
+
+- **Check the laundry room** Tuesday’s reading can’t tell you whether the floor is dry today. Inspect the area and check why the sensor stopped reporting.
+- **Kitchen and basement** Both reported dry within the last hour. Keep the timestamps beside the readings.
+
+Next time, ask the dashboard and departure checklist to share the same freshness rule. A silent sensor should show up as “unknown” in both places.
+
+## Print shop
+
+![A folded shirt and a proof sheet stamped for review](shop.svg)
+
+**Replay** · [Compare packing trials p0 and p1](../learning-study/README.md)
+
+### Fulfill orders more reliably with learning loops
+
+At eleven shirts, a paid custom order can go straight to packing. At twelve, the printer needs to see a proof. Your packing list missed the cutoff.
+
+> $rigger Make a packing list. I have paid custom orders for 11, 12 and 18 shirts, a paid order for 12 plain shirts and an unpaid custom order for 20. Hold unpaid orders. Paid custom orders of 12 or more need a proof first. Group the orders by what I should do next. Don’t release anything.
+
+#### Inside Rigger
+
+- **Operations → Order desk** The payment check puts the unpaid order aside before anyone looks at quantities.
+- **Production → Print review** The printer’s proof rule applies to custom work. The reviewer checks the order right at the cutoff and lists the orders that can go straight to packing.
+
+#### Sample packing list
+
+- **Pack now** 11 custom shirts and 12 plain shirts.
+- **Get a proof first** 12 custom shirts and 18 custom shirts. Wait for the printer’s approval.
+- **Hold for payment** 20 custom shirts. Check the proof requirement again once payment clears.
+
+The owner first caught this on an order for 15 shirts. In the recorded six-order trial, sharing that correction caught both the 12 and the 18 without holding up the plain shirts.
 
 ## Brand launch
 

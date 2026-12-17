@@ -27,40 +27,40 @@
   <p class="kicker">Shared memory in action · Example</p>
   <h2>The website says $29.99. Stripe still charges $19.</h2>
   <p class="intro">You changed the price, updated the page and checked the copy twice. The old price was hiding one click away, behind the signup button.</p>
-  <p class="intro">Give your team one decision to share and one habit to keep. Next time you change the price, each team knows what to check. Pick a team to see its work.</p>
+  <p class="intro">Approve the offer once and choose who can use it. Here, five workflows across four disciplines share one memory and one review skill. Pick a job to see what it catches.</p>
   <div class="lesson">
     <div><small>Shared memory / What changed</small><p>New subscribers pay $29.99 a month. Existing subscriptions stay at their current price.</p></div>
-    <div><small>Shared skill / What to check</small><p>Follow the signup link. Compare the plan, price and billing period at checkout with the approved offer.</p></div>
+    <div><small>Shared skill / What to check</small><p>Check the plan, who qualifies, the price and the billing period against the approved offer. Flag anything you can’t verify.</p></div>
   </div>
   <div class="walk" data-walk>
     <div class="choices" hidden aria-label="Explore the team's checks" role="group"></div>
     <div class="drafts">
       <article id="checkout">
-        <h3>Engineering</h3><p>Test the path a new subscriber takes.</p>
+        <h3>Checkout</h3><small>Engineering discipline · Billing factory</small><p>Test the path a new subscriber takes.</p>
         <del>The pricing page is correct. Ready to launch.</del>
         <strong>Hold the launch. The signup button still opens the $19 monthly plan.</strong>
         <p>Check which Stripe price the button uses. After an authorized fix, repeat the test through that same button. Stop before payment.</p>
       </article>
       <article id="page">
-        <h3>Marketing</h3><p>Check the offer where people sign up.</p>
+        <h3>Pricing page</h3><small>Marketing discipline · Content factory</small><p>Check the offer where people sign up.</p>
         <del>Replace every mention of $19.</del>
         <strong>Keep the $29.99 monthly offer. The $19 example in the help article describes an existing subscriber.</strong>
         <p>The decision covers new subscriptions. A global replacement would give existing customers the wrong answer.</p>
       </article>
       <article id="ad">
-        <h3>Advertising</h3><p>Check the ad and its destination.</p>
+        <h3>Ad campaign</h3><small>Marketing discipline · Paid ads factory</small><p>Check the ad and its destination.</p>
         <del>The site looks right. Start the campaign.</del>
         <strong>Keep the campaign on hold. We still need the ad draft, and checkout shows a different price.</strong>
         <p>Ask for the actual ad and its destination link. A campaign can point to a different checkout than the homepage.</p>
       </article>
       <article id="design">
-        <h3>Design</h3><p>Check the mobile signup screen.</p>
+        <h3>Mobile design</h3><small>Design discipline · Interface factory</small><p>Check the mobile signup screen.</p>
         <del>The desktop price card looks good.</del>
         <strong>The mobile mockup still says $19. Update the price and check that “per month” fits beside it.</strong>
         <p>Compare the current Figma frame with a phone-width screenshot. A design change alone tells you nothing about what Stripe will charge.</p>
       </article>
       <article id="reply">
-        <h3>Support</h3><p>“I already pay $19. Will my next bill go up?”</p>
+        <h3>Customer reply</h3><small>Support discipline · Help desk factory</small><p>“I already pay $19. Will my next bill go up?”</p>
         <del class="quoted">The new monthly price is $29.99 for everyone.</del>
         <strong class="quoted">This change only affects new subscribers. You’ll keep your $19 monthly price.</strong>
         <p>The approved decision answers the policy question. To confirm a specific invoice, check the account with permission.</p>
@@ -68,6 +68,27 @@
     </div>
   </div>
   <p class="caption">These are sample reviews. <a href="#teams">Try the price check</a>, <a href="guide/memory/#experiment">test who receives the decision</a> or <a href="guide/learning/#evidence">see what changed in a measured trial</a>.</p>
+</section>
+<section class="structure" id="layers">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Layered factories</p>
+      <h2>Teach one team. Share the lesson across disciplines.</h2>
+      <p><b>What’s a factory?</b> It’s how you organize a recurring job for your AI. Start with one factory that checks your pricing page. Give it the skills, sources and checks you trust.</p>
+      <p>When you start buying ads, you might want a different person to approve campaigns. Set up a second factory for paid ads. Group both factories under one <b>discipline</b>, Marketing.</p>
+      <p>Connect Marketing, Engineering, Design and Support in a <b>workspace</b>. You can run all four yourself. You choose which workflows share a memory and which lessons stay local.</p>
+      <div class="actions"><a href="guide/disciplines/">When to split a factory →</a></div>
+    </div>
+    <figure class="map">
+      <figcaption>One workspace · Change a subscription price</figcaption>
+      <div><b>Discipline</b><span>Factory <i>→</i> Workflow</span></div>
+      <div><b>Marketing</b><span>Content <i>→</i> Check the page</span><span>Paid ads <i>→</i> Review the campaign</span></div>
+      <div><b>Engineering</b><span>Billing <i>→</i> Test checkout</span></div>
+      <div><b>Design</b><span>Interface <i>→</i> Check the mobile layout</span></div>
+      <div><b>Support</b><span>Help desk <i>→</i> Answer the customer</span></div>
+      <p>All five use the same review skill. It can check the price in an ad without seeing the customer’s message. The budget review sees neither the offer nor the message. <a href="guide/memory/#experiment">Test who remembers →</a></p>
+    </figure>
+  </div>
 </section>
 <section class="teams" id="teams">
   <div class="wrap split">
@@ -104,25 +125,6 @@
     </div>
   </div>
 </section>
-<section class="structure">
-  <div class="wrap split">
-    <div><p class="kicker">From one job to a team</p><h2>What’s a factory?</h2>
-      <p>A <b>factory</b> is how you do a recurring job, written down so your AI can follow it. It brings together the skills, sources and checks for that work.</p>
-      <p>Start with one. A creator can give it a handful of clips and a short description. After a few rounds of feedback, the same brief can cover vertical framing, approved music and a YouTube embed for the website.</p>
-      <p>When the work grows, group related factories into <b>disciplines</b>. One person can run several. Each team keeps its own standards and shares the decisions you approve.</p>
-      <div class="actions"><a href="guide/disciplines/">Explore layered factories →</a></div>
-    </div>
-    <figure class="map">
-      <figcaption>One price change, five checks</figcaption>
-      <div><b>Strategy</b><span>Owner <i>→</i> Approve the new offer</span></div>
-      <div><b>Marketing</b><span>Editor <i>→</i> Check the page</span><span>Ad team <i>→</i> Check the campaign</span></div>
-      <div><b>Design</b><span>Designer <i>→</i> Check the mobile layout</span></div>
-      <div><b>Engineering</b><span>Developer <i>→</i> Test checkout</span></div>
-      <div><b>Support</b><span>Agent <i>→</i> Check the reply</span></div>
-      <p><a href="guide/memory/#team">Share a lesson with teammates through Git →</a></p>
-    </figure>
-  </div>
-</section>
 <section class="wrap trouble">
   <p class="kicker">Everyday problems</p>
   <h2>Sound familiar?</h2>
@@ -142,9 +144,6 @@
     <p>One assistant can draft a page, then use a different skill to check the prices against your catalog. Ask to see the comparison. If a price is missing, you’ll know which question needs a person.</p>
     <a href="guide/ecosystem/">Follow a handoff →</a></details>
 </section>
-<section class="built"><div class="wrap split">
-  <div><p class="kicker">Where Rigger came from</p><h2>The button passed its tests. Another one moved.</h2></div>
-  <div><p>Rigger grew out of a design system that other developers depended on. A change to one component could shift another. The reviewer kept catching visual changes the author had missed.</p>
-  <p>So the author built a workflow that checked existing patterns before coding, waited for code review, then inspected the visual changes in Chromatic. After a fix, it ran the checks again. The reviewer’s feedback became part of the next review.</p>
-  <p>That’s the rigor behind the name. We use Rigger to build Rigger, including <a href="guide/learning/#editorial">how we write and review this site</a>.</p></div>
-</div></section>
+<aside class="built"><div class="wrap">
+  <p><b>How Rigger started.</b> Our reviewer kept catching changes on screens we hadn’t touched. So we taught our AI to check every visual change in Chromatic after each fix. Today we <a href="guide/learning/#editorial">use Rigger to build Rigger</a>.</p>
+</div></aside>

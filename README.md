@@ -46,26 +46,25 @@ The example simulates that feedback. It saves no rule, contacts no one and spend
 
 [Installation help](docs/install.md) · [Try the garden example](skills/rigger/references/starters.md) · [See the sample data](skills/rigger/fixtures/marketing.json)
 
-## Why we built Rigger
-
-In the design system that inspired Rigger, a change to one component could move a button somewhere else. The tests passed. A reviewer still had to ask whether anyone had looked at the other screens.
-
-The first factory checked existing patterns before coding. After each pull request it waited for code review, checked the visual changes in Chromatic and repeated the review after fixes. Feedback from earlier reviews gave the planner and reviewer a head start on the next component.
-
-The same idea works for a social video. The first time, you correct the framing. The next time, you add a check for approved music. Then you teach the workflow to embed the YouTube player on your website. Eventually, a few clips and a sentence about what happened are enough to start the job.
-
 ## What’s a factory?
 
-A **factory** is the way you do a recurring job, written down so your AI can follow it. Your first one might check new offers against checkout. It can grow as the work does.
+A **factory** brings together the skills, sources and checks your AI needs for a recurring job. Start with one that reviews your pricing page.
 
-| When you need to… | Use |
-| --- | --- |
-| Review the next release | A new **run**, one attempt at the job |
-| Answer a subscriber’s billing question | A separate **workflow**, the steps for one job |
-| Keep ad spending under a different person’s control | A separate **factory** with its own owner and permissions |
-| Group your ad and content factories under Marketing | A **discipline** |
-| Pass reviewed work between Marketing and Sales | A **workspace** with an explicit handoff |
-| Try someone else’s approach | A **Blueprint**, a template you can preview and adapt |
+### Layered factories and shared memory
+
+Now you’re buying ads. You want a second pair of eyes on a campaign before it spends a dollar. Give ads its own factory and group it with the page factory under one **discipline**, Marketing. Connect Marketing to Engineering, Design and Support in a **workspace**.
+
+In the [price change example](site/launch.json), five workflows use one review skill. You approve the offer once and choose which workflows can recall it.
+
+| Discipline | Factory | What the same skill checks |
+| --- | --- | --- |
+| Marketing | Content | Does the page show $29.99 a month? |
+| Marketing | Paid ads | Does the ad make the same offer as its destination? |
+| Engineering | Billing | Does the signup button open the right checkout? |
+| Design | Interface | Does the mobile layout still show the billing period? |
+| Support | Help desk | Does the reply explain who keeps the $19 price? |
+
+The ad writer and support writer can share the price without sharing a customer’s message. The budget review never receives the price. [Run the local experiment](site/README.md#edit-and-test-the-guides) to see what happens when you withdraw the decision.
 
 Ask `$rigger structure` to see how your current work fits together. [Explore a layered workspace](skills/rigger/references/workspaces.md) · [Share a decision](skills/rigger/references/shared-knowledge.md) · [Browse Blueprints](skills/rigger/references/blueprints.md)
 
@@ -87,8 +86,12 @@ In a synthetic print-shop study, an owner required a proof for paid custom order
 
 | Workflow | What you can improve |
 | --- | --- |
-| <img src="examples/workflows/shop.svg" width="116" alt="Shirt and proof sheet"> | [Print shop](examples/workflows/README.md#print-shop) · Fulfill orders more reliably with learning loops. **Replay** |
+| <img src="examples/workflows/printer.svg" width="116" alt="Printer and test piece"> | [3D printing](examples/workflows/README.md#3d-printing) · Check the fit before you spend six hours printing. **Concept** |
 | <img src="examples/workflows/garden.svg" width="116" alt="Seedling and thermometer"> | [Garden care](examples/workflows/README.md#garden-care) · Protect seedlings with timely frost checks. **Replay** |
+| <img src="examples/workflows/lab.svg" width="116" alt="Pendulum and stopwatch"> | [Physics lab](examples/workflows/README.md#physics-lab) · Catch a counting error before it becomes a discovery. **Concept** |
+| <img src="examples/workflows/network.svg" width="116" alt="Router and screens"> | [Home network](examples/workflows/README.md#home-network) · Find the pattern behind movie night dropouts. **Concept** |
+| <img src="examples/workflows/house.svg" width="116" alt="House and water sensor"> | [Whole-house monitoring](examples/workflows/README.md#whole-house-monitoring) · Catch a silent leak sensor before you leave town. **Concept** |
+| <img src="examples/workflows/shop.svg" width="116" alt="Shirt and proof sheet"> | [Print shop](examples/workflows/README.md#print-shop) · Fulfill orders more reliably with learning loops. **Replay** |
 | <img src="examples/workflows/brand.svg" width="116" alt="Wordmark and swatches"> | [Brand launch](examples/workflows/README.md#brand-launch) · Keep your brand consistent across channels. **Concept** |
 | <img src="examples/workflows/search.svg" width="116" alt="Magnifier over a source"> | [SEO and GEO](examples/workflows/README.md#search-visibility) · Give customers clear answers before they order. **Concept** |
 | <img src="examples/workflows/social.svg" width="116" alt="Phone and envelope"> | [Social campaign](examples/workflows/README.md#social-campaign) · Keep every campaign in sync with bookings. **Concept** |
@@ -97,7 +100,7 @@ In a synthetic print-shop study, an owner required a proof for paid custom order
 
 ## How we use Rigger to write about Rigger
 
-We wrote a homepage about launching an app and left readers guessing what Rigger was. We went back to the founder’s experience, then used the same brief for the site and this README.
+Rigger started with a missed visual change. A reviewer spotted a change on a screen we hadn’t touched. We made visual review part of every fix. Now we use the same learning loop to write this site.
 
 Our website, guides and README now share a [trial voice](site/voice.md). A separate reviewer checks what we can prove. [Explore the Content discipline](site/content.md) or [inspect the workspace definition](site/content.json).
 

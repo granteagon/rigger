@@ -38,7 +38,7 @@ def walkthrough(prompt, inside, steps, result, output, *notes):
 
 
 def workflows():
-    """The public field guide is the only source for the seven examples."""
+    """The public field guide is the only source for the examples."""
     for section in (EXAMPLES / "README.md").read_text(encoding="utf-8").split("\n## ")[1:]:
         title, image, evidence, heading, lead, *paragraphs = section.strip().split("\n\n")
         alt, filename = re.fullmatch(r"!\[([^\]]+)\]\(([a-z]+\.svg)\)", image).groups()
@@ -134,7 +134,7 @@ def documentation(out, install, public):
     return chapters
 
 
-def build(origin, public=False):
+def build(origin, public=False, *, account_guide=False):
     if origin.exists() and any(origin.iterdir()):
         raise ValueError("Choose an empty output directory")
     out = origin / "rigger"
@@ -172,17 +172,22 @@ def build(origin, public=False):
 <p>Requires Python 3.9+. The example simulates feedback, saves nothing and never contacts a customer. <a href="guide/">Check your result →</a></p></div></div></section>"""
     launch = (HERE / "launch.html").read_text(encoding="utf-8")
     page(out, "", "Rigger · AI workflows that learn from mistakes",
-         "Turn your AI skills into repeatable workflows. Connect trusted tools, learn from corrections and share decisions across teams with Rigger.",
+         "Turn AI skills into workflows that learn from mistakes. Connect layered factories and share approved decisions across disciplines with Rigger.",
          commands(launch) + start + f"""<section class="wrap gallery" id="examples"><p class="kicker">Field guide</p>
-<h2>You can also use Rigger for…</h2><p class="intro">Pick a job to see what you’d ask, which skills and sources the team would use, and what you might get back.</p>
+<h2>You can also use Rigger for…</h2><p class="intro">A jammed lid. A surprising lab result. A sensor that went quiet. Try a prompt and see how one small correction can change the next run.</p>
 <div class="grid">{''.join(cards)}
 <div class="invite"><h3>Have a method worth sharing?</h3><p>If you’ve figured out how to spot a mistake others keep making, turn your method into a <a href="guide/blueprints/">Blueprint</a>. Include a fictional example so someone else can try it safely.</p>
 <a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>""", public)
-    if public:
-        guide_links = "\n".join(
-            f"- [{title}]({BASE}guide/{slug}/): {answer.split('. ')[0]}."
-            for slug, (title, answer, _) in chapters.items() if slug != "start")
-        (origin / "llms.txt").write_text(f"""# Grant Eagon’s projects
+    if public and account_guide:
+        write_account_guide(origin, chapters)
+
+
+def write_account_guide(origin, chapters):
+    """Only for a host owner who has requested a separate account guide."""
+    guide_links = "\n".join(
+        f"- [{title}]({BASE}guide/{slug}/): {answer.split('. ')[0]}."
+        for slug, (title, answer, _) in chapters.items() if slug != "start")
+    (origin / "llms.txt").write_text(f"""# Grant Eagon’s projects
 
 > Public documentation for Rigger and support for the What a Loser app.
 
@@ -192,7 +197,7 @@ Rigger is an agent skill that connects existing skills into workflows with learn
 
 ## Getting started with Rigger
 
-- [Rigger]({BASE}): Follow one price change through five teams and catch a mismatch at checkout.
+- [Rigger]({BASE}): Follow one price change through five workflows and catch a mismatch at checkout.
 - [Quickstart]({BASE}guide/): Install Rigger and try an offline marketing review.
 
 ## Core v1.0.0 documentation
@@ -214,5 +219,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("origin", type=Path)
     parser.add_argument("--candidate", action="store_true", help="Build indexable files locally for review")
+    parser.add_argument("--account-guide", action="store_true", help="Also prepare an optional host-level guide")
     args = parser.parse_args()
-    build(args.origin, args.candidate)
+    if args.account_guide and not args.candidate:
+        parser.error("--account-guide requires --candidate")
+    build(args.origin, args.candidate, account_guide=args.account_guide)
