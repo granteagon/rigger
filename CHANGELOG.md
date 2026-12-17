@@ -1,5 +1,12 @@
 # Rigger changes
 
+## 0.2.0 (2026-12-17)
+
+- Check the latest stable release, verify installed files and opt into a weekly reminder with `$rigger notices on`. Checks never install updates.
+- Preview a Core update and apply the reviewed GitHub commit. Recover the previous package and installer record offline with `$rigger rollback`.
+- Preview a selected factory upgrade, migrate supported legacy pointers and undo the change separately with `$rigger upgrade --rollback`. Contract 2 remains current.
+- See the [upgrade guide](docs/updates.md) for the first update from 0.1.0, platform support and recovery.
+
 ## 0.1.0 (2026-12-16)
 
 - Ask for `$rigger version` to see the installed Core version and the factory format it understands. The check works offline and leaves active work alone.
