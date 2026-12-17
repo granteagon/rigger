@@ -10,7 +10,7 @@ For a user installation across repositories, run
 npx skills add granteagon/rigger --skill rigger -g
 ```
 
-Select your skill-capable client if the installer prompts. Invocation syntax and skill discovery paths vary by client. For an installation specific to one repository, omit `-g` and run the command at its root. That places installer files in the project. Pick the user installation for a private setup on a team repository. This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill itself is Markdown. You can also copy its complete folder directly.
+Select your skill-capable client if the installer prompts. Invocation syntax and skill discovery paths vary by client. For an installation specific to one repository, omit `-g` and run the command at its root. That places installer files in the project. Pick the user installation for a private setup on a team repository. This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill uses Markdown instructions with an optional Python 3.9+ inspection helper. You can also copy its complete folder directly.
 
 ## By hand
 
@@ -25,6 +25,31 @@ For an existing installation, compare the complete skill directory with the new 
 
 If you installed the previous `code-factory-builder` version, rerun the install command above to add the renamed skill. Open a new agent session to use `$rigger`.
 
+## Versions and update notices
+
+Ask for `$rigger version` in a fresh session. This reads the installed [Core manifest](../skills/rigger/core.json) and checks the current clone's recorded factory format offline. It creates no workflow. A missing pointer can also mean an older factory or a team definition awaiting selection. Outside Git, a private factory may be known only to the agent.
+
+The Core version identifies the installed builder. A suffix such as `-dev.1` marks a development build. The factory contract describes the layout of project data. Several Core versions can support the same contract. Leave a newer contract intact until you have compatible Core instructions.
+
+On [GitHub](https://github.com/granteagon/rigger), choose **Watch → Custom → Releases** for published release notifications. Check [changes](../CHANGELOG.md) for migration notes. For a global CLI installation, `npx skills check rigger -g` compares the recorded source with upstream. It can detect a development change before a release and can miss edits made directly to the installed files.
+
+## Personal extensions
+
+Keep personal routing and standards in one optional Markdown file outside the package. For example, a gardener can add this instruction to `~/.rigger/extensions.md` on their own machine.
+
+> For `$rigger garden report`, use my plant journal reader to summarize observations and flag missing dates. If the reader is unavailable, report that and stop. Never activate equipment.
+
+Create the directory and file yourself with owner-only permissions (on Unix, 700 and 600 respectively). Use regular files and directories. Rigger skips an absent file and rejects symbolic links and unsafe write permissions on Unix. Keep secrets in your credential manager. The agent reads these instructions across projects. Put project-specific decisions in the factory instead.
+
+Core handles version, sharing and mode selection independently. For other work the agent consults the personal file before interpreting a task, while retaining Core's lifecycle commands and approval boundaries. Routing is instructional. The optional inspection helper reads text and never invokes a specialist. Rename the file to `extensions.disabled` and start a fresh session to disable it.
+
+### Moving existing customizations
+
+1. Back up your entire installed skill somewhere private, outside the installation and any repository. Compare it to the original Git revision. Review extra files and edited references as well as the entry point.
+2. Move your own commands and standards to the personal file. Merge any existing personal instructions carefully. Update relative links for the new location. Keep specialist skills separate.
+3. Install a Core build that supports extensions. In a fresh chat, check the version, one personal read-only command and one ordinary task in a disposable project. A personal command with a task identifier should stay in its own mode.
+4. If verification fails, keep both copies, move the failed installation aside and restore the complete previous directory. Disable the new file while diagnosing the problem. No factory upgrade is needed for this change.
+
 ## Manage factories
 
 Start a chat in the target checkout. The installed builder is reusable across projects. Factory definitions and memory belong to each project.
@@ -38,7 +63,7 @@ Start a chat in the target checkout. The installed builder is reusable across pr
 
 Use `git rev-parse --path-format=absolute --git-common-dir` to find the private directory. Linked worktrees of the same clone share it. Separate clones, including two checkouts with the same folder name elsewhere, have separate private state. Keep anything you need before deleting a clone. Inside another repository, run the same `$rigger` command. A new clone that contains team skills can discover them directly.
 
-**Upgrade.** For a user installation managed by the skills CLI, run `npx skills update rigger -g` after a new release. For a manual installation, update the complete builder directory. Then invoke `$rigger upgrade` in each project you want to migrate. Existing tickets keep using their recorded factory and run folder. Upgrade an older factory before invoking its delivery or specialist skills directly to pick up the current approval rules. The upgrade preserves project-specific rules, approved decisions and older runs. It reports new bindings and any conflict that needs your decision.
+**Upgrade.** Back up the installed directory and compare local edits first. After verifying the configured source contains the intended release and supports any personal extensions, global CLI users can run `npx skills update rigger -g`. This follows the configured source, which may contain unreleased changes. For an exact release, copy the complete skill from its verified tag. For a manual installation, update the complete builder directory. Then invoke `$rigger upgrade` in each project you want to migrate. Existing tickets keep using their recorded factory and run folder. Upgrade an older factory before invoking its delivery or specialist skills directly to pick up the current approval rules. The upgrade preserves project-specific rules, approved decisions and older runs. It reports new bindings and any conflict that needs your decision.
 
 **Share.** Use `$rigger setup only in team mode` to start with portable definitions, or `$rigger share` to prepare a private factory for team use later. Inspect the local changes, select any decisions suitable for the team, and use your normal review and commit process. Raw evidence stays local. After review, `$rigger use team mode` selects the team definitions. `$rigger use private mode` creates or reuses your private copy. Existing tracked files and Git history retain what was previously shared.
 
@@ -48,7 +73,7 @@ Open a new project session and enter `$rigger ${your_ticket}`, replacing the pla
 
 | Symptom | What to check |
 | --- | --- |
-| The builder is missing | Confirm the session opened in the target repository and that the skill directory contains `SKILL.md` and the complete `references/` directory. Restart the project session after installation. |
+| The builder is missing | Confirm the session opened in the target repository and that the skill directory contains `SKILL.md` and all packaged files including `core.json`, `scripts/` and `references/`. Restart the project session after installation. |
 | The agent begins working on a ticket during setup | Specify that the deliverable is the factory skill and run-folder contract. When ready, invoke the generated skill with the ticket, or pass it to the builder to route to an existing factory. |
 | A gate is listed but never executes | Check its mechanism in the generated contract. Mark it instructional until a corresponding hook or required CI check is configured and tested. |
 
