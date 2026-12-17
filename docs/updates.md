@@ -4,7 +4,7 @@ Core is the installed builder. A factory is the workflow you keep in a project. 
 
 ## First update from 0.1.0
 
-Older installations lack the maintenance helper. Back up the complete installed skill, compare it with the original release, and [move personal edits outside Core](install.md#moving-existing-customizations). Keep a backup of the installer record. Once 0.2.0 is published, global skills CLI users can run `npx skills update rigger -g`. Use `-p` in the project for a project installation. These installer commands follow the configured source, which can include unreleased changes. For an exact manual install copy the complete `skills/rigger` directory from the intended release tag into a clean directory. Keep your previous copy until verified.
+Older installations lack the maintenance helper. Back up the complete installed skill, compare it with the original release, and [move personal edits outside Core](install.md#moving-existing-customizations). Keep a backup of the installer record. Global skills CLI users can run `npx skills update rigger -g`. Use `-p` in the project for a project installation. These installer commands follow the configured source, which can include unreleased changes. For an exact manual install copy the complete `skills/rigger` directory from the intended release tag into a clean directory. Keep your previous copy until verified.
 
 Start a fresh session and ask for `$rigger version`. Verify a personal command without taking external action. If needed, restore the original package and matching installer entry. The new rollback command cannot undo an installation it never recorded.
 

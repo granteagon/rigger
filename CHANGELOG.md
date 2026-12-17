@@ -1,6 +1,6 @@
 # Rigger changes
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-17)
 
 - Check the latest stable release, verify installed files and opt into a weekly reminder with `$rigger notices on`. Checks never install updates.
 - Preview a Core update and apply the reviewed GitHub commit. Recover the previous package and installer record offline with `$rigger rollback`.
