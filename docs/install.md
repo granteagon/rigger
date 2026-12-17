@@ -27,6 +27,8 @@ If you installed the previous `code-factory-builder` version, rerun the install 
 
 ## Versions and update notices
 
+From Core 0.2.0, use `$rigger check` for a read-only check and `$rigger update` to preview a stable release. Read the [update and rollback guide](updates.md) before replacing a package. The instructions below also cover earlier installations.
+
 Ask for `$rigger version` in a fresh session. This reads the installed [Core manifest](../skills/rigger/core.json) and checks the current clone's recorded factory format offline. It creates no workflow. A missing pointer can also mean an older factory or a team definition awaiting selection. Outside Git, a private factory may be known only to the agent.
 
 The Core version identifies the installed builder. A suffix such as `-dev.1` marks a development build. The factory contract describes the layout of project data. Several Core versions can support the same contract. Leave a newer contract intact until you have compatible Core instructions.
@@ -63,7 +65,7 @@ Start a chat in the target checkout. The installed builder is reusable across pr
 
 Use `git rev-parse --path-format=absolute --git-common-dir` to find the private directory. Linked worktrees of the same clone share it. Separate clones, including two checkouts with the same folder name elsewhere, have separate private state. Keep anything you need before deleting a clone. Inside another repository, run the same `$rigger` command. A new clone that contains team skills can discover them directly.
 
-**Upgrade.** Back up the installed directory and compare local edits first. After verifying the configured source contains the intended release and supports any personal extensions, global CLI users can run `npx skills update rigger -g`. This follows the configured source, which may contain unreleased changes. For an exact release, copy the complete skill from its verified tag. For a manual installation, update the complete builder directory. Then invoke `$rigger upgrade` in each project you want to migrate. Existing tickets keep using their recorded factory and run folder. Upgrade an older factory before invoking its delivery or specialist skills directly to pick up the current approval rules. The upgrade preserves project-specific rules, approved decisions and older runs. It reports new bindings and any conflict that needs your decision.
+**Upgrade.** Back up the installed directory and compare local edits before moving from an earlier build. Follow the [update guide](updates.md). Updating Core leaves all factories alone. In a project, `$rigger upgrade --preview` shows a private diff and `$rigger upgrade` explicitly applies the compatible changes. The helper preserves project-specific rules, approved decisions and older runs. Resolve reported conflicts before continuing.
 
 **Share.** Use `$rigger setup only in team mode` to start with portable definitions, or `$rigger share` to prepare a private factory for team use later. Inspect the local changes, select any decisions suitable for the team, and use your normal review and commit process. Raw evidence stays local. After review, `$rigger use team mode` selects the team definitions. `$rigger use private mode` creates or reuses your private copy. Existing tracked files and Git history retain what was previously shared.
 

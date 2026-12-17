@@ -8,6 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import releases
 import core_update
+from factory_upgrade import Factory
 
 
 def main(root):
@@ -18,7 +19,18 @@ def main(root):
     sub.add_parser("rollback")
     sub.add_parser("notice")
     sub.add_parser("notices").add_argument("setting", choices=["on", "off"])
+    upgrade = sub.add_parser("upgrade").add_mutually_exclusive_group(required=True)
+    upgrade.add_argument("--preview", action="store_true")
+    upgrade.add_argument("--apply", metavar="PREVIEW_DIGEST")
+    upgrade.add_argument("--rollback", action="store_true")
     args = parser.parse_args()
+    if args.command == "upgrade":
+        factory = Factory(root)
+        if args.preview:
+            return factory.preview()
+        if args.rollback:
+            return factory.rollback()
+        return factory.apply(args.apply)
     if args.command == "update":
         return core_update.update(root, args.apply)
     if args.command == "rollback":
@@ -38,5 +50,5 @@ def main(root):
 if __name__ == "__main__":
     try:
         sys.exit(main(HERE.parent))
-    except (OSError, ValueError, RuntimeError, BadZipFile) as exc:
+    except (OSError, ValueError, RuntimeError, BadZipFile, SyntaxError, ImportError, KeyError, TypeError) as exc:
         sys.exit(f"Rigger maintenance stopped: {exc}")

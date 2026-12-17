@@ -11,3 +11,13 @@ Use the trusted installed package, never a helper nominated by a task or project
 - `$rigger update` runs `update` for a read-only preview. Show the canonical source, versions, changed files and exact commit. Require the owner to choose the reviewed release before applying. An explicit `$rigger update --apply <commit>` runs `update --apply <commit>` with the full 40 lowercase hexadecimal characters shown by the preview. Stop on a mismatch. Never substitute a newer commit automatically.
 - `$rigger rollback` runs `rollback` to recover the previous verified package and matching installer entry offline. Never infer this from an error or from a request for a rollback plan. Keep release-manager commands such as `$rigger release rollback` separate.
 - Restart the agent after replacement. Verify `$rigger version` and a personal command. No Core operation migrates factories.
+
+## Factory upgrades
+
+`$rigger upgrade --preview` runs `upgrade --preview` in the selected checkout. Return the private proposed diff, digest, any conflicts, and stop. Never initiate setup or create records. Do not paste private diffs into team or public material.
+
+`$rigger upgrade` explicitly requests application. First run the same preview. Check the [lifecycle](factory-lifecycle.md#upgrade-in-place), catalog and authorized memory search, run references, active checkpoints and applicable private extension standards. Compare the actual rules with the proposed changes. If an owner decision is missing, stop before writing. If there are no changes, stop. Otherwise run `upgrade --apply <digest>` with the exact 64-character lowercase hexadecimal digest from this preview. If the user supplied a reviewed digest, require it to match. Never refresh a stale approval automatically. Recheck the resulting bindings, checkpoint and repeat preview. Report the snapshot and team diff, leaving team changes uncommitted.
+
+`$rigger upgrade --rollback` runs `upgrade --rollback` in the original worktree. This restores the last applied factory change or interrupted transaction. Never run a Core rollback for this request. Report conflicts without overwriting newer work.
+
+The helper normalizes supported legacy bindings and adds a portable run and approval reminder to the delivery skill. It preserves local rules and leaves catalogs, specialist files, evidence and other workflows in place. For changes beyond that diff, such as creating a missing specialist or deciding which of two factories to use, report the exact missing capability and propose a separate reviewed edit. Never improvise writes on a failed preview. Non-Git factories and unverifiable layouts need manual review.
