@@ -10,7 +10,7 @@ For a user installation across repositories, run
 npx skills add granteagon/rigger --skill rigger -g
 ```
 
-Select your skill-capable client if the installer prompts. Invocation syntax and skill discovery paths vary by client. For an installation specific to one repository, omit `-g` and run the command at its root. That places installer files in the project. Pick the user installation for a private setup on a team repository. This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill uses Markdown instructions with an optional Python 3.9+ inspection helper. You can also copy its complete folder directly.
+Select your skill-capable client if the installer prompts. Invocation syntax and skill discovery paths vary by client. For an installation specific to one repository, omit `-g` and run the command at its root. That places installer files in the project. Pick the user installation for a private setup on a team repository. This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill uses Markdown instructions. Local checkpoints, workspaces and maintenance require Python 3.9 or newer and a private home directory. Workspace records require owner-only files and a filesystem supporting hard links. Git is needed only for repository features. You can also copy its complete folder directly.
 
 ## By hand
 

@@ -1,6 +1,10 @@
 # Updates and recovery
 
-Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 0.2.0 still uses factory contract 2.
+Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 0.3.0 keeps repository factory contract 2.
+
+## Moving from 0.2.0
+
+Use the Core update procedure below after the stable release is available. No factory migration is required. Ordinary task records and optional workspace layouts, runs and decisions live outside Core in `~/.rigger/tasks/` and `~/.rigger/workspaces/`. Back up those directories privately. Rolling back Core leaves them in place. Version 0.2.0 cannot operate these new workflows. Return to a compatible version to resume them.
 
 ## First update from 0.1.0
 

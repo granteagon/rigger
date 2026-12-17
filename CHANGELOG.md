@@ -1,9 +1,12 @@
 # Rigger changes
 
-## 0.3.0-dev.1 (unreleased)
+## 0.3.0 (unreleased)
 
 - Start a private task from an export or guide. Resume by ID, review drafts and preserve proposed lessons without a repository. Existing project tickets keep their delivery workflow.
 - Bind sources to questions and check the freshness of observations or revisions. Record gaps alongside usable evidence and keep permission to act separate.
+- Coordinate [independent factories](skills/rigger/references/workspaces.md) across zero, one or many repositories. Preview adoption and keep the original runs in place.
+- Use `$rigger structure` to see ownership, optional disciplines and explicit handoffs. Reference one specialist from multiple workflows.
+- [Recall approved decisions](skills/rigger/references/shared-knowledge.md) by audience and find earlier drafts affected by a change or revocation. Repository contract 2 remains current. No migration is required.
 
 ## 0.2.0 (2026-12-17)
 

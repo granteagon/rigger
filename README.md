@@ -14,7 +14,7 @@ Give Rigger a task and a source you trust. It builds a workflow, checks the resu
 npx skills add granteagon/rigger --skill rigger -g
 ```
 
-**2. Give it work.** Open a fresh chat. With the development build, attach an order export and try this without a repository.
+**2. Give it work.** Open a fresh chat. Attach an order export and try this without a repository.
 
 > Rigger, draft tomorrow’s packing list. Group items by size and color, hold unpaid orders and flag anything you can’t reconcile.
 
@@ -27,6 +27,16 @@ $rigger ${your_ticket}
 ```
 
 You can also describe the work in plain language, as in the example below. New repository workflows are private to your clone. [Installation options and troubleshooting](docs/install.md)
+
+## When one workflow becomes several
+
+You can start with a single packing list. If customer support needs different checks, give it a separate workflow. If another person owns those decisions, give that work its own factory. Group related factories into disciplines only when the labels help.
+
+> Rigger, show me the structure of our brand launch. Who needs to review their work if we change the name?
+
+In the [brand launch example](skills/rigger/references/workspaces.md#show-the-structure), strategy hands a brief to naming. Design sends artwork to web and social. Both teams reuse the same voice reviewer. A change to an [approved brand name](skills/rigger/references/shared-knowledge.md#brand-change-example) flags the earlier drafts that used it. The original naming discussion stays private.
+
+A checkout can also serve multiple practices. A component workflow might require a visual comparison, while a remediation workflow needs an inventory and tests across two repositories. Use `$rigger structure` to see who owns each workflow and which resources it uses. [Explore the workspace guide](skills/rigger/references/workspaces.md).
 
 ## When sources disagree
 

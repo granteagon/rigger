@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0-dev.1",
+  "version": "0.3.0",
   "factory_contract": 2,
-  "changes": "Start and resume a private workflow from supplied material without a repository."
+  "changes": "Start with a task, check sources, coordinate independent workflows and recall approved decisions across factories."
 }
