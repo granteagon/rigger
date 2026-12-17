@@ -6,6 +6,8 @@ Rigger is a skill for your AI assistant. Connect your tools and reference materi
 
 You shouldn’t have to write the perfect prompt every time you do the same job. Tell Rigger how you work, where to find the facts and what counts as done. Start with one task. Share the parts that work with other teams.
 
+[Website](https://granteagon.github.io/rigger/) · [Documentation](https://granteagon.github.io/rigger/guide/) · [Explore the examples](https://granteagon.github.io/rigger/#examples)
+
 ## Catch the mistake before it reaches a customer
 
 You raise the price of a subscription. The website says $29.99. The signup button still opens a $19 checkout.

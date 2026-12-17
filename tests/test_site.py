@@ -66,6 +66,8 @@ class SiteTest(unittest.TestCase):
     def test_readme_quickstart_matches_guide(self):
         readme = (SITE["ROOT"] / "README.md").read_text()
         recipes = re.findall(r"```(?:sh|text)\n(.+?)\n```", readme, re.S)
+        for route in ("", "guide/", "#examples"):
+            self.assertIn(f"]({BASE}{route})", readme)
         self.assertTrue(recipes[0].startswith("npx skills add "))
         self.assertEqual(recipes[1], SITE["PROMPT"])
         self.assertLess(readme.index(recipes[1]), readme.index("## What’s a factory?"))
