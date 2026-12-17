@@ -1,4 +1,5 @@
 """Anonymous, read-only checks against the canonical Rigger releases."""
+from contextlib import contextmanager
 import hashlib
 import io
 import json
@@ -138,7 +139,8 @@ def release(version):
     index = metadata("/git/trees/" + sha + "?recursive=1")
     require(index.get("truncated") is False and isinstance(index.get("tree"), list),
             "incomplete Git tree")
-    tree = next((i.get("sha") for i in index["tree"] if i.get("path") == "skills/rigger"), None)
+    tree = next((i.get("sha") for i in index["tree"]
+                 if isinstance(i, dict) and i.get("path") == "skills/rigger"), None)
     files = unpack(fetch(f"https://codeload.github.com/{REPO}/zip/{sha}"), sha)
     require(REQUIRED <= files.keys() and git_hash(files) == tree, "incomplete or altered package")
     require(manifest(files["core.json"])["version"] == version, "tag and manifest disagree")
@@ -181,7 +183,13 @@ def check(root):
         print("Installer record verified." if entry else "No installer entry. Verified by release contents.")
         if numbers(stable) > old:
             _, target = release(stable)
-            contract = manifest(target["core.json"])["factory_contract"]
+            candidate = manifest(target["core.json"])
+            contract = candidate["factory_contract"]
+            summary = candidate.get("changes")
+            if isinstance(summary, str) and summary.strip():
+                print("Release summary:", json.dumps(summary[:360], ensure_ascii=True))
+            changes = sorted(k for k in target.keys() | original.keys() if original.get(k) != target.get(k))
+            print("Changed release files:", ", ".join(changes))
             print(f"Target factory contract: {contract}. Preview with $rigger update.")
         elif numbers(stable) == old:
             print("Core is current.")
@@ -199,6 +207,10 @@ def atomic(path, data):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         try:
             tmp.write(data)
+            if path.exists():
+                info = path.lstat()
+                require(stat.S_ISREG(info.st_mode), "refusing to replace non-regular file")
+                os.chmod(tmp.name, info.st_mode & 0o777)
             tmp.flush()
             os.fsync(tmp.fileno())
             tmp.close()
@@ -217,31 +229,50 @@ def private_dir(path):
     return path
 
 
+@contextmanager
+def notice_lock(home):
+    # Serialize only preference changes. Do not hold the lock during network access.
+    try:
+        import fcntl
+    except ImportError as exc:
+        raise ValueError("notice locking unavailable on this platform") from exc
+    fd = os.open(home, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
+
+
 def notices(root, action, now=None):
     home = Path.home() / ".rigger"
     cache = home / "notices.json"
     if action == "notice" and not cache.exists():
         return
     private_dir(home)
-    require(not cache.is_symlink(), "unsafe cache")
-    if action == "off":
-        cache.unlink(missing_ok=True)
-        return
-    state = json.loads(cache.read_bytes()) if cache.exists() else {}
-    require(isinstance(state, dict), "invalid notice cache")
-    if action == "on":
-        state["enabled"] = True
-    else:
+    with notice_lock(home):
+        require(not cache.is_symlink(), "unsafe cache")
+        if action == "off":
+            cache.unlink(missing_ok=True)
+            return
+        state = json.loads(cache.read_bytes()) if cache.exists() else {}
+        require(isinstance(state, dict), "invalid notice cache")
+        if action == "on":
+            state["enabled"] = True
+            atomic(cache, json.dumps(state).encode())
+            return
         now = time.time() if now is None else now
         if state.get("enabled") is not True or now - state.get("checked", -WEEK) < WEEK:
             return
         state["checked"] = now
-        atomic(cache, json.dumps(state).encode())
-        local = manifest((root / "core.json").read_bytes())["version"]
-        stable = latest()
-        if numbers(stable) > numbers(local) and stable != state.get("notified"):
+        claimed = json.dumps(state).encode()
+        atomic(cache, claimed)
+    local = manifest((root / "core.json").read_bytes())["version"]
+    stable = latest()
+    if numbers(stable) > numbers(local) and stable != state.get("notified"):
+        with notice_lock(home):
+            if cache.is_symlink() or not cache.is_file() or cache.read_bytes() != claimed:
+                return
             state["notified"] = stable
             atomic(cache, json.dumps(state).encode())
             print(f"Rigger {stable} is available. Run $rigger check for compatibility and release notes.")
-        return
-    atomic(cache, json.dumps(state).encode())

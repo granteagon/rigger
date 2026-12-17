@@ -27,7 +27,13 @@ def lock_path(root):
     if root.parent.name != "skills" or root.parent.parent.name != ".agents":
         return None
     base = root.parent.parent
-    return base / ".skill-lock.json" if base == Path.home() / ".agents" else base.parent / "skills-lock.json"
+    if base != Path.home() / ".agents":
+        return base.parent / "skills-lock.json"
+    xdg = os.environ.get("XDG_STATE_HOME")
+    if xdg:
+        require(Path(xdg).is_absolute(), "XDG state path must be absolute")
+        return Path(xdg) / "skills/.skill-lock.json"
+    return base / ".skill-lock.json"
 
 
 def lock_info(root):
@@ -56,9 +62,12 @@ def identity(root, sha, files):
 def verified_entry(root, sha, files):
     data, entry = lock_info(root)
     if entry is None:
+        if root.parent.parent == Path.home() / ".agents" and os.environ.get("XDG_STATE_HOME"):
+            fallback = root.parent.parent / ".skill-lock.json"
+            require(not fallback.exists(), "ambiguous global installer location")
         return None
-    if lock_path(root).name == "skills-lock.json":
-        require(data.get("version") == 2, "unsupported project lock version")
+    schema = 2 if lock_path(root).name == "skills-lock.json" else 3
+    require(data.get("version") == schema, "unsupported installer lock version")
     require(entry.get("sourceType") == "github" and entry.get("source") == r.REPO
             and entry.get("skillPath") == "skills/rigger/SKILL.md"
             and entry.get("sourceUrl") in (None, f"https://github.com/{r.REPO}.git",
@@ -71,11 +80,21 @@ def verified_entry(root, sha, files):
 
 
 def set_entry(root, expected, desired):
-    data, entry = lock_info(root)
-    require(entry == expected, "installer record changed during update")
-    if entry != desired:
-        data["skills"]["rigger"] = desired
-        r.atomic(lock_path(root), (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode())
+    if expected == desired:
+        require(lock_info(root)[1] == expected, "installer record changed")
+        return
+    path = lock_path(root)
+    require(path is not None, "installer location changed")
+    # Match the skills CLI's exclusive-create mutex for the read-modify-write.
+    mutex = path.with_name(path.name + ".lock")
+    with mutex.open("xb"):
+        try:
+            data, entry = lock_info(root)
+            require(entry == expected, "installer record changed during update")
+            data["skills"]["rigger"] = desired
+            r.atomic(path, (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode())
+        finally:
+            mutex.unlink(missing_ok=True)
 
 
 def swap(a, b):
@@ -115,6 +134,10 @@ def storage(root):
 
 
 def validate(files, version):
+    if r.numbers(version) >= (0, 2, 0):
+        required = {"scripts/maintenance.py", "scripts/releases.py", "scripts/core_update.py",
+                    "scripts/factory_upgrade.py", "references/maintenance.md"}
+        require(required <= files.keys(), "release lacks recovery support")
     require(r.REQUIRED <= files.keys() and r.manifest(files["core.json"])["version"] == version,
             "incomplete package or wrong version")
     require(b"\nname: rigger\n" in files["SKILL.md"], "invalid skill identity")
@@ -148,9 +171,34 @@ def stage(root, files):
         raise
 
 
+def recovery_copy(folder, root, backup):
+    # This must still run if a rollback replaces Core with a pre-updater release.
+    tools = folder / ("recover-" + backup.name)
+    tools.mkdir(mode=0o700)
+    for name in ("releases.py", "core_update.py"):
+        shutil.copyfile(Path(__file__).with_name(name), tools / name)
+    script = tools / "rollback.py"
+    script.write_text("import sys\nfrom pathlib import Path\n"
+                      "sys.path.insert(0, str(Path(__file__).resolve().parent))\n"
+                      "from core_update import rollback\n"
+                      f"rollback(Path({str(root)!r}))\n")
+    print(f"Offline recovery helper: {script}", flush=True)
+
+
+def exchange(root, tmp, expected):
+    """Put an unexpectedly modified outgoing directory back before returning."""
+    swap(root, tmp)
+    try:
+        require(r.git_hash(r.package_files(tmp)) == expected, "concurrent change during exchange")
+    except BaseException:
+        swap(root, tmp)
+        raise
+
+
 def restore(root, folder, record):
     require(record and record["status"] in ("switching", "installed", "restoring"),
             "no active Core backup")
+    require(record["lock"] == str(lock_path(root)), "installer location changed")
     old = record["before"]
     new = record["after"]
     backup = folder / record["backup"]
@@ -170,9 +218,10 @@ def restore(root, folder, record):
         tmp = stage(root, files)
         try:
             require(r.git_hash(r.package_files(root)) == current, "Core changed during rollback")
-            swap(root, tmp)
+            exchange(root, tmp, current)
         finally:
-            shutil.rmtree(tmp)
+            if r.git_hash(r.package_files(tmp)) in (current, old["tree"]):
+                shutil.rmtree(tmp)
     set_entry(root, entry, old["entry"])
     require(not r.compare(root, files), "restored package failed verification")
     save_record(folder, dict(record, status="restored"))
@@ -218,7 +267,7 @@ def update(root, apply=None):
         require(not prior or prior["status"] in ("installed", "restored"),
                 "interrupted transaction, run $rigger rollback first")
         require(not r.compare(root, old) and lock_info(root)[1] == entry, "installation changed")
-        record = {"status": "switching",
+        record = {"status": "switching", "lock": str(lock_path(root)),
                   "before": {"version": local, "tree": r.git_hash(old), "entry": entry},
                   "after": {"version": stable, "tree": r.git_hash(new), "entry": after}}
         tmp = stage(root, new)
@@ -227,12 +276,11 @@ def update(root, apply=None):
             record["backup"] = backup.name
             shutil.copytree(root, backup, symlinks=True, dirs_exist_ok=True)
             require(not r.compare(backup, old) and not r.compare(root, old), "backup verification failed")
+            recovery_copy(folder, root, backup)
             save_record(folder, record)
+            require(record_at(folder) == record, "update journal verification failed")
             try:
-                swap(root, tmp)
-                if r.compare(tmp, old):
-                    swap(root, tmp)
-                    raise ValueError("local changes during switch, preserved installation")
+                exchange(root, tmp, record["before"]["tree"])
                 require(not r.compare(root, new), "installed package differs from staged release")
                 set_entry(root, entry, after)
                 require(lock_info(root)[1] == after, "installer verification failed")
@@ -241,5 +289,6 @@ def update(root, apply=None):
                 restore(root, folder, record)
                 raise
         finally:
-            shutil.rmtree(tmp)
+            if r.git_hash(r.package_files(tmp)) in (record["before"]["tree"], record["after"]["tree"]):
+                shutil.rmtree(tmp)
     print(f"Installed Core {stable}. Restart the agent. Backup: {backup}")

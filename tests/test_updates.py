@@ -19,12 +19,15 @@ class UpdateTest(unittest.TestCase):
         self.root = self.home / ".agents/skills/rigger"
         self.old = package("0.1.0")
         self.new = package("0.2.0")
+        for filename in ("maintenance", "releases", "core_update", "factory_upgrade"):
+            self.new[f"scripts/{filename}.py"] = b"pass"
+        self.new["references/maintenance.md"] = b"upgrade"
         self.oldsha = "a" * 40
         self.sha = "b" * 40
         self.mock = contextlib.ExitStack()
         self.addCleanup(self.mock.close)
         self.out = self.mock.enter_context(contextlib.redirect_stdout(io.StringIO()))
-        self.mock.enter_context(patch.dict(os.environ, HOME=str(self.home)))
+        self.mock.enter_context(patch.dict(os.environ, HOME=str(self.home), XDG_STATE_HOME=""))
         self.mock.enter_context(patch.object(r, "latest", return_value="0.2.0"))
         self.mock.enter_context(patch.object(r, "release", side_effect=lambda v:
             (self.oldsha, self.old) if v == "0.1.0" else (self.sha, self.new)))
@@ -34,7 +37,7 @@ class UpdateTest(unittest.TestCase):
         self.lock = u.lock_path(self.root)
         self.entry = dict(sourceType="github", source=r.REPO, skillPath="skills/rigger/SKILL.md",
                           **u.identity(self.root, self.oldsha, self.old))
-        self.lock.write_text(json.dumps({"version": 2, "skills": {"rigger": self.entry, "other": {}}}))
+        self.lock.write_text(json.dumps({"version": 3 if self.lock.name.startswith(".") else 2, "skills": {"rigger": self.entry, "other": {}}}))
 
     def assert_restored(self):
         self.assertEqual(r.package_files(self.root), self.old)
@@ -137,3 +140,46 @@ class UpdateTest(unittest.TestCase):
         (state / u.record_at(state)["backup"] / "SKILL.md").write_text("tampered")
         self.assertRaises(ValueError, u.rollback, self.root)
         self.assertEqual(r.package_files(self.root), self.new)
+
+    def test_xdg_v3_and_busy_installer(self):
+        os.environ["XDG_STATE_HOME"] = str(self.home / "xdg")
+        (self.home / "xdg/skills").mkdir(parents=True)
+        self.managed()
+        self.assertEqual(self.lock, self.home / "xdg/skills/.skill-lock.json")
+        busy = self.lock.with_name(self.lock.name + ".lock")
+        busy.touch()
+        self.assertRaises(FileExistsError, u.update, self.root, self.sha)
+        self.assertTrue(busy.exists())
+        self.assert_restored()
+        busy.unlink()
+        u.update(self.root, self.sha)
+        u.rollback(self.root)
+        self.assert_restored()
+
+    def test_missing_recovery_module(self):
+        self.managed()
+        del self.new["scripts/maintenance.py"]
+        self.assertRaisesRegex(ValueError, "recovery", u.update, self.root, self.sha)
+        self.assert_restored()
+
+    def test_rollback_race_preserves_concurrent_work(self):
+        self.managed()
+        u.update(self.root, self.sha)
+        real = u.swap
+        def race(a, b):
+            (a / "SKILL.md").write_text("concurrent edit")
+            real(a, b)
+        with patch.object(u, "swap", side_effect=race):
+            self.assertRaisesRegex(ValueError, "concurrent", u.rollback, self.root)
+        self.assertEqual((self.root / "SKILL.md").read_text(), "concurrent edit")
+
+    def test_offline_helper_survives_interrupted_rollback(self):
+        import subprocess
+        import sys
+        self.managed()
+        u.update(self.root, self.sha)
+        with patch.object(u, "set_entry", side_effect=KeyboardInterrupt):
+            self.assertRaises(KeyboardInterrupt, u.rollback, self.root)
+        script, = u.state_dir(self.root).glob("recover-*/rollback.py")
+        subprocess.run([sys.executable, "-I", "-B", script], capture_output=True, check=True)
+        self.assert_restored()

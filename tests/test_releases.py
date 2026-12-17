@@ -17,7 +17,7 @@ def package(version):
     files = {key: b"sample" for key in r.REQUIRED}
     files["SKILL.md"] = b"---\nname: rigger\n---\n"
     files["scripts/inspect_core.py"] = b"pass"
-    files["core.json"] = json.dumps({"version": version, "factory_contract": 2}).encode()
+    files["core.json"] = json.dumps({"version": version, "factory_contract": 2, "changes": "New workflow tools"}).encode()
     return files
 
 
@@ -64,6 +64,7 @@ class ReleaseTest(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertIn("Latest stable: 0.10.0", text)
             self.assertIn("Target factory contract: 2", text)
+            self.assertIn("New workflow tools", text)
             self.assertIn("upgrade --preview", text)
             self.assertEqual(before, r.package_files(self.home))
             (self.root / "SKILL.md").write_text("custom")
@@ -123,3 +124,16 @@ class ReleaseTest(unittest.TestCase):
             self.assertFalse(use(21))
             self.assertEqual(get.call_count, 3)
             self.assertFalse(self.cache.exists())
+
+    def test_off_while_checking_and_simultaneous_use(self):
+        def concurrent():
+            r.notices(self.root, "notice", now=1)
+            r.notices(self.root, "off")
+            return "0.2.0"
+        r.notices(self.root, "on")
+        with patch.object(r, "latest", side_effect=concurrent) as fetch:
+            with contextlib.redirect_stdout(io.StringIO()) as output:
+                r.notices(self.root, "notice", now=0)
+            self.assertEqual(output.getvalue(), "")
+            self.assertFalse(self.cache.exists())
+            fetch.assert_called_once()
