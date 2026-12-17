@@ -118,13 +118,37 @@ class FactoryTest(unittest.TestCase):
         self.assertRaisesRegex(ValueError, "edited", self.factory.preview)
         self.assertFalse(self.factory.directory.exists())
 
+    def race(self, operation):
+        swap = f.swap
+        saved = False
+        def edit(path, staged):
+            nonlocal saved
+            if path == self.entry and not saved:
+                saved = True
+                path.write_text("owner save")
+            swap(path, staged)
+        with patch.object(f, "swap", side_effect=edit):
+            self.assertRaises(ValueError, operation)
+        self.assertEqual(self.entry.read_text(), "owner save")
+        self.assertEqual(self.ledger.read_text(), "waiting")
+
+    def test_save_during_apply(self):
+        self.setup_factory()
+        self.race(self.apply)
+
+    def test_save_during_rollback(self):
+        self.setup_factory("team")
+        self.apply()
+        self.race(self.factory.rollback)
+
     def test_interruption_recovered_without_consuming_checkpoint(self):
         self.setup_factory()
-        def crash(path, content):
+        replace = f.replace_checked
+        def crash(path, expected, content):
             if path == self.pointer:
                 raise KeyboardInterrupt
-            r.atomic(path, content)
-        with patch.object(f, "atomic", side_effect=crash):
+            replace(path, expected, content)
+        with patch.object(f, "replace_checked", side_effect=crash):
             self.assertRaises(KeyboardInterrupt, self.apply)
         self.assertIn(f.BEGIN, self.entry.read_text())
         self.assertRaisesRegex(ValueError, "incomplete", self.factory.preview)
@@ -134,11 +158,12 @@ class FactoryTest(unittest.TestCase):
 
     def test_write_error_restores_before_image(self):
         self.setup_factory("team", 1)
-        def fail(path, content):
+        replace = f.replace_checked
+        def fail(path, expected, content):
             if path == self.pointer:
                 raise OSError("disk full")
-            r.atomic(path, content)
-        with patch.object(f, "atomic", side_effect=fail):
+            replace(path, expected, content)
+        with patch.object(f, "replace_checked", side_effect=fail):
             self.assertRaises(OSError, self.apply)
         self.restored()
 

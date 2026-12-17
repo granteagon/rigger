@@ -72,6 +72,17 @@ class UpdateTest(unittest.TestCase):
         self.assertEqual(run.read_text(), "paused")
         self.assertRaises(ValueError, u.rollback, self.root)
 
+    def test_shared_client_copies(self):
+        self.managed()
+        client = self.home / ".claude/skills/rigger"
+        install(client, self.old)
+        for flag in (dict(installMode="copy"), dict(subagents=["helper"])):
+            self.lock.write_text(json.dumps({"version": 3, "skills": {"rigger": dict(self.entry, **flag)}}))
+            for root in (self.root, client):
+                with self.assertRaisesRegex(ValueError, "copy"):
+                    u.update(root, self.sha)
+                self.assertEqual(r.package_files(root), self.old)
+
     def test_project_lock(self):
         self.root = self.home / "project/.agents/skills/rigger"
         self.managed()

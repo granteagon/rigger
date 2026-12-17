@@ -5,8 +5,9 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 
-from core_update import exclusive
+from core_update import exclusive, swap
 from releases import atomic, manifest, private_dir, require
 
 BEGIN = "<!-- rigger:contract:begin -->"
@@ -36,6 +37,33 @@ def git(*args):
 def read(path):
     require(not path.is_symlink() and path.is_file(), f"missing or linked file: {path.name}")
     return path.read_bytes().decode("utf-8")
+
+
+def replace_checked(path, expected, desired):
+    """Verify the displaced file, including saves after the preflight read."""
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
+        staged = Path(tmp.name)
+        try:
+            tmp.write(desired.encode())
+            os.fchmod(tmp.fileno(), path.lstat().st_mode & 0o777)
+            tmp.flush()
+            os.fsync(tmp.fileno())
+            tmp.close()
+            swap(path, staged)
+        except BaseException:
+            if staged.is_file() and not staged.is_symlink() and read(staged) == desired:
+                staged.unlink()
+            raise
+    try:
+        require(read(staged) == expected, "concurrent factory edit")
+    except BaseException:
+        # Preserve both versions if another save races recovery.
+        if read(path) == desired:
+            swap(path, staged)
+            if read(staged) == desired:
+                staged.unlink()
+        raise
+    staged.unlink()
 
 
 def bound(root, relative):
@@ -161,7 +189,7 @@ class Factory:
             current = read(path)
             require(current in (old, new), "file changed during rollback")
             if current != old:
-                atomic(path, old.encode())
+                replace_checked(path, new, old)
         self.save(dict(record, status="reverted"))
         print("Factory restored. Core, catalog, run history and decisions left intact.")
 
@@ -190,7 +218,7 @@ class Factory:
                                           plan["before"], plan["after"]):
                     require(read(path) == old, "concurrent factory edit")
                     if old != new:
-                        atomic(path, new.encode())
+                        replace_checked(path, old, new)
                     require(read(path) == new, "factory write failed validation")
                 self.save(dict(record, status="applied"))
             except Exception:

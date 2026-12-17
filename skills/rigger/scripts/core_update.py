@@ -60,6 +60,9 @@ def identity(root, sha, files):
 
 
 def verified_entry(root, sha, files):
+    if root.parent.name == "skills" and root.parent.parent.name != ".agents":
+        canonical = root.parent.parent.parent / ".agents/skills/rigger"
+        require(lock_info(canonical)[1] is None, "noncanonical client copy, review manually")
     data, entry = lock_info(root)
     if entry is None:
         if root.parent.parent == Path.home() / ".agents" and os.environ.get("XDG_STATE_HOME"):
@@ -68,6 +71,8 @@ def verified_entry(root, sha, files):
         return None
     schema = 2 if lock_path(root).name == "skills-lock.json" else 3
     require(data.get("version") == schema, "unsupported installer lock version")
+    require(entry.get("installMode") in (None, "symlink") and "subagents" not in entry,
+            "shared copy installation, review all clients manually")
     require(entry.get("sourceType") == "github" and entry.get("source") == r.REPO
             and entry.get("skillPath") == "skills/rigger/SKILL.md"
             and entry.get("sourceUrl") in (None, f"https://github.com/{r.REPO}.git",
