@@ -1,6 +1,6 @@
 # Rigger changes
 
-## 0.5.0 (unreleased)
+## 0.5.0 (2026-12-17)
 
 - [Review and export a Blueprint](skills/rigger/references/exchange.md) without moving workspace history or local access. Add and update private library entries independently of active runs.
 - [Replay the feedback study](examples/learning-study/README.md) across seven fresh sessions, including an unrelated task and a revoked rule.
