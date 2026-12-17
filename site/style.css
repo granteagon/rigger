@@ -58,6 +58,18 @@ dt { margin-bottom:6px }
 dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line) }
 .links a, footer a { display:inline-block; padding-block:9px }
 .hero h1 { font-size:clamp(36px,5.05vw,65px) }
+.quoted { position:relative }
+.quoted::before { content:"“"; position:absolute; right:100%; top:0; letter-spacing:normal }
+.quoted::after { content:"”" }
+.trouble { padding-block:clamp(44px,6vw,80px) }
+.trouble details { border-top:1px solid var(--line); padding-block:20px }
+.trouble details:last-child { border-bottom:1px solid var(--line) }
+.trouble summary { display:flex; justify-content:space-between; gap:20px; align-items:center; cursor:pointer; list-style:none; font-size:clamp(19px,2vw,26px); font-weight:700; line-height:1.3; letter-spacing:-.03em }
+.trouble summary::-webkit-details-marker { display:none }
+.trouble summary::after { content:"+"; border:1.5px solid; border-radius:50%; font-size:24px; line-height:32px; min-width:32px; text-align:center }
+.trouble details[open] summary::after { content:"−"; background:var(--lime) }
+.trouble p:not(.kicker) { max-width:68ch; margin:12px 0 }
+.trouble a { font-weight:650 }
 @media(max-width:950px) {
  .grid { grid-template-columns:repeat(2,1fr) }
  .invite { grid-column:span 1 }
@@ -71,7 +83,8 @@ dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line
  .links { font-size:14px; gap:14px }
  nav .button { padding:6px 10px }
  .hero,.start,.story,.demo .wrap { grid-template-columns:minmax(0,1fr); gap:28px; padding-block:38px }
- .hero h1 { font-size:clamp(33px,10vw,60px) }
+ .hero h1 { font-size:clamp(29px,9.7vw,60px) }
+ .hero h1::before,.launch h2::before { transform:scaleX(.8); transform-origin:right }
  .hero img { max-width:420px; margin:auto }
  .demo div+div { border:none; padding-left:0 }
  .gallery { padding-block:46px }
@@ -127,7 +140,7 @@ dd { margin-bottom:22px; padding-bottom:22px; border-bottom:1px solid var(--line
 .map i { font-style:normal; color:#a2401c }
 .map p { font-size:14px; font-weight:650 }
 .invite p a { display:inline; margin:0 }
-.start p+p { margin-top:16px }
+.split p+p,.start p+p { margin-top:16px }
 
 /* Chapter navigation and reference material */
 .manual { display:grid; grid-template-columns:272px minmax(0,730px); gap:clamp(32px,6vw,92px); padding-block:56px 84px }

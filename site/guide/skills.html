@@ -1,7 +1,12 @@
 Shared skills and sources
-A skill tells the agent how to do a job. Memory tells it which decisions apply here. Share a skill across disciplines when the method is the same, even if the evidence differs.
-<pre>$rigger Compare the headline and the sales reply with this product note. Flag unsupported verbs and show a corrected line for each. Product note: people publish drafts. Headline: Publish on every merge. Reply: You can edit before publishing.</pre>
-<p>The reviewer should flag “Publish on every merge.” The product note also says nothing about editing. Ask for evidence before keeping that promise.</p>
+A skill is a set of instructions your AI can reuse. Teach it to check a promise against a source once, then use that same check on an ad, a product page or a customer reply.
+<pre>$rigger Check these promises against our policy. We ship within two business days after proof approval. The ad says “Delivered in two days.” Sales says “We ship within two days of ordering.” Flag the mistake in each and suggest a correction.</pre>
+<p>The ad promises arrival. Sales starts the clock too soon and counts weekends. A safer line for both is “Approve your proof and we’ll ship within two business days.”</p>
+<h2 id="proof">How do I know it’s done?</h2>
+<p>Decide what evidence would convince you. A saved draft proves the reply is ready. To say it went out, you need a matching record from the mail service.</p>
+<pre>$rigger Review this activity log. 9 am, reply drafted. 9:15 am, manager approved it. Which steps can you verify? What evidence is missing? Don’t send or retry anything.</pre>
+<div class="answer"><b>Expected review</b><p>Drafted and approved. Sending remains unverified. Check the sent folder or a matching message ID and send status before taking action.</p></div>
+<p>For a code change, ask for the exact revision, command, exit status and failing checks. A passing test on yesterday’s revision leaves today’s change unverified.</p>
 <h2>Build one reviewer, use it in three places</h2>
 <table><thead><tr><th>Workflow</th><th>Give the reviewer</th><th>Ask it to return</th></tr></thead><tbody>
 <tr><td>Engineering</td><td>Test results and release notes</td><td>Each claim and its supporting check</td></tr>

@@ -1,14 +1,15 @@
 Disciplines and layered factories
-A discipline groups related factories. Each factory owns its workflows and decides who can learn from them. Start with one workflow and add layers only when the work calls for them.
+A factory is a set of instructions, tools and checks for work you do again and again. A discipline groups related factories, like writing product pages and running ads under Marketing.
+<p>Start with one job. For example, check that a customer approved the portrait before printing. The steps you follow are the <b>workflow</b>. Each time you follow them for a new order, that’s a <b>run</b>. One person can own the whole factory.</p>
 <pre>$rigger structure</pre>
 <p>Ask in the project or workspace you want to inspect. This read-only view shows the selected structure. With no selection, Rigger won’t search your other projects.</p>
 <h2>When should I split the work?</h2>
 <table><thead><tr><th>What changed?</th><th>What to add</th></tr></thead><tbody>
-<tr><td>Another batch of merged pull requests</td><td>A new <b>run</b> of the same release workflow.</td></tr>
-<tr><td>The homepage needs a different review from release notes</td><td>A <b>workflow</b> with its own sources, steps and checks.</td></tr>
+<tr><td>Another portrait order</td><td>A new <b>run</b> of the same proof review.</td></tr>
+<tr><td>Answering customers needs different steps from checking proofs</td><td>A <b>workflow</b> with its own sources, steps and checks.</td></tr>
 <tr><td>Only the campaign lead may approve ad spend</td><td>A <b>factory</b> with separate ownership, permissions and lessons.</td></tr>
 <tr><td>The page and ad teams want to organize their work together</td><td>A <b>discipline</b> called Marketing for those two factories.</td></tr>
-<tr><td>Product, marketing and sales need to coordinate</td><td>A <b>workspace</b> to connect independent factories and declare handoffs.</td></tr></tbody></table>
+<tr><td>Production, marketing and sales need to coordinate</td><td>A <b>workspace</b> to connect independent factories and declare handoffs.</td></tr></tbody></table>
 <h2>Two factories, one discipline</h2>
 <p>Inside Engineering, a component factory reads design frames and documentation, builds a component and requests a visual comparison. A maintenance factory reads an inventory across repositories and needs a test result from each checkout. Both can use the same UI repository and a code-review skill.</p>
 <p>The component team can approve a screenshot without gaining merge rights in a second repository. Discipline labels organize the view. They grant no access or automatic memory sharing.</p>

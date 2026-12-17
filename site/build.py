@@ -138,11 +138,11 @@ def build(origin, public=False):
 <p>One campaign qualifies. The other falls short. Watch the second draft explain why after one piece of feedback.</p>
 <p><a href="guide/">See the expected result →</a></p></div>
 <div><p>1. Install with Node.js and npx in your terminal.</p>{command(install)}
-<p>2. Open a fresh agent chat and paste this.</p>{command(PROMPT)}
+<p>2. Open a fresh chat with your AI assistant and paste this.</p>{command(PROMPT)}
 <p>Requires Python 3.9+. The example simulates feedback, saves nothing and never contacts a customer.</p></div></div></section>"""
     launch = (HERE / "launch.html").read_text(encoding="utf-8")
     page(out, "", "Rigger · AI learning loops and shared memory across disciplines",
-         "Give each AI workflow a learning loop. Share approved decisions and skills across engineering, marketing and sales. Try a local example and follow a product launch.",
+         "Help your AI work like a team. See how one correction improves a shop’s ads and customer replies with shared skills, memory and a learning loop you control.",
          launch + start + f"""<section class="wrap gallery" id="examples"><p class="kicker">Field guide</p>
 <h2>You can also use Rigger for…</h2><p class="intro">Explore a print shop, a garden and five more ways to work. Replays use recorded results or offline examples. Concepts illustrate possible workflows.</p>
 <div class="grid">{''.join(cards)}
@@ -158,7 +158,7 @@ def build(origin, public=False):
 
 ## Getting started
 
-- [Rigger]({BASE}): Follow a developer from a product correction to a sales reply.
+- [Rigger]({BASE}): Follow a portrait shop’s shipping policy from an ad to a customer reply.
 - [Quickstart]({BASE}guide/): Install Rigger and try an offline marketing review.
 
 ## Core v1.0.0 documentation

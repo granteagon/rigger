@@ -1,13 +1,13 @@
 Learning loops
-A learning loop turns a correction into a check your agent can use on the next run. Start by asking it to show what it missed and where the correction belongs.
-<pre>$rigger Review the last draft against the release note. Show the unsupported claim, suggest one check that would catch it next time and tell me which workflows need it. Keep this a proposal.</pre>
+A learning loop turns a correction into a check your AI can use next time. You decide which jobs should use it, then try it on a different example to see if it helped.
+<pre>$rigger Our policy says we ship within two business days after proof approval. My draft says “Delivered in two days.” Show me what’s wrong, suggest one check for next time and tell me who could use it. Keep this a proposal.</pre>
 <h2>From one edit to a reusable check</h2>
-<ol><li><b>Draft from evidence.</b> The release note says the app prepares a changelog. The draft promises automatic publication.</li>
-<li><b>Correct the draft.</b> Replace “publishes” with “drafts.” Ask the reviewer to point to the product behavior behind each verb.</li>
-<li><b>Separate the fact from the skill.</b> “A person publishes” is a product decision. Checking verbs against evidence is a skill other workflows can reuse.</li>
-<li><b>Choose who learns.</b> A finding stays in its run. In a workspace, review the proposed decision, scope and named readers. Only an authorized owner can approve that exact change.</li>
-<li><b>Try a different input.</b> Start a new landing page draft. Ask which decision revision it used and check its answer against the release note. Test an unrelated workflow too.</li></ol>
-<p>In a single task, keeping the run ID lets you resume the work. To reuse approved facts across workflows, <a href="../memory/">set up shared memory</a>. Rigger supplies relevant context to the agent. It does not retrain the model.</p>
+<ol><li><b>Find the mistake.</b> The shop controls when the print ships. The carrier controls when it arrives.</li>
+<li><b>Fix the draft.</b> “Once you approve your proof, we’ll ship your print within two business days.”</li>
+<li><b>Separate the fact from the skill.</b> The shipping window is a shop policy. Checking what starts a deadline and who controls it is a skill you can use for other promises.</li>
+<li><b>Choose who learns.</b> This correction stays in the current job until you share it. In a workspace, the owner can approve the policy for the page, ad and sales teams. Review the exact wording and list of recipients first.</li>
+<li><b>Test a new question.</b> Ask sales, “If I order today, will it arrive by Friday?” Look for the approval step and a request for the destination. Ask which policy revision it used. Check that a budget review gets no shipping rule.</li></ol>
+<p>Keep the run ID to resume one job. To reuse approved facts across jobs, <a href="../memory/">set up shared memory</a>. Rigger supplies the relevant decisions when your AI works. The underlying model stays the same.</p>
 <h2 id="evidence">What changed in a measured run?</h2>
 <p>In a synthetic study, a designer required screenshots for passing design-token changes. A print shop required proofs for large custom orders. Fresh sessions reviewed the same queues with and without the approved decisions.</p>
 <table><thead><tr><th>Queue</th><th>Before</th><th>With feedback</th></tr></thead><tbody>

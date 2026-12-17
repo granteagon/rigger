@@ -61,6 +61,13 @@ class SiteTest(unittest.TestCase):
             "Revision 1 (approved): positioning, page, ad, reply, segment",
             "Revision 2 (revoked): none"])
 
+    def test_readme_quickstart_matches_guide(self):
+        readme = (SITE["ROOT"] / "README.md").read_text()
+        recipes = re.findall(r"```(?:sh|text)\n(.+?)\n```", readme, re.S)
+        self.assertTrue(recipes[0].startswith("npx skills add "))
+        self.assertEqual(recipes[1], SITE["PROMPT"])
+        self.assertLess(readme.index(recipes[1]), readme.index("## What’s a factory?"))
+
     def test_marketing_quickstart(self):
         with tempfile.TemporaryDirectory() as home:
             script = SITE["ROOT"] / "skills/rigger/scripts/examples.py"
@@ -124,6 +131,9 @@ class SiteTest(unittest.TestCase):
                 self.assertIn("Approved feedback", html)
                 self.assertIn("Your call", html)
             if route == "/rigger/":
+                headline = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1]
+                self.assertEqual(re.sub("<[^>]+>", "", headline), "I built a thing, but how do I sell it.")
+                self.assertIn("What’s a factory?", html)
                 self.assertIn("Run the marketing example offline", html)
                 self.assertLess(html.index("learning loop"), html.index("Field guide"))
                 self.assertEqual([a["id"] for a in doc.find("article")],

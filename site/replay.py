@@ -26,7 +26,7 @@ def replay():
             visible = []
             for workflow in layout["workflows"]:
                 knowledge = call("recall", space, workflow)
-                if knowledge["conflicts"] or "private engineering notes" in json.dumps(knowledge):
+                if knowledge["conflicts"] or "private customer message" in json.dumps(knowledge):
                     raise RuntimeError("Unexpected disclosure or conflict")
                 rows = knowledge["decisions"]
                 if rows:
@@ -37,10 +37,10 @@ def replay():
                 raise RuntimeError(f"{label} returned unexpected readers {visible}")
             print(label, ", ".join(visible) or "none")
 
-        rule = dict(id="publishing", owner="product", subject="publish-mode",
-                    value="The app drafts release notes. A person publishes them.",
-                    rationale="private engineering notes", evidence="synthetic release review",
-                    approval="simulated product owner", audience=READERS, scope="shared")
+        rule = dict(id="shipping", owner="product", subject="shipping-window",
+                    value="We ship within two business days after you approve the proof.",
+                    rationale="private customer message", evidence="synthetic shop policy",
+                    approval="simulated print lead", audience=READERS, scope="shared")
         check("Before approval:", [])
         for revision, status in enumerate(("approved", "revoked"), 1):
             row = dict(rule, revision=revision, status=status)

@@ -1,16 +1,21 @@
 Quickstart
-Run a marketing review offline and watch one correction change the second draft. You need an agent that supports skills, Node.js with npx and Python 3.9 or newer.
+See how one correction changes the next draft. This practice run uses sample marketing results, so you can try it without connecting an account or sharing your own data.
 <h2>Try a learning loop</h2>
-<p>In your terminal, install Rigger for your user account. Choose your agent if the installer asks.</p>
+<p>You’ll need an AI assistant that supports skills, Node.js with npx and Python 3.9 or newer. Paste this into your terminal to install Rigger. Choose your assistant if prompted.</p>
 {{install}}
 <p>Open a new chat with that agent and paste this prompt.</p>
 {{task}}
 <div class="answer"><b>What you should see</b><p>The workshop invitation makes the shortlist with seven qualified replies. The product update stays on hold. After simulated feedback, the second draft explains why it fell short. It received three replies and needed five.</p></div>
-<p>The sample saves no rules, sends no messages and spends nothing. The owner’s feedback is part of the fixture. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/fixtures/marketing.json">Inspect the sample data</a>.</p>
+<p>The sample saves no rules, sends no messages and spends nothing. The sample includes the owner’s feedback. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/fixtures/marketing.json">Inspect the sample data</a>.</p>
 <h2>Give it a real job</h2>
-<p>Start with a few lines of product information you can share. Replace the facts below with your own. A single ordinary task needs no repository or onboarding.</p>
-<pre>$rigger Draft a two-sentence product announcement from this release note. The app drafts a changelog from merged pull requests. An editor publishes it. Check every claim against the note. Draft only.</pre>
-<p>Look for a draft, the evidence behind it and a private run ID. Keep that ID to resume this attempt. For new release notes, ask for a fresh run in the same factory. A local checkpoint requires private storage with hard links.</p>
+<p>Now try a job you can come back to. Give your assistant a source, a question and a limit on what it may do. You can use this example as written.</p>
+<pre>$rigger A customer asks if a portrait will arrive by Friday. Our policy says we ship within two business days after proof approval. Draft a reply, check each promise against the policy and list what you still need to know. Don’t send anything.</pre>
+<p>The reply should explain when the print leaves the shop. To estimate arrival, you still need the approval date, destination and carrier estimate.</p>
+<h2 id="resume">Pick up a job in a new chat</h2>
+<p>Keep the run ID that comes with the draft. In a fresh chat on the same machine and account, replace RUN below with that ID.</p>
+<pre>$rigger Resume RUN. Show me what you checked, what’s still open and which facts need another look. Don’t send anything.</pre>
+<p>Rigger reads the saved steps. It can’t recover the rest of a long conversation. If the policy changed, start a new run with the updated policy. Check for a receipt before repeating any outside action.</p>
+<p>The offline practice run saves nothing. A real job needs private storage that supports hard links to save a checkpoint. <a href="@skills/rigger/references/ordinary-tasks.md">See what gets saved and how to resume by ID</a>.</p>
 <h2>Choose your next step</h2>
 <ul><li><a href="learning/">Correct a recurring mistake</a> and test the next draft.</li><li><a href="disciplines/">Organize your launch</a> when one job grows into several.</li><li><a href="blueprints/">Try a Blueprint</a> for a ready-made example.</li></ul>
 <h2>If your agent can’t find Rigger</h2>
