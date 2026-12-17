@@ -13,7 +13,7 @@ Use `MAJOR.MINOR.PATCH`. Increment the patch for compatible fixes and the minor 
 3. Run the following with the proposed stable tag. A development version must fail this check.
 
 ```sh
-tag=v0.4.0
+tag=v0.5.0
 python3 - "$tag" <<'PY'
 import json, re, sys
 from pathlib import Path

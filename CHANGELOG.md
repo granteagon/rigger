@@ -1,7 +1,9 @@
 # Rigger changes
 
-## 0.5.0-dev.1 (unreleased)
+## 0.5.0 (unreleased)
 
+- [Review and export a Blueprint](skills/rigger/references/exchange.md) without moving workspace history or local access. Add and update private library entries independently of active runs.
+- [Replay the feedback study](examples/learning-study/README.md) across seven fresh sessions, including an unrelated task and a revoked rule.
 - [Compare repeated practices](skills/rigger/references/retrospectives.md) before changing a workspace. Review the impact, decline a recurring recommendation or undo an approved change.
 - Starter updates extend compatibility through Core 0.5. Existing selections stay pinned.
 

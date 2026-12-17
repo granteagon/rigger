@@ -40,6 +40,8 @@ Ask for `$rigger setup` to describe a repeatable outcome, browse starters or ski
 
 The two [Blueprints](skills/rigger/references/blueprints.md) can reuse the same reader. Customer care also needs a returns policy. The preview shows what's missing before you choose a setup. Have a different use in mind? [Contribute a Blueprint](CONTRIBUTING.md) using a working library example.
 
+Already have a useful workflow? [Preview a portable Blueprint](skills/rigger/references/exchange.md) and replace private details with source questions. A recipient can try the example offline before connecting anything.
+
 ## When one workflow becomes several
 
 You can start with a single packing list. If customer support needs different checks, give it a separate workflow. If another person owns those decisions, give that work its own factory. Group related factories into disciplines only when the labels help.

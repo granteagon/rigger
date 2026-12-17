@@ -1,6 +1,6 @@
 # Updates and recovery
 
-Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 0.4.0 keeps repository factory contract 2.
+Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 0.5.0 keeps repository factory contract 2.
 
 ## Moving from 0.4.0
 
