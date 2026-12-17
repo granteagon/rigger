@@ -10,7 +10,7 @@ Try a prompt with the facts supplied here. Each walkthrough shows one way to org
 
 **Replay** · [Compare packing trials p0 and p1](../learning-study/README.md)
 
-### What changes when you order one more shirt?
+### Fulfill orders more reliably with learning loops
 
 At eleven shirts, a paid custom order can go straight to packing. At twelve, the printer needs to see a proof. Your packing list missed the cutoff.
 
@@ -35,7 +35,7 @@ The owner first caught this on an order for 15 shirts. In the recorded six-order
 
 **Replay** · [Run the offline garden starter](../../skills/rigger/references/starters.md)
 
-### Which seedlings need a cover tonight?
+### Protect seedlings with timely frost checks
 
 The west bed has the coldest reading in the garden. It’s also the only sensor that hasn’t reported in three hours.
 
@@ -60,7 +60,7 @@ The first report put the west bed and greenhouse on hold together. Asking for a 
 
 **Concept** · [Try the shared naming decision](../../skills/rigger/references/shared-knowledge.md#brand-change-example)
 
-### We changed the name. What still says Juniper Lane?
+### Keep your brand consistent across channels
 
 The new sign says Willow Arc. The homepage and social profile still use the name you approved last week. One old mention belongs there.
 
@@ -85,7 +85,7 @@ A global replacement would have rewritten the company’s history. Give the next
 
 **Concept** · [Explore how to check a source](../../skills/rigger/references/ordinary-tasks.md)
 
-### If I order Friday morning, can I pick it up Monday?
+### Give customers clear answers before they order
 
 Tuesday is the earliest pickup in a normal week. A customer reading “Fast pickup” at checkout has no way to work that out.
 
@@ -109,7 +109,7 @@ Ask the shop to confirm any other closures before posting a date. Keep the calen
 
 **Concept** · [See how to pass work between teams](../../skills/rigger/references/workspaces.md)
 
-### Six seats left. As of when?
+### Keep every campaign in sync with bookings
 
 You had six seats left when you wrote the invitation on Tuesday. It’s Friday, and the workshop starts tomorrow.
 
@@ -134,7 +134,7 @@ Have the organizer check bookings before scheduling. If the workshop has sold ou
 
 **Replay** · [Inspect the component reviews c0 and c1](../learning-study/README.md)
 
-### The tests passed. Did the button move?
+### Catch visual regressions before you merge
 
 A green build tells you the checks passed. To see what happened to the button, the designer still needs a screenshot.
 
@@ -159,7 +159,7 @@ The recorded trial initially cleared B and E. Sharing the designer’s correctio
 
 **Concept** · [Inspect the two-repository test](../../tests/test_workspace.py)
 
-### One update, two repositories, one test result
+### Verify dependency updates across repositories
 
 Both lockfiles changed. The web app passed its tests. The worker timed out. Which maintainer can you ask for a review?
 

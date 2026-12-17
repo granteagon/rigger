@@ -1,21 +1,20 @@
 {
-  "name": "Launch a voice memo app",
+  "name": "Change a subscription price",
   "factories": {
-    "product": {"owner": "Release lead", "discipline": "product"},
-    "identity": {"owner": "Brand lead", "discipline": "branding"},
+    "planning": {"owner": "Founder", "discipline": "strategy"},
+    "billing": {"owner": "Developer", "discipline": "engineering"},
     "content": {"owner": "Editor", "discipline": "marketing"},
     "paid": {"owner": "Campaign lead", "discipline": "marketing"},
-    "deals": {"owner": "Founder", "discipline": "sales"},
-    "planning": {"owner": "Founder", "discipline": "strategy"}
+    "interface": {"owner": "Designer", "discipline": "design"},
+    "help": {"owner": "Support lead", "discipline": "support"}
   },
-  "specialists": {"claims": "Check promises against the approved feature description. Flag any claim the policy does not support."},
+  "specialists": {"claims": "Check the plan, audience, amount and billing period against the approved offer. Flag missing evidence."},
   "workflows": {
-    "features": {"factory": "product", "purpose": "Verify features against release notes", "specialists": ["claims"]},
-    "positioning": {"factory": "identity", "purpose": "Describe the product in one line", "specialists": ["claims"]},
-    "page": {"factory": "content", "purpose": "Draft a landing page", "specialists": ["claims"]},
-    "ad": {"factory": "paid", "purpose": "Draft a search ad", "specialists": ["claims"]},
-    "reply": {"factory": "deals", "purpose": "Answer a beta tester’s question", "specialists": ["claims"]},
-    "segment": {"factory": "planning", "purpose": "Choose a customer segment to interview", "specialists": ["claims"]},
+    "checkout": {"factory": "billing", "purpose": "Verify the checkout reached from the signup button", "specialists": ["claims"]},
+    "page": {"factory": "content", "purpose": "Check the pricing page", "specialists": ["claims"]},
+    "ad": {"factory": "paid", "purpose": "Review the ad and its destination", "specialists": ["claims"]},
+    "design": {"factory": "interface", "purpose": "Check the mobile price card", "specialists": ["claims"]},
+    "reply": {"factory": "help", "purpose": "Answer a subscriber question", "specialists": ["claims"]},
     "budget": {"factory": "planning", "purpose": "Review spending limits"}
   }
 }

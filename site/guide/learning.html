@@ -1,19 +1,22 @@
 Learning loops
 A learning loop turns a correction into a check your AI can use next time. You decide which jobs should use it, then try it on a different example to see if it helped.
-<pre>$rigger My app drafts an email from a voice memo. The user reviews and sends it. My landing page says “We’ll email your client as soon as you hang up.” Show me what’s wrong, suggest one check for next time and tell me who could use it. Keep this a proposal.</pre>
-<h2>From one edit to a reusable check</h2>
-<ol><li><b>Find the mistake.</b> The page makes it sound as if the app sends the recap. Only the user can send it.</li>
-<li><b>Fix the draft.</b> “Record a voice memo after your call. Get a client email you can edit before you send it.”</li>
-<li><b>Separate the fact from the skill.</b> The app stops at a draft. Checking which steps a person still has to take is a skill you can reuse for other features.</li>
-<li><b>Choose who learns.</b> This correction stays in the current job until you share it. In a workspace, the owner can approve the fact for the page, ad and sales teams. Review the exact wording and list of recipients first.</li>
-<li><b>Test a new question.</b> Ask sales, “Can I try it without emailing my client?” Look for a clear explanation of who sends the email. Ask which revision the reviewer used. Check that a budget review gets no product decision.</li></ol>
-<p>Keep the run ID to resume one job. To reuse approved facts across jobs, <a href="../memory/">set up shared memory</a>. Rigger supplies the relevant decisions when your AI works. The underlying model stays the same.</p>
+<h2>How a shorter brief got a better result</h2>
+<p>The first video for a farm looked fine on a laptop. It was horizontal. The owner wanted a vertical Reel. On the next run the framing was right, but the clip felt oddly quiet. The team added music from an approved library. Later, they added one more step for the website. Upload the video to YouTube and embed the player.</p>
+<p>Now the owner can hand over a few clips and say what happened that day. The factory carries the production details. Here’s a way to try that review without uploading anything.</p>
+<pre>$rigger Review my video plan. I have a vertical cut, a music track with no source listed and a website draft that links to a raw video file. We require approved music and a YouTube embed. What needs to change? Propose a check for future posts. Don’t publish or save a rule.</pre>
+<div class="answer"><b>What a good review catches</b><p>Keep the vertical cut. Ask for the track’s source before using it. Replace the raw file with an approved embed and test playback before publication.</p></div>
+<h2>Make a correction stick</h2>
+<ol><li><b>Record what went wrong.</b> Keep the result, evidence and correction with the run.</li>
+<li><b>Choose the reusable part.</b> “Use this particular song” may apply once. “Verify the music source” belongs in future reviews.</li>
+<li><b>Approve the change and the audience.</b> Decide which planner or reviewer should use it. Keep the original conversation private.</li>
+<li><b>Test another job.</b> Try a clip with approved music but a missing embed. Check that the reviewer flags only the missing step.</li></ol>
+<p>Rigger gives your assistant the approved instructions and decisions. The underlying model stays the same. <a href="../memory/">See what other jobs can learn</a>.</p>
 <h2 id="editorial">How we review our own writing</h2>
-<p>Our first set of examples opened with a list of inputs. It made the software easy to test and the stories hard to read. Here’s the difference in one of them.</p>
-<div class="answer"><b>First draft</b><p>The garden skill checks readings against 4 °C and a 30-minute freshness limit.</p><p><b>Current opening</b></p><p>Which seedlings need a cover tonight?</p></div>
-<p>The new version still needs both numbers. The gardener has a reason to care about them now. <a href="../../examples/garden/">Read the garden example</a> and see if you can tell which bed needs another reading.</p>
-<p>We use the same voice guide for the website, README and documentation. We keep the original line, our proposed edit and the reason together. Changing a line doesn’t automatically make it a rule. We try the idea on another page and ask the owner before saving a new preference.</p>
-<pre>$rigger Compare “The garden skill checks readings against 4 °C and a 30-minute freshness limit” with “Which seedlings need a cover tonight?” for a gardener expecting frost. What decision can the reader make? Which facts still need to appear in the story? Propose one edit. Don’t save a rule.</pre>
+<p>Our old homepage led with getting an app’s first users. We’d spent several drafts polishing a launch example without saying what Rigger was. We went back to the founder’s account of the work, including the reviews he kept having to repeat.</p>
+<p>Now the writer starts with the job and the mistake. An editor asks what the reader can do differently. A technical review checks which claims we can reproduce.</p>
+<h2>Give the reviewer the right evidence</h2>
+<p>In the workflow that inspired Rigger, the planner checked existing component patterns, Figma specs and tickets before coding. The reviewer checked GitHub feedback, Storybook examples and Chromatic screenshots. A fix could affect another component, so the workflow repeated the review after a change.</p>
+<p>In a client that supports subagents, give each specialist the relevant files, the question and the evidence to return. Ask a separate reviewer to verify the result. One assistant can also work through those steps in sequence. <a href="../../examples/components/">Try a component review</a>.</p>
 <h2 id="evidence">What changed in a measured run?</h2>
 <p>In a synthetic study, a designer required screenshots for passing design-token changes. A print shop required proofs for large custom orders. Fresh sessions reviewed the same queues with and without the approved decisions.</p>
 <table><thead><tr><th>Queue</th><th>Before</th><th>With feedback</th></tr></thead><tbody>

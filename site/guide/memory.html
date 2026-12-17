@@ -1,18 +1,24 @@
 Shared memory
-Shared memory lets you correct a feature description once and choose which jobs should use it. Your ad writer can see the decision without seeing the customer’s message.
-<pre>$rigger Preview a shared product decision for positioning, page, ad, reply and segment in the selected launch workspace. The app drafts the email. You review it and send it yourself. Show the owner, exact readers and any new access. Do not apply it.</pre>
+Shared memory lets you change a price once and choose which jobs should use it. Your ad writer can see the decision without seeing the customer’s message.
+<pre>$rigger Preview a shared pricing decision owned by planning for checkout, page, ad, design and reply in the selected launch workspace. New subscribers pay $29.99 a month. Existing subscriptions stay at their current price. Show the owner, exact readers and any new access. Do not apply it.</pre>
 <p>This prompt assumes the <a href="../../launch.json">sample launch layout</a>. In your own workspace, substitute its workflow IDs and confirm who owns the fact.</p>
 <h2>Who else needs to know?</h2>
 <dl><dt>Run finding</dt><dd>“This draft overpromises.” The reviewer records the mistake in one run. Other workflows receive nothing.</dd>
 <dt>Discipline decision</dt><dd>“Use the approved product name in ads.” The owner names specific workflows within the same discipline. Other members receive nothing by default.</dd>
-<dt>Shared decision</dt><dd>“The app drafts the email. You review it and send it yourself.” The release lead can approve a named audience spanning branding, marketing, sales and strategy. Readers receive the decision and its revision without the private source discussion.</dd></dl>
+<dt>Shared decision</dt><dd>“New subscribers pay $29.99 a month. Existing subscriptions stay at their current price.” The founder can approve the offer for specific jobs in engineering, marketing, design and support. Readers receive the decision and its revision without the private source discussion.</dd></dl>
 <h2 id="experiment">Test who remembers</h2>
 <p>From a checkout containing this guide, run this local experiment. It creates a temporary workspace and uses synthetic approvals. It needs Python 3.9+ and makes no network requests.</p>
 <pre>python3 -I -B site/replay.py</pre>
-<div class="answer"><b>Expected result</b><p>Before approval, no workflow receives the fact. After approval, five workflows see revision 1. Budget sees nothing even though it shares a factory with strategy. After revocation, none of the five see the fact. Of the two jobs started while the decision was active, only the sales reply needs another review. The budget review can continue.</p></div>
-<p>The experiment uses the workspace helper to check who receives the decision and which saved jobs depend on it. It checks both the owner’s impact report and the result of resuming each job. The marketing and sales drafts on the homepage illustrate how an agent might use that knowledge.</p>
+<div class="answer"><b>Expected result</b><p>Before approval, no workflow receives the fact. After approval, five workflows see revision 1. Budget sees nothing even though the strategy team owns both the decision and the budget review. After revocation, none of the five see the fact. Of the two jobs started while the decision was active, only the support reply needs another review. The budget review can continue.</p></div>
+<p>The experiment uses the workspace helper to check who receives the decision and which saved jobs depend on it. It checks both the owner’s impact report and the result of resuming each job. The marketing and support drafts on the homepage illustrate how an agent might use that knowledge.</p>
+<h2 id="team">Give teammates the same head start</h2>
+<p>A developer finds that a shared spacing change broke another screen. The team agrees to check every affected screen. Put that lesson in the team’s review process so the next developer gets the check with the project.</p>
+<pre>$rigger share</pre>
+<p>In your repository, ask Rigger to prepare the team files for review. It shares definitions by default. Explicitly approve the exact lesson and its team audience if you want it included. Inspect the diff for private notes, credentials and paths that only work on your computer.</p>
+<p>Commit the reviewed files through your normal process. Teammates pick up the check when they pull the change and use the team factory with the required skills. Test it in a fresh clone. A private workspace decision stays local, and a commit won’t update someone else’s checkout by itself.</p>
+<p><a href="@skills/rigger/references/factory-lifecycle.md#share-with-the-team">How team sharing works</a></p>
 <h2>Change a decision without losing history</h2>
-<p>If the app adds scheduled sending, have the owner preview a new revision. Check which prior drafts used the old one. Start a new run for changed evidence. Revising a fact never edits a published page or sends a correction for you.</p>
-<pre>$rigger Show which runs used the earlier feature description. List the drafts that need review. Do not reopen them or contact anyone.</pre>
+<p>If you change the price again, have the owner preview a new revision. Check which prior drafts used the old one. Start a new run for changed evidence. Revising a fact never edits a published page or sends a correction for you.</p>
+<pre>$rigger Show which runs used the earlier pricing decision. List the drafts that need review. Do not reopen them or contact anyone.</pre>
 <p>Conflicting decisions on the same subject are withheld until the owner resolves the conflict. Widening the audience needs fresh approval. Revocation stops future recall but cannot retract copies already sent elsewhere.</p>
 <p>These controls filter context for a local agent. People sharing an operating-system account can access the same files. Use separate accounts for mutually untrusted users. <a href="@skills/rigger/references/shared-knowledge.md">Decision format and authorization rules</a>.</p>

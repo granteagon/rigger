@@ -87,7 +87,7 @@ def command(text):
             '<button hidden data-copy aria-live="polite">Copy</button></div>')
 
 
-GUIDES = ("start", "learning", "disciplines", "memory", "skills", "blueprints", "ecosystem", "operations")
+GUIDES = ("start", "assistants", "learning", "disciplines", "memory", "skills", "blueprints", "ecosystem", "operations")
 PROMPT = "$rigger Run the marketing example offline. Show both drafts and explain what changed. Save nothing."
 
 
@@ -164,15 +164,15 @@ def build(origin, public=False):
     install = re.search(r"```sh\n(npx skills add [^\n]+)\n```", readme)[1]
     chapters = documentation(out, install, public)
     start = f"""<section id="start" class="dark"><div class="wrap start"><div>
-<small>Quickstart / Marketing</small><h2>Why did one idea get cut?</h2>
-<p>Two campaigns, enough time to follow up on one. Try the sample and see what the second draft tells you about the idea that didn’t make the cut.</p>
-<p><a href="guide/">See the expected result →</a></p></div>
+<small>Quickstart / Offline sample</small><h2>Try a learning loop in two steps.</h2>
+<p>The sample comes with campaign data. For your own work, bring a reference your AI can check. Try a brief, a ticket or a read-only export.</p>
+<p><a href="guide/assistants/">Set up ChatGPT, Codex or Claude →</a><br><a href="guide/skills/#sources">Choose your sources →</a></p></div>
 <div><p>1. Install with Node.js and npx in your terminal.</p>{command(install)}
-<p>2. Open a fresh chat with your AI assistant and paste this.</p>{command(PROMPT)}
-<p>Requires Python 3.9+. The example simulates feedback, saves nothing and never contacts a customer.</p></div></div></section>"""
+<p>2. Paste this in Codex. In Claude Code, use <code>/rigger</code> in place of <code>$rigger</code>.</p>{command(PROMPT)}
+<p>Requires Python 3.9+. The example simulates feedback, saves nothing and never contacts a customer. <a href="guide/">Check your result →</a></p></div></div></section>"""
     launch = (HERE / "launch.html").read_text(encoding="utf-8")
-    page(out, "", "Rigger · Build an AI launch team for your indie app",
-         "Use your existing AI skills to plan an app launch, invite your first beta testers and share approved corrections across marketing, sales and product.",
+    page(out, "", "Rigger · AI workflows that learn from mistakes",
+         "Turn your AI skills into repeatable workflows. Connect trusted tools, learn from corrections and share decisions across teams with Rigger.",
          commands(launch) + start + f"""<section class="wrap gallery" id="examples"><p class="kicker">Field guide</p>
 <h2>You can also use Rigger for…</h2><p class="intro">Pick a job to see what you’d ask, which skills and sources the team would use, and what you might get back.</p>
 <div class="grid">{''.join(cards)}
@@ -192,7 +192,7 @@ Rigger is an agent skill that connects existing skills into workflows with learn
 
 ## Getting started with Rigger
 
-- [Rigger]({BASE}): Plan an indie app launch and follow one feature correction through five jobs.
+- [Rigger]({BASE}): Follow one price change through five teams and catch a mismatch at checkout.
 - [Quickstart]({BASE}guide/): Install Rigger and try an offline marketing review.
 
 ## Core v1.0.0 documentation

@@ -1,7 +1,7 @@
 Shared skills and sources
-A skill is a set of instructions your AI can reuse. If you already trust a reviewer to check the features on a product page, give it the ad and the customer reply too.
-<pre>$rigger Check these promises against our release notes. The app turns a voice memo into an email draft. The user sends it. The ad says “We send every recap.” Sales says “We record your calls.” Flag the mistake in each and suggest a correction.</pre>
-<p>The ad promises automatic sending. Sales assumes the app records calls. The notes support a narrower claim. “Record a voice memo after your call. Get a recap you can edit and send.”</p>
+A skill gives your AI a method it can reuse. Connect it to the source that can answer the question, and ask the reviewer to show what it checked.
+<pre>$rigger The approved monthly price for new customers is $29.99. My page says $29.99. I haven’t supplied checkout evidence. Which claim can you verify? What should I provide next? Don’t change anything.</pre>
+<p>The page matches the offer. Checkout still needs a test session, a current export or an authorized read of the price the button uses.</p>
 <h2 id="reuse">Can I use a skill I already have?</h2>
 <p>Yes. Name the skills you trust and the job you want done. One assistant can follow several skills. Ask Rigger to show you the plan before it sets anything up.</p>
 <pre>$rigger Plan a team for my shop. I have a brand voice skill and a price checker. Show where each fits, the sources it needs, what it hands over and what happens if a source is missing. Plan only.</pre>
@@ -25,7 +25,14 @@ A skill is a set of instructions your AI can reuse. If you already trust a revie
 <tr><td>Marketing</td><td>Approved facts and a headline</td><td>The strongest accurate wording</td></tr>
 <tr><td>Sales</td><td>Approved facts and a buyer’s question</td><td>A draft reply with open questions flagged</td></tr></tbody></table>
 <p>In a workspace, reference the same specialist ID in each workflow. Resolve that ID to a trusted skill in your catalog. Give it only the selected workflow’s view of the evidence. A shared reviewer never inherits another reader’s account or conversation.</p>
-<h2>Connect the right source</h2>
+<h2 id="sources">Connect the right source</h2>
+<p>Pick one question, name the trusted source and give your assistant the minimum access it needs. Use a connector, a read-only API or a dated export. Keep secrets in the connection settings. Rigger can use tools your assistant can reach.</p>
+<table><thead><tr><th>Question</th><th>Source</th><th>Evidence to request</th></tr></thead><tbody>
+<tr><td>What did we agree to build?</td><td>Jira ticket and Confluence reference</td><td>Acceptance criteria and the document revision</td></tr>
+<tr><td>Does the result match?</td><td>Figma and Chromatic</td><td>The frame, build and affected screenshots</td></tr>
+<tr><td>What will a new subscriber pay?</td><td>Test checkout and Stripe</td><td>Plan, amount, currency and billing interval</td></tr>
+<tr><td>Can we pack Friday’s orders?</td><td>Read-only inventory database or API</td><td>Available stock, reserved units and timestamp</td></tr></tbody></table>
+<pre>$rigger Plan a source check for my workflow. For each claim, name the tool, the access it needs and the evidence it should return. If a source is missing or stale, stop that check and tell me what to supply. Read only.</pre>
 <p>For a component, a design frame answers “How should it look?” The written specification answers “How should it behave?” A browser screenshot answers “What did we ship?” A reader skill uses an authorized connector, CLI or supplied export to retrieve each answer.</p>
 <pre>$rigger Which source supports each claim? Show the revision or date, what you could verify, and where the sources disagree. Use only the files I supplied.</pre>
 <p>If a design link is inaccessible, ask for an export. If an old price sheet disagrees with a current plan, hold the price claim until the owner identifies the right source. Keep credentials in the existing connection.</p>

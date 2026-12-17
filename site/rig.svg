@@ -1,5 +1,5 @@
 <svg viewBox="0 0 560 448" width="560" height="448" xmlns="http://www.w3.org/2000/svg">
-<title>A workshop crane lifts a voice memo app and a megaphone</title>
+<title>A workshop crane lifts a checklist and a megaphone</title>
 <defs>
  <pattern id="mesh" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#152f33" opacity=".27"/></pattern>
  <pattern id="stripe" width="21" height="21" patternTransform="rotate(38)" patternUnits="userSpaceOnUse"><rect width="10" height="22" fill="#152f33"/></pattern>
@@ -31,11 +31,10 @@
   <path d="M247 271v-20q0-12 12-12h189q12 0 12 12v20Z" fill="#9fd9ed"/>
   <circle cx="263" cy="255" r="3.5" fill="#ff7847"/><circle cx="278" cy="255" r="3.5" fill="#fffdf4"/>
   <circle cx="293" cy="255" r="3.5" fill="#dbf475"/>
-  <g transform="translate(266 314)">
-   <circle cx="17" cy="0" r="19" fill="#ff7847"/>
-   <rect x="11" y="-6" width="12" height="12" rx="2" fill="#152f33" stroke="none"/>
-   <path d="M48-4v8m8-17v26m8-34v42m8-32v22m8-17v12m8-24v36m8-43v50m8-37v24m8-18v12m8-10v8" fill="none"/>
-   <path d="M0 39h85m12 0h15" stroke-width="6"/>
+  <g transform="translate(271 293)">
+   <path d="m0 2 7 7 13-15m-20 33 7 7 13-15" fill="none" stroke-width="5"/>
+   <path d="M34 2h75M34 27h54M34 52h75" stroke-width="6"/>
+   <rect x="0" y="44" width="16" height="16" rx="3" fill="#ff7847"/>
   </g>
  </g>
  <g transform="rotate(-14 436 338)">

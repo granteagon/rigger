@@ -1,6 +1,12 @@
 # Installation
 
-Install the builder once per user or in an individual project. The Click replay is independent of the agent client and needs only the checkout and its test tools.
+Before installing, choose one job and a source you can check. For a component review, bring the ticket, a design frame and a screenshot. For a pricing review, bring the approved offer and a test checkout. An export works for a first run. Use an authorized connector or API when freshness matters. [How to connect sources](../skills/rigger/references/source-bindings.md)
+
+## Choose a client
+
+- **Codex** discovers personal skills in `~/.agents/skills/`. Select Rigger with `$` and try `$rigger version`. [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills)
+- **Claude Code** uses `~/.claude/skills/` for personal skills. Try `/rigger version`. Replace `$rigger` with `/rigger` in the examples. [Claude Code skills](https://code.claude.com/docs/en/skills)
+- **ChatGPT and Claude on the web** have separate skill settings. Where supported, upload the complete reviewed `skills/rigger` folder as a ZIP using [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Select Rigger and ask it to run the offline marketing example. Verify it ran the bundled Python helper. Use a local client if scripts or persistent files are unavailable.
 
 ## With the skills CLI
 

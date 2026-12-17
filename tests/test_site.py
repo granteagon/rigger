@@ -48,7 +48,7 @@ class SiteTest(unittest.TestCase):
             SITE["build"](origin)
             self.assertFalse((origin / "llms.txt").exists())
             pages = list(origin.rglob("index.html"))
-            self.assertEqual(len(pages), 16)
+            self.assertEqual(len(pages), 17)
             for page in pages:
                 self.assertIn('content="noindex,nofollow"', page.read_text())
             with self.assertRaises(ValueError):
@@ -59,7 +59,7 @@ class SiteTest(unittest.TestCase):
             [sys.executable, "-I", "-B", SITE["HERE"] / "replay.py"], text=True)
         self.assertEqual(result.splitlines(), [
             "Before approval: none",
-            "Revision 1 (approved): positioning, page, ad, reply, segment",
+            "Revision 1 (approved): checkout, page, ad, design, reply",
             "Revision 2 (revoked): none",
             "Recheck after revocation: reply only"])
 
@@ -142,7 +142,7 @@ class SiteTest(unittest.TestCase):
         urls = re.findall(r'\]\(([^)]+)\)', guide)
         self.assertEqual(urls[-1], "https://granteagon.github.io/what-a-loser-support/")
         self.assertEqual(urls[:-1], [BASE + route for route in (
-            "", "guide/", "guide/learning/", "guide/disciplines/", "guide/memory/",
+            "", "guide/", "guide/assistants/", "guide/learning/", "guide/disciplines/", "guide/memory/",
             "guide/skills/", "guide/blueprints/", "guide/ecosystem/", "guide/operations/",
             "examples/garden/", "examples/shop/")])
         self.assertIn("4 °C", guide)
@@ -162,6 +162,7 @@ class SiteTest(unittest.TestCase):
             self.assertTrue(all("alt" in img for img in doc.find("img")))
             if "/examples/" in route:
                 self.assertIn('class="story-copy"', html)
+                self.assertNotIn("?", re.search("<h1>(.*?)</h1>", html)[1])
                 prompt, = re.findall(r"<code>(.*?)</code>", html)
                 self.assertTrue(prompt.startswith("$rigger "))
                 self.assertEqual(len(doc.find("button")), 1)
@@ -180,35 +181,44 @@ class SiteTest(unittest.TestCase):
                 self.assertTrue(evidence.startswith(SITE["STABLE"]))
             if route == "/rigger/":
                 headline = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1]
-                self.assertEqual(re.sub("<[^>]+>", "", headline), "I built my app with AI. How do I get my first users?")
+                self.assertEqual(re.sub("<[^>]+>", "", headline), "Rigger turns AI skills into workflows that learn.")
                 self.assertTrue(doc.find("a", href="#teams"))
+                self.assertTrue(doc.find("a", href="#launch"))
                 self.assertTrue(doc.find("a", href="guide/skills/#reuse"))
                 briefs = re.findall(r'<details name="brief"[^>]*>(.*?)</details>', html, re.S)
                 self.assertEqual(len(briefs), 4)
                 for brief, role, source, limit in zip(
-                        briefs, ("Marketing team", "Project manager", "Design team", "SEO team"),
-                        ("five freelance designers", "meeting notes", "brand guide", "voice memo"),
-                        ("Don’t send anything", "Don’t assign anyone", "Plan only", "before I publish")):
+                        briefs, ("Review a price change", "Check a component", "Prepare a video", "Plan fulfillment"),
+                        ("Stripe", "Chromatic", "YouTube", "24 boxes"),
+                        ("Change nothing", "Don’t merge anything", "Don’t publish", "Don’t place an order")):
                     self.assertIn(f"<summary>{role}</summary>", brief)
                     prompt, = re.findall(r"<code>(.*?)</code>", brief)
                     self.assertTrue(prompt.startswith("$rigger "))
                     self.assertIn(source, prompt)
                     self.assertIn(limit, prompt)
                     self.assertEqual(len(Document(brief).find("button")), 1)
-                invite = re.search(r"<code>(.*?)</code>", briefs[0])[1]
+                pricing = re.search(r"<code>(.*?)</code>", briefs[0])[1]
                 readme = (SITE["ROOT"] / "README.md").read_text()
-                self.assertIn(invite, readme)
-                intro = ("Rigger turns the AI skills you already use into a team that actually works. "
-                         "When you catch a mistake in one draft, the whole team learns to catch it next time.")
+                self.assertIn(pricing, readme)
+                intro = ("Connect the tools and references you already use. Rigger turns the corrections you approve "
+                         "into checks your whole team can use, so you spend less time fixing the same mistakes.")
                 self.assertIn(intro, html)
                 self.assertIn(intro, readme)
                 self.assertIn("You can also use Rigger for…", html)
                 self.assertEqual(len(doc.find("a", **{"class": "card"})), 7)
                 self.assertIn("What’s a factory?", html)
+                self.assertEqual(len(doc.find("svg", **{"aria-hidden": "true"})), 3)
+                self.assertIn("Stripe still charges $19", html)
+                self.assertIn("Hold the launch", html)
+                self.assertIn("Fulfill orders more reliably", html)
+                self.assertLess(html.index("reference guide"), html.index("npx skills add"))
+                self.assertLess(readme.index("read-only database"), readme.index("npx skills add"))
+                self.assertIn("Share a lesson with your team", readme)
+                self.assertTrue(doc.find("a", href="guide/assistants/"))
                 self.assertIn("Run the marketing example offline", html)
                 self.assertLess(html.index("learning loop"), html.index("Field guide"))
                 self.assertEqual([a["id"] for a in doc.find("article")],
-                                 ["reply", "ad", "page", "positioning", "segment"])
+                                 ["checkout", "page", "ad", "design", "reply"])
                 self.assertEqual(len(doc.find("del")), 5)
                 self.assertEqual(len(doc.find("strong")), 5)
             if "/guide/" in route:
@@ -219,6 +229,16 @@ class SiteTest(unittest.TestCase):
             if route == "/rigger/guide/":
                 self.assertLess(html.index("npx skills add"), html.index(SITE["PROMPT"]))
                 self.assertIn("three replies", html)
+            if route == "/rigger/guide/assistants/":
+                for command in ("$rigger version", "/rigger version", "zip -r rigger.zip rigger"):
+                    self.assertIn(f"<code>{command}</code>", html)
+                self.assertIn("If the assistant can’t run", html)
+                self.assertIn("ChatGPT", html)
+                self.assertIn("Claude Code", html)
+            if route == "/rigger/guide/memory/":
+                self.assertIn("$rigger share", html)
+                self.assertIn("when they pull", html)
+                self.assertIn("private workspace decision stays local", html)
             if route == "/rigger/guide/skills/":
                 self.assertIn("price should stay unverified", html)
                 self.assertIn("Show the skill used", html)
@@ -235,6 +255,10 @@ class SiteTest(unittest.TestCase):
                 if target.startswith("https://github.com/granteagon/rigger"):
                     continue
                 url = urlsplit(urljoin(urljoin(BASE, route), target))
+                if url.netloc in {"learn.chatgpt.com", "help.openai.com", "code.claude.com", "support.claude.com"}:
+                    self.assertEqual(url.scheme, "https")
+                    self.assertEqual(tag, "a")
+                    continue
                 self.assertEqual(url.netloc, urlsplit(BASE).netloc)
                 self.assertTrue(url.path.startswith("/rigger/"))
                 if tag == "a":

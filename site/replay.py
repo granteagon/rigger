@@ -7,7 +7,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 HELPER = HERE.parent / "skills/rigger/scripts/workspace.py"
-READERS = ["positioning", "page", "ad", "reply", "segment"]
+READERS = ["checkout", "page", "ad", "design", "reply"]
 
 
 def replay():
@@ -37,10 +37,10 @@ def replay():
                 raise RuntimeError(f"{label} returned unexpected readers {visible}")
             print(label, ", ".join(visible) or "none")
 
-        rule = dict(id="drafts", owner="product", subject="email-sending",
-                    value="The app drafts the email. You review it and send it yourself.",
-                    rationale="private customer message", evidence="synthetic release notes",
-                    approval="simulated release lead", audience=READERS, scope="shared")
+        rule = dict(id="monthly", owner="planning", subject="subscription-price",
+                    value="New subscribers pay $29.99 a month. Existing subscriptions stay at their current price.",
+                    rationale="private customer message", evidence="synthetic price list",
+                    approval="simulated founder", audience=READERS, scope="shared")
         check("Before approval:", [])
         runs = {}
         for revision, status in enumerate(("approved", "revoked"), 1):
@@ -51,12 +51,12 @@ def replay():
             check(f"Revision {revision} ({status}):", READERS if revision == 1 else [])
             if status == "approved":
                 for workflow in ("reply", "budget"):
-                    brief = {"task": layout["workflows"][workflow]["purpose"], "sources": ["app brief"]}
+                    brief = {"task": layout["workflows"][workflow]["purpose"], "sources": ["pricing brief"]}
                     runs[workflow] = call("start", space, "--workflow", workflow, data=brief)["run"]
 
         affected = call("impact", space, rule["id"])["recheck"]
         if [(row["run"], row["used_revision"]) for row in affected] != [(runs["reply"], 1)]:
-            raise RuntimeError("Expected only the sales reply to depend on revision 1")
+            raise RuntimeError("Expected only the support reply to depend on revision 1")
         for workflow, run in runs.items():
             expected = [rule["id"]] if workflow == "reply" else []
             if call("resume", run)["recheck"] != expected:

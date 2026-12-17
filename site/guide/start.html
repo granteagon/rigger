@@ -1,16 +1,19 @@
 Quickstart
 Try a marketing review with sample data. Both drafts pick the same campaign. Only the second explains why the other one fell short.
+<h2>Choose your assistant and a source</h2>
+<p>The sample includes its own data. For real work, bring the document, ticket, API or export your AI should check against. A writing skill can improve your ad. To verify a price, it also needs the approved offer and a checkout result.</p>
+<p><a href="assistants/">Set up ChatGPT, Codex or Claude</a> · <a href="skills/#sources">Connect a source</a></p>
 <h2>Which campaign deserves a follow-up?</h2>
-<p>You’ll need an AI assistant that supports skills, Node.js with npx and Python 3.9 or newer. Paste this into your terminal to install Rigger. Choose your assistant if prompted.</p>
+<p>You’ll need an AI assistant that supports skills, Node.js with npx and Python 3.9 or newer. For a local setup, paste this into your terminal to install Rigger. Choose your assistant if prompted.</p>
 {{install}}
-<p>Open a new chat with that agent and paste this prompt.</p>
+<p>In Codex, open a new chat and paste this prompt. In Claude Code, replace the first word with <code>/rigger</code>.</p>
 {{task}}
 <div class="answer"><b>What you should see</b><p>The workshop invitation earned seven qualified replies. The product update went on hold. The reviewer asked for a reason beside each hold. Now you can see the gap. The update got three replies and needed five.</p></div>
 <p>That request for an explanation is part of the sample. No rules are saved, no one gets an email and no money changes hands. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/fixtures/marketing.json">Inspect the sample data</a>.</p>
 <h2>Give it a real job</h2>
 <p>Now try a job you can come back to. Give your assistant a source, a question and a limit on what it may do. You can use this example as written.</p>
-<pre>$rigger A beta tester asks “Can I try this without emailing a client? How long do you keep recordings?” Our app drafts the recap. Only the user can send it. Draft a reply and flag anything you can’t verify. Don’t send anything.</pre>
-<p>The tester can try the app without sending an email. You’ll need the retention policy before you can say how long recordings stay on file.</p>
+<pre>$rigger New subscribers pay $29.99 a month. The landing page says $29.99. Test checkout shows $19. Check both against the approved offer and give me a review note. Change nothing.</pre>
+<p>Look for a match on the page and a hold on checkout. Ask the reviewer to repeat the check after a fix.</p>
 <h2 id="resume">Pick up a job in a new chat</h2>
 <p>Keep the run ID that comes with the draft. In a fresh chat on the same machine and account, replace RUN below with that ID.</p>
 <pre>$rigger Resume RUN. Show me what you checked, what’s still open and which facts need another look. Don’t send anything.</pre>

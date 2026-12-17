@@ -1,6 +1,6 @@
 # Preview the Rigger site
 
-Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates the homepage, eight documentation chapters and seven [field guide](../examples/workflows/README.md) pages. The install command comes from the [README](../README.md). Follow the [Content discipline](content.md) and [trial voice](voice.md). Each example has a topic, illustration, evidence link, story headline, opening paragraph and a walkthrough. Follow the existing Markdown structure for a quoted $rigger prompt, an Inside Rigger section, a Sample result and one or more closing notes. Use a list with bold labels in each section. The same source supplies GitHub and the site. Keep the evidence type and the limits of each example clear. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v1.0.0. Review those links when changing the version.
+Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates the homepage, nine documentation chapters and seven [field guide](../examples/workflows/README.md) pages. The install command comes from the [README](../README.md). Follow the [Content discipline](content.md) and [trial voice](voice.md). Each example has a topic, illustration, evidence link, story headline, opening paragraph and a walkthrough. Follow the existing Markdown structure for a quoted $rigger prompt, an Inside Rigger section, a Sample result and one or more closing notes. Use a list with bold labels in each section. The same source supplies GitHub and the site. Keep the evidence type and the limits of each example clear. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v1.0.0. Review those links when changing the version.
 
 ```sh
 preview=$(mktemp -d)
@@ -14,7 +14,7 @@ Open [the project preview](http://127.0.0.1:8742/rigger/). The default build mar
 
 The first two lines of each chapter in `guide/` are its title and direct answer. The rest is trusted HTML. Put plain text prompts in `<pre>` elements to get copy controls. A link beginning with `@` points into the pinned release. Keep chapter order in `GUIDES` in the builder. Check the generated guide links after changing any heading or summary.
 
-Run `python3 -I -B site/replay.py` to verify the audiences in the illustrative launch. It uses `launch.json` and disposable Core state. Expect no initial readers, then positioning, page, ad, reply and segment, then none after revocation. Only the sales reply needs review on resume. The budget job never received the product decision.
+Run `python3 -I -B site/replay.py` to verify the audiences in the illustrative launch. It uses `launch.json` and disposable Core state. Expect no initial readers, then checkout, page, ad, design and reply, then none after revocation. Only the support reply needs review on resume. The budget job never received the pricing decision.
 
 ## Review an indexable candidate
 
