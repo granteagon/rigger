@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" width="420" height="236" role="img">
+<title>Make room for a new name</title>
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#152f33" opacity=".24"/></pattern></defs>
+<rect width="420" height="236" fill="#dac6ff"/>
+<rect width="420" height="236" fill="url(#dots)"/>
+<g stroke="#152f33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 37V22h15m346 0h15v15M22 199v15h15m346 0h15v-15" fill="none" stroke-width="2"/>
+<rect x="85" y="51" width="214" height="142" rx="8" fill="#152f33"/>
+<rect x="78" y="44" width="214" height="142" rx="8" fill="#fffbef"/>
+<path d="M99 73h166M99 154h166" fill="none" stroke-dasharray="4 8" stroke-width="2"/>
+<path d="M103 81l22 66h15l13-34 14 34h15l20-66h-17l-12 41-13-41h-14l-13 41-12-41Z" fill="#dbf475" />
+<path d="M194 147l26-66h16l27 66h-18l-5-14h-24l-5 14Z M222 118h13l-7-19Z" fill="#ff7047" fill-rule="evenodd"/>
+<circle cx="290" cy="150" r="38" fill="#80c4ff"/>
+<circle cx="327" cy="112" r="37" fill="#ff7047"/>
+<path d="M329 33v24m-12-12h24" fill="none" />
+</g>
+</svg>

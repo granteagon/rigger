@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" width="420" height="236" role="img">
+<title>Check spacing in the rendered button</title>
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#152f33" opacity=".24"/></pattern></defs>
+<rect width="420" height="236" fill="#b8ead7"/>
+<rect width="420" height="236" fill="url(#dots)"/>
+<g stroke="#152f33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 37V22h15m346 0h15v15M22 199v15h15m346 0h15v-15" fill="none" stroke-width="2"/>
+<rect x="79" y="51" width="269" height="147" rx="8" fill="#152f33"/>
+<rect x="72" y="44" width="269" height="147" rx="8" fill="#fffbef"/>
+<rect x="98" y="100" width="94" height="48" rx="24" fill="#80c4ff"/>
+<rect x="220" y="100" width="94" height="48" rx="24" fill="#dbf475"/>
+<path d="M192 87V64m28 23V64m-28 10h28M121 124h45m77 0h48m-192 43h72m12 0h18" fill="none" />
+<path d="M268 132l61 23-26 9-11 27Z" fill="#ff7047" />
+</g>
+</svg>

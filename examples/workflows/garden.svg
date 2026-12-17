@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 236" width="420" height="236" role="img">
+<title>Check the frost forecast</title>
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#152f33" opacity=".24"/></pattern></defs>
+<rect width="420" height="236" fill="#c2e4fe"/>
+<rect width="420" height="236" fill="url(#dots)"/>
+<g stroke="#152f33" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M22 37V22h15m346 0h15v15M22 199v15h15m346 0h15v-15" fill="none" stroke-width="2"/>
+<path d="M116 136h111l-12 63h-86Z" fill="#ff7047" />
+<rect x="104" y="119" width="134" height="21" rx="8" fill="#fffbef"/>
+<path d="M170 119Q172 75 214 56" fill="none" />
+<path d="M170 106Q101 106 100 48Q162 45 170 106Z" fill="#dbf475" />
+<path d="M180 85Q178 36 241 30Q243 81 180 85Z" fill="#dbf475" />
+<path d="M171 108l-42-36m52 12 32-31" fill="none" />
+<path d="M273 135V58a17 17 0 0 1 34 0v77a34 34 0 1 1-34 0Z" fill="#fffbef" />
+<circle cx="290" cy="164" r="16" fill="#80c4ff"/>
+<path d="M290 153V94m17-20h-11m11 36h-11" fill="none" />
+<path d="M63 104v46m-20-35 40 24m0-24-40 24M349 58v40m-18-30 36 20m0-20-36 20" fill="none" />
+</g>
+</svg>
