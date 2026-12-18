@@ -101,6 +101,11 @@ def rehearse(plan, data, *, compatible=True):
     rows = data["records"]
     require(isinstance(rows, list) and 1 <= len(rows) <= 100 and all(isinstance(r, dict) for r in rows)
             and strings([r.get("item") for r in rows]), "expected distinct synthetic items")
+    if data["rule"] == "settlements":
+        from settlements import rehearsal
+        fields(data, BASE)
+        return {"id": plan["id"], "task": plan["examples"][0], **rehearsal(data),
+                "needs_permission": {"approval_required": True, **boundary}, "action_authorized": False}
     if data["rule"] == "packing":
         selected, holds = packing(data)
     elif data["rule"] == "customer-care":
