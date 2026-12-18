@@ -92,7 +92,7 @@ This packet is fictional. Its credit and review answers apply only to the test. 
 }
 ```
 
-Inspect `clean_check`. Rigger validates the contribution and previews an import in a disposable home. Without the filter, both Map and Novel appear. With it, only Map qualifies. Core can also compare hold reasons for packing and returns or distinguish repeated notices from distinct settlements. A simulation cannot establish how well a real skill works.
+Inspect `clean_check`. Rigger validates the contribution and previews an import in a disposable home. Without the filter, both Map and Novel appear. With it, only Map qualifies. Core can also compare hold reasons for packing and returns or distinguish repeated notices from distinct settlements. The [team examples](starters.md) also test a brand-specific edit, a mobile contract or a duplicate execution notice. A simulation cannot establish how well a real skill works.
 
 Check the simulated capability matches. Ask the recipient to verify that a local skill can read the table and reproduce the expected result. Map its local name to `table-reader` during [adoption](exchange.md). Stop if that skill is missing. Without `voice-review`, a person can review the draft.
 

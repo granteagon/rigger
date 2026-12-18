@@ -12,6 +12,9 @@ Run `python3 -I -B "<skill-directory>/scripts/examples.py" print-shop`. Substitu
 | Business Strategy · `business-strategy` | Pickup meets the margin floor. Rush delivery falls short. |
 | Product Management · `product-management` | Pickup timing comes up in four interviews and merits a closer look. |
 | SaaS Company · `saas-company` | Investigate a double-charge report, draft a Support reply and hand the open question to Engineering. |
+| Social Media Team · `social-media-team` | Draft two launch posts. Find the claim the brief cannot support. |
+| Engineering Department · `engineering-department` | Catch an API change that breaks a mobile client even when both test suites pass. |
+| Trading Floor · `trading-floor` | Reconcile a paper ledger. Find a duplicate fill and a stale quote. |
 | Solo Founder · `solo-founder` | Combine strategy, product, engineering and marketing. Choose just the pieces you want. |
 | Independent print shop · `print-shop` | Compare two proofs, pick paid shirts and draft a return reply. |
 | Sensor-informed garden · `garden` | With frost forecast, propose covering east bed seedlings. Request a new west bed reading. |
@@ -25,6 +28,40 @@ Run `python3 -I -B "<skill-directory>/scripts/examples.py" saas-company`. The fi
 In the simulation, the reviewer asks Support to count distinct settlements per order. Compare `later.without_check` with `later` for the same second order. The original review leaves two notifications unresolved. Two different settlement IDs now send the case to a billing reviewer. A repeated notification counts once. An incomplete record stays open. Nobody receives a message or a refund.
 
 To see what a real workflow would need, pass `{"choice":{"starters":["saas-company"]}}` to `setup.py preview` on stdin. Look for the payment evidence and table reader plus optional voice and test review. Preview creates nothing.
+
+## “Can we say it cuts no-shows in half?”
+
+Run `python3 -I -B "<skill-directory>/scripts/examples.py" social-media-team`. Compare the short post with the LinkedIn draft. The release note confirms that the team can see open shifts. It gives no figure for missed shifts. Keep the 50% claim out of both posts.
+
+Read the editor’s revision. Then compare `later.without_check.draft` with `later.draft` for the next launch. “Our best update yet” becomes “See who took your Saturday shift without chasing a reply.”
+
+Check `other_cases`. The same reviewer uses Thimble’s voice without Lantern’s editor note. The sock photo needs approval. The text is ready for review. A withdrawn fabric claim stops the affected draft. The social lead decides what to publish. The demo cannot post, schedule, contact anyone or spend money.
+
+## “Both suites passed. Why hold the release?”
+
+Run `python3 -I -B "<skill-directory>/scripts/examples.py" engineering-department`. The mobile client still needs `total_cents`. Read `first.handoffs` for the reproduction, proposed fix and rollback condition. The help correction can proceed to review.
+
+Compare `later.without_check` with `later`. The new review catches the removal of `ready_at`. Keeping that field and adding `window_start` passes the compatibility check. In the last case, the API tests cover a different revision and the mobile results are missing. The maintainer decides what to merge and deploy. No repository or CI access is necessary.
+
+To include the simpler check summary, run `examples.py engineering engineering-department` with the same interpreter and script path. The original `marketing` starter also works independently.
+
+## “Did the desk count a fill twice?”
+
+Run `python3 -I -B "<skill-directory>/scripts/examples.py" trading-floor`. Read `first.lines` alongside the draft exceptions. The desk started with 100 units. It received 12 of 20 and cancelled the remaining 8. The duplicate notice adds nothing. The expected close is 112. The paper blotter shows 124.
+
+The quote is eight minutes old. The limit is five minutes. The quantity is known, but the valuation stays open. The second instrument reconciles at 35 units. Values are in cents.
+
+Compare the first line of `later.without_check` with the first line of `later`. Two seven-unit fills have distinct IDs. A third notice repeats one ID. Counting by ID changes 133 to 126. A conflicting ID on another instrument needs a desk reviewer. The clock, instruments and fills are fictional. The demo gives no trading advice and has no broker connection.
+
+## Preview the team you want
+
+Run `python3 -I -B "<skill-directory>/scripts/setup.py" preview`. Supply this JSON on standard input. Keep just the names you want to try.
+
+```json
+{"choice":{"starters":["social-media-team","engineering-department","trading-floor"]}}
+```
+
+Look for the missing voice reviewer, test reviewer and table reader. Review the source questions and optional skills. Preview saves nothing and makes no connections. You can stop here. The simulated lessons stay in the examples.
 
 ## What changes on a second run?
 
