@@ -6,11 +6,15 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import campaign
+import settlements
 from bindings import freshness, timestamp
 from blueprint import compose, portable, unique, validate
 from setup import ROOT, catalog, expand, manifest
 from task import require, text
 from workspace import fields, identifier, strings
+
+REHEARSALS = {"settlements": settlements, "campaign": campaign}
 
 BASE = ["schema", "blueprint", "version", "synthetic", "authority", "sources",
         "needs_permission", "rule", "records", "expected"]
@@ -101,10 +105,11 @@ def rehearse(plan, data, *, compatible=True):
     rows = data["records"]
     require(isinstance(rows, list) and 1 <= len(rows) <= 100 and all(isinstance(r, dict) for r in rows)
             and strings([r.get("item") for r in rows]), "expected distinct synthetic items")
-    if data["rule"] == "settlements":
-        from settlements import rehearsal
+    require(text(data["rule"]), "expected a rule name")
+    if data["rule"] in REHEARSALS:
         fields(data, BASE)
-        return {"id": plan["id"], "task": plan["examples"][0], **rehearsal(data),
+        result = REHEARSALS[data["rule"]].rehearsal(data)
+        return {"id": plan["id"], "task": plan["examples"][0], **result, "simulated": True,
                 "needs_permission": {"approval_required": True, **boundary}, "action_authorized": False}
     if data["rule"] == "packing":
         selected, holds = packing(data)
