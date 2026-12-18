@@ -7,6 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import campaign
+import release_review
 import settlements
 from bindings import freshness, timestamp
 from blueprint import compose, portable, unique, validate
@@ -14,7 +15,8 @@ from setup import ROOT, catalog, expand, manifest
 from task import require, text
 from workspace import fields, identifier, strings
 
-REHEARSALS = {"settlements": settlements, "campaign": campaign}
+REHEARSALS = {"settlements": settlements, "campaign": campaign,
+              "consumer-contract": release_review}
 
 BASE = ["schema", "blueprint", "version", "synthetic", "authority", "sources",
         "needs_permission", "rule", "records", "expected"]
