@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "id": "saas-company",
+  "version": "1.0.0",
+  "core": {"min": "1.0.0", "before": "2.0.0"},
+  "contract": 2,
+  "visibility": "private",
+  "required": ["table-reader"],
+  "optional": ["voice-review", "test-review"],
+  "sources": {"payment-events": "Which attempts failed or settled for this order, and is the evidence complete?"},
+  "workflow": {"id": "investigate-charge", "purpose": "Draft a Support reply and a reviewed Engineering handoff about a possible duplicate charge"},
+  "learning": "Check distinct settlements per order against a fresh case and a repeated notification.",
+  "examples": ["I clicked twice. Was I charged twice?"],
+  "verification": [
+    "Trace each payment attempt and hold conflicting or incomplete evidence.",
+    "Give Engineering only reviewed facts and the open question.",
+    "Keep identifiers out of the reply. Leave replies and refunds for human approval."
+  ]
+}

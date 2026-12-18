@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "blueprint": "saas-company",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": ["payment-events"],
+  "needs_permission": {"approver": "billing-owner", "action": "replies-and-refunds"},
+  "rule": "settlements",
+  "records": [
+    {"item": "order-a", "complete": true, "events": [
+      {"event": "evt-one", "attempt": "try-one", "state": "failed"},
+      {"event": "evt-two", "attempt": "try-two", "state": "settled", "settlement": "charge-one"}
+    ]},
+    {"item": "order-b", "complete": true, "events": [
+      {"event": "evt-three", "attempt": "try-three", "state": "settled", "settlement": "charge-two"},
+      {"event": "evt-four", "attempt": "try-four", "state": "settled", "settlement": "charge-three"}
+    ]},
+    {"item": "order-c", "complete": true, "events": [
+      {"event": "evt-five", "attempt": "try-five", "state": "settled", "settlement": "charge-four"},
+      {"event": "evt-five", "attempt": "try-five", "state": "settled", "settlement": "charge-four"}
+    ]},
+    {"item": "order-d", "complete": false, "events": []}
+  ],
+  "expected": ["hold", "refund-review", "hold", "unresolved"]
+}

@@ -3,7 +3,7 @@ from task import require
 from workspace import fields, identifier
 
 
-def investigate(order):
+def investigate(order, *, reconcile=True):
     fields(order, ["item", "complete", "events"])
     events = order["events"]
     require(identifier(order["item"]) and type(order["complete"]) is bool
@@ -27,7 +27,12 @@ def investigate(order):
             settlements.add(settlement)
         timeline.append(event)
     count = len(settlements) if reliable else None
-    if count is None:
+    if not reconcile and count is not None and sum(e["state"] == "settled" for e in events) > 1:
+        # The first review only observes notifications. Multiple notices need investigation.
+        count = None
+        decision, reason = "unresolved", "Multiple settlement notices could describe one payment."
+        reply = "We’re checking whether the payment notices refer to the same transaction."
+    elif count is None:
         decision, reason = "unresolved", "Request complete, consistent payment evidence."
         reply = "We’re still checking your order. We can’t confirm how many payments went through yet."
     elif count > 1:
@@ -50,13 +55,11 @@ def investigate(order):
 def rehearsal(data):
     cases = data["records"]
     require(len(cases) >= 2, "include a second order")
-    results = [investigate(order) for order in cases]
+    results = [investigate(order, reconcile=i > 0) for i, order in enumerate(cases)]
     require([r["decision"] for r in results] == data["expected"], "unexpected settlement decision")
     first, second = results[:2]
     first["held"] = ["refund"]
-    # A notification-only review can't distinguish retries from distinct settlements.
-    baseline = {"decision": "unresolved", "draft": ["We’re checking your payment history."],
-                "reason": "The original review did not reconcile settlement IDs."}
+    baseline = investigate(cases[1], reconcile=False)
     return {"first": first,
             "simulated_approval": "Count distinct settlement IDs per order before recommending a refund review.",
             "later": {**second, "without_check": baseline, "hold_reasons": {"refund": second["reason"]}},
