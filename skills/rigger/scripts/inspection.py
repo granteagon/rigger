@@ -15,18 +15,19 @@ def binding(reference):
     return "opaque-" + knowledge.digest(reference)[:12]
 
 
-def workflow_view(base, revision, spec, name, view, catalog):
+def workflow_view(base, revision, spec, name, view, catalog, *, restricted=False):
     flow = spec["workflows"][name]
     factory = flow["factory"]
     result = {"workspace": base.name, "revision": revision, "factory": factory,
               **spec["factories"][factory], "workflow": name, "purpose": flow["purpose"],
-              "resources": flow.get("uses", {}), "handoffs": sorted(flow.get("handoffs", {})),
+              "resources": flow.get("uses", {}), "handoffs": [] if restricted else sorted(flow.get("handoffs", {})),
               "memory": view, "skills": {}, "warnings": [],
               "settings": {"owner": f"factories.{factory}", "workflow": f"workflows.{name}",
                            "memory": "owner decision journal, scoped to this workflow"}}
     result["workflow_checks"] = flow.get("checks", [])
     result["review_blueprint"] = flow.get("review_blueprint")
-    result["edit"] = {"workflow": name, "settings": ["binding", "voice", "checks"]}
+    if not restricted:
+        result["edit"] = {"workflow": name, "settings": ["binding", "voice", "checks"]}
     result["settings"]["local"] = f"workflows.{name}"
     requested = {}
     pin = spec.get("blueprints", {}).get(factory)
@@ -51,9 +52,10 @@ def workflow_view(base, revision, spec, name, view, catalog):
         if role in attached:
             ref = bindings(spec, flow)[role]
             local = role in flow.get("bindings", {})
-            row.update(reference=binding(ref), definition=f"workflows.{name}.bindings.{role}" if local else f"specialists.{role}", status="referenced",
-                       uses=sorted(key for key, other in spec["workflows"].items()
-                                   if bindings(spec, other).get(role) == ref))
+            uses = [name] if restricted else sorted(
+                key for key, other in spec["workflows"].items() if bindings(spec, other).get(role) == ref)
+            definition = f"workflows.{name}.bindings.{role}" if local else f"specialists.{role}"
+            row.update(reference=binding(ref), definition=definition, status="referenced", uses=uses)
             if catalog is not None and identifier(ref):
                 row["status"] = "verified" if catalog["skills"].get(role) == ref else "missing"
         if row["status"] == "missing":
@@ -127,7 +129,32 @@ def authorized_history(base, key, name, spec, view):
     return records, pending
 
 
-def run_view(base, key, name, spec, view, summary=False):
+def differences(then, now):
+    return {key: {"then": then.get(key), "now": now.get(key)}
+            for key in sorted(then.keys() | now.keys()) if then.get(key) != now.get(key)}
+
+
+def changes_since(header, spec, view, revision):
+    """Compare authorized configuration only. Do not reopen live resources or old decision text."""
+    pinned = header["selection"]
+    flow = spec["workflows"][pinned["workflow"]]
+    old = {k: binding(v) for k, v in pinned["specialists"].items()}
+    now = {k: binding(v) for k, v in bindings(spec, flow).items()}
+    pin = spec.get("blueprints", {}).get(flow["factory"], {}).get("manifest")
+    if pin and pin["workflow"]["id"] != pinned["workflow"]:
+        pin = None
+    prior = pinned.get("blueprint")
+    return {"revision": revision, "skills": differences(old, now),
+            "decisions": differences(header["decisions"], knowledge.dependencies(view))
+            if "decisions" in header else "unknown",
+            "settings": [k for k in ("voice", "checks", "review_blueprint") if pinned.get(k) != flow.get(k)],
+            "blueprint": differences({k: (prior or {}).get(k) for k in ("id", "version")},
+                                     {k: (pin or {}).get(k) for k in ("id", "version")}),
+            "resource_checks": differences({k: v["checks"] for k, v in pinned["resources"].items()},
+                                           {k: v["checks"] for k, v in flow.get("uses", {}).items()})}
+
+
+def run_view(base, key, name, spec, view, summary=False, *, restricted=False, revision=None):
     records, pending = authorized_history(base, key, name, spec, view)
     header = records[0]
     pinned = header["selection"]
@@ -138,8 +165,8 @@ def run_view(base, key, name, spec, view, summary=False):
     if summary:
         return data
     plan = pinned.get("blueprint")
-    data.update(factory=pinned["factory"], workflow=name, received_from=header.get("handoff", {}).get("from"),
-                handed_off_to=delivered(base, key, header, spec["workflows"][name]) if review else [],
+    data.update(factory=pinned["factory"], workflow=name, received_from=None if restricted else header.get("handoff", {}).get("from"),
+                handed_off_to=delivered(base, key, header, spec["workflows"][name]) if review and not restricted else [],
                 blueprint={k: plan[k] for k in ("id", "version")} if plan else None,
                 checks={k: v["checks"] for k, v in pinned["resources"].items()},
                 verification=plan["verification"] if plan else [],
@@ -159,6 +186,8 @@ def run_view(base, key, name, spec, view, summary=False):
         checks = assess(records[1]["content"], header["content"]["sources"])["checks"]
         data["source_gaps"] = sorted({c["freshness"] if c["freshness"] != "current" else c["state"]
                                       for c in checks if c["use"] == "gap"})
+    if revision is not None:
+        data["since_run"] = changes_since(header, spec, view, revision)
     if not trace:
         data["warning"] = "No usage record. The pinned setup only shows what was available."
     return data
@@ -192,15 +221,16 @@ def inspect(args, catalog):
     base = space_path(space)
     revision, spec = current(base)
     name = args.workflow
+    restricted = bool(args.reader)
     view = knowledge.recall(spec, knowledge.journal(base)[0], name)
     if not args.run:
-        result = workflow_view(base, revision, spec, name, view, catalog)
+        result = workflow_view(base, revision, spec, name, view, catalog, restricted=restricted)
         result["recent_runs"] = recent(base, name, spec, view)
         return result
-    first = run_view(base, args.run, name, spec, view)
+    first = run_view(base, args.run, name, spec, view, restricted=restricted, revision=revision)
     if not args.compare:
         return first
-    other = run_view(base, args.compare, name, spec, view)
+    other = run_view(base, args.compare, name, spec, view, restricted=restricted, revision=revision)
     return {"before": first, "after": other,
             "changed": sorted(k for k in first.keys() | other.keys()
-                              if k != "run" and first.get(k) != other.get(k))}
+                              if k not in ("run", "since_run") and first.get(k) != other.get(k))}

@@ -224,6 +224,11 @@ class DiagnosisTest(EvidenceCase):
         self.assertEqual(mixed["contrary"], [contrary])
         self.assertFalse(mixed["candidates"])
 
+    def test_blocked_jobs_do_not_suggest_blueprints(self):
+        runs = [self.observe("missing-input", job="packing") for _ in range(2)]
+        items = self.diagnose(self.select(runs))["findings"]
+        self.assertEqual([item["kind"] for item in items], ["missing-input", "missing-input"])
+
     def test_gaps_and_holds(self):
         runs = [self.observe("missing-input"), self.observe("missing-skill"), self.observe("conflict"),
                 self.observe("deliberate"), self.observe(stale=True), self.observe(hold="owner-review"),

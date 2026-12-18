@@ -121,6 +121,10 @@ class InspectionTest(WorkspaceCase):
         self.assertEqual((rows[0]["status"], rows[0]["outcome"]), ("complete", "held"))
         result = self.inspect("pack", "--run", first, "--compare", second)
         self.assertTrue({"layout", "available_skills", "cited_decisions"} <= set(result["changed"]))
+        delta = result["before"]["since_run"]
+        self.assertEqual(delta["decisions"], {"tone": {"then": 1, "now": 2}})
+        self.assertEqual(delta["skills"], {"voice": {"then": "plain", "now": "new-voice"}})
+        self.assertEqual(result["after"]["since_run"]["decisions"], {})
         for n, side in enumerate(("before", "after"), 1):
             row = result[side]
             self.assertEqual(row["layout"], n)

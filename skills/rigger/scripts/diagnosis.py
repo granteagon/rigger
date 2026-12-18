@@ -22,9 +22,22 @@ def validate_catalog(catalog):
                 and strings(needs) and all(map(identifier, needs)), "invalid skill entry")
 
 
-def scope(base, packet):
+def reader_spec(spec, reader):
+    """Limit matching and rehearsal to the reader's own workflow and Blueprint."""
+    if reader is None:
+        return spec
+    flow = spec["workflows"][reader]
+    factory = flow["factory"]
+    pin = spec.get("blueprints", {}).get(factory)
+    visible = pin and pin["manifest"]["workflow"]["id"] == reader
+    return {"workflows": {reader: flow}, "factories": {factory: spec["factories"][factory]},
+            "specialists": bindings(spec, flow), "blueprints": {factory: pin} if visible else {}}
+
+
+def scope(base, packet, *, reader=None):
     fields(packet, ["runs"], ["catalog"])
     selection = mapping(packet["runs"])
+    require(reader is None or set(selection) == {reader}, "select only the authorized workflow")
     require(selection and all(strings(keys) and keys for keys in selection.values()),
             "select runs by their authorized workflow")
     keys = [key for runs in selection.values() for key in runs]
@@ -40,17 +53,24 @@ def scope(base, packet):
         rows[name] = []
         for key in sorted(keys):
             try:
-                row = run_view(base, key, name, spec, view)
+                row = run_view(base, key, name, spec, view, restricted=reader is not None)
             except (ValueError, OSError, TypeError, KeyError, AttributeError):
-                excluded.append({"run": key, "reason": "unavailable to this reader or incomplete"})
+                exclusion = {"reason": "unavailable to this reader or incomplete"}
+                if reader is None:
+                    exclusion["run"] = key
+                excluded.append(exclusion)
                 continue
             rows[name].append(row)
     report = {"workspace": base.name, "revision": rev, "window": "Only the selected runs",
               "included": {k: [r["run"] for r in v] for k, v in rows.items()}, "excluded": excluded,
               "skills": sorted(catalog.get("skills", {})), "blueprints": catalog.get("blueprints", []),
               "limits": "No external search, execution, installation or workspace changes."}
-    report["scope"] = fingerprint([report, packet, spec, readers, rows])
-    return report, spec, readers, rows
+    if reader is not None:
+        report["reader"] = reader
+        report["scope"] = fingerprint([report, packet, readers, rows])
+    else:
+        report["scope"] = fingerprint([report, packet, spec, readers, rows])
+    return report, reader_spec(spec, reader), readers, rows
 
 
 def alternatives(catalog, role, check, original):
@@ -88,8 +108,6 @@ def findings(spec, name, view, rows, catalog):
                "next": "Resolve conflicting decisions with the owner before attributing failures."}
     for row in rows:
         run = row["run"]
-        if row["job"]:
-            jobs[row["job"]].append(run)
         observations = row["observations"]
         if row["source_gaps"]:
             yield {"kind": "missing-input", "evidence": [run], "gaps": row["source_gaps"],
@@ -100,6 +118,8 @@ def findings(spec, name, view, rows, catalog):
                    "next": "Record a named check and the role actually used on the next review."}
             continue
         blocked = any(o["result"] not in ("pass", "fail") for o in observations)
+        if row["job"] and not blocked and not view["conflicts"] and row["outcome"] == "ready":
+            jobs[row["job"]].append(run)
         for obs in observations:
             check, role, result = obs["check"], obs.get("role"), obs["result"]
             if result not in ("pass", "fail"):
@@ -142,8 +162,9 @@ def findings(spec, name, view, rows, catalog):
                        "No unused match in the selected catalog. Check the workflow ID or keep local practice."}
 
 
-def review(base, packet, confirmed, dismiss=None):
-    report, spec, readers, rows = scope(base, packet)
+def review(base, packet, confirmed, dismiss=None, *, reader=None):
+    require(reader is None or dismiss is None, "restricted review is read-only")
+    report, spec, readers, rows = scope(base, packet, reader=reader)
     require(confirmed == report["scope"], "review the current scope and exclusions first")
     catalog = packet.get("catalog", {})
     output = []
@@ -155,6 +176,9 @@ def review(base, packet, confirmed, dismiss=None):
             pattern["counterexample"] = bool(item.get("contrary"))
             token = fingerprint([base.name, pattern, knowledge.context(spec, name),
                                  knowledge.dependencies(readers[name])])
+            if reader is not None:
+                output.append(dict(item, finding=fingerprint(["reader", reader, token])))
+                continue
             folder = base / "dismissals"
             if folder.exists() or folder.is_symlink():
                 path = directory(folder) / (token + ".json")

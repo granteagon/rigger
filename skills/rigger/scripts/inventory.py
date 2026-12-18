@@ -234,12 +234,17 @@ if __name__ == "__main__":
     scope.add_argument("--all", action="store_true", help="include all private workspaces and task factories")
     parser.add_argument("--personal", action="store_true", help="include skill names mentioned in personal extensions")
     parser.add_argument("--workflow", help="inspect one authorized workflow within --space")
+    parser.add_argument("--reader", action="append", help="restrict output to one authorized workflow")
     parser.add_argument("--run", help="inspect a workspace run for the selected reader")
     parser.add_argument("--compare", help="compare --run with another run of this workflow")
     parser.add_argument("--catalog", action="store_true", help="read verified skill matches from stdin")
     parser.add_argument("--json", action="store_true", help="return structured data")
     try:
         args = parser.parse_args()
+        if args.reader is not None:
+            require(len(args.reader) == 1 and identifier(args.reader[0]) and args.space
+                    and args.workflow in (None, args.reader[0]), "select one authorized workflow")
+            args.workflow = args.reader[0]
         if args.workflow or args.catalog or args.run or args.compare:
             from inspection import inspect
             catalog_data = json.load(sys.stdin, object_pairs_hook=unique) if args.catalog else None

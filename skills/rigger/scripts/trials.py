@@ -2,7 +2,7 @@
 import json
 
 from blueprint import fingerprint, portable, unique
-from diagnosis import review
+from diagnosis import reader_spec, review
 from examples import rehearse
 from inspection import run_view
 import knowledge
@@ -102,9 +102,10 @@ def compare(fixture, check, pair):
     return {"cases": observations, "corrections_needed": {k: len(v) for k, v in missed.items()}}, verdict
 
 
-def trial(base, packet, confirmed, approval):
+def trial(base, packet, confirmed, approval, *, reader=None):
+    require(reader is None or approval is None, "restricted review is read-only")
     fields(packet, ["selection", "finding", "candidate", "fixture"])
-    report = review(base, packet["selection"], confirmed)
+    report = review(base, packet["selection"], confirmed, reader=reader)
     item = next((x for x in report["findings"] if x["finding"] == packet["finding"]), None)
     require(item, "finding unavailable, dismissed or changed")
     candidate = next((c for c in item.get("candidates", []) if c["id"] == packet["candidate"]), None)
@@ -122,7 +123,7 @@ def trial(base, packet, confirmed, approval):
     elif candidate["kind"] == "skill":
         pair = skill_pair(item, candidate, packet["selection"]["catalog"])
     else:
-        pair = blueprint_pair(item, candidate, spec)
+        pair = blueprint_pair(item, candidate, reader_spec(spec, reader))
     if not pair:
         require(not approval, "safe rehearsal unavailable")
         result.setdefault("blocked", "No compatible offline rehearsal for this baseline and candidate.")
@@ -132,6 +133,8 @@ def trial(base, packet, confirmed, approval):
     result.update(measured=measured, judgment=judgment)
     if judgment != "improved":
         require(not approval, "trial did not improve both cases safely")
+        return result
+    if reader is not None:
         return result
     prediction = {"check": check, "candidate": candidate["id"], "version": candidate["version"],
                   "evidence": fingerprint([confirmed, packet, result])}
