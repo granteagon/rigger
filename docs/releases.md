@@ -13,7 +13,7 @@ Use `MAJOR.MINOR.PATCH`. Increment the patch for compatible fixes and the minor 
 3. Run the [compatibility matrix](compatibility.md) with all historical tags available. Record the package tree and any unverified environments. Run the following with the proposed stable tag. A development version must fail this check.
 
 ```sh
-tag=v1.0.0
+tag=v1.1.0
 python3 - "$tag" <<'PY'
 import json, re, sys
 from pathlib import Path

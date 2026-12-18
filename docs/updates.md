@@ -1,6 +1,14 @@
 # Updates and recovery
 
-Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 1.0.0 keeps repository factory contract 2.
+Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 1.1.0 keeps repository factory contract 2.
+
+## Moving from 1.0.0
+
+No factory migration is required. Back up the installed skill, its installer record and your private Rigger data before you update. Existing Blueprint selections stay pinned. Installing Core does not adopt a starter or apply a recommendation.
+
+To reverse a [workflow change](../skills/rigger/references/workflow-maintenance.md#approve-or-restore-a-change), preview its restore point in Core 1.1.0. Confirm the exact restore separately. A Core rollback only replaces the installed package.
+
+Core 1.0.0 cannot use the new workflow overrides or review tools. If you roll back Core, keep the workspace, run history and restore points intact. Return to a compatible Core before you resume work that uses those features.
 
 ## Moving from 0.5.0
 

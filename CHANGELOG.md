@@ -1,5 +1,13 @@
 # Rigger changes
 
+## 1.1.0 (2026-12-18)
+
+- [Trace a draft](skills/rigger/references/workspaces.md#inspect-rigger) to the writer and voice decisions its reviewer recorded. See what changed since that run. A host can limit the report to one workflow.
+- [Test a correction](skills/rigger/references/workflow-maintenance.md) on the original case, a fresh case and a control. Owners can preview the impact, approve one change and restore it if a later draft gets worse.
+- [Try four offline team examples](skills/rigger/references/starters.md) with invented data. Investigate a disputed charge, review a launch campaign, catch an API change that breaks a client or reconcile a simulated trading desk. Each example leaves a decision with a person.
+- [Review a practice for reuse](skills/rigger/references/curation.md). Check the evidence and counterexamples privately. Test an invented example in a clean workspace before you approve an export.
+- Factory contract 2 and Blueprint schema 1 stay current. No factory migration is required. [Check recovery limits](docs/updates.md#moving-from-100) before you use new workflow settings.
+
 ## 1.0.0 (2026-12-17)
 
 - [Check compatibility](docs/compatibility.md) and reproduce direct upgrades from earlier packages. Factory contract 2 and Blueprint schema 1 stay current.
