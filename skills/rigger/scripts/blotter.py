@@ -98,3 +98,11 @@ def rehearsal(data):
     later["without_check"] = reconcile(data["records"][1], by_id=False)
     return {"first": first, "simulated_approval": CHECK, "later": later, "other_cases": others,
             "human_decision": "A desk reviewer must resolve exceptions before signing off the paper ledger."}
+
+
+def contrast(result):
+    later = result["later"]
+    for raw, checked in zip(later["without_check"]["lines"], later["lines"]):
+        if raw["difference"] and checked["difference"] == 0:
+            return raw["expected_close"], checked["expected_close"]
+    raise ValueError("show an execution ID check that reconciles a discrepancy")

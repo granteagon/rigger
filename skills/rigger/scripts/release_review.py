@@ -71,3 +71,12 @@ def rehearsal(data):
     later["without_check"] = review(rows[1], check=False)
     return {"first": first, "simulated_approval": CHECK, "later": later, "other_cases": others,
             "human_decision": "The maintainer decides whether to merge and deploy each change."}
+
+
+def contrast(result):
+    later = result["later"]
+    before, after = later["without_check"]["draft"][0]["decision"], later["draft"][0]["decision"]
+    require(before == "eligible for review" and after == "hold"
+            and any(case["draft"][0]["decision"] == "eligible for review" for case in result["other_cases"]),
+            "show a breaking change and an eligible compatible change")
+    return before, after

@@ -306,6 +306,47 @@ class TransferTest(CurationCase):
                     self.assertEqual(set(result["without"]), set(result["with"]))
                     self.assertTrue(all(result["with"].values()))
 
+    def test_team_comparisons(self):
+        packet = self.packet()
+        for name in ("social-media-team", "engineering-department", "trading-floor"):
+            with self.subTest(name=name):
+                manifest = json.loads((self.pkg / "blueprints" / (name + ".json")).read_bytes())
+                fixture = json.loads((self.pkg / "fixtures" / (name + ".json")).read_bytes())
+                for field in ("schema", "blueprint", "version", "authority", "sources"):
+                    del fixture[field]
+                packet["choice"]["wording"] = dict(trigger=manifest["workflow"]["purpose"],
+                    capability=manifest["required"][0], technique=manifest["learning"],
+                    verification=manifest["verification"][0], failure_case=manifest["verification"][1],
+                    limits=manifest["verification"][2])
+                packet["selection"] = self.curate("select", packet["choice"])["selection"]
+                packet["package"].update(id="team-study", workflow="team-study-review",
+                    sources=manifest["sources"], optional=manifest["optional"],
+                    fixture=fixture, example=manifest["examples"][0])
+                fresh = deepcopy(fixture["records"])
+                for row in fresh:
+                    row["item"] = "new-" + row["item"]
+                packet["fresh"] = dict(records=fresh, expected=fixture["expected"])
+                if name == "social-media-team":
+                    fresh[1]["benefit"] = "See your next shift in the handover list."
+                elif name == "engineering-department":
+                    fresh[1]["api"]["revision"] = fresh[1]["tests"]["api"]["revision"] = "api-101"
+                else:
+                    fresh[1]["positions"][0].update(opening=10, blotter=24)
+                    packet["fresh"]["expected"] = [[112, 35], [24, None]]
+                proof = self.curate("export", packet)["clean_check"]["comparison"]
+                self.assertEqual(proof["check"], manifest["learning"])
+                if name == "social-media-team":
+                    self.assertIn("best update", proof["without"])
+                    self.assertIn("handover list", proof["with"])
+                    fresh[1]["style"] = "playful"
+                elif name == "engineering-department":
+                    self.assertEqual((proof["without"], proof["with"]), ("eligible for review", "hold"))
+                    fresh[1]["tests"]["api"]["revision"] = "stale"
+                else:
+                    self.assertEqual((proof["without"], proof["with"]), (31, 24))
+                    fresh[1]["positions"][0]["fills"].pop()
+                self.curate("export", packet, ok=False)
+
     def test_approval_bound_to_source_and_packet(self):
         packet = self.packet()
         token = self.curate("export", packet)["digest"]

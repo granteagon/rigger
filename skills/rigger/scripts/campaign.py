@@ -72,3 +72,11 @@ def rehearsal(data):
     later["without_check"] = baseline
     return {"first": first, "simulated_approval": CHECK, "later": later, "other_cases": others,
             "human_decision": "The social lead must approve the final copy and artwork before publication."}
+
+
+def contrast(result):
+    later = result["later"]
+    before, after = later["without_check"]["draft"], later["draft"]
+    require(later["applied"] == [CHECK] and before and after and before["short_post"] != after["short_post"]
+            and not result["other_cases"][0]["applied"], "show a scoped edit on an approved brief")
+    return before["short_post"], after["short_post"]

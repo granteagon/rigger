@@ -193,3 +193,95 @@ class TradingTest(TeamCase):
         self.assertIn("paper-lark.execution", result["held"])
         b["fills"][0]["units"] = True
         self.rerun(ok=False)
+
+
+class CollectionTest(TeamCase):
+    starters = {
+        "social-media-team": ("voice-review", ["artwork-review"], ["brand-guide", "launch-brief"]),
+        "engineering-department": ("test-review", ["contract-review"], ["consumer-contracts", "release-candidates"]),
+        "trading-floor": ("table-reader", ["risk-review"], ["paper-blotter", "paper-quotes"]),
+        "saas-company": ("table-reader", ["test-review", "voice-review"], ["payment-events"]),
+    }
+
+    def test_discovery_and_preview(self):
+        choices = self.call("options", script="setup")["starters"]
+        together = self.demo(*self.starters)
+        for name, result in zip(self.starters, together):
+            with self.subTest(name=name):
+                self.assertIn(name, choices)
+                self.assertEqual(self.demo(name), [result])
+                self.assertTrue(result["simulated"])
+                self.assertTrue(result["first"]["draft"])
+                self.assertTrue(result["first"]["held"])
+                self.assertTrue(result["simulated_approval"])
+                self.assertTrue(result["later"]["without_check"])
+                self.assertTrue(result["human_decision"])
+                self.assertTrue(result["needs_permission"]["approval_required"])
+                self.assertFalse(result["action_authorized"])
+                required, optional, sources = self.starters[name]
+                packet = {"choice": {"starters": [name]}}
+                missing = self.call("preview", script="setup", data=packet)
+                self.assertFalse(missing["ready"])
+                self.assertEqual(missing["missing_required"], [required])
+                self.assertEqual(missing["missing_optional"], optional)
+                self.assertEqual(missing["missing_connections"], sources)
+                packet.update(skills={required: "local-reviewer"}, connections=sources)
+                preview = self.call("preview", script="setup", data=packet)
+                self.assertTrue(preview["ready"])
+                self.assertEqual(preview["reused"], packet["skills"])
+                self.assertEqual(preview["activations"], [])
+                self.assertFalse(self.call("cancel", script="setup")["workspace_changed"])
+                self.assertFalse((self.home / ".rigger").exists())
+
+    def test_composition_and_pins(self):
+        packet = {"choice": {"starters": ["engineering", "marketing", *self.starters]},
+                  "skills": {role: "local-" + role for role, _, _ in self.starters.values()},
+                  "connections": ["checks", "campaigns"] + [s for _, _, ids in self.starters.values() for s in ids]}
+        preview = self.call("preview", script="setup", data=packet)
+        self.assertTrue(preview["ready"])
+        self.assertEqual(len(preview["plans"]), 6)
+        self.assertEqual(preview["reused"], packet["skills"])
+        self.assertFalse((self.home / ".rigger").exists())
+        self.space = self.call("apply", preview["digest"], script="setup", data=packet)["workspace"]
+        for plan in preview["plans"]:
+            start = self.start(plan["workflow"])
+            self.assertEqual(start["selection"]["blueprint"]["id"], plan["id"])
+            self.assertFalse(start["knowledge"]["decisions"])
+            self.assertFalse(start["selection"]["resources"])
+
+    def test_contribution_and_exchange(self):
+        for name in self.starters:
+            with self.subTest(name=name):
+                self.fixture(name)
+                manifest = json.loads((self.pkg / "blueprints" / (name + ".json")).read_bytes())
+                bundle = dict(manifest=manifest, fixture=self.data)
+                preview = self.call("add", script="exchange", data=bundle)
+                self.assertEqual(preview["example"], self.demo(name)[0])
+                self.assertFalse(preview["workspace_changed"])
+                # Review a new submission in a disposable package without its installed entry.
+                (self.pkg / "blueprints" / (name + ".json")).unlink()
+                folder = self.home / name
+                folder.mkdir()
+                bundle["credit"] = dict(blueprint=name, version=manifest["version"], author="Test team",
+                                        origin="Fictional exercise", terms="Test fixture permission")
+                for key, content in bundle.items():
+                    (folder / (key + ".json")).write_text(json.dumps(content))
+                validated = self.call(folder, script="contribute")
+                self.assertTrue(validated["valid"])
+                self.assertTrue(validated["review_required"])
+                self.assertEqual(validated["example"], preview["example"])
+                self.data["records"][0]["action"] = "run a command"
+                self.call("add", script="exchange", data=bundle, ok=False)
+                self.assertFalse((self.home / ".rigger").exists())
+
+    def test_invalid_fixtures(self):
+        for name in self.starters:
+            for key, value in (("synthetic", False), ("authority", "act"), ("expected", [])):
+                with self.subTest(name=name, key=key):
+                    self.fixture(name)
+                    saved = self.path.read_bytes()
+                    self.data[key] = value
+                    self.rerun(ok=False)
+                    self.path.write_bytes(saved)
+            self.fixture(name)[0]["script"] = "sample"
+            self.rerun(ok=False)

@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blueprint import compose, unique
 import contribute
 import exchange
-from examples import rehearse
+from examples import REHEARSALS, rehearse
 from task import require
 from workspace import fields
 
@@ -29,6 +29,8 @@ def recipient(plan):
 def comparison_check(fixture):
     if fixture["rule"] == "settlements":
         return "Separate repeated notices from distinct settlements."
+    if fixture["rule"] in REHEARSALS:
+        return REHEARSALS[fixture["rule"]].CHECK
     if fixture["rule"] in ("at-most", "at-least"):
         relation = fixture["rule"].replace("-", " ")
         return f'Keep items with {fixture["metric"]} {relation} {fixture["limit"]}.'
@@ -50,6 +52,8 @@ def contrast(plan, fixture, fresh):
         before, after = later["without_check"]["decision"], later["decision"]
         require(before == "unresolved" and after == "refund-review"
                 and result["first"]["decision"] == "hold", "show distinct settlements and a negative case")
+    elif rule in REHEARSALS:
+        before, after = REHEARSALS[rule].contrast(result)
     elif rule in ("at-most", "at-least"):
         before, after = names, result["first"]["draft"]
         require(after and result["first"]["held"], "show a passing case and a counterexample")
