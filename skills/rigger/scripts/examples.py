@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import blotter
 import campaign
 import release_review
 import settlements
@@ -16,7 +17,7 @@ from task import require, text
 from workspace import fields, identifier, strings
 
 REHEARSALS = {"settlements": settlements, "campaign": campaign,
-              "consumer-contract": release_review}
+              "consumer-contract": release_review, "paper-ledger": blotter}
 
 BASE = ["schema", "blueprint", "version", "synthetic", "authority", "sources",
         "needs_permission", "rule", "records", "expected"]

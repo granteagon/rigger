@@ -16,7 +16,13 @@ class StarterTest(WorkspaceCase):
             for run in runs:
                 self.assertTrue(run["first"]["draft"])
                 self.assertTrue(run["simulated_approval"])
-                self.assertEqual(run["first"]["held"], list(run["later"]["hold_reasons"]))
+                if "hold_reasons" in run["first"]:
+                    # Distinct briefs or ledger sessions can have different exceptions.
+                    for case in (run["first"], run["later"]):
+                        self.assertEqual(case["held"], list(case["hold_reasons"]))
+                        self.assertTrue(all(case["hold_reasons"].values()))
+                else:
+                    self.assertEqual(run["first"]["held"], list(run["later"]["hold_reasons"]))
                 self.assertIs(run["needs_permission"]["approval_required"], True)
                 self.assertFalse(run["action_authorized"])
         self.assertFalse((self.home / ".rigger").exists())
