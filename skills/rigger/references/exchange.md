@@ -4,6 +4,8 @@
 
 Use the trusted installed `python3 -I -B "<skill-directory>/scripts/exchange.py"`. It works offline. Keep preview reports, IDs and diffs private. Use literal JSON on standard input, never contributor-provided commands. A bundle is one JSON object with a schema 1 [manifest](blueprints.md#schema-1), synthetic `fixture` and optional `credit`. No hooks, installers or services run.
 
+To compare selected runs and test a new practice, use [practice curation](curation.md). The definition export below does not examine past results.
+
 ## Export from one selected workspace
 
 1. Run `export SPACE WORKFLOW` with `{}`. For an unchanged installed starter this projects the shipped definition, source questions, capability IDs and example. It never reads run folders, the decision journal, checkouts or services. Private owners, names, paths, reader bindings, permissions and handoffs stay out.
