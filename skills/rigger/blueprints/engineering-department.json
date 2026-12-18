@@ -1,0 +1,17 @@
+{
+  "schema": 1, "id": "engineering-department", "version": "1.0.0",
+  "core": {"min": "1.0.0", "before": "2.0.0"}, "contract": 2, "visibility": "private",
+  "required": ["test-review"], "optional": ["contract-review"],
+  "sources": {
+    "release-candidates": "Which response fields change and which tests cover the proposed revisions?",
+    "consumer-contracts": "Which fields do supported mobile clients still read?"
+  },
+  "workflow": {"id": "check-consumers", "purpose": "Review release candidates against supported client contracts"},
+  "examples": ["Both suites passed. Will the order screen still open on a supported phone?"],
+  "learning": "Check the candidate response against the supported mobile contract before recommending release.",
+  "verification": [
+    "Match the test results to each revision. Review independent changes separately.",
+    "Give the API owner a minimal reproduction. Ask for a compatibility fix and rollback condition.",
+    "Leave merge and deployment decisions with the maintainer."
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1, "blueprint": "engineering-department", "version": "1.0.0", "synthetic": true,
+  "authority": "draft-only", "sources": ["release-candidates", "consumer-contracts"],
+  "needs_permission": {"approver": "maintainer", "action": "merge-and-deploy"},
+  "rule": "consumer-contract",
+  "records": [
+    {
+      "item": "rename-order-total", "endpoint": "Order detail",
+      "api": {"revision": "api-81", "before": ["id", "total_cents"], "after": ["id", "amount_cents"]},
+      "mobile": {"revision": "ios-17", "required": ["id", "total_cents"], "impact": "The order screen fails to open on iOS 17."},
+      "tests": {"api": {"revision": "api-81", "result": "passed"}, "mobile": {"revision": "ios-17", "result": "passed"}, "fix": {"revision": "help-14", "result": "passed"}},
+      "fix": {"revision": "help-14", "summary": "Correct a typo in the help index"}
+    },
+    {
+      "item": "remove-pickup-time", "endpoint": "Pickup detail",
+      "api": {"revision": "api-92", "before": ["id", "ready_at"], "after": ["id", "window_start"]},
+      "mobile": {"revision": "android-22", "required": ["ready_at"], "impact": "Android 22 cannot show the pickup time."},
+      "tests": {"api": {"revision": "api-92", "result": "passed"}, "mobile": {"revision": "android-22", "result": "passed"}, "fix": {"revision": "help-15", "result": "passed"}},
+      "fix": {"revision": "help-15", "summary": "Repair the help search label"}
+    },
+    {
+      "item": "add-pickup-window", "endpoint": "Pickup detail",
+      "api": {"revision": "api-93", "before": ["id", "ready_at"], "after": ["id", "ready_at", "window_start"]},
+      "mobile": {"revision": "android-22", "required": ["ready_at"], "impact": "Android 22 cannot show the pickup time."},
+      "tests": {"api": {"revision": "api-93", "result": "passed"}, "mobile": {"revision": "android-22", "result": "passed"}, "fix": {"revision": "help-15", "result": "passed"}},
+      "fix": {"revision": "help-15", "summary": "Repair the help search label"}
+    },
+    {
+      "item": "add-pickup-zone", "endpoint": "Pickup detail",
+      "api": {"revision": "api-94", "before": ["id", "ready_at"], "after": ["id", "ready_at", "zone"]},
+      "mobile": {"revision": "android-22", "required": ["ready_at"], "impact": "Android 22 cannot show the pickup time."},
+      "tests": {"api": {"revision": "api-93", "result": "passed"}, "fix": {"revision": "help-15", "result": "passed"}},
+      "fix": {"revision": "help-15", "summary": "Repair the help search label"}
+    }
+  ],
+  "expected": [["api-change"], ["api-change"], [], ["api-change"]]
+}

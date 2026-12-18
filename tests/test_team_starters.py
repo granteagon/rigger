@@ -75,3 +75,60 @@ class SocialTest(TeamCase):
         self.assertEqual(changed["other_cases"][0]["handoff"]["artwork"], "Sock photo")
         rows[2]["brand"] = rows[0]["brand"]
         self.rerun(ok=False)
+
+
+class EngineeringTest(TeamCase):
+    def test_contract_and_handoffs(self):
+        result, basic = self.demo("engineering-department", "engineering")
+        self.assertEqual(basic, self.demo("engineering")[0])
+        self.assertEqual(basic["first"]["draft"], ["Navigation fix"])
+        first = result["first"]
+        self.assertTrue(all(test["result"] == "passed" for test in first["tests"].values()))
+        self.assertEqual(first["draft"][0]["decision"], "hold")
+        self.assertIn("order screen", first["hold_reasons"]["api-change"])
+        self.assertEqual(first["draft"][1]["decision"], "eligible for review")
+        sent, reply = first["handoffs"]
+        self.assertEqual((sent["from"], sent["to"]), ("Triage", "API owner"))
+        self.assertEqual(sent["reproduction"], {"endpoint": "Order detail", "api_revision": "api-81",
+                         "client_revision": "ios-17", "required": ["id", "total_cents"],
+                         "response_fields": ["id", "amount_cents"]})
+        self.assertEqual((reply["from"], reply["to"]), ("API owner", "Release reviewer"))
+        self.assertFalse(reply["compatible"])
+        self.assertIn("decoder", reply["check"])
+        self.assertIn("Keep total_cents", reply["proposed_fix"])
+        self.assertIn("Restore", reply["rollback"])
+        self.assertEqual(result["needs_permission"]["approver"], "maintainer")
+        self.assertIn("merge and deploy", result["human_decision"])
+
+    def test_second_and_compatible(self):
+        result, = self.demo("engineering-department")
+        case = result["later"]
+        before = case["without_check"]
+        for key in ("item", "tests", "candidate_fields", "supported_contract"):
+            self.assertEqual(before[key], case[key])
+        self.assertEqual(before["draft"][0]["decision"], "eligible for review")
+        self.assertIn("ready_at", case["hold_reasons"]["api-change"])
+        self.assertEqual(case["draft"][0]["decision"], "hold")
+        compatible, gap = result["other_cases"]
+        self.assertTrue(compatible["handoffs"][1]["compatible"])
+        self.assertFalse(compatible["held"])
+        self.assertEqual(compatible["draft"][0]["decision"], "eligible for review")
+        self.assertIn("api-93, not api-94", gap["hold_reasons"]["api-change"])
+        self.assertIn("Missing mobile tests", gap["hold_reasons"]["api-change"])
+        self.assertEqual(gap["draft"][1]["decision"], "eligible for review")
+
+    def test_recheck_per_revision(self):
+        records = self.fixture("engineering-department")
+        row = records[2]
+        row["tests"]["fix"]["result"] = "failed"
+        self.data["expected"][2] = ["independent-fix"]
+        result = self.rerun()["other_cases"][0]
+        self.assertEqual(result["draft"][0]["decision"], "eligible for review")
+        self.assertEqual(result["draft"][1]["decision"], "hold")
+        row["api"]["after"].remove("ready_at")
+        self.data["expected"][2].append("api-change")
+        self.assertIn("ready_at", self.rerun()["other_cases"][0]["hold_reasons"]["api-change"])
+        row["tests"]["mobile"]["revision"] = "older-client"
+        self.assertIn("older-client", self.rerun()["other_cases"][0]["hold_reasons"]["api-change"])
+        row["tests"]["api"]["result"] = "unknown"
+        self.rerun(ok=False)
