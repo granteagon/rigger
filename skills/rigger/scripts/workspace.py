@@ -219,6 +219,10 @@ def same_layout(base, original, revision, spec):
     return original == revision or read(directory(base / "layouts") / f"{original:08d}.json") == spec
 
 
+def handoff_token(key, target):
+    return hashlib.sha256((key + "/" + target).encode()).hexdigest()[:16]
+
+
 def handoff(key, target, brief):
     folder = run_folder(key)
     records, allowed = history(folder, key)
@@ -231,7 +235,7 @@ def handoff(key, target, brief):
             "layout changed, reconcile before handoff")
     check_knowledge(base, spec, records[0])
     # One receiver per declared edge. A retry cannot launch another copy.
-    token = hashlib.sha256((key + "/" + target).encode()).hexdigest()[:16]
+    token = handoff_token(key, target)
     receipt = {"from": selected["workflow"], "deliverable": selected["handoffs"][target]}
     child = begin(base, records[0]["layout"], spec, target, brief, token, receipt)
     return {"run": child["run"], "target": target}
@@ -296,6 +300,20 @@ def check_knowledge(base, spec, start, writing=True):
     return {"knowledge": view, "recheck": recheck}
 
 
+def validate_trace(trace, start):
+    """Record assertions from the reviewer, never infer use from the layout."""
+    fields(trace, ["skills", "decisions", "outcome", "holds"])
+    require(strings(trace["skills"]) and set(trace["skills"]) <= start["selection"]["specialists"].keys(),
+            "cite only assigned roles")
+    for key, revision in mapping(trace["decisions"]).items():
+        require(type(revision) is int and start.get("decisions", {}).get(key) == revision,
+                "cite a pinned decision revision")
+    require(strings(trace["holds"]) and all(map(identifier, trace["holds"]))
+            and trace["outcome"] in ("ready", "held", "unknown"), "invalid review disposition")
+    require((trace["outcome"] == "held") == bool(trace["holds"]), "supply hold reasons for held work")
+    return trace
+
+
 def advance(args):
     folder = run_folder(args.run)
     records, allowed = history(folder, args.run)
@@ -319,12 +337,16 @@ def advance(args):
     sources = records[0]["content"]["sources"]
     resources = records[0]["selection"]["resources"]
     record = {"run": args.run, "step": args.step}
+    trace = getattr(args, "trace", False)
+    require(not trace or args.step == "reviewed", "record usage at review only")
     if args.command == "bind":
         content = json.load(sys.stdin)
         require(isinstance(content, dict), "expected structured evidence")
-    elif args.step == "reviewed" and resources:
+    elif args.step == "reviewed" and (resources or trace):
         review = json.load(sys.stdin)
-        fields(review, ["summary", "checks"])
+        fields(review, ["summary", "checks"] + (["trace"] if trace else []))
+        if trace:
+            record["trace"] = validate_trace(review["trace"], records[0])
         checks = review["checks"]
         fields(checks, resources)
         for resource, item in resources.items():
@@ -377,6 +399,7 @@ def main():
         step.add_argument("index", type=int)
         if command == "save":
             step.add_argument("step", choices=list(NEXT)[1:])
+            step.add_argument("--trace", action="store_true", help="record structured usage at review")
         else:
             step.set_defaults(step="evidence")
     args = parser.parse_args()
