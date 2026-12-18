@@ -46,6 +46,18 @@ When you can account for the skills and decisions actually used, add `--trace` t
 
 Use assigned role IDs, cited decision IDs with exact revisions and short reason IDs for holds. A held review needs at least one reason. Use an empty holds list for `ready` or `unknown`. Empty usage lists assert that none were used. If you cannot tell, omit the flag and follow the usual review procedure. Never backfill old runs.
 
+### Explain a correction
+
+For [workflow maintenance](workflow-maintenance.md), add observed results to the review trace when available. This example records a tone correction before the final draft was ready.
+
+```json
+{"skills":["voice"],"decisions":{},"outcome":"ready","holds":[],"observations":[{"check":"tone","role":"voice","result":"fail"}],"job":"launch-post"}
+```
+
+Use one result per check. The possible values are `pass`, `fail`, `missing-input`, `missing-skill`, `stale`, `conflict` and `deliberate`. Attribute a result only to a role that performed the work. For a missing skill, identify the absent role. Use a stable job ID for repeated work. If the review returns `maintenance_review`, offer the owner that selection for a private diagnosis.
+
+Use the run’s pinned specialist bindings and local voice guidance. Approved reader decisions take precedence. If the selection includes `checks` or a `review_blueprint`, use `reviewed --trace`. Record each named check, including the Blueprint’s `check`, against the actual evidence. Never treat a check name as a command.
+
 ## Show the structure
 
 `$rigger structure` is read-only. With no context run `structure`. With a known ordinary factory use `structure --task FACTORY`. In a selected repository use `structure --checkout`. For a workspace use `structure SPACE`. Show the user the relevant names and responsibilities in plain language. Never list other workspaces. Preserve existing layout and runs.
