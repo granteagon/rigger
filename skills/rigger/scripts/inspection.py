@@ -2,9 +2,10 @@
 import re
 
 import knowledge
+from bindings import assess
 from blueprint import validate
 from task import ID, directory, history, read, require, text
-from workspace import SPACE, current, fields, handoff_token, identifier, mapping, space_path, validate_trace
+from workspace import SPACE, bindings, current, fields, handoff_token, identifier, mapping, space_path, validate_trace
 
 
 def binding(reference):
@@ -23,6 +24,10 @@ def workflow_view(base, revision, spec, name, view, catalog):
               "memory": view, "skills": {}, "warnings": [],
               "settings": {"owner": f"factories.{factory}", "workflow": f"workflows.{name}",
                            "memory": "owner decision journal, scoped to this workflow"}}
+    result["workflow_checks"] = flow.get("checks", [])
+    result["review_blueprint"] = flow.get("review_blueprint")
+    result["edit"] = {"workflow": name, "settings": ["binding", "voice", "checks"]}
+    result["settings"]["local"] = f"workflows.{name}"
     requested = {}
     pin = spec.get("blueprints", {}).get(factory)
     if pin and pin["manifest"]["workflow"]["id"] == name:
@@ -44,10 +49,11 @@ def workflow_view(base, revision, spec, name, view, catalog):
         row = {"requested": requested.get(role, "local"), "status": "missing",
                "attachment": f"workflows.{name}.specialists"}
         if role in attached:
-            ref = spec["specialists"][role]
-            row.update(reference=binding(ref), definition=f"specialists.{role}", status="referenced",
+            ref = bindings(spec, flow)[role]
+            local = role in flow.get("bindings", {})
+            row.update(reference=binding(ref), definition=f"workflows.{name}.bindings.{role}" if local else f"specialists.{role}", status="referenced",
                        uses=sorted(key for key, other in spec["workflows"].items()
-                                   if role in other.get("specialists", [])))
+                                   if bindings(spec, other).get(role) == ref))
             if catalog is not None and identifier(ref):
                 row["status"] = "verified" if catalog["skills"].get(role) == ref else "missing"
         if row["status"] == "missing":
@@ -61,6 +67,8 @@ def workflow_view(base, revision, spec, name, view, catalog):
     elif rules:
         result["voice"] = {"source": "workflow decisions override the catalog default",
                            "instructions": [d["value"] for d in rules]}
+    elif "voice" in flow:
+        result["voice"] = {"source": "workflow override", "instructions": [flow["voice"]]}
     elif catalog and "voice" in catalog and any(
             voice(role) and row["status"] == "verified" for role, row in result["skills"].items()):
         result["voice"] = {"source": "verified catalog", "instructions": [catalog["voice"]]}
@@ -136,6 +144,15 @@ def run_view(base, key, name, spec, view, summary=False):
                 holds=trace.get("holds", "unknown"),
                 outputs=[{"checkpoint": i, "step": r["step"]} for i, r in enumerate(records)
                          if r["step"] in ("draft", "reviewed")])
+    data["observations"] = trace.get("observations", [])
+    data["job"] = trace.get("job")
+    data["workflow_checks"] = pinned.get("checks", [])
+    data["review_blueprint"] = pinned.get("review_blueprint")
+    data["source_gaps"] = []
+    if len(records) > 1 and isinstance(records[1]["content"], dict):
+        checks = assess(records[1]["content"], header["content"]["sources"])["checks"]
+        data["source_gaps"] = sorted({c["freshness"] if c["freshness"] != "current" else c["state"]
+                                      for c in checks if c["use"] == "gap"})
     if not trace:
         data["warning"] = "No usage record. The pinned setup only shows what was available."
     return data

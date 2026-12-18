@@ -35,6 +35,11 @@ def strings(items):
     return isinstance(items, list) and all(map(text, items)) and len(items) == len(set(items))
 
 
+def bindings(spec, flow):
+    return {role: flow.get("bindings", {}).get(role, spec["specialists"][role])
+            for role in flow.get("specialists", [])}
+
+
 def layout(spec):
     fields(spec, ["name", "factories", "workflows"], ["resources", "specialists", "blueprints"])
     require(text(spec["name"]) and spec["workflows"], "missing workspace or workflow")
@@ -54,9 +59,22 @@ def layout(spec):
             fields(item, ["reference", "revision"])
             require(all(map(text, item.values())), "missing reference or revision")
     for flow in mapping(spec["workflows"]).values():
-        fields(flow, ["factory", "purpose"], ["uses", "specialists", "handoffs"])
+        fields(flow, ["factory", "purpose"], ["uses", "specialists", "handoffs", "bindings",
+                                                 "voice", "checks", "review_blueprint"])
         roles = flow.get("specialists", [])
         require(strings(roles) and set(roles) <= specialists.keys(), "unknown specialist")
+        local = mapping(flow.get("bindings", {}))
+        require(local.keys() <= set(roles) and all(map(identifier, local.values())), "invalid local binding")
+        require("voice" not in flow or text(flow["voice"]), "empty voice override")
+        checks = flow.get("checks", [])
+        require(strings(checks) and all(map(identifier, checks)), "use distinct check IDs")
+        if "review_blueprint" in flow:
+            guide = flow["review_blueprint"]
+            fields(guide, ["id", "version", "verification", "required", "check"])
+            require(identifier(guide["id"]) and text(guide["version"]) and identifier(guide["check"])
+                    and strings(guide["verification"]) and guide["verification"]
+                    and strings(guide["required"]) and set(guide["required"]) <= set(roles),
+                    "invalid review Blueprint or missing capability")
         for target, output in mapping(flow.get("handoffs", {})).items():
             require(target in spec["workflows"] and text(output), "invalid handoff")
         require(identifier(flow["factory"]) and flow["factory"] in spec["factories"]
@@ -171,14 +189,14 @@ def snapshot(spec, name):
             item["revision"] = git(root, "--verify", "HEAD^{commit}")
         resources[key] = item
     starter = spec.get("blueprints", {}).get(factory)
-    guide = {}
+    guide = {key: flow[key] for key in ("voice", "checks", "review_blueprint") if key in flow}
     if starter and starter["manifest"]["workflow"]["id"] == name:
         require(set(starter["manifest"]["required"]) <= set(flow.get("specialists", [])),
                 "required Blueprint capability missing from this workflow")
         guide["blueprint"] = {k: starter["manifest"][k] for k in
                               ("id", "version", "required", "optional", "sources", "learning", "verification")}
     return {"factory": factory, **spec["factories"][factory], **guide,
-            "specialists": {role: spec["specialists"][role] for role in flow.get("specialists", [])},
+            "specialists": bindings(spec, flow),
             "handoffs": flow.get("handoffs", {}),
             "workflow": name, "purpose": flow["purpose"], "resources": resources}
 
@@ -302,7 +320,7 @@ def check_knowledge(base, spec, start, writing=True):
 
 def validate_trace(trace, start):
     """Record assertions from the reviewer, never infer use from the layout."""
-    fields(trace, ["skills", "decisions", "outcome", "holds"])
+    fields(trace, ["skills", "decisions", "outcome", "holds"], ["observations", "job"])
     require(strings(trace["skills"]) and set(trace["skills"]) <= start["selection"]["specialists"].keys(),
             "cite only assigned roles")
     for key, revision in mapping(trace["decisions"]).items():
@@ -311,6 +329,25 @@ def validate_trace(trace, start):
     require(strings(trace["holds"]) and all(map(identifier, trace["holds"]))
             and trace["outcome"] in ("ready", "held", "unknown"), "invalid review disposition")
     require((trace["outcome"] == "held") == bool(trace["holds"]), "supply hold reasons for held work")
+    require("job" not in trace or identifier(trace["job"]), "invalid job ID")
+    observations = trace.get("observations", [])
+    require(isinstance(observations, list) and len(observations) <= 100, "invalid observations")
+    seen = set()
+    for row in observations:
+        fields(row, ["check", "result"], ["role"])
+        check, result = row["check"], row["result"]
+        require(identifier(check) and check not in seen and result in
+                ("pass", "fail", "stale", "missing-input", "missing-skill", "conflict", "deliberate"),
+                "use one observed result per named check")
+        if "role" in row:
+            require(identifier(row["role"]) and (result == "missing-skill" or row["role"] in trace["skills"]),
+                    "attribute checks only to used roles")
+        seen.add(check)
+    selection = start["selection"]
+    required = set(selection.get("checks", []))
+    if "review_blueprint" in selection:
+        required.add(selection["review_blueprint"]["check"])
+    require(required <= seen, "missing workflow check result")
     return trace
 
 
@@ -339,6 +376,9 @@ def advance(args):
     record = {"run": args.run, "step": args.step}
     trace = getattr(args, "trace", False)
     require(not trace or args.step == "reviewed", "record usage at review only")
+    selection = records[0]["selection"]
+    if args.step == "reviewed" and (selection.get("checks") or selection.get("review_blueprint")):
+        require(trace, "record workflow checks with reviewed --trace")
     if args.command == "bind":
         content = json.load(sys.stdin)
         require(isinstance(content, dict), "expected structured evidence")
