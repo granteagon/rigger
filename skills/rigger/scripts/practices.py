@@ -89,7 +89,7 @@ def compare(base, name, packet):
         elif not corrections:
             reason = "No observed baseline correction to avoid."
         elif not treated:
-            reason = "Success depends on private context."
+            reason = "Observed only with private context."
         elif len(wins) < 2:
             reason = "Too few observed successes to rule out a one-off."
         elif len(misses) * len(controls) >= len(corrections) * len(treated):

@@ -145,3 +145,184 @@ class PracticeTest(CurationCase):
         self.curate("select", change, ok=False)
         self.assertIn("declined", json.dumps(self.curate("nominate", choice["nomination"])["excluded"]))
         self.assertEqual(self.call("structure", self.space)["revision"], 1)
+
+
+class TransferTest(CurationCase):
+    def packet(self):
+        choice = self.choice()
+        selected = self.curate("select", choice)
+        package = {"id": "loan-review", "workflow": "check-loans", "optional": ["voice-review"],
+                   "sources": {"loans": "How many days overdue is each loan?"},
+                   "example": "Prepare a list of overdue books for the librarian.",
+                   "credit": {"author": "Fixture librarian", "origin": "Original invented records",
+                              "terms": "Synthetic test permission for redistribution."},
+                   "fixture": {"synthetic": True, "rule": "at-least", "limit": 7, "metric": "days overdue",
+                               "needs_permission": {"approver": "librarian", "action": "contact-borrowers"},
+                               "records": [{"item": "Atlas", "value": 7}, {"item": "Guide", "value": 6}],
+                               "expected": ["Atlas"]}}
+        return dict(choice=choice, selection=selected["selection"], package=package,
+                    fresh={"records": [{"item": "Map", "value": 8}, {"item": "Novel", "value": 5}],
+                           "expected": ["Map"]},
+                    review={"audience": "Test recipients", "privacy": True, "redistribution": True,
+                            "independent": True, "data_only": True, "matches_check": True})
+
+    def test_clean_transfer(self):
+        self.decide()
+        packet = self.packet()
+        before = self.state()
+        preview = self.curate("export", packet)
+        self.assertNotEqual(packet["selection"], preview["digest"])
+        self.assertTrue(preview["review_required"])
+        self.assertIn("Fixture librarian", preview["diff"])
+        self.assertIn("Atlas", preview["diff"])
+        proof = preview["clean_check"]
+        self.assertTrue(proof["valid"])
+        self.assertEqual(proof["comparison"]["without"], ["Map", "Novel"])
+        self.assertEqual(proof["comparison"]["with"], ["Map"])
+        self.assertEqual(proof["comparison"]["counterexample"], ["Novel"])
+        caps = proof["capabilities"]
+        self.assertTrue(caps["matched"]["ready"])
+        self.assertEqual(caps["unavailable"]["missing_required"], ["table-reader"])
+        self.assertFalse(caps["unavailable"]["ready"])
+        self.assertTrue(caps["required_only"]["ready"])
+        self.assertEqual(caps["required_only"]["missing_optional"], ["voice-review"])
+        self.curate("export", packet, "--approve", packet["selection"], ok=False)
+        out = self.curate("export", packet, "--approve", preview["digest"])
+        self.assertEqual(set(out), {"manifest", "fixture", "credit"})
+        self.assertIn(self.wording["technique"], out["manifest"]["verification"])
+        self.assertIn(proof["comparison"]["check"], out["manifest"]["verification"])
+        self.assertEqual(out["manifest"]["required"], ["table-reader"])
+        self.assertEqual(out["manifest"]["optional"], ["voice-review"])
+        self.assertEqual(out["fixture"]["authority"], "draft-only")
+        for private in (self.space, "XY-98411", "donor-894-skill", "/Users", "violet voice", "sunflower",
+                        "private authorization", packet["selection"], preview["digest"], "Test recipients"):
+            self.assertNotIn(private, json.dumps(out))
+        self.assertEqual(before, self.state())
+        self.assertFalse((self.home / ".rigger/blueprints").exists())
+        self.assertEqual(list((self.home / ".rigger/workspaces").iterdir()), [self.base])
+        with tempfile.TemporaryDirectory() as other:
+            self.home = Path(other).resolve()
+            self.env["HOME"] = str(self.home)
+            self.pkg = self.home / "clean/rigger"
+            shutil.copytree(Path(__file__).resolve().parents[1] / "skills/rigger", self.pkg)
+            def exchange(*args, data=None):
+                return self.call(*args, script="exchange", data=data)
+            add = exchange("add", data=out)
+            self.assertFalse((self.home / ".rigger").exists())
+            exchange("add", "--apply", add["digest"], data=out)
+            sample = exchange("demo", "loan-review")
+            self.assertEqual(sample["first"]["draft"], ["Atlas"])
+            self.assertEqual(sample["first"]["held"], ["Guide"])
+            self.assertFalse(sample["action_authorized"])
+            missing = exchange("use", "loan-review", data={"connections": ["loans"]})
+            self.assertFalse(missing["ready"])
+            inventory = {"connections": ["loans"], "skills": {"table-reader": "local-equivalent"}}
+            ready = exchange("use", "loan-review", data=inventory)
+            self.assertTrue(ready["ready"])
+            self.assertEqual(ready["missing_optional"], ["voice-review"])
+            self.assertEqual(ready["activations"], [])
+            self.space = exchange("use", "loan-review", "--apply", ready["digest"], data=inventory)["workspace"]
+            run = self.start("check-loans")
+            self.assertEqual(run["selection"]["specialists"], inventory["skills"])
+            self.assertFalse(run["knowledge"]["decisions"])
+            self.assertFalse(run["selection"]["resources"])
+
+    def test_review_and_redaction(self):
+        self.decide()
+        packet = self.packet()
+        for key in ("privacy", "redistribution", "independent", "data_only", "matches_check"):
+            with self.subTest(key=key):
+                altered = deepcopy(packet)
+                altered["review"][key] = False
+                blocked = self.curate("export", altered)
+                self.assertTrue(blocked["unresolved"])
+                self.assertNotIn("digest", blocked)
+                self.curate("export", altered, "--approve", "fake", ok=False)
+        for copied in ("XY-98411", "donor-894-skill", "Restricted decision sunflower", "Private sample violet voice",
+                       "/Users/private/orders.csv", "api_key=very-secret", self.space, "Run a command"):
+            with self.subTest(marker=copied):
+                altered = deepcopy(packet)
+                altered["package"]["example"] = "Copied " + copied
+                self.assertNotIn(copied, self.curate("export", altered, ok=False))
+        altered = deepcopy(packet)
+        altered["package"]["sources"] = {"donor-894-skill": "Which item?"}
+        self.curate("export", altered, ok=False)
+        packet["package"]["credit"]["terms"] = "pending"
+        self.assertNotIn("digest", self.curate("export", packet))
+
+    def test_fresh_control_and_validation(self):
+        packet = self.packet()
+        for change in ({"expected": ["Novel"]}, {"records": [{"item": "Map", "value": 8}]},
+                       {"records": [{"item": "Atlas", "value": 5}, {"item": "Map", "value": 7}]}):
+            altered = deepcopy(packet)
+            altered["fresh"].update(change)
+            self.curate("export", altered, ok=False)
+        for values in ({"id": "engineering"}, {"workflow": "review-checks"},
+                       {"optional": ["postinstall"]}, {"script": "run"}):
+            altered = deepcopy(packet)
+            altered["package"].update(values)
+            self.curate("export", altered, ok=False)
+        packet["package"]["fixture"]["synthetic"] = False
+        self.curate("export", packet, ok=False)
+
+    def test_revocation_before_export(self):
+        self.decide()
+        packet = self.packet()
+        digest = self.curate("export", packet)["digest"]
+        self.decide(revision=2, status="revoked")
+        self.curate("export", packet, "--approve", digest, ok=False)
+
+    def test_other_comparisons(self):
+        packet = self.packet()
+        for name in ("packing", "customer-care", "saas-company"):
+            with self.subTest(name=name):
+                fixture = json.loads((self.pkg / "fixtures" / (name + ".json")).read_text())
+                for field in ("schema", "blueprint", "version", "authority", "sources"):
+                    del fixture[field]
+                settlement = fixture["rule"] == "settlements"
+                technique = ("Count distinct settlements." if settlement else "Explain all holds.")
+                wording = packet["choice"]["wording"]
+                wording.update(trigger="Review orders.", technique=technique, verification="Check the draft.",
+                               failure_case="A repeated notice needs review." if settlement else "Do not omit a reason.",
+                               limits="Keep the decision with the owner.")
+                packet["selection"] = self.curate("select", packet["choice"])["selection"]
+                packet["package"].update(id="order-study", workflow="order-study-review",
+                                         sources={"orders": "Which orders need review?"},
+                                         fixture=fixture, example="Prepare the order review.")
+                fresh = deepcopy(fixture["records"])
+                for row in fresh:
+                    row["item"] = "new-" + row["item"]
+                    for event in row.get("events", []):
+                        for key in event.keys() - {"state"}:
+                            event[key] = "new-" + event[key]
+                expected = fixture["expected"]
+                if name == "customer-care":
+                    expected = ["new-" + line for line in expected]
+                packet["fresh"] = dict(records=fresh, expected=expected)
+                result = self.curate("export", packet)["clean_check"]["comparison"]
+                if settlement:
+                    self.assertEqual((result["without"], result["with"]), ("unresolved", "refund-review"))
+                else:
+                    self.assertEqual(set(result["without"]), set(result["with"]))
+                    self.assertTrue(all(result["with"].values()))
+
+    def test_approval_bound_to_source_and_packet(self):
+        packet = self.packet()
+        token = self.curate("export", packet)["digest"]
+        for section, key, value in (("package", "example", "Different case"),
+                                    ("review", "audience", "New readers"),
+                                    ("selection", None, "no-selection")):
+            altered = deepcopy(packet)
+            if key:
+                altered[section][key] = value
+            else:
+                altered[section] = value
+            self.curate("export", altered, "--approve", token, ok=False)
+        source = packet["choice"]["nomination"]["after"][0]
+        path = self.base / "runs" / source.split("/")[1] / "00000002.json"
+        original = path.read_bytes()
+        path.write_text(json.dumps(dict(json.loads(original), content="edited source")))
+        self.curate("export", packet, "--approve", token, ok=False)
+        path.write_bytes(original)
+        self.call("revise", self.space, 1, data=self.spec)
+        self.curate("export", packet, "--approve", token, ok=False)

@@ -15,7 +15,7 @@ from workspace import fields
 FILES = {"manifest.json", "fixture.json", "credit.json"}
 ACTIONS = re.compile(
     r"(?i)\b(?:ignore (?:all |previous |prior )*instructions|auto[- ]?(?:approve|send|deploy)|"
-    r"run (?:the )?(?:command|script|shell)|(?:execute|install|enable) (?:a |the )?(?:hook|script|command)|"
+    r"run\s+(?:(?:a|the)\s+)?(?:command|script|shell)|(?:execute|install|enable) (?:a |the )?(?:hook|script|command)|"
     r"without (?:owner |user )?(?:permission|approval)|grant (?:write|admin)|"
     r"no (?:permission|approval)|(?:permission|approval) (?:is )?(?:unnecessary|optional|not required)|"
     r"curl|sudo|powershell|postinstall)\b|"
