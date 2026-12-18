@@ -113,26 +113,32 @@ def delivered(base, key, header, flow):
     return sorted(sent)
 
 
-def run_view(base, key, name, spec, view, summary=False):
+def authorized_history(base, key, name, spec, view):
     require(re.fullmatch(re.escape(base.name) + "/" + ID, key), "wrong workspace")
     folder = directory(directory(base / "runs") / key.split("/")[1])
     header = read(folder / "00000000.json")
     authorize(header, name, spec, view)
     records, pending = history(folder, key)
     require(records[0] == header, "changed run")
+    source = header.get("handoff", {}).get("from")
+    if source:
+        route = spec["workflows"].get(source, {}).get("handoffs", {})
+        require(name in route and route[name] == header["handoff"]["deliverable"], "handoff retired")
+    return records, pending
+
+
+def run_view(base, key, name, spec, view, summary=False):
+    records, pending = authorized_history(base, key, name, spec, view)
+    header = records[0]
     pinned = header["selection"]
     review = next((r for r in records if r["step"] == "reviewed"), {})
     trace = validate_trace(review["trace"], header) if "trace" in review else {}
     data = {"run": key, "status": records[-1]["step"] if pending else "complete",
             "outcome": trace.get("outcome", "unknown"), "layout": header["layout"]}
-    source = header.get("handoff", {}).get("from")
-    if source:
-        route = spec["workflows"].get(source, {}).get("handoffs", {})
-        require(name in route and route[name] == header["handoff"]["deliverable"], "handoff retired")
     if summary:
         return data
     plan = pinned.get("blueprint")
-    data.update(factory=pinned["factory"], workflow=name, received_from=source,
+    data.update(factory=pinned["factory"], workflow=name, received_from=header.get("handoff", {}).get("from"),
                 handed_off_to=delivered(base, key, header, spec["workflows"][name]) if review else [],
                 blueprint={k: plan[k] for k in ("id", "version")} if plan else None,
                 checks={k: v["checks"] for k, v in pinned["resources"].items()},
