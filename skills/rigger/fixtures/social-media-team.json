@@ -1,0 +1,38 @@
+{
+  "schema": 1, "blueprint": "social-media-team", "version": "1.0.0", "synthetic": true,
+  "authority": "draft-only", "sources": ["launch-brief", "brand-guide"],
+  "needs_permission": {"approver": "social-lead", "action": "publication"},
+  "rule": "campaign",
+  "records": [
+    {
+      "item": "shift-launch", "brand": "lantern", "product": "Lantern Shift Board", "style": "plain",
+      "scene": "Someone called in sick. Who can cover the front desk?",
+      "fact": "everyone on the team can see open shifts on one board.",
+      "benefit": "Find a shift to cover without scrolling through the group chat.",
+      "source": "Shift Board release note 12", "status": "approved", "metric": "50% fewer no-shows",
+      "asset": "Shift board illustration", "asset_approved": true
+    },
+    {
+      "item": "swap-launch", "brand": "lantern", "product": "Lantern Swap Notes", "style": "plain",
+      "scene": "It is Friday afternoon. Two people think they have Saturday off.",
+      "fact": "both coworkers can see who accepted a swap and when.",
+      "benefit": "See who took your Saturday shift without chasing a reply.",
+      "source": "Swap Notes release note 14", "status": "approved", "metric": "80% fewer mix-ups",
+      "asset": "Swap confirmation card", "asset_approved": true
+    },
+    {
+      "item": "club-launch", "brand": "thimble", "product": "Thimble Stitch Club", "style": "playful",
+      "scene": "Got a sock with a skylight?", "fact": "each kit includes a darning guide and matching thread.",
+      "benefit": "Mend that sock with the thread in your kit.",
+      "source": "Kit packing sheet 5", "status": "approved", "metric": "Twice as fast",
+      "asset": "Sock photo", "asset_approved": false
+    },
+    {
+      "item": "withdrawn", "brand": "thimble", "product": "Thimble Patch Kit", "style": "playful",
+      "scene": "Another torn knee?", "fact": "the patch survives hot washes.",
+      "benefit": "Wash your jeans on hot.", "source": "Fabric test 9", "status": "revoked",
+      "metric": "Lasts four times longer", "asset": "Patch card", "asset_approved": true
+    }
+  ],
+  "expected": [["metric"], ["metric"], ["metric", "asset"], ["metric", "claim"]]
+}

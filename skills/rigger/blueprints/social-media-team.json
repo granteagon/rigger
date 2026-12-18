@@ -1,0 +1,17 @@
+{
+  "schema": 1, "id": "social-media-team", "version": "1.0.0",
+  "core": {"min": "1.0.0", "before": "2.0.0"}, "contract": 2, "visibility": "private",
+  "required": ["voice-review"], "optional": ["artwork-review"],
+  "sources": {
+    "launch-brief": "Which product name, customer benefit and facts have current approval?",
+    "brand-guide": "Which terms and voice belong to this brand? Which artwork is cleared?"
+  },
+  "workflow": {"id": "draft-launch", "purpose": "Prepare a short launch post and a LinkedIn draft for editorial review"},
+  "examples": ["Can we announce the new shift board and say it cuts no-shows in half?"],
+  "learning": "Replace a generic superlative with a verified customer benefit for this brand.",
+  "verification": [
+    "Match each draft to the approved product name, brand voice and channel.",
+    "Trace the feature to the brief. Hold unsupported numbers, withdrawn claims and unapproved assets.",
+    "Leave publication with the social lead."
+  ]
+}
