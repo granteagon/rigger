@@ -79,7 +79,7 @@ def extensions():
     content = entry.read_text(encoding="utf-8")
     if not content.strip():
         raise ValueError("Empty extension file")
-    print(content)
+    return content
 
 
 if __name__ == "__main__":
@@ -90,6 +90,8 @@ if __name__ == "__main__":
         if args.command == "version":
             version()
         else:
-            extensions()
+            content = extensions()
+            if content:
+                print(content)
     except (KeyError, OSError, ValueError) as exc:
         sys.exit(f"Rigger inspection failed: {exc}")
