@@ -70,7 +70,9 @@ def layout(spec):
         require(strings(checks) and all(map(identifier, checks)), "use distinct check IDs")
         if "review_blueprint" in flow:
             guide = flow["review_blueprint"]
-            fields(guide, ["id", "version", "verification", "required", "check"])
+            fields(guide, ["id", "version", "verification", "required", "check", "rule", "metric", "limit"])
+            require(guide["rule"] in ("at-most", "at-least") and type(guide["limit"]) is int
+                    and text(guide["metric"]), "invalid review rule")
             require(identifier(guide["id"]) and text(guide["version"]) and identifier(guide["check"])
                     and strings(guide["verification"]) and guide["verification"]
                     and strings(guide["required"]) and set(guide["required"]) <= set(roles),

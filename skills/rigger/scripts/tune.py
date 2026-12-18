@@ -10,11 +10,12 @@ from task import require
 from workspace import space_path
 import workflow_edits as edits
 import diagnosis
+import trials
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("operation", choices=("edit", "restore", "points", "scope", "review", "dismiss"))
+    parser.add_argument("operation", choices=("edit", "restore", "points", "scope", "review", "dismiss", "trial", "followup"))
     parser.add_argument("space")
     parser.add_argument("--approve")
     parser.add_argument("--scope")
@@ -22,15 +23,19 @@ def main():
     args = parser.parse_args()
     base = space_path(args.space)
     op = args.operation
-    require(not args.approve or op in ("edit", "restore"), "unexpected approval")
+    require(not args.approve or op in ("edit", "restore", "trial"), "unexpected approval")
     require(bool(args.finding) == (op == "dismiss"), "select one finding for dismissal only")
-    require(bool(args.scope) == (op in ("review", "dismiss")), "preview scope before analysis")
+    require(bool(args.scope) == (op in ("review", "dismiss", "trial")), "preview scope before analysis")
     if op == "points":
         require(not args.approve, "listing does not take approval")
         return edits.points(base)
     raw = sys.stdin.buffer.read(262145)
     require(len(raw) <= 262144, "input exceeds 256 KiB")
     packet = json.loads(raw.decode(), object_pairs_hook=unique)
+    if op == "trial":
+        return trials.trial(base, packet, args.scope, args.approve)
+    if op == "followup":
+        return trials.followup(base, packet)
     if op == "scope":
         return diagnosis.scope(base, packet)[0]
     if op in ("review", "dismiss"):

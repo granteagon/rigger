@@ -15,7 +15,7 @@ def validate_catalog(catalog):
         names = catalog.get(key, [])
         require(strings(names) and all(map(identifier, names)), "invalid catalog selection")
     for key, item in mapping(catalog.get("skills", {})).items():
-        fields(item, ["role", "version", "checks"], ["requires", "description"])
+        fields(item, ["role", "version", "checks"], ["requires", "description", "rehearsal"])
         needs = item.get("requires", [])
         require(valid_capability(key) and identifier(item["role"]) and text(item["version"])
                 and strings(item["checks"]) and all(map(identifier, item["checks"]))

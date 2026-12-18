@@ -245,3 +245,123 @@ class DiagnosisTest(EvidenceCase):
         self.assertEqual(items["new-task"]["kind"], "no-blueprint-match")
         self.catalog["blueprints"] = []
         self.assertFalse(any(f["candidates"] for f in self.diagnose(self.select(runs))["findings"]))
+
+
+class TrialTest(EvidenceCase):
+    def prepare(self):
+        self.catalog["skills"]["old-writer"] = dict(role="voice", version="1", checks=["tone"], rehearsal={})
+        self.catalog["skills"]["new-writer"]["rehearsal"] = {"find": "Utilize", "replace": "Use"}
+        selection = self.select([self.observe(), self.observe()])
+        report = self.diagnose(selection)
+        self.scope = report["scope"]
+        self.packet = {"selection": selection, "finding": report["findings"][0]["finding"],
+                       "candidate": "new-writer", "fixture": {
+                           "permitted": True, "synthetic": True,
+                           "original": {"input": "Utilize the guide.", "expected": "Use the guide."},
+                           "fresh": {"input": "Utilize the map.", "expected": "Use the map."},
+                           "control": {"input": "Delivery is Friday.", "expected": "Delivery is Friday."}}}
+
+    def trial(self, *flags, ok=True):
+        return self.tune("trial", self.packet, "--scope", self.scope, *flags, ok=ok)
+
+    def test_trial_and_followup(self):
+        self.prepare()
+        before = self.state()
+        result = self.trial()
+        self.assertEqual(result["judgment"], "improved")
+        self.assertEqual(result["measured"]["corrections_needed"], {"baseline": 2, "candidate": 0})
+        fresh = result["measured"]["cases"]["fresh"]
+        self.assertEqual(fresh["baseline"]["failed_checks"], ["tone"])
+        self.assertEqual(fresh["candidate"]["output"], "Use the map.")
+        self.assertEqual(fresh["baseline"]["reviewer_correction"], "Use the map.")
+        self.assertEqual(fresh["baseline"]["output"], fresh["input"])
+        self.assertEqual(result["adoption"]["change"], self.edit)
+        self.assertEqual(before, self.state())
+        token = result["adoption"]["digest"]
+        point = self.trial("--approve", token)["restore_point"]
+        self.assertEqual(self.inspect()["skills"]["voice"]["reference"], "new-writer")
+        previous = self.packet["selection"]["runs"]["social"][0]
+        follow = {"workflow": "social", "point": point, "run": previous}
+        self.tune("followup", follow, ok=False)
+        follow.update(run=self.observe("pass"))
+        self.assertEqual(self.tune("followup", follow)["outcome"], "met")
+        follow.update(run=self.observe(stale=True))
+        self.assertEqual(self.tune("followup", follow)["outcome"], "inconclusive")
+        follow.update(run=self.observe())
+        bad = self.tune("followup", follow)
+        self.assertEqual(bad["outcome"], "regression")
+        self.assertEqual(bad["restore_point"], token)
+        self.assertEqual(self.inspect()["revision"], 2)
+        self.commit({"point": token}, "restore")
+        self.assertEqual(self.inspect()["skills"]["voice"]["reference"], "old-writer")
+
+    def test_decline_regression_and_inconclusive(self):
+        self.prepare()
+        fixture = self.packet["fixture"]
+        before = self.state()
+        fixture["control"] = {"input": "Book title Utilize", "expected": "Book title Utilize"}
+        result = self.trial()
+        self.assertEqual(result["judgment"], "regression")
+        self.assertNotIn("adoption", result)
+        self.trial("--approve", "anything", ok=False)
+        fixture["control"] = {"input": "Friday", "expected": "Friday"}
+        fixture["fresh"]["expected"] = "Consult the map."
+        result = self.trial()
+        self.assertEqual(result["judgment"], "inconclusive")
+        self.assertNotIn("adoption", result)
+        fixture["fresh"] = fixture["original"]
+        self.trial(ok=False)
+        fixture["permitted"] = False
+        self.trial(ok=False)
+        self.assertEqual(before, self.state())
+
+    def test_requirements_and_stale_approval(self):
+        self.prepare()
+        token = self.trial()["adoption"]["digest"]
+        skill = self.catalog["skills"]["new-writer"]
+        skill["version"] = "2"
+        self.trial("--approve", token, ok=False)
+        self.scope = self.diagnose(self.packet["selection"])["scope"]
+        self.packet["finding"] = self.diagnose(self.packet["selection"])["findings"][0]["finding"]
+        self.trial("--approve", token, ok=False)
+        skill["requires"] = ["missing-reader"]
+        report = self.diagnose(self.packet["selection"])
+        self.scope = report["scope"]
+        self.packet["finding"] = report["findings"][0]["finding"]
+        self.assertIn("Missing", self.trial()["blocked"])
+        del skill["requires"], skill["rehearsal"]
+        report = self.diagnose(self.packet["selection"])
+        self.scope = report["scope"]
+        self.packet["finding"] = report["findings"][0]["finding"]
+        self.assertIn("offline", self.trial()["blocked"])
+        self.packet["candidate"] = "not-approved"
+        self.trial(ok=False)
+        self.prepare()
+        token = self.trial()["adoption"]["digest"]
+        self.packet["fixture"]["control"] = {"input": "Tuesday", "expected": "Tuesday"}
+        self.trial("--approve", token, ok=False)
+        self.commit(dict(workflow="web", setting="voice", value="New"))
+        self.trial("--approve", token, ok=False)
+        self.assertEqual(self.inspect()["skills"]["voice"]["reference"], "old-writer")
+
+    def test_blueprint_trial(self):
+        selection = self.select([self.observe("pass", job="review-checks") for _ in range(2)])
+        report = self.diagnose(selection)
+        self.scope = report["scope"]
+        def case(n):
+            return {"input": {"metric": "failed checks", "value": n, "draft": "include"},
+                    "expected": "hold" if n else "include"}
+        self.packet = dict(selection=selection, finding=report["findings"][0]["finding"], candidate="engineering",
+                           fixture=dict(permitted=True, synthetic=True, original=case(2), fresh=case(1), control=case(0)))
+        result = self.trial()
+        self.assertEqual(result["judgment"], "improved")
+        self.assertEqual(result["measured"]["cases"]["fresh"]["candidate"]["output"], "hold")
+        token = result["adoption"]["digest"]
+        self.trial("--approve", token)
+        detail = self.inspect()
+        self.assertEqual(detail["review_blueprint"]["id"], "engineering")
+        self.assertIsNone(self.inspect("web")["review_blueprint"])
+        key = self.observe("pass", check="review-checks")
+        self.assertEqual(self.tune("followup", dict(point=token, workflow="social", run=key))["outcome"], "met")
+        self.commit({"point": token}, "restore")
+        self.assertIsNone(self.inspect()["review_blueprint"])
