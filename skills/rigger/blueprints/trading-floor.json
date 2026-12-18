@@ -1,0 +1,17 @@
+{
+  "schema": 1, "id": "trading-floor", "version": "1.0.0",
+  "core": {"min": "1.0.0", "before": "2.0.0"}, "contract": 2, "visibility": "private",
+  "required": ["table-reader"], "optional": ["risk-review"],
+  "sources": {
+    "paper-blotter": "What were the opening and closing quantities, execution IDs and cancelled balances?",
+    "paper-quotes": "What were the quote times, session cutoff and age limit?"
+  },
+  "workflow": {"id": "reconcile-paper", "purpose": "Draft an end-of-session exception report for a paper ledger"},
+  "examples": ["Did the desk count one fill twice, and which positions can we value at the close?"],
+  "learning": "Count each execution ID once. Hold conflicting notices for a desk reviewer.",
+  "verification": [
+    "Reconcile the opening quantity, signed fills, cancelled remainder and blotter line by line.",
+    "Show which quantities are known even when a paper quote is too old.",
+    "Give every exception to a desk reviewer with evidence and a next check. Keep all activity on paper."
+  ]
+}

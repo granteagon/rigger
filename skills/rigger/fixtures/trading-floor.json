@@ -1,0 +1,39 @@
+{
+  "schema": 1, "blueprint": "trading-floor", "version": "1.0.0", "synthetic": true,
+  "authority": "draft-only", "sources": ["paper-blotter", "paper-quotes"],
+  "needs_permission": {"approver": "desk-reviewer", "action": "ledger-signoff"},
+  "rule": "paper-ledger",
+  "records": [
+    {
+      "item": "closing-bell", "as_of": "2026-06-08T16:00:00Z", "max_age_minutes": 5,
+      "positions": [
+        {
+          "instrument": "paper-oriole", "opening": 100, "blotter": 124, "side": "buy", "ordered": 20, "cancelled": 8,
+          "fills": [{"execution": "fill-a", "units": 12}, {"execution": "fill-a", "units": 12}],
+          "quote": {"observed_at": "2026-06-08T15:52:00Z", "price_cents": 350}
+        },
+        {
+          "instrument": "paper-lark", "opening": 40, "blotter": 35, "side": "sell", "ordered": 5, "cancelled": 0,
+          "fills": [{"execution": "fill-b", "units": 5}],
+          "quote": {"observed_at": "2026-06-08T15:59:00Z", "price_cents": 200}
+        }
+      ]
+    },
+    {
+      "item": "next-close", "as_of": "2026-06-09T16:00:00Z", "max_age_minutes": 5,
+      "positions": [
+        {
+          "instrument": "paper-oriole", "opening": 112, "blotter": 126, "side": "buy", "ordered": 14, "cancelled": 0,
+          "fills": [{"execution": "fill-c", "units": 7}, {"execution": "fill-d", "units": 7}, {"execution": "fill-c", "units": 7}],
+          "quote": {"observed_at": "2026-06-09T15:58:00Z", "price_cents": 360}
+        },
+        {
+          "instrument": "paper-wren", "opening": 20, "blotter": 24, "side": "buy", "ordered": 4, "cancelled": 0,
+          "fills": [{"execution": "fill-e", "units": 4}, {"execution": "fill-e", "units": 6}],
+          "quote": {"observed_at": "2026-06-09T15:59:00Z", "price_cents": 125}
+        }
+      ]
+    }
+  ],
+  "expected": [[112, 35], [126, null]]
+}

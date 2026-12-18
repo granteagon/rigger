@@ -132,3 +132,64 @@ class EngineeringTest(TeamCase):
         self.assertIn("older-client", self.rerun()["other_cases"][0]["hold_reasons"]["api-change"])
         row["tests"]["api"]["result"] = "unknown"
         self.rerun(ok=False)
+
+
+class TradingTest(TeamCase):
+    def test_paper_close(self):
+        result, = self.demo("trading-floor")
+        first = result["first"]
+        a, b = first["lines"]
+        self.assertEqual((a["ordered"], a["filled"], a["cancelled"]), (20, 12, 8))
+        self.assertEqual([n["status"] for n in a["notices"]], ["counted", "duplicate"])
+        self.assertEqual((a["opening"], a["expected_close"], a["blotter"], a["difference"]), (100, 112, 124, -12))
+        self.assertEqual(a["quote_status"], "stale")
+        self.assertIsNone(a["value_cents"])
+        self.assertEqual((b["expected_close"], b["difference"], b["value_cents"]), (35, 0, 7000))
+        self.assertEqual([e["issue"] for e in first["draft"]], ["quantity", "valuation"])
+        for entry in first["draft"]:
+            self.assertEqual(entry["owner"], "Desk reviewer")
+            self.assertEqual(entry["instrument"], "paper-oriole")
+            self.assertTrue(entry["next_check"])
+            self.assertTrue(entry["evidence"])
+        self.assertIn("-12", first["draft"][0]["evidence"])
+        self.assertIn("5 minutes", first["draft"][1]["evidence"])
+        self.assertEqual(result["needs_permission"]["action"], "ledger-signoff")
+
+    def test_execution_ids(self):
+        later = self.demo("trading-floor")[0]["later"]
+        control, current = later["without_check"]["lines"][0], later["lines"][0]
+        self.assertEqual([n["units"] for n in current["notices"]], [7, 7, 7])
+        self.assertEqual([n["execution"] for n in control["notices"]], [n["execution"] for n in current["notices"]])
+        self.assertEqual([n["status"] for n in current["notices"]], ["counted", "counted", "duplicate"])
+        self.assertEqual((control["expected_close"], current["expected_close"]), (133, 126))
+        self.assertEqual((control["difference"], current["difference"]), (7, 0))
+        conflict = later["lines"][1]
+        self.assertIsNone(conflict["expected_close"])
+        self.assertIsNone(conflict["value_cents"])
+        self.assertEqual(later["held"], ["paper-wren.execution"])
+        self.assertIn("fill-e", later["draft"][0]["evidence"])
+        self.assertEqual(later["draft"][0]["owner"], "Desk reviewer")
+
+    def test_quote_clock(self):
+        row = self.fixture("trading-floor")[0]["positions"][0]
+        for stamp, status, amount in (("15:55:00", "current", 39200), ("15:54:59", "stale", None),
+                                       ("16:00:01", "future", None), (None, "missing", None)):
+            with self.subTest(stamp=stamp):
+                row["quote"] = {"observed_at": "2026-06-08T" + stamp + "Z", "price_cents": 350} if stamp else None
+                a, b = self.rerun()["first"]["lines"]
+                self.assertEqual((a["quote_status"], a["value_cents"]), (status, amount))
+                self.assertEqual(a["expected_close"], 112)
+                self.assertEqual(b["value_cents"], 7000)
+
+    def test_conflicts_and_unbalanced_order(self):
+        a, b = self.fixture("trading-floor")[0]["positions"]
+        a["cancelled"] = 7
+        self.data["expected"][0][0] = None
+        self.assertIn("paper-oriole.balance", self.rerun()["first"]["held"])
+        b["fills"][0]["execution"] = "fill-a"
+        self.data["expected"][0][1] = None
+        result = self.rerun()["first"]
+        self.assertIn("paper-oriole.execution", result["held"])
+        self.assertIn("paper-lark.execution", result["held"])
+        b["fills"][0]["units"] = True
+        self.rerun(ok=False)
