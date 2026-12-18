@@ -399,7 +399,11 @@ def advance(args):
         content = sys.stdin.read().strip()
     validate(args.step, content, sources)
     publish(folder / f"{args.index:08d}.json", dict(record, content=content))
-    return report(args.run, *history(folder, args.run))
+    result = report(args.run, *history(folder, args.run))
+    usage = record.get("trace", {})
+    if usage.get("holds") or any(o["result"] != "pass" for o in usage.get("observations", [])):
+        result["maintenance_review"] = {"runs": {selection["workflow"]: [args.run]}}
+    return result
 
 
 def main():
