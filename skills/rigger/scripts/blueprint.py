@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from task import require, text
-from workspace import configure, current, fields, identifier, layout, mapping, space_path, strings
+from workspace import bindings, configure, current, fields, identifier, layout, mapping, space_path, strings
 
 CORE = json.loads((Path(__file__).resolve().parents[1] / "core.json").read_bytes())
 VERSION = re.compile(r"(?:0|[1-9]\d{0,5})(?:\.(?:0|[1-9]\d{0,5})){2}", re.ASCII)
@@ -125,6 +125,7 @@ def compose(packet, space):
               "missing_connections": [], "missing_required": [], "missing_optional": [],
               "reused": {}, "preserved": [], "activations": []}
     seen = set()
+    readers = {}
     placeholders = {}
     requested = {plan["id"] for plan in plans}
     for key, existing in imports.items():
@@ -180,15 +181,25 @@ def compose(packet, space):
                     if value != baseline:
                         report["conflicts"].append("local and upstream changed: " + name + "." + field)
         # A locally removed role must stay removed even if it is still in the catalog.
-        attached = spec["workflows"][name].get("specialists", [])
-        report["plans"][-1]["specialists"] = attached
+        flow = spec["workflows"][name]
+        effective = bindings(spec, flow)
+        selected = {}
         for kind in ("required", "optional"):
             for role in plan[kind]:
-                if role in attached and role in roles:
-                    report["reused"][role] = roles[role]
-                else:
+                if role not in effective:
                     report["missing_" + kind].append(role)
+                    continue
+                selected[role] = effective[role]
+                readers.setdefault(role, set()).add(effective[role])
+                if role in flow.get("bindings", {}):
+                    report["preserved"].append(name + ".bindings." + role)
+        preview = report["plans"][-1]
+        if flow["purpose"] != preview["purpose"]:
+            preview["starter_purpose"] = preview["purpose"]
+        preview.update(purpose=flow["purpose"], specialists=flow.get("specialists", []), bindings=selected)
         imports[key] = {"manifest": plan, "generated": deepcopy(generated)}
+    # Never present one workflow's local override as the choice for every workflow.
+    report["reused"] = {role: next(iter(values)) for role, values in readers.items() if len(values) == 1}
     for field in ("missing_connections", "missing_required", "missing_optional", "conflicts"):
         report[field] = sorted(set(report[field]))
     if not report["conflicts"]:

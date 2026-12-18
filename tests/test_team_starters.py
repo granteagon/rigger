@@ -233,6 +233,63 @@ class CollectionTest(TeamCase):
                 self.assertFalse(self.call("cancel", script="setup")["workspace_changed"])
                 self.assertFalse((self.home / ".rigger").exists())
 
+    def test_returning_owner_preview_and_decline(self):
+        for name, (required, optional, sources) in self.starters.items():
+            with self.subTest(name=name):
+                packet = {"choice": {"starters": [name]}, "skills": {required: "default-reader"},
+                          "connections": sources}
+                preview = self.call("preview", script="setup", data=packet)
+                self.space = self.call("apply", preview["digest"], script="setup", data=packet)["workspace"]
+                workflow = preview["plans"][0]["workflow"]
+                spec = self.call("structure", self.space)["definition"]
+                flow = spec["workflows"][workflow]
+                flow.update(purpose="Local review", bindings={required: "owner-reader"})
+                self.call("revise", self.space, 1, data=spec)
+                existing = self.start(workflow)
+                packet["choice"]["space"] = self.space
+                packet["skills"] = {optional[0]: "new-reviewer"}
+
+                def state():
+                    return {p.relative_to(self.home): p.read_bytes()
+                            for p in (self.home / ".rigger").rglob("*") if p.is_file()}
+
+                original = state()
+                change = self.call("preview", script="setup", data=packet)
+                self.assertTrue(change["changed"] and change["ready"])
+                self.assertEqual(change["plans"][0]["purpose"], flow["purpose"])
+                self.assertEqual(change["plans"][0]["starter_purpose"], preview["plans"][0]["purpose"])
+                expected = {required: "owner-reader", optional[0]: "new-reviewer"}
+                self.assertEqual(change["plans"][0]["bindings"], expected)
+                self.assertEqual(change["reused"], expected)
+                self.assertIn(workflow + ".purpose", change["preserved"])
+                self.assertIn(workflow + ".bindings." + required, change["preserved"])
+                self.assertFalse(self.call("cancel", script="setup")["workspace_changed"])
+                self.assertEqual(state(), original)
+                # A separate, explicitly confirmed preview must match the next actual run.
+                again = self.call("preview", script="setup", data=packet)
+                self.call("apply", again["digest"], script="setup", data=packet)
+                actual = self.start(workflow)["selection"]
+                self.assertEqual(actual["purpose"], again["plans"][0]["purpose"])
+                self.assertEqual(actual["specialists"], again["plans"][0]["bindings"])
+                self.assertEqual(self.call("resume", existing["run"])["selection"], existing["selection"])
+
+    def test_different_local_readers_for_the_same_role(self):
+        packet = {"choice": {"starters": ["saas-company", "trading-floor"]},
+                  "skills": {"table-reader": "shared-reader"},
+                  "connections": ["payment-events", "paper-blotter", "paper-quotes"]}
+        preview = self.call("preview", script="setup", data=packet)
+        self.space = self.call("apply", preview["digest"], script="setup", data=packet)["workspace"]
+        spec = self.call("structure", self.space)["definition"]
+        spec["workflows"]["reconcile-paper"]["bindings"] = {"table-reader": "desk-reader"}
+        self.call("revise", self.space, 1, data=spec)
+        packet["choice"]["space"] = self.space
+        preview = self.call("preview", script="setup", data=packet)
+        self.assertTrue(preview["ready"])
+        self.assertFalse(preview["changed"])
+        self.assertNotIn("table-reader", preview["reused"])
+        self.assertEqual([p["bindings"]["table-reader"] for p in preview["plans"]],
+                         ["shared-reader", "desk-reader"])
+
     def test_composition_and_pins(self):
         packet = {"choice": {"starters": ["engineering", "marketing", *self.starters]},
                   "skills": {role: "local-" + role for role, _, _ in self.starters.values()},

@@ -20,6 +20,8 @@ Use `python3 -I -B "<skill-directory>/scripts/blueprint.py"` from the trusted in
 
 Show the user the proposed workflows, versions, reused skills, missing sources, required and optional gaps, changes kept locally, collisions, verification and learning steps. Resolve all conflicts and required gaps before applying. A digest is a check against stale inputs. It cannot authorize an action. Never apply an inspection request or automatically replace a rejected digest. Without a selected workspace, applying creates a **new** private workspace. Return its ID.
 
+For an existing workspace, check each plan’s `purpose` and `bindings`. These show the local purpose and skills the workflow will use. If the purpose differs, compare it with `starter_purpose`. Two workflows can use different local readers for the same role. In that case, check the individual plans. The shared `reused` summary omits that role. If the owner declines, stop after preview.
+
 For a local demonstration, run this inside a disposable copy of the skill directory. The skill and source labels are synthetic. The command performs a read-only preview.
 
 ```sh
