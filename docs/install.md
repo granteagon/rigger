@@ -27,6 +27,14 @@ mkdir -p .agents/skills
 test ! -e .agents/skills/rigger && cp -R /path/to/rigger/skills/rigger .agents/skills/
 ```
 
+From the same project root, check the copy you just installed:
+
+```sh
+python3 -I -B .agents/skills/rigger/scripts/inspect_core.py version
+```
+
+The first line shows `Rigger Core` followed by the installed version. Compare it with the version in `skills/rigger/core.json` in your source clone.
+
 For an existing installation, compare the complete skill directory with the new version before updating. For another agent client, copy the complete folder into that client's documented skill-discovery directory.
 
 If you installed the previous `code-factory-builder` version, rerun the install command above to add the renamed skill. Open a new agent session to use `$rigger`.
