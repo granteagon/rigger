@@ -2,14 +2,14 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learning loops · Rigger v1.1.0 docs</title>
-<meta name="description" content="A learning loop turns a correction into a check for future jobs. You approve the check and choose which jobs can use it.">
+<meta name="description" content="To catch the same mistake next time, tell Rigger what to check and which jobs it applies to. Rigger saves the rule only if you approve it.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://granteagon.github.io/rigger/guide/learning/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rigger">
 <meta property="og:url" content="https://granteagon.github.io/rigger/guide/learning/">
 <meta property="og:title" content="Learning loops · Rigger v1.1.0 docs">
-<meta property="og:description" content="A learning loop turns a correction into a check for future jobs. You approve the check and choose which jobs can use it.">
+<meta property="og:description" content="To catch the same mistake next time, tell Rigger what to check and which jobs it applies to. Rigger saves the rule only if you approve it.">
 <meta property="og:image" content="https://granteagon.github.io/rigger/social/guide-learning.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Rigger docs, chapter 03 — Learning loops">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Learning loops · Rigger v1.1.0 docs">
-<meta name="twitter:description" content="A learning loop turns a correction into a check for future jobs. You approve the check and choose which jobs can use it.">
+<meta name="twitter:description" content="To catch the same mistake next time, tell Rigger what to check and which jobs it applies to. Rigger saves the rule only if you approve it.">
 <meta name="twitter:image" content="https://granteagon.github.io/rigger/social/guide-learning.png">
 <meta name="twitter:image:alt" content="Rigger docs, chapter 03 — Learning loops">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
@@ -32,9 +32,8 @@
 <aside><a class="skip" href="#article">Skip chapter list</a>
 <div class="chapters" id="chapters"><p class="kicker">Docs / v1.1.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/" aria-current="page">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
 <article class="chapter" id="article"><div class="row"><small>Docs / 03 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
-<h1>Learning loops</h1><p class="intro">A learning loop turns a correction into a check for future jobs. You approve the check and choose which jobs can use it.</p><p>Fixing a draft changes that draft. To change the next review, decide which part of the correction should apply again. Rigger supplies the approved decision alongside the skill’s instructions.</p>
-<h2>Turn one correction into a check</h2>
-<p>Imagine you’re reviewing a change to a shared button style. Your assistant has the change and the passing test report in front of it. Here’s how the conversation might go.</p>
+<h1>Learning loops</h1><p class="intro">To catch the same mistake next time, tell Rigger what to check and which jobs it applies to. Rigger saves the rule only if you approve it.</p><h2>Turn one correction into a check</h2>
+<p>Suppose you change a button style that several pages share. The tests pass, but you still want to see the button.</p>
 <dl><dt>You</dt><dd>“Is this ready to ship?”</dd>
 <dt>Assistant</dt><dd>“Yes, the tests passed.”</dd>
 <dt>You</dt><dd>“I still need to see how the button looks.”</dd>
@@ -66,11 +65,11 @@
 <div class="command"><code>python3 -I -B examples/learning-study/replay.py</code><button hidden data-copy aria-live="polite">Copy</button></div>
 <p>Compare component reviews before and after approval (c0 and c1). For packing, compare p0 and p1, then check p2 after withdrawal. The errands (e0 and e1) should stay the same. <a href="https://github.com/granteagon/rigger/blob/v1.1.0/examples/learning-study/README.md">Read the protocol and limitations</a>.</p>
 <h2 id="editorial">How we use Rigger to write about Rigger</h2>
-<p>Try the <a href="../../#demo">price change demo</a>. Pick a trial price, switch views and approve the simulated release. Does the final message honor your choice?</p>
-<p>Our writer and designer reviewed the page separately. Both spotted the same problem. You had to scroll past three explanations to see the team at work.</p>
-<p>A second designer compared two openings. With the illustration, the decision sat below the first screen. With the chat, both choices fit beside the headline on a desktop. That’s why you can try the demo at the top of the page.</p>
-<p>Our website, README and guides share the same voice without changing the skill. The <a href="../../content.json">Content and Design workflows</a> list the roles and handoffs. The voice decision stays in our project.</p>
-<h2>Try it with two clients</h2>
+<p>Our editor used Humanizer to check this guide before Design reviewed the layout. Here’s how the opening changed.</p>
+<dl><dt>First draft</dt><dd>Fixing a draft changes that draft. To change the next review, decide which part of the correction should apply again.</dd>
+<dt>Revised opening</dt><dd>To catch the same mistake next time, tell Rigger what to check and which jobs it applies to. Rigger saves the rule only if you approve it.</dd></dl>
+<p>Humanizer is a separate skill we chose. Rigger supplies our voice guide without changing the skill. You can use the same skill with your own guide. <a href="../../content.json">See how Content and Design work together</a>.</p>
+<h2 id="clients">Check the voice for two clients</h2>
 <p>Open a draft in a project with an approved client voice.</p>
 <div class="command"><code>$rigger Does this sound like us? Show me one line you’d change.</code><button hidden data-copy aria-live="polite">Copy</button></div>
 <p>Try the same request in another client’s project. The reviewer should use that client’s guidance. If none is available, it should flag the gap. <a href="../skills/#memory">See where the decisions live</a>.</p>
