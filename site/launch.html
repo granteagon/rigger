@@ -1,149 +1,73 @@
-<section class="wrap hero">
+<section class="opening dark">
+ <div class="wrap lead">
+  <div class="pitch">
+   <h1>Stop correcting <span>the same mistake.</span></h1>
+   <p class="promise">Rigger gives your AI skills memory, process and teamwork.</p>
+   <p class="explain">Rigger is a skill for your AI assistant. Give it a goal. It coordinates your existing skills and remembers the fixes you approve. You can trace each decision back to the records and rules behind it.</p>
+   <div class="actions"><a class="button" href="#start">Get Rigger <span aria-hidden="true">↓</span></a><a href="#how">How it works ↓</a></div>
+  </div>
+  <div class="demo-pane" id="demo">
+   <div class="demo-tools"><h2 class="kicker" id="launch-title">Try a price change</h2>
+   <div class="display-mode" role="group" aria-label="Demo appearance" hidden>
+    <button type="button" data-mode="desktop" aria-pressed="true" aria-controls="rollout">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg>Desktop
+    </button>
+    <button type="button" data-mode="terminal" aria-pressed="false" aria-controls="rollout">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h7"/></svg>Terminal
+    </button>
+   </div>
+   </div>
+   <div id="rollout" class="rollout" data-view="desktop" role="group" aria-label="Price change demo">
+    <div class="chat-head">
+     <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+     <strong><span class="app-title">Pro plan · Demo</span><span class="shell-title">rigger — demo</span></strong>
+     <button type="button" id="reset" hidden>Start over ↺</button>
+    </div>
+   <button type="button" class="history" aria-controls="conversation" aria-expanded="false" hidden>Show earlier messages</button>
+   <div class="thread" id="conversation" role="log" aria-label="Conversation with Rigger">
+    <div class="message mine"><b>You</b><p>Raise the Pro plan to $29.99 a month.</p></div>
+    <div class="message"><b>Rigger</b><p>We checked every signup link, as you asked at the last launch. QA found a $19 link in the welcome email. Engineering can fix it.</p><p>Billing found 14 people who started a free trial expecting to pay $19. What should we charge them?</p></div>
+   </div>
+   <div class="replies" aria-label="Your replies" role="group" hidden></div>
+   <noscript>Once you decide, the team updates checkout, fixes the email link and tests the changes. After you approve the release, the team checks all three signup paths again.</noscript>
+   </div>
+   <p class="demo-note">Simulation with a store, billing and email. <a href="#evidence">See the team’s work ↓</a></p>
+  </div>
+ </div>
+</section>
+<section class="proof" id="evidence">
+ <div class="wrap study">
   <div>
-    <p class="kicker">Stop chasing the same AI mistakes</p>
-    <h1>Rigger turns AI skills into workflows that <span>learn.</span></h1>
-    <p class="intro">Rigger is a skill for your AI assistant. Connect your tools and reference material, then turn the corrections you approve into checks your whole team can reuse.</p>
-    <div class="actions"><a class="button" href="#launch">See how it works <span aria-hidden="true">↓</span></a><a href="guide/">Try it in two steps →</a></div>
+   <p class="kicker">Inside the price change demo</p>
+   <h2>The page said $29.99. The email still led to $19.</h2>
+   <p>Why did the team check an email? At the last launch, you told Rigger, “Follow every signup link all the way to checkout.” The team used that saved rule again.</p>
+   <p><b>Rigger is not a black box.</b> You can see which link failed, what the team fixed and which decision still belongs to you.</p>
+   <a href="guide/learning/#packing">Replay the six-order study →</a>
   </div>
-  <img src="rig.svg" width="560" height="448" alt="A workshop crane lifts a checklist and a megaphone together.">
-</section>
-<section class="demo" aria-label="How Rigger works">
-  <div class="wrap">
-    <div>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="9" width="41" height="49" rx="6" fill="#fffaf0"/><rect x="23" y="5" width="19" height="10" rx="3" fill="#ff7847"/><path d="m19 28 4 4 7-9m-11 20 4 4 7-9m5-10h10M35 43h10"/></svg>
-      <h2>Keep work consistent</h2><p>Give the job to a fresh chat. Your AI knows which skills to use, which sources to trust and how to check the result.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="#dbf475"/><path d="m19 34 8 8 17-20"/><path stroke="#dbf475" d="M7 21A27 27 0 0 1 48 10M6 11l1 10 10-1M57 43A27 27 0 0 1 16 54m42-1-1-10-10 1"/></svg>
-      <h2>Improve with each run</h2><p>Catch a mistake, save the lesson and try it on a different job. That’s a learning loop you can see working.</p>
-    </div>
-    <div>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 33h18" stroke="#fffaf0"/><rect x="5" y="22" width="21" height="21" rx="5" fill="#9fd9ed"/><rect x="39" y="5" width="20" height="20" rx="5" fill="#ff7847"/><rect x="39" y="39" width="20" height="20" rx="5" fill="#dbf475"/><path d="M26 32h6V15h7M32 32v17h7" stroke="#fffaf0"/><path d="m12 28 7 5-7 4Z" fill="#152f33"/></svg>
-      <h2>Automate the follow-up</h2><p>When the review comes back, have your AI address the findings and check the fix. You decide where it needs to stop.</p>
-    </div>
+  <div class="trace">
+   <div><h3>QA follows the signup links</h3>
+    <div class="route">{{art:laptop}}<span>Website → Checkout</span><strong>$29.99</strong></div>
+    <div class="route stale">{{art:letter}}<span>Email → Checkout</span><strong>$19</strong></div></div>
+   <div><h3>Engineering fixes the email link</h3>
+    <div class="route">{{art:devices}}<span>All three paths → Checkout</span><strong>$29.99</strong></div>
+    <p>QA tests the website, app and email before release.</p></div>
+   <div id="trials"><h3>What about the 14 open trials?</h3>
+    <div id="launch-record" aria-live="polite"><p>Billing found 14 trials that started at $19. Should those customers keep that price or agree to the new one first?</p></div>
+    <a href="#demo" id="return-demo">Choose a trial price ↑</a></div>
   </div>
+ </div>
 </section>
-<section class="wrap launch" id="launch">
-  <p class="kicker">Shared memory in action · Example</p>
-  <h2>The website says $29.99. Stripe still charges $19.</h2>
-  <p class="intro">You changed the price, updated the page and checked the copy twice. The old price was hiding one click away, behind the signup button.</p>
-  <p class="intro">Approve the offer once and choose who can use it. Here, five workflows across four disciplines share one memory and one review skill. Pick a job to see what it catches.</p>
-  <div class="lesson">
-    <div><small>Shared memory / What changed</small><p>New subscribers pay $29.99 a month. Existing subscriptions stay at their current price.</p></div>
-    <div><small>Shared skill / What to check</small><p>Check the plan, who qualifies, the price and the billing period against the approved offer. Flag anything you can’t verify.</p></div>
+<section class="wrap process" id="how">
+  <p class="kicker">How Rigger works</p>
+  <h2>Give your team one job. Skip the back-and-forth.</h2>
+  <div class="benefits">
+    <div><svg class="symbol" viewBox="0 0 92 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="12" width="47" height="53" rx="6" fill="#ff9162" transform="rotate(-10 35 38)"/><rect x="21" y="10" width="47" height="54" rx="6" fill="#fffaf0"/><path d="M31 23h26M31 33h19M31 43h11"/><circle cx="63" cy="51" r="17" fill="#dbf475"/><path d="M63 42v10l7 4"/></svg><small>Memory</small><h3>Correct it once.</h3><p>Approve a check and Rigger brings it back for the next matching job, even in a new chat. That’s how the team knew to check the welcome email.</p></div>
+    <div><svg class="symbol" viewBox="0 0 92 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 19h45a11 11 0 0 1 0 22H24a10 10 0 0 0 0 20h27M44 54l8 7-8 7"/><circle cx="20" cy="19" r="11" fill="#ff9162"/><circle cx="44" cy="41" r="8" fill="#a6dbd1"/><rect x="54" y="45" width="30" height="29" rx="7" fill="#dbf475"/><path d="m61 59 6 6 10-12"/></svg><small>Process</small><h3>Catch what you missed.</h3><p>Rigger follows your team’s steps. QA tests the links, Billing flags the open trials and the team asks you about the price before launch.</p></div>
+    <div><svg class="symbol" viewBox="0 0 92 82" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="25" r="10" fill="#ff9162"/><circle cx="70" cy="25" r="10" fill="#a6dbd1"/><path d="M5 58v-5a17 17 0 0 1 34 0v5Z" fill="#ff9162"/><path d="M53 58v-5a17 17 0 0 1 34 0v5Z" fill="#a6dbd1"/><circle cx="46" cy="32" r="12" fill="#dbf475"/><path d="M24 68v-2a22 22 0 0 1 44 0v2Z" fill="#dbf475"/></svg><small>Teamwork</small><h3>Give one answer.</h3><p>Rigger shares your decision with Billing and Support. The checkout price and support reply agree. You only had to explain it once.</p></div>
   </div>
-  <div class="walk" data-walk>
-    <div class="choices" hidden aria-label="Explore the team's checks" role="group"></div>
-    <div class="drafts">
-      <article id="checkout">
-        <h3>Checkout</h3><small>Engineering discipline · Billing factory</small><p>Test the path a new subscriber takes.</p>
-        <del>The pricing page is correct. Ready to launch.</del>
-        <strong>Hold the launch. The signup button still opens the $19 monthly plan.</strong>
-        <p>Check which Stripe price the button uses. After an authorized fix, repeat the test through that same button. Stop before payment.</p>
-      </article>
-      <article id="page">
-        <h3>Pricing page</h3><small>Marketing discipline · Content factory</small><p>Check the offer where people sign up.</p>
-        <del>Replace every mention of $19.</del>
-        <strong>Keep the $29.99 monthly offer. The $19 example in the help article describes an existing subscriber.</strong>
-        <p>The decision covers new subscriptions. A global replacement would give existing customers the wrong answer.</p>
-      </article>
-      <article id="ad">
-        <h3>Ad campaign</h3><small>Marketing discipline · Paid ads factory</small><p>Check the ad and its destination.</p>
-        <del>The site looks right. Start the campaign.</del>
-        <strong>Keep the campaign on hold. We still need the ad draft, and checkout shows a different price.</strong>
-        <p>Ask for the actual ad and its destination link. A campaign can point to a different checkout than the homepage.</p>
-      </article>
-      <article id="design">
-        <h3>Mobile design</h3><small>Design discipline · Interface factory</small><p>Check the mobile signup screen.</p>
-        <del>The desktop price card looks good.</del>
-        <strong>The mobile mockup still says $19. Update the price and check that “per month” fits beside it.</strong>
-        <p>Compare the current Figma frame with a phone-width screenshot. A design change alone tells you nothing about what Stripe will charge.</p>
-      </article>
-      <article id="reply">
-        <h3>Customer reply</h3><small>Support discipline · Help desk factory</small><p>“I already pay $19. Will my next bill go up?”</p>
-        <del class="quoted">The new monthly price is $29.99 for everyone.</del>
-        <strong class="quoted">This change only affects new subscribers. You’ll keep your $19 monthly price.</strong>
-        <p>The approved decision answers the policy question. To confirm a specific invoice, check the account with permission.</p>
-      </article>
-    </div>
-  </div>
-  <p class="caption">These are sample reviews. <a href="#teams">Try the price check</a>, <a href="guide/memory/#experiment">test who receives the decision</a> or <a href="guide/learning/#evidence">see what changed in a measured trial</a>.</p>
+  <a class="text-link" href="guide/disciplines/#launch">See one price change across five jobs →</a>
 </section>
-<section class="structure" id="layers">
-  <div class="wrap split">
-    <div>
-      <p class="kicker">Layered factories</p>
-      <h2>Teach one team. Share the lesson across disciplines.</h2>
-      <p><b>What’s a factory?</b> It’s how you organize a recurring job for your AI. Start with one factory that checks your pricing page. Give it the skills, sources and checks you trust.</p>
-      <p>When you start buying ads, you might want a different person to approve campaigns. Set up a second factory for paid ads. Group both factories under one <b>discipline</b>, Marketing.</p>
-      <p>Connect Marketing, Engineering, Design and Support in a <b>workspace</b>. You can run all four yourself. You choose which workflows share a memory and which lessons stay local.</p>
-      <div class="actions"><a href="guide/disciplines/">When to split a factory →</a></div>
-    </div>
-    <figure class="map">
-      <figcaption>One workspace · Change a subscription price</figcaption>
-      <div><b>Discipline</b><span>Factory <i>→</i> Workflow</span></div>
-      <div><b>Marketing</b><span>Content <i>→</i> Check the page</span><span>Paid ads <i>→</i> Review the campaign</span></div>
-      <div><b>Engineering</b><span>Billing <i>→</i> Test checkout</span></div>
-      <div><b>Design</b><span>Interface <i>→</i> Check the mobile layout</span></div>
-      <div><b>Support</b><span>Help desk <i>→</i> Answer the customer</span></div>
-      <p>All five use the same review skill. It can check the price in an ad without seeing the customer’s message. The budget review sees neither the offer nor the message. <a href="guide/memory/#experiment">Test who remembers →</a></p>
-    </figure>
-  </div>
-</section>
-<section class="teams" id="teams">
-  <div class="wrap split">
-    <div>
-      <p class="kicker">Start with the source</p>
-      <h2>Give your AI a way to check its work.</h2>
-      <p>A screenshot can tell you what the button says. Only following the link will tell you where it goes.</p>
-      <p>Tell Rigger what you want done and which skills you already trust. Pair each step with the right source. That might be a Figma file, a Jira ticket, a reference guide, an API or a read-only database view.</p>
-      <p>Your assistant uses the access you give it. Start with a pasted example. Add a connection when you need current information, and ask for evidence before you let it act.</p>
-      <div class="actions"><a href="guide/skills/#reuse">Connect your skills and sources →</a></div>
-    </div>
-    <div class="team-list">
-      <p class="kicker">Try a brief with sample data</p>
-      <details name="brief" open>
-        <summary>Review a price change</summary>
-        <p>See whether the reviewer catches both the wrong price and the missing evidence.</p>
-        <pre>$rigger We raised the monthly price for new subscribers to $29.99. Our pricing page shows $29.99. A test checkout through the signup button shows $19 a month in Stripe. The ad is missing. Tell me what matches, what needs fixing and what you can’t verify. Propose a check for next time. Change nothing.</pre>
-      </details>
-      <details name="brief">
-        <summary>Check a component</summary>
-        <p>A change to a shared style can move a button on a screen you never opened.</p>
-        <pre>$rigger The component tests passed. Chromatic flagged a change on the checkout page. I haven’t included the screenshots. What evidence do you need before clearing the review? Don’t merge anything.</pre>
-      </details>
-      <details name="brief">
-        <summary>Prepare a video</summary>
-        <p>The first clip came out sideways. Make orientation part of the review.</p>
-        <pre>$rigger Plan a Reel from a landscape clip. We use vertical video, music from our approved library and a YouTube embed on our site. I haven’t supplied the music list. What can we prepare and what has to wait? Don’t publish.</pre>
-      </details>
-      <details name="brief">
-        <summary>Plan fulfillment</summary>
-        <p>A packing list can also tell you when to reorder boxes.</p>
-        <pre>$rigger We have 24 boxes and 30 orders due Friday. Each order needs one box and a thank-you card. We have 40 cards. Find the shortage and propose a stock check for next time. Don’t place an order.</pre>
-      </details>
-    </div>
-  </div>
-</section>
-<section class="wrap trouble">
-  <p class="kicker">Everyday problems</p>
-  <h2>Sound familiar?</h2>
-  <details open><summary>My AI said it sent the email. Did it?</summary>
-    <p>Ask for the matching entry in the sent folder. If the only evidence is a draft, sending is still unverified. Check before trying again. The last thing you want is to send it twice.</p>
-    <a href="guide/skills/#proof">Try a completion check →</a></details>
-  <details><summary>Every time I start a new chat, I start over.</summary>
-    <p>Save the run ID. In a fresh chat, resume that job and ask what’s finished, what’s pending and which sources need another look. You can pick up the work without pasting the whole conversation.</p>
-    <a href="guide/#resume">Resume a job →</a></details>
-  <details><summary>Some days my AI nails it. Other days it misses the point.</summary>
-    <p>Give each job its own definition of good work. A designer needs a visual comparison. A support agent needs the current returns policy. Save the checks that caught real mistakes, then compare the next result.</p>
-    <a href="guide/learning/">Build a learning loop →</a></details>
-  <details><summary>Can I use Rigger on my own?</summary>
-    <p>Yes. An indie developer can build the product, plan a launch and check the pricing without starting from scratch in each chat. A shop owner can do the same for orders, stock and customer support. Start with the job you keep having to double-check.</p>
-    <a href="#examples">Find a workflow to try →</a></details>
-  <details><summary>Do I need a separate AI for every job?</summary>
-    <p>One assistant can draft a page, then use a different skill to check the prices against your catalog. Ask to see the comparison. If a price is missing, you’ll know which question needs a person.</p>
-    <a href="guide/ecosystem/">Follow a handoff →</a></details>
-</section>
-<aside class="built"><div class="wrap">
-  <p><b>How Rigger started.</b> Our reviewer kept catching changes on screens we hadn’t touched. So we taught our AI to check every visual change in Chromatic after each fix. Today we <a href="guide/learning/#editorial">use Rigger to build Rigger</a>.</p>
-</div></aside>
+<section class="keep" id="layers"><div class="wrap split memory">
+<div><svg class="inkicon" aria-hidden="true" viewBox="0 0 112 90" fill="none" stroke="#152f33" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="46" r="39" fill="#ffe2c6" stroke="none"/><g transform="rotate(-9 47 43)"><rect x="14" y="17" width="54" height="59" rx="6" fill="#ff7847"/><rect x="23" y="11" width="54" height="59" rx="5" fill="#fffdf7"/><path d="M34 28h31M34 39h22M34 50h14"/></g><path fill="#dbf475" d="M59 41h35v43L77 73 59 84Z"/><path d="m68 56 6 6 12-13"/><path d="M89 16h12m-6-6v12"/></svg><h2>Keep your skills.<br>Give them memory.</h2><p>A skill tells your assistant how to do a job. Rigger stores your approved checks separately and supplies them when the job comes up. Your original skill stays intact.</p>
+<p>Our website, README and guides use the same voice. Our writing skill can still sound different for another project.</p><div class="actions"><a href="guide/learning/#editorial">How we write about Rigger →</a></div></div>
+<div id="teams"><svg class="inkicon" aria-hidden="true" viewBox="0 0 112 90" fill="none" stroke="#152f33" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="46" r="39" fill="#ffe2c6" stroke="none"/><path d="M23 47h32m0-24v46M55 23h26M55 69h26"/><rect x="5" y="32" width="30" height="30" fill="#9bd7e4" rx="5"/><rect x="72" y="8" width="30" height="30" rx="5" fill="#dbf475"/><rect x="72" y="54" width="30" height="30" rx="5" fill="#ff7847"/><path d="m79 23 5 6 11-13m-15 53h14M13 42h14m-14 9h9"/></svg><h2>Know who used your decision.</h2><p>A new price can change checkout, ads and support replies. Your team can trace each draft back to the decision it used.</p><p>Change your mind? Ask Rigger which drafts need another look.</p><div class="actions"><a href="guide/skills/#memory">How one decision reaches the team →</a></div></div></div></section>

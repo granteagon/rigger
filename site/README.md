@@ -1,6 +1,6 @@
 # Preview the Rigger site
 
-Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates the homepage, nine documentation chapters and eleven [field guide](../examples/workflows/README.md) pages. The install command comes from the [README](../README.md). Follow the [Content discipline](content.md) and [trial voice](voice.md). Each example has a topic, illustration, evidence link, story headline, opening paragraph and a walkthrough. Follow the existing Markdown structure for a quoted $rigger prompt, an Inside Rigger section, a Sample result and one or more closing notes. Use a list with bold labels in each section. The same source supplies GitHub and the site. Keep the evidence type and the limits of each example clear. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v1.0.0. Review those links when changing the version.
+Run from the repository root with Python 3.9+. The builder requires a new or empty output directory. It generates the homepage, nine documentation chapters and eleven [field guide](../examples/workflows/README.md) pages. The install command comes from the [README](../README.md). Follow the [Content discipline](content.md) and [trial voice](voice.md). Each example has a topic, illustration, evidence link, story headline, opening paragraph and a walkthrough. Follow the existing Markdown structure for a quoted $rigger prompt, a Sample result, one or more review notes and an Inside Rigger section. Separate the request from its sample notes with a blank quoted line (`>`). Copy should include both. Use a list with bold labels in each section. The same source supplies GitHub and the smaller exercise on each team page. Edit the fictional team stories in [stories.json](stories.json). Match each key to the exercise illustration name. Give each handoff a pair of agents, a named source, a sample record and the action it prompts. Show how the next agent uses that work. Keep the remembered check, owner decision and sample result distinct from the smaller exercise. Keep the evidence type and the limits of each example clear. The builder escapes the example text and restricts illustration names. Evidence and contribution links point to v1.1.0. Review those links when changing the version.
 
 ```sh
 preview=$(mktemp -d)
@@ -8,7 +8,13 @@ python3 -I -B site/build.py "$preview"
 python3 -m http.server 8742 --bind 127.0.0.1 --directory "$preview"
 ```
 
-Open [the project preview](http://127.0.0.1:8742/rigger/). The default build marks all pages noindex and omits the public guide. JavaScript adds copy buttons and a price review switcher. Without it, all five drafts appear in order. The text and navigation work without it.
+Open [the project preview](http://127.0.0.1:8742/rigger/). The default build marks all pages noindex and omits the public guide. Check that the opening explains Rigger without the examples. Try both trial decisions in the price demo. Switch between Desktop and Terminal before approving. Confirm that the final message respects the selected price or requires consent. Check the billing and support records after you change your answer and reset. In the social team example, update X and LinkedIn separately without Rigger. With Rigger, apply one edit to both posts. Check that each mode keeps its own edits and resets. Verify the drafts and the underlying study remain readable without JavaScript. Compare the packing decisions with the [saved study](../examples/learning-study/README.md). Check the copy buttons and the five price reviews in the disciplines chapter. Without JavaScript, the price scenario and all five guide reviews should remain readable.
+
+## Edit an illustrated handoff
+
+Each team story uses three handoffs and a result. In [stories.json](stories.json), give each handoff a short caption and a graphic from [illustrations.svg](illustrations.svg). The map’s `applies_to` value selects which handoff uses the saved check, counting from 1. On a phone, the check appears immediately before that handoff. The owner’s decision precedes the result.
+
+Draw each scene in a 160 by 120 view. The builder includes the required artwork in the page so it also works in a local preview. Keep each decision understandable from the captions alone. The source records and smaller exercise open independently.
 
 ## Edit and test the guides
 
@@ -47,3 +53,15 @@ The project shares a host with other sites. For this GitHub Pages launch the own
 Review the exact revision and artifact digest. Check the page answers, rendered desktop and phone layouts, external destinations, metadata, canonical links and indexing intent. Inspect the anonymous HTTP responses, robots.txt, X-Robots-Tag and page directives. The site does not use a sitemap. Revisit the guide requirement if the host changes.
 
 After an authorized release, compare the live pages and assets with the candidate. Verify the install, example and contribution paths. Keep the previous artifact for recovery when updating a live site. Site publication is independent of Core tagging and upgrades.
+
+## Test the interactive examples
+
+Build a local preview as above. Use Node.js 22.13 or newer. Install the DOM test library in a temporary directory.
+
+```sh
+tools=$(mktemp -d)
+npm install --prefix "$tools" --ignore-scripts jsdom@27
+RIGGER_PREVIEW="$preview" NODE_PATH="$tools/node_modules" node --test tests/test_demo.cjs
+```
+
+Check the rendered page at phone and desktop widths. Switch views during the conversation, change the trial decision, approve the simulated release and start over. Check keyboard focus, transcript scrolling and both trial outcomes. Read the large headings without the small labels. Each should make sense on its own.

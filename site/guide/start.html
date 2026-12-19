@@ -1,25 +1,34 @@
 Quickstart
-Try a marketing review with sample data. Both drafts pick the same campaign. Only the second explains why the other one fell short.
-<h2>Choose your assistant and a source</h2>
-<p>The sample includes its own data. For real work, bring the document, ticket, API or export your AI should check against. A writing skill can improve your ad. To verify a price, it also needs the approved offer and a checkout result.</p>
-<p><a href="assistants/">Set up ChatGPT, Codex or Claude</a> · <a href="skills/#sources">Connect a source</a></p>
-<h2>Which campaign deserves a follow-up?</h2>
-<p>You’ll need an AI assistant that supports skills, Node.js with npx and Python 3.9 or newer. For a local setup, paste this into your terminal to install Rigger. Choose your assistant if prompted.</p>
+Give Rigger your brand guide and a goal. See how a social media team turns one request into posts you can review.
+<p><a href="#install">Skip to installation ↓</a></p>
+<h2 id="results">One brief. Your first social posts.</h2>
+{{social}}
+<p><b>Rigger is not a black box.</b> Ask which source supports a claim or which part of your brand guide shaped a draft.</p>
+<h2 id="install">Install Rigger</h2>
+<p>You need a skill-capable assistant, Node.js with npx and Python 3.9 or later. Run this command in your terminal. Select your assistant if prompted. <a href="assistants/">Choose a client</a>.</p>
 {{install}}
-<p>In Codex, open a new chat and paste this prompt. In Claude Code, replace the first word with <code>/rigger</code>.</p>
+<h2>Give Rigger your brief</h2>
+<p>In a new chat, attach your brand guide or a post you like. Include a link or notes about what you’re promoting. Choose your assistant and copy the request.</p>
 {{task}}
-<div class="answer"><b>What you should see</b><p>The workshop invitation earned seven qualified replies. The product update went on hold. The reviewer asked for a reason beside each hold. Now you can see the gap. The update got three replies and needed five.</p></div>
-<p>That request for an explanation is part of the sample. No rules are saved, no one gets an email and no money changes hands. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/fixtures/marketing.json">Inspect the sample data</a>.</p>
-<h2>Give it a real job</h2>
-<p>Now try a job you can come back to. Give your assistant a source, a question and a limit on what it may do. You can use this example as written.</p>
-<pre>$rigger New subscribers pay $29.99 a month. The landing page says $29.99. Test checkout shows $19. Check both against the approved offer and give me a review note. Change nothing.</pre>
-<p>Look for a match on the page and a hold on checkout. Ask the reviewer to repeat the check after a fix.</p>
+<p>If you’re setting up the team, Rigger may ask about your audience, available skills or service access. Review the posts and tell the team what to change. Approve a reusable instruction if you want Rigger to apply it on future jobs.</p>
+<h2 id="sample">Try the offline Solo Founder example</h2>
+<p>No brand materials handy? Try the built-in example. The team checks delivery margins, customer interviews, software tests and campaign results. <a href="#inspect">Trace the search decision to its test report ↓</a></p>
+<pre>$rigger Show me the Solo Founder example. What needs my attention?</pre>
+<h2 id="inspect">Why was the search update on hold?</h2>
+<p>The rule allows zero failed checks. The <a href="@skills/rigger/fixtures/engineering.json">sample data</a> shows two for the search update. It doesn’t name the tests. Rigger didn’t run them.</p>
+<h2>Check the answer in your chat</h2>
+<p>After trying the sample, ask in the same chat.</p>
+<pre>$rigger Why did you put the search update on hold? Show me what you checked.</pre>
+<p>For your own work, ask for the source, the rule and anything still unverified. <a href="skills/#inspect">See how to check a customer promise →</a></p>
+<p><a href="@skills/rigger/references/starters.md">Inspect the offline example</a> or <a href="learning/#evidence">see a recorded test of a check in a fresh chat</a>.</p>
+<h2>Run your first real review</h2>
+<p>Attach a change and its test results in a project where Rigger handles reviews. Ask in your own words.</p>
+<pre>$rigger Is this ready to ship?</pre>
+<p>If the tests passed but you need a screenshot, say so. Once you approve that check for shared styles, try another change in a fresh chat. The reviewer should ask for the missing screenshot on its own.</p>
 <h2 id="resume">Pick up a job in a new chat</h2>
 <p>Keep the run ID that comes with the draft. In a fresh chat on the same machine and account, replace RUN below with that ID.</p>
-<pre>$rigger Resume RUN. Show me what you checked, what’s still open and which facts need another look. Don’t send anything.</pre>
+<pre>$rigger Resume RUN. Where did we leave off?</pre>
 <p>Rigger reads the saved steps. It can’t recover the rest of a long conversation. If the policy changed, start a new run with the updated policy. Check for a receipt before repeating any outside action.</p>
-<p>The offline practice run saves nothing. A real job needs private storage that supports hard links to save a checkpoint. <a href="@skills/rigger/references/ordinary-tasks.md">See what gets saved and how to resume by ID</a>.</p>
-<h2>Choose your next step</h2>
-<ul><li><a href="learning/">Correct a recurring mistake</a> and test the next draft.</li><li><a href="disciplines/">Organize your launch</a> when one job grows into several.</li><li><a href="blueprints/">Try a Blueprint</a> for a ready-made example.</li></ul>
+<p>Local checkpoints require private storage that supports hard links. <a href="@skills/rigger/references/ordinary-tasks.md">See what gets saved</a>.</p>
 <h2>If your agent can’t find Rigger</h2>
 <p>Start a new chat after installation and ask for <code>$rigger version</code>. The result should name Core and the supported factory contract. A missing factory outside a project is expected. Check the selected client and install location in the <a href="@docs/install.md">installation guide</a>. The unpinned installer follows the repository’s default branch.</p>

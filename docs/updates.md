@@ -1,6 +1,8 @@
 # Updates and recovery
 
-Core is the installed builder. A factory is the workflow you keep in a project. You can update either one independently. Core 1.1.0 keeps repository factory contract 2.
+Update Core to change the installed builder. Upgrade a factory to change one project’s workflow. You can do either independently. Core 1.1.0 supports factory contract 2.
+
+First, run `$rigger version`. If you use an older version, check its migration notes below. Otherwise, [check for an update](#check-without-installing), [replace Core](#replace-core) or [upgrade one factory](#upgrade-one-factory).
 
 ## Moving from 1.0.0
 
@@ -49,13 +51,27 @@ Notices are off by default and require Unix file locking through Python’s `fcn
 
 ## Replace Core
 
-1. Ask for `$rigger update`. Read the proposed versions, file list, release notes and full commit ID. Preview never installs anything.
-2. To install that exact release, ask for `$rigger update --apply <commit>` using the ID shown. If it changed, review again. A modified installation, unsupported source or invalid download stops the operation.
-3. Restart your agent. Run `$rigger version` and verify your personal commands. For recovery use `$rigger rollback` from the same installation. It works offline and refuses to discard subsequent edits. A switch interrupted before its installer record was saved can be recovered the same way.
+1. Ask for `$rigger update`. Review the versions, files, release notes and full commit ID. The preview installs nothing.
+2. To install that release, use `$rigger update --apply <commit>` with the exact ID. If the ID changes, review the new preview. Local edits, unsupported sources and invalid downloads stop the update.
+3. Start your assistant again.
+4. Use `$rigger version` to compare the installed version with the release.
+5. Try your personal commands.
 
-Core verifies stable release metadata, the tag commit, archive revision, manifest and Git tree against the public GitHub repository over HTTPS. This trusts that repository and GitHub. It does not verify an independent publisher signature. A private backup and transaction record live under `~/.rigger/updates/` keyed by installation path. Keep the backup if manual repair is needed. The update also prints the path to an independent recovery helper before switching. If the installed command is unavailable, run `python3 -I -B "/path/shown/by/the/update/rollback.py"` using that private copy. It operates on the latest transaction for the original installation. If an installer mutex remains after a hard interruption, first verify no installer is active. Resolve the stale lock with the skills CLI before retrying recovery. Never remove an active installer lock.
+For offline recovery, use `$rigger rollback` from the same installation. It preserves later edits by refusing to overwrite them. It can also recover a switch interrupted before the installer record was saved.
 
-Maintenance requires Python 3.9 or newer. Automatic package replacement requires an atomic directory exchange on macOS or Linux. It supports clean manual copies in a directory named `rigger` and canonical, unpinned GitHub installations in `.agents/skills/rigger` with a v3 global lock (including XDG state) or v2 project lock. Separate client copies and subagent installs can share one lock. Update them together through the installer. Other installer layouts, forks, pinned releases and unsupported filesystems need manual review. Use only the trusted installed skill, never an arbitrary project-supplied updater.
+Core checks the stable release metadata, tag commit, archive revision, manifest and Git tree against the public repository over HTTPS. This relies on GitHub and the repository. Core does not verify an independent publisher signature.
+
+**If the installed command fails**
+
+1. Keep the private backup and transaction record in `~/.rigger/updates/`. Each installation path has its own record.
+2. Find the recovery path printed before the update switched packages.
+3. Run `python3 -I -B "/path/shown/by/the/update/rollback.py"` with that private copy. It operates on the latest transaction for the original installation.
+
+If an installer lock remains after an interruption, first make sure no installer is active. Use the skills CLI to resolve a stale lock. Never remove an active installer lock.
+
+**Automatic updates require** Python 3.9 or newer and atomic directory exchange on macOS or Linux. Supported installations include clean manual copies named `rigger` and canonical, unpinned GitHub installs in `.agents/skills/rigger`. CLI installs require a v3 global lock (including XDG state) or a v2 project lock.
+
+If client copies or subagent installs share a lock, update them together through the installer. Review other layouts, forks, pinned releases and unsupported filesystems manually. Use only the trusted installed skill. Never run a project-supplied updater.
 
 ## Upgrade one factory
 

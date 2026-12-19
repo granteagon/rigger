@@ -22,6 +22,14 @@ For a technical reader, respect the detail that makes the difference. A passing 
 
 On the homepage, show the payoff before the setup. In the README, put a runnable example within reach of the first screen. In a guide, give the answer, the next action and the result someone should expect. Keep precise names, constraints and recovery steps where they help.
 
+## Let the person sound like a person
+
+“Is this ready to ship?” works when the reviewer has the change in front of them. Put the change, test report and any project rules with the example. Let the answer show what the reviewer checked.
+
+A correction can sound just as ordinary. “The tests passed, but I still need to see the button.” Show how Rigger turns that into a proposed check, who approves it and what happens on a different change. The next request should work without repeating the lesson.
+
+Keep real boundaries clear. If a reader wants a draft, ask for a draft. Explain what happens before anything gets sent when that matters.
+
 ## When a draft feels off
 
 Read the line aloud. Could it appear on the home page of any AI product? Replace a vague benefit with the exact decision, comparison or piece of work the reader gets back. Cut staged banter, forced punchlines and strings of rhetorical questions. A direct explanation often works best.

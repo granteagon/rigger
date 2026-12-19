@@ -1,38 +1,99 @@
 # Working with Rigger
 
-Give Rigger a task and a source you trust. It builds a workflow, checks the result against that source and suggests what to improve next time. You decide which lessons to keep.
+Rigger is a skill for your AI assistant that puts other skills to work together. It brings back the checks you’ve approved so you can start the next job without repeating yourself.
 
-![Example with Jira, Figma and Confluence selected and Linear and monday.com left optional. Reader skills bring relevant references into a ticket. After review, the owner approves lessons for the project library. Across three tickets, the same skills and source links gain an empty-state check and a retry check. The next ticket searches that growing collection.](../assets/project-library-loop.png)
+## Your first social posts
 
-**What gets smarter?** The first time you build an imports screen, a reviewer might spot a missing empty state. Approve that check for future import screens and the planner can pick it up on ticket two. If that review uncovers a retry issue, you can add a second check. By ticket three, a fresh agent can plan for both using the same specialist skill. The library holds searchable Markdown, including where each decision came from and when it applies.
+**Without Rigger**, you find the skills, connect your tools and brief each specialist. A new opening means another round of instructions to every writer and designer.
+
+**With Rigger**, one brief goes to the team. Strategy picks the audience. Brand supplies the voice guide. Marketing finds a story in the evidence. Ad production illustrates it. Social media writes for each channel.
+
+For *Teach It Once*, we built Rigger’s team in stages. The first batch included three X posts, a LinkedIn post, a Reddit discussion and three YouTube pieces. They went to review. Connecting accounts and publishing are separate decisions.
+
+### What does one edit change?
+
+Here are two adapted drafts based on the [six-order print shop test](../examples/learning-study/README.md).
+
+**X**
+
+> 11 custom shirts? Pack them. 12? Send a proof first.
+>
+> We taught our AI that rule, then opened a fresh chat. It got all six simulated orders right.
+
+**LinkedIn**
+
+> Would your AI remember a correction tomorrow?
+>
+> Our simulated print shop needed proofs for large custom orders. In a fresh chat, the assistant missed two. With the rule we’d approved, it caught both.
+
+Tell the team **“Lead with the results.”** The X post now opens with “4 out of 6 orders right. Then 6 out of 6.” LinkedIn opens with “Two missed proofs dropped to zero.” [Try the edit on both posts](https://granteagon.github.io/rigger/#start).
+
+**Rigger is not a black box.** Ask which source backs a number or which brand rule shaped a draft. Approve a rule for future posts if you want the team to use it again.
 
 ## Getting started
 
-**1. Install once.** Run this in a terminal with Node.js and `npx` available.
+**1. Install once.** Run this in a terminal with Node.js, `npx` and Python 3.9 or later.
 
 ```sh
 npx skills add granteagon/rigger --skill rigger -g
 ```
 
-**2. Give it work.** Open a fresh chat. Attach an order export and try this without a repository.
+**2. Give Rigger your brief.** Attach a brand guide or a post you like and include a link or notes about what you’re promoting. Copy the request for your assistant into a new chat.
 
-> Rigger, draft tomorrow’s packing list. Group items by size and color, hold unpaid orders and flag anything you can’t reconcile.
-
-You get the draft, the evidence behind any holds and an ID to resume privately. [Try a garden workflow or see how checkpoints work](../skills/rigger/references/ordinary-tasks.md). Local checkpoints require Python 3.9 or newer.
-
-**Working in a repository?** Open your project and replace `${your_ticket}` with a ticket key or URL.
+**Codex**
 
 ```text
-$rigger ${your_ticket}
+$rigger Build me a social media team that sounds like my brand. Keep going until my first posts are ready to review.
 ```
 
-You can also describe the work in plain language, as in the example below. New repository workflows are private to your clone. [Installation options and troubleshooting](install.md)
+**Claude Code**
+
+```text
+/rigger Build me a social media team that sounds like my brand. Keep going until my first posts are ready to review.
+```
+
+Rigger may ask which audience to reach or which tools it can use. You can draft posts before connecting a social account. Review the copy and choose what to publish.
+
+## What needs my attention?
+
+Try the offline Solo Founder example with simulated reports. It saves nothing.
+
+> $rigger Show me the Solo Founder example. What needs my attention?
+
+- **Strategy.** Local pickup meets the 30% margin target. Rush delivery falls short at 19%.
+- **Product.** Unclear pickup times came up in four interviews. Three are enough to act. Color choices came up only twice.
+- **Engineering.** Navigation fix passed every test. Search update failed two.
+- **Marketing.** Workshop invitation got seven qualified replies. Product update got three. Each campaign needs five.
+
+### Why was the search update on hold?
+
+The rule allows zero failed checks. The [sample data](../skills/rigger/fixtures/engineering.json) shows two for the search update. It doesn’t name the tests. Rigger didn’t run them.
+
+After trying the sample, ask in the same chat.
+
+> Why did you put the search update on hold? Show me what you checked.
+
+For your own work, ask “Which skill reviewed this? Which saved rule applied? Can I see the result?” Ask for the file, test report or record you can check. If a source was missing, the answer should say what’s still unknown.
+
+To see the difference between work and approval, [inspect a recorded bug fix](../examples/click/README.md#inspect-the-work). One test failed before the fix. Both passed afterward. The [reviewer accepted the local fix](../examples/click/evidence/runs/2971/r1/review/round-1/decisions.md). That decision didn’t publish a release.
+
+## Run a job and review the evidence
+
+Attach an order export. If your shop already has packing rules, Rigger can use them when it prepares the list.
+
+> Rigger, what can we pack tomorrow? Group the list by size and color.
+
+You get a draft, a reason for each hold and a private run ID. [Try a garden task or resume a run](../skills/rigger/references/ordinary-tasks.md). Use the run ID to resume this list. To change future lists, approve a reusable check separately.
+
+## When sources disagree
+
+> Rigger, the order export says paid and the payment report says pending. Which orders can we pack?
+
+Rigger should flag the conflict and ask which source is current before clearing the order. If the assistant can’t read the service, supply a dated export. [Check sources and keep actions separate](../skills/rigger/references/source-bindings.md).
 
 ## Try an optional starter
 
 Ask for `$rigger setup` to describe a repeatable outcome, browse starters or skip setup. [Save a private draft and resume later](../skills/rigger/references/setup.md). You can always start with one task.
-
-> Rigger, show me how the garden example handles a frost forecast and an old sensor reading.
 
 [Run the offline examples](../skills/rigger/references/starters.md) to see a first draft, one simulated approval and a second draft that explains each hold. Try Essentials, Solo Founder, a print shop or an individual workflow for engineering, marketing, strategy or product management. No live accounts are needed.
 
@@ -46,33 +107,21 @@ Already have a useful workflow? [Preview a portable Blueprint](../skills/rigger/
 
 You can start with a single packing list. If customer support needs different checks, give it a separate workflow. If another person owns those decisions, give that work its own factory. Group related factories into disciplines only when the labels help.
 
-> Rigger, show me the structure of our brand launch. Who needs to review their work if we change the name?
+Ask `$rigger structure` to see who owns the work. A [workspace](../skills/rigger/references/workspaces.md) connects those workflows. Sharing a [decision](../skills/rigger/references/shared-knowledge.md) with packing and support leaves the customer conversation private.
 
-In the [brand launch example](../skills/rigger/references/workspaces.md#show-the-structure), strategy hands a brief to naming. Design sends artwork to web and social. Both teams reuse the same voice reviewer. A change to an [approved brand name](../skills/rigger/references/shared-knowledge.md#brand-change-example) flags the earlier drafts that used it. The original naming discussion stays private.
+## Start a repository task
 
-A checkout can also serve multiple practices. A component workflow might require a visual comparison, while a remediation workflow needs an inventory and tests across two repositories. Use `$rigger structure` to see who owns each workflow and which resources it uses. [Explore the workspace guide](../skills/rigger/references/workspaces.md).
+Open your project and replace `${your_ticket}` with a ticket key or URL.
 
-## When sources disagree
+```text
+$rigger ${your_ticket}
+```
 
-> Rigger, use this morning’s forecast, the sensor export and the basil guide. Should I water now? Recommend only.
-
-A stale sensor reading leaves a gap. Rigger can still cite the rain forecast and show when the guide calls for another measurement. If a design service is unavailable, it can review a supplied frame against the selected version of a component guide. [See how Rigger checks sources and keeps actions separate](../skills/rigger/references/source-bindings.md).
-
-## Add your services through skills
-
-Choose the sources that answer questions for *your* repo. Tickets might live in Jira, Linear, or monday.com. A Figma frame can settle layout questions, a Confluence page can define behavior, and a Markdown file in the repo can do either. You can start with a single file and add a service later.
-
-> Rigger, setup only. Use our Linear skill for tickets in the Imports project. For UI changes, read the Figma frame linked on the issue. Use the Imports spec in Confluence for behavior. Try each reader on the link I provide and show me what you could read.
-
-A **reader skill** teaches the agent when and how to fetch a reference. Rigger reuses the reader you already have. If one is missing, ask it to create a skill around a connector or CLI your agent can already use. Try this in chat.
-
-> Rigger, add our monday.com board as a source for rollout dates. If we need a reader skill, create one using our existing connection. Keep Linear as the ticket tracker.
-
-Rigger records the reader, source location, and when to use them in the project’s skill catalog. On a later ticket the agent can follow that entry and fetch the relevant item itself. If the agent lacks access, Rigger identifies the missing connection and can work from a supplied export. The source stays in its service. The library keeps the reference and any reusable decisions you approve.
+You can also describe the work in plain language, as in the example below. New repository workflows are private to your clone. [Installation options and troubleshooting](install.md)
 
 ## Rigger in action
 
-**You** “Rigger, fix the Retry button on failed imports. Give me a one-line update after each phase and stop when the local patch is ready for review.”
+**You** “Rigger, fix the Retry button on failed imports. Let me know when the patch is ready to review.”
 
 Here’s how that conversation could go on a repo’s first ticket.
 
@@ -95,13 +144,45 @@ In our local replay of Click issue #2971, an error message pointed users to an e
 
 </details>
 
-## What else can I hand it?
+## Add your services through skills
 
-| Use case | Try saying |
+Match each question to a source. Jira, Linear or monday.com can supply the ticket. Figma can settle a layout question. Confluence or a Markdown file can define behavior.
+
+> Rigger, can you set up our Imports project? We track tickets in Linear, keep designs in Figma and write specs in Confluence.
+
+A **reader skill** tells the assistant when and how to fetch a reference. Reuse one you trust or ask Rigger to create one with an existing connection.
+
+> Rigger, keep using Linear for tickets. Our rollout dates are on this monday.com board. Can you use that for dates?
+
+The project catalog records where and when to look. If access fails, you can supply an export. The original stays in its service.
+
+## Where does a skill’s memory live?
+
+Rigger keeps approved decisions separate from your installed skill. You can reuse a read-only skill across projects. Each project can have its own rules.
+
+| What the assistant needs | Where it looks |
 | --- | --- |
-| Build a UI from a design | “Rigger, add the empty state from the linked Figma frame. Show me the running component beside the design before handoff.” |
-| Update a CLI tutorial | “Rigger, document the new option. Check our earlier tutorial decisions and run the example exactly as a reader would.” |
-| Investigate a regression | “Rigger, reproduce this bug on the affected version. Show me a failing test before applying the fix.” |
+| How to do the work | The installed skill |
+| Which project rules apply | Markdown files listed in the [specialist catalog](../skills/rigger/references/specialist-memory.md) |
+| Which decisions a workflow can use | The [workspace record](../skills/rigger/references/shared-knowledge.md) when the job starts or resumes |
+
+Try this in a project you’ve already set up.
+
+> Rigger, which skill did you use here? What did it remember from last time?
+
+Expect a skill reference and a list of decisions. An empty list is valid. If a file is missing or rules conflict, resolve that first. The skill alone won’t automatically load project decisions.
+
+![Example with Jira, Figma and Confluence selected and Linear and monday.com left optional. Reader skills bring relevant references into a ticket. After review, the owner approves lessons for the project library. Across three tickets, the same skills and source links gain an empty-state check and a retry check. The next ticket searches that growing collection.](../assets/project-library-loop.png)
+
+**What carries over?** A reviewer catches a missing empty state on one import screen and a retry bug on the next. Approve both checks. A fresh chat can now plan for both. The project’s Markdown files record where each decision came from and when it applies.
+
+### Try it on the next job
+
+Fixing one import tutorial doesn’t change the next one. To keep the check, the project owner can approve it separately.
+
+> Yes, save that for import tutorials in this clone. Always show how to resume a failed import.
+
+In a fresh chat in the same checkout, ask Rigger to plan an import tutorial. Look for the saved decision and a partial failure example. Try a billing tutorial next. That plan should omit the import check. [Compare two practice tickets](../examples/click/recall.md).
 
 ## Make it yours
 
@@ -109,19 +190,27 @@ Tell Rigger how your team works. You can do this during setup or after a ticket 
 
 | What you want | What to say in chat |
 | --- | --- |
-| Reuse or create a skill | “Use our accessibility skill for forms. If we have no import reviewer, create one. Show me where it keeps its review decisions.” |
-| Teach it a lesson | “On future import changes, have the planner and reviewer check what happens if a retry processes the same row twice. Save that rule with a link to this finding.” |
+| Reuse or create a skill | “Use our accessibility skill for forms. Can you also set up a reviewer for imports?” |
+| Teach it a lesson | “Save this check for future import changes. Retrying a row twice should never create a duplicate.” |
 | Move a review gate | “For UI tickets, pause after the first working patch. Show me the screenshot beside the Figma frame before you continue.” |
 
-Specialist skills point to searchable Markdown files. A planner and a reviewer can consult the same approved rule when it applies. A ticket or PR comment can suggest a permanent rule or hook change. Each change needs separate approval from the authorized owner.
+A planner and a reviewer can consult the same approved rule when it applies. A ticket or PR comment can suggest a permanent rule or hook change. Each change needs separate approval from the authorized owner.
 
 ## See what carried over
 
-We ran two practice tickets against **Click**, a Python library for building command-line tools. On the first ticket, we approved a rule for runnable tutorials: check the command name in the first line of `--help`.
+In a Click exercise, the simulated owner approved one check for runnable tutorials. Verify the command name on the first line of `--help`.
 
-Two fresh chats then got the same second ticket. Both produced a working tutorial. **Only the chat with the saved rule also tested the help line.** You can inspect the plans and assertions side by side. [See the two-ticket comparison](../examples/click/recall.md)
+Two fresh chats got the same follow-up ticket. Both produced a working tutorial. **Only the chat with the saved rule tested the help line.** [Compare the plans and assertions](../examples/click/recall.md).
 
-In a separate [seven-session study](../examples/learning-study/README.md), a print shop and a component team each taught Rigger one local exception. Without the approved decisions, the two drafts needed four label corrections across 12 items. With the decisions, they needed none. The unrelated task stayed unchanged. You can replay the checks, inspect every response and see what happened after revocation.
+In a [seven-session study](../examples/learning-study/README.md), approved decisions cut corrections from four to zero across 12 sample items. Unrelated errands stayed unchanged. Replay the checks to see what happened after revocation.
+
+## What else can I hand it?
+
+| Use case | Try saying |
+| --- | --- |
+| Build a UI from a design | “Rigger, add the empty state from the linked Figma frame. Show me the running component beside the design before handoff.” |
+| Update a CLI tutorial | “Rigger, document the new option. Check our earlier tutorial decisions and run the example exactly as a reader would.” |
+| Investigate a regression | “Rigger, reproduce this bug on the affected version. Show me a failing test before applying the fix.” |
 
 ## Common questions
 
@@ -146,7 +235,7 @@ flowchart LR
 <details>
 <summary><strong>Can I keep this private, share it, or use it in another repo?</strong></summary>
 
-Install the builder once. Each clone gets its own private workflow under Git’s common directory, usually `.git/rigger/`. Linked worktrees share that state. To share with teammates, use `$rigger share`, review the proposed skills and decisions, and commit the ones you choose. Raw feedback and run logs stay local. [Private and team setup](install.md#manage-factories)
+Each clone keeps private workflows in Git’s common directory, usually `.git/rigger/`. Linked worktrees share that state. Use `$rigger share` to prepare team files. Review and commit only what you intend to share. Raw feedback and run logs stay local. [Private and team setup](install.md#manage-factories)
 
 </details>
 

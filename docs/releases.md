@@ -1,6 +1,8 @@
 # Preparing a Rigger release
 
-The installed [manifest](../skills/rigger/core.json) is the source for the Core version and current factory contract. Keep the contract number unchanged unless the on-disk format changes. Document readable legacy versions, migration and recovery separately. Personal extensions live outside the package.
+Use this checklist to prepare a Core release. To update an installed copy, follow [Updates and recovery](updates.md).
+
+Check the Core version and factory contract in the [manifest](../skills/rigger/core.json). Change the contract number only when the on-disk format changes. Document legacy support, migration and recovery separately. Keep personal extensions outside the package.
 
 ## Version policy
 
@@ -27,6 +29,13 @@ PY
 
 ## Publication and recovery
 
-Only with separate release authorization, tag the reviewed commit and publish a GitHub Release. Include the change summary, compatibility, update and recovery instructions and a link to [subscriptions and installation](install.md#versions-and-update-notices). Verify that a clean copy from the tag reports the same version. Never infer permission to push a branch or publish from a passing check.
+Get separate release authorization before tagging or publishing.
+
+1. Tag the reviewed commit.
+2. Publish a GitHub Release with the changes, compatibility, update and recovery steps, and [installation options](install.md#versions-and-update-notices).
+3. Install a clean copy from the tag.
+4. Make sure the reported version matches the tag.
+
+Passing checks never authorize a push or release.
 
 To recover a previous Core, preserve the current installation and restore the backed-up package or a verified earlier tag. Confirm it understands the current factory contract before continuing. A Core rollback does not reverse a factory migration.

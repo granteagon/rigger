@@ -1,6 +1,8 @@
 # What survives a Rigger upgrade?
 
-Core 1.1 keeps repository factory contract 2 and Blueprint schema 1. A Core update replaces the installed skill. It never upgrades a factory, subscribes you to notices, changes a pinned starter or approves a new reader.
+Updating Core replaces the installed skill. Your factories, notice settings, pinned starters and reader permissions stay unchanged. Core 1.1 supports factory contract 2 and Blueprint schema 1.
+
+Check your installed version with `$rigger version`. Find the part you want to change below, then follow the [update or recovery steps](updates.md).
 
 | Surface | Supported behavior in Core 1.x | If it does not match |
 | --- | --- | --- |
@@ -23,7 +25,11 @@ python3 -I -B tools/verify_compatibility.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-The first command prints the exact commit and package tree. It supplies local Git objects in place of release metadata and downloads. The original 0.2–1.0 updaters switch real files and installer records. The candidate rolls back offline. For 0.3–1.0 the trial also resumes an unfinished task, saves new evidence and verifies it survives rollback. The 0.1 trial keeps a complete prior copy for manual restoration.
+The first command prints the commit and package tree. It uses local Git objects in place of release metadata and downloads.
+
+- **0.1** keeps a complete copy for manual recovery.
+- **0.2–1.0** switch real files and installer records. The candidate then rolls back offline.
+- **0.3–1.0** also resume a task and save evidence. The trial checks that the evidence survives rollback.
 
 | Additional behavior | Regression evidence |
 | --- | --- |

@@ -1,8 +1,10 @@
 The Rigger ecosystem
-Rigger connects the skills, tools and sources your assistant uses to do a job. You can follow a piece of work from the first brief to the person who signs off.
-<p>One assistant can take several roles. For example, ask it to write the product page, then review each claim against your release notes. You decide when the page is ready and who can use it.</p>
-<pre>$rigger Sketch a launch workspace from this brief. Strategy chooses an audience, design prepares artwork, marketing writes a page and sales drafts a reply. Show owners, shared skills, sources and each handoff. Design only.</pre>
-<p>Look for a plan identifying what each owner receives and decides. A diagram is enough at this stage. No workspace or service access is needed.</p>
+Rigger connects the skills, sources and people a job needs. Decide who reviews each step and what they can pass to the next person.
+<p>One assistant can draft a product page and check its claims against your release notes. You decide when it’s ready.</p>
+<h2>Plan who does what</h2>
+<p>For a launch, start with a plan. A workspace connects the jobs. A handoff tells the next person what they can use.</p>
+<pre>$rigger We need artwork, a launch page and a reply for sales. How would you split up the work?</pre>
+<p>Look for what each owner receives and decides. A sketch needs no workspace or service access.</p>
 <h2>What connects to what?</h2>
 <dl><dt>Agent and Core</dt><dd>Your agent interprets requests and performs the work. The installed Core skill supplies instructions and local Python helpers for records, previews and recovery.</dd>
 <dt>Tools and readers</dt><dd>A connector can fetch a design or issue. A reader skill knows which frame or field answers a question. A file you provide can work just as well.</dd>
@@ -11,6 +13,6 @@ Rigger connects the skills, tools and sources your assistant uses to do a job. Y
 <dt>Blueprints and contributors</dt><dd>Blueprints package reusable definitions and examples. A recipient supplies local sources, access and approvals. Contributors can share a method without distributing their run history.</dd></dl>
 <h2>Follow a handoff</h2>
 <p>The brand lead chooses a name. Design receives the name and usage notes, then prepares artwork. After review, the web and social owners each receive a separate brief. The search reviewer receives the reviewed web page. Nobody needs the naming team’s private discussion.</p>
-<pre>$rigger Preview the design-to-web handoff. Show exactly which artwork and usage notes would go to the web producer. Leave the design history private and stop before sending.</pre>
-<p>Declare the route in the workspace first. After review and permission, the receiving workflow gets its own run with its own checks. Handoffs do not dispatch themselves. A reminder in a skill relies on the agent following it. Use service permissions or required checks to enforce a hard boundary.</p>
+<pre>$rigger What would the web team get from design? Can I see a preview?</pre>
+<p>Define the route first. After review and approval, initiate the handoff. The recipient gets a separate run with its own checks. To enforce a restriction, use service permissions or required checks.</p>
 <p><a href="@skills/rigger/references/brand-launch.json">Inspect the brand launch layout</a> · <a href="@skills/rigger/references/workspaces.md#pass-work-to-another-owner">Handoff mechanics</a></p>

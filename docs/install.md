@@ -1,26 +1,31 @@
 # Installation
 
-Before installing, choose one job and a source you can check. For a component review, bring the ticket, a design frame and a screenshot. For a pricing review, bring the approved offer and a test checkout. An export works for a first run. Use an authorized connector or API when freshness matters. [How to connect sources](../skills/rigger/references/source-bindings.md)
+Rigger is a skill for your AI assistant. Install it where you plan to reuse your tools and approved checks. Then [check the installation](#check-the-installation) in a fresh session. You can test it without a project or a service connection.
 
 ## Choose a client
 
 - **Codex** discovers personal skills in `~/.agents/skills/`. Select Rigger with `$` and try `$rigger version`. [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills)
 - **Claude Code** uses `~/.claude/skills/` for personal skills. Try `/rigger version`. Replace `$rigger` with `/rigger` in the examples. [Claude Code skills](https://code.claude.com/docs/en/skills)
-- **ChatGPT and Claude on the web** have separate skill settings. Where supported, upload the complete reviewed `skills/rigger` folder as a ZIP using [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Select Rigger and ask it to run the offline marketing example. Verify it ran the bundled Python helper. Use a local client if scripts or persistent files are unavailable.
+- **ChatGPT and Claude on the web** have separate skill settings. Where supported, upload the complete reviewed `skills/rigger` folder as a ZIP using [ChatGPT Skills](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) or [Claude Skills](https://support.claude.com/en/articles/12512180-use-skills-in-claude). Select Rigger and try the [Solo Founder example](walkthrough.md#what-needs-my-attention). Ask “Show me the Solo Founder example. What needs my attention?” Verify it ran the bundled Python helper. Use a local client if scripts or persistent files are unavailable.
 
 ## With the skills CLI
 
-For a user installation across repositories, run
+To use Rigger across projects, run this command in a terminal.
 
 ```sh
 npx skills add granteagon/rigger --skill rigger -g
 ```
 
-Select your skill-capable client if the installer prompts. Invocation syntax and skill discovery paths vary by client. For an installation specific to one repository, omit `-g` and run the command at its root. That places installer files in the project. Pick the user installation for a private setup on a team repository. This uses the third-party skills CLI. For its Node.js requirements and other supported clients, see the [CLI documentation](https://github.com/vercel-labs/skills). The skill uses Markdown instructions. Local checkpoints, workspaces and maintenance require Python 3.9 or newer and a private home directory. Ordinary task checkpoints and workspace records require owner-only files and a filesystem supporting hard links. Git is needed only for repository features. You can also copy its complete folder directly.
+If prompted, select your client. For a private setup on a team repository, keep `-g`. For a project installation, omit `-g` and run the command at the repository root. This adds installer files to the project.
+
+- For supported clients and Node.js requirements, see the [third-party CLI documentation](https://github.com/vercel-labs/skills).
+- Local checkpoints, workspaces and maintenance require Python 3.9 or newer and a private home directory.
+- Task and workspace records require owner-only files and a filesystem that supports hard links.
+- Only repository features require Git.
 
 ## By hand
 
-Clone Rigger in a separate directory. In your target repository, run the following with the path to that clone. The final command copies only when the destination does not already exist.
+Clone Rigger in a separate directory. In your project, replace `/path/to/rigger` with that path. The copy runs only if the destination is absent.
 
 ```sh
 mkdir -p .agents/skills
@@ -30,6 +35,18 @@ test ! -e .agents/skills/rigger && cp -R /path/to/rigger/skills/rigger .agents/s
 For an existing installation, compare the complete skill directory with the new version before updating. For another agent client, copy the complete folder into that client's documented skill-discovery directory.
 
 If you installed the previous `code-factory-builder` version, rerun the install command above to add the renamed skill. Open a new agent session to use `$rigger`.
+
+## Check the installation
+
+To check the installation without starting work, open a new session and ask for `$rigger version`. To start work, replace `${your_ticket}` in `$rigger ${your_ticket}` with a ticket key or URL. Rigger creates a missing factory and starts the ticket. For a plan only, ask for a design. [Try a plain-language task](../README.md#getting-started).
+
+| Symptom | What to check |
+| --- | --- |
+| The builder is missing | Confirm the session opened in the target repository and that the skill directory contains `SKILL.md` and all packaged files including `core.json`, `scripts/` and `references/`. Restart the project session after installation. |
+| The agent begins working on a ticket during setup | Specify that the deliverable is the factory skill and run-folder contract. When ready, invoke the generated skill with the ticket, or pass it to the builder to route to an existing factory. |
+| A gate is listed but never executes | Check its mechanism in the generated contract. Mark it instructional until a corresponding hook or required CI check is configured and tested. |
+
+[Read the skill source](../skills/rigger/SKILL.md) · [Run the Click example](../examples/click/README.md)
 
 ## Versions and update notices
 
@@ -69,20 +86,8 @@ Start a chat in the target checkout. The installed builder is reusable across pr
 | Raw feedback, run records and triage | Git common directory under `rigger/data/` | Same private location for new runs |
 | Factory selection and version | Private `rigger/factory.json` | Same local pointer, recreated from team definitions on a new clone |
 
-Use `git rev-parse --path-format=absolute --git-common-dir` to find the private directory. Linked worktrees of the same clone share it. Separate clones, including two checkouts with the same folder name elsewhere, have separate private state. Keep anything you need before deleting a clone. Inside another repository, run the same `$rigger` command. A new clone that contains team skills can discover them directly.
+Run `git rev-parse --path-format=absolute --git-common-dir` to locate private state. Linked worktrees share it. Separate clones do not. Before deleting a clone, keep a private backup of any records you need. A new clone can discover tracked team skills.
 
 **Upgrade.** Back up the installed directory and compare local edits before moving from an earlier build. Follow the [update guide](updates.md). Updating Core leaves all factories alone. In a project, `$rigger upgrade --preview` shows a private diff and `$rigger upgrade` explicitly applies the compatible changes. The helper preserves project-specific rules, approved decisions and older runs. Resolve reported conflicts before continuing.
 
 **Share.** Use `$rigger setup only in team mode` to start with portable definitions, or `$rigger share` to prepare a private factory for team use later. Inspect the local changes, select any decisions suitable for the team, and use your normal review and commit process. Raw evidence stays local. After review, `$rigger use team mode` selects the team definitions. `$rigger use private mode` creates or reuses your private copy. Existing tracked files and Git history retain what was previously shared.
-
-## Check the installation
-
-Open a new project session and enter `$rigger ${your_ticket}`, replacing the placeholder with your ticket key or URL. The [getting-started walkthrough](../README.md#getting-started) also shows how to give Rigger work in plain language. Rigger creates a missing delivery factory and starts the ticket in that session. If you want just the workflow design, ask explicitly for a design.
-
-| Symptom | What to check |
-| --- | --- |
-| The builder is missing | Confirm the session opened in the target repository and that the skill directory contains `SKILL.md` and all packaged files including `core.json`, `scripts/` and `references/`. Restart the project session after installation. |
-| The agent begins working on a ticket during setup | Specify that the deliverable is the factory skill and run-folder contract. When ready, invoke the generated skill with the ticket, or pass it to the builder to route to an existing factory. |
-| A gate is listed but never executes | Check its mechanism in the generated contract. Mark it instructional until a corresponding hook or required CI check is configured and tested. |
-
-[Read the skill source](../skills/rigger/SKILL.md) · [Run the Click example](../examples/click/README.md)

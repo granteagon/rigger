@@ -1,15 +1,17 @@
 """Build a local origin with a separate /rigger/ Pages artifact. No network."""
 import argparse
+import json
 from html import escape
 from pathlib import Path
 import re
 import shutil
+from xml.etree import ElementTree
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 EXAMPLES = ROOT / "examples/workflows"
 REPO = "https://github.com/granteagon/rigger"
-STABLE = REPO + "/blob/v1.0.0/"
+STABLE = REPO + "/blob/v1.1.0/"
 BASE = "https://granteagon.github.io/rigger/"
 
 
@@ -25,20 +27,28 @@ def entries(block):
     return "<dl>" + "".join(items) + "</dl>"
 
 
-def walkthrough(prompt, inside, steps, result, output, *notes):
+def walkthrough(prompt, result, output, *details):
+    *notes, inside, steps = details
     if (not prompt.startswith("> $rigger ") or inside != "#### Inside Rigger"
             or not result.startswith("#### Sample ") or not notes):
         raise ValueError("Expected a Rigger prompt, steps, sample result and review note")
+    request, *materials = prompt[2:].split("\n>\n> ")
+    if not materials or not all(part.strip() for part in materials):
+        raise ValueError("Separate the request and sample material with a blank quoted line")
+    inputs = "".join(f"<p>{escape(part)}</p>" for part in materials)
+    result_title = result.removeprefix("#### Sample ")
     explanation = "".join(f"<p>{escape(note)}</p>" for note in notes)
-    return (f'<h2>What you ask</h2>{command(prompt[2:])}',
-            f'<h2>Inside Rigger</h2><p>One possible setup, organized by '
-            f'<a href="../../guide/disciplines/">discipline and factory</a>.</p>{entries(steps)}'
-            f'<section class="result"><h2>{escape(result[5:])}</h2>{entries(output)}</section>'
-            f'{explanation}')
+    return (f'<div class="inputbox"><h3>Your request</h3><div class="ask">{escape(request)}</div>'
+            f'<h3>Sample material you provide</h3><div class="material">{inputs}</div>'
+            '<button hidden data-both aria-live="polite">Copy request + sample material</button></div>',
+            f'<section class="result"><h3><small>Sample answer</small>{escape(result_title[:1].upper() + result_title[1:])}</h3>'
+            f'{entries(output)}</section>'
+            f'{explanation}<h3>Inside Rigger</h3><p>One possible setup, organized by '
+            f'<a href="../../guide/disciplines/">discipline and factory</a>.</p>{entries(steps)}')
 
 
 def workflows():
-    """The public field guide is the only source for the examples."""
+    """Read each standalone exercise and its evidence from the public field guide."""
     for section in (EXAMPLES / "README.md").read_text(encoding="utf-8").split("\n## ")[1:]:
         title, image, evidence, heading, lead, *paragraphs = section.strip().split("\n\n")
         alt, filename = re.fullmatch(r"!\[([^\]]+)\]\(([a-z]+\.svg)\)", image).groups()
@@ -85,6 +95,9 @@ def page(out, route, title, description, content, public, *, image_alt):
     rel = "../" * route.count("/") or "./"
     folder = out / route
     folder.mkdir(parents=True, exist_ok=True)
+    home = rel if route else ""
+    action = ('<a class="button" href="#demo">Try the demo</a>' if not route else
+              f'<a class="button" href="{rel}#start">Get started</a>')
     logo = f'<a class="logo" href="{rel}"><img src="{rel}mark.svg" alt="">Rigger</a>'
     (folder / "index.html").write_text(f"""<!doctype html>
 <html lang="en"><head>
@@ -99,12 +112,12 @@ def page(out, route, title, description, content, public, *, image_alt):
 <script defer src="{rel}preview.js"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><nav aria-label="Main">{logo}
-<div class="links"><a href="{rel}#examples">Examples</a><a href="{rel}guide/">Docs</a>
-<a href="{REPO}">GitHub ↗</a><a class="button" href="{rel}#start">Get started</a></div></nav></header>
-<main id="main">{content}</main>
+<header class="mast"><nav class="wrap" aria-label="Main">{logo}
+<div class="links"><a href="{home}#examples">Examples</a><a href="{rel}guide/">Docs</a>
+<a href="{REPO}">GitHub ↗</a>{action}</div></nav></header>
+<main id="main">{scene_library(content)}{content}</main>
 <footer class="wrap">{logo}<div class="links"><a href="{REPO}/releases">Releases</a>
-<a href="{STABLE}CONTRIBUTING.md">Contribute</a><a href="{rel}guide/">Core v1.0.0 docs</a></div></footer>
+<a href="{STABLE}CONTRIBUTING.md">Contribute</a><a href="{rel}guide/">Core v1.1.0 docs</a></div></footer>
 </body></html>""", encoding="utf-8")
 
 
@@ -114,11 +127,83 @@ def command(text):
 
 
 GUIDES = ("start", "assistants", "learning", "disciplines", "memory", "skills", "blueprints", "ecosystem", "operations")
-PROMPT = "$rigger Run the marketing example offline. Show both drafts and explain what changed. Save nothing."
+BRIEF = "Build me a social media team that sounds like my brand. Keep going until my first posts are ready to review."
+PROMPT = "$rigger " + BRIEF
+
+
+def starter():
+    """Keep both client prompts available when scripts are disabled."""
+    claude = PROMPT.replace("$rigger", "/rigger", 1)
+    return f"""<div class="starter">
+<div class="clients" role="group" aria-label="Choose your assistant" hidden></div>
+<div id="codex-prompt"><strong>Codex</strong>{command(PROMPT)}</div>
+<div id="claude-prompt"><strong>Claude Code</strong>{command(claude)}</div>
+</div>"""
 
 
 def commands(body):
     return re.sub(r"<pre>(.*?)</pre>", lambda m: command(m[1]), body, flags=re.S)
+
+
+def illustration(name):
+    return (f'<svg class="spot" viewBox="0 0 160 120" aria-hidden="true">'
+            f'<use href="#art-{name}"/></svg>')
+
+
+def scene_library(content):
+    """Inline just the referenced drawings, including their shared parts, for file previews."""
+    needed = set(re.findall('href="#art-([a-z-]+)"', content))
+    if not needed:
+        return ""
+    source = (HERE / "illustrations.svg").read_text(encoding="utf-8")
+    drawings = {node.attrib['id']: node for node in ElementTree.fromstring(source)[0]}
+    used = {}
+    while needed:
+        key = min(needed)
+        needed.remove(key)
+        node = drawings[key]
+        used[key] = node
+        for part in node.iter():
+            if 'href' in part.attrib:
+                child = part.attrib['href'][1:]
+                if child not in used:
+                    needed.add(child)
+    ElementTree.register_namespace("", "http://www.w3.org/2000/svg")
+    groups = "".join(ElementTree.tostring(node, encoding="unicode") for node in used.values())
+    groups = groups.replace('id="', 'id="art-').replace('href="#', 'href="#art-')
+    return f'<svg width="0" height="0" aria-hidden="true" class="drawings"><defs>{groups}</defs></svg>'
+
+
+def connector():
+    return """<svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg>"""
+
+
+def team_map(story):
+    info = story["map"]
+    if info["applies_to"] not in (1, 2, 3) or len(story["handoffs"]) != 3:
+        raise ValueError("Connect the saved check to one of the three handoffs")
+    scenes = []
+    for i, step in enumerate(story["handoffs"], 1):
+        if i == info["applies_to"]:
+            scenes.append(f"""<li class="remember">{connector()}{illustration('note')}
+<div><b>Saved check</b>{escape(info['rule'])}</div></li>""")
+        actor = step["agents"].split(" → ")[0]
+        scenes.append(f"""<li class="stage step-{i}">{connector()}{illustration(step["graphic"])}
+<div><b>{escape(actor)}</b>{escape(step["caption"])}</div></li>""")
+    return f"""<section class="journey" aria-label="How this team works">
+<div class="wrap">
+<ol class="flow rule-{info['applies_to']}">
+{''.join(scenes)}
+<li class="owner">{connector()}{illustration('approval')}<div><b>Your decision</b>{escape(info['choice'])}</div></li>
+<li class="stage delivery">{illustration(info['graphic'])}<div><b>{escape(info['finish'])}</b>{escape(info['outcome'])}</div></li>
+</ol></div></section>"""
+
+
+def social_team(study):
+    body = (HERE / "social.html").read_text(encoding="utf-8")
+    body = body.replace("{{brief}}", escape(BRIEF)).replace("{{study}}", study)
+    return re.sub(r"{{art:([a-z-]+)}}", lambda m: illustration(m[1]), body)
 
 
 def documentation(out, install, public):
@@ -147,13 +232,15 @@ def documentation(out, install, public):
         else:
             links.append('<a href="../../#examples">Explore examples →</a>')
         body = body.replace('href="@', f'href="{STABLE}')
-        body = body.replace("{{install}}", command(install)).replace("{{task}}", command(PROMPT))
+        body = body.replace("{{install}}", command(install)).replace("{{task}}", starter())
+        if slug == "start":
+            body = body.replace("{{social}}", social_team("learning/#packing"))
         body = commands(body)
         route = "guide/" if slug == "start" else f"guide/{slug}/"
-        page(out, route, f"{heading} · Rigger v1.0.0 docs", answer,
+        page(out, route, f"{heading} · Rigger v1.1.0 docs", answer,
              f"""<div class="wrap manual">
 <aside><a class="skip" href="#article">Skip chapter list</a>
-<div class="chapters" id="chapters"><p class="kicker">Docs / v1.0.0</p>{menu}</div></aside>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.1.0</p>{menu}</div></aside>
 <article class="chapter" id="article"><div class="row"><small>Docs / {i+1:02} of {len(GUIDES):02}</small><a class="jump" href="#chapters">All chapters ↓</a></div>
 <h1>{heading}</h1><p class="intro">{answer}</p>{body}
 <div class="row pager">{''.join(links)}</div></article></div>""", public,
@@ -168,44 +255,79 @@ def build(origin, public=False, *, account_guide=False):
     out.mkdir(parents=True)
     (out / ".nojekyll").touch()
     (out / "social").mkdir()
-    for name in ("preview.js", "style.css", "rig.svg", "mark.svg", "launch.json"):
+    for name in ("preview.js", "style.css", "rig.svg", "mark.svg", "launch.json", "content.json"):
         shutil.copyfile(HERE / name, out / name)
+    readers = {
+        "components": "Developers", "brand": "Brand teams", "garden": "Farmers",
+        "printer": "3D printing enthusiasts", "network": "Home network builders",
+        "shop": "Shop owners", "social": "Marketers", "lab": "Teachers",
+        "search": "Retailers", "maintenance": "Software teams", "house": "Homeowners",
+    }
     cards = []
     stories = list(workflows())
-    for i, (slug, title, alt, kind, heading, lead, body, label, url, request) in enumerate(stories):
+    teams = json.loads((HERE / "stories.json").read_text(encoding="utf-8"))
+    if set(teams) != {row[0] for row in stories}:
+        raise ValueError("Match each team story to one field guide exercise")
+    for i, (slug, title, alt, kind, exercise, lead, body, label, url, request) in enumerate(stories):
         shutil.copyfile(EXAMPLES / (slug + ".svg"), out / (slug + ".svg"))
+        story = teams[slug]
+        heading = escape(story["title"])
+        question = escape(story["request"])
+        steps = "".join(
+            f'<li><b>{escape(step["agents"])}</b>'
+            f'<div class="source"><small>{escape(step["source"])}</small>{escape(step["record"])}</div>'
+            f'{escape(step["work"])}</li>' for step in story["handoffs"])
+        study = ('<a href="../../guide/learning/#packing">See the proof rule in a recorded test →</a>'
+                 if slug == "shop" else "")
+        choice, decision = map(escape, story["decision"])
+        finish, result = map(escape, story["result"])
         cards.append(f"""<a class="card" href="examples/{slug}/">
 <img src="{slug}.svg" alt="{alt}" width="420" height="236">
-<div><small>{title} / {kind}</small><h3>{heading} <span aria-hidden="true">↗</span></h3></div></a>""")
+<div><small>{readers[slug]}</small><h3>{heading} <span aria-hidden="true">↗</span></h3></div></a>""")
         following, name = stories[(i+1) % len(stories)][:2]
         note = ("This walkthrough adapts a recorded trial or offline sample."
                 if kind == "Replay" else "This example uses fictional data. Explore the underlying method.")
-        page(out, f"examples/{slug}/", f"{heading} · {title} · Rigger", lead,
-             f"""<article class="wrap story"><div><p class="kicker">{title} / {kind}</p>
-<h1>{heading}</h1><p class="intro">{lead}</p>
-{request}<img src="../../{slug}.svg" alt="{alt}" width="420" height="236"></div>
-<div class="story-copy">{body}
-<p class="caption">{note} <a href="{url}">{label} ↗</a></p>
-<div class="row pager"><a href="../../#examples">All examples</a>
-<a href="../{following}/">Next · {name} →</a></div></div></article>""", public,
+        page(out, f"examples/{slug}/", f"{heading} · {title} · Rigger",
+             f"Follow a fictional Rigger team from one request to the result. “{question}”",
+             f"""<article class="crew"><div class="wrap scene-title">
+<p class="kicker">{title} · Fictional team</p><h1>{heading}</h1>
+<p class="request">“{question}”</p></div>
+{team_map(story)}
+<div class="story-copy">
+<p class="caption">Fictional example. The team uses tools connected by the owner.</p>
+<details class="records"><summary>Inspect the sources and decisions</summary>
+<p><b>Saved check</b> {escape(story["memory"])}</p><h2>{escape(story["headline"])}</h2>
+<ol>{steps}</ol>
+<div class="turn"><small>Back to you</small><h3>{choice}</h3><p>{decision}</p></div>
+<section class="finish"><h2>{finish}</h2><p>{result}</p><div class="source"><small>Sample record</small>{escape(story["receipt"])}</div>{study}</section>
+</details>
+<details><summary>Try a smaller task with sample data</summary>
+<p class="kicker">{title} / {kind}</p><h2>{exercise}</h2><p>{lead}</p>
+{request}{body}
+<p class="caption">{note} <a href="{url}">{label} ↗</a></p></details>
+<nav aria-label="Team stories"><a href="../../#examples">All team stories</a>
+<a href="../{following}/">Next · {name} →</a></nav></div></article>""", public,
              image_alt=f"Rigger — {title}. {heading}. {alt}.")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     install = re.search(r"```sh\n(npx skills add [^\n]+)\n```", readme)[1]
     chapters = documentation(out, install, public)
-    start = f"""<section id="start" class="dark"><div class="wrap start"><div>
-<small>Quickstart / Offline sample</small><h2>Try a learning loop in two steps.</h2>
-<p>The sample comes with campaign data. For your own work, bring a reference your AI can check. Try a brief, a ticket or a read-only export.</p>
-<p><a href="guide/assistants/">Set up ChatGPT, Codex or Claude →</a><br><a href="guide/skills/#sources">Choose your sources →</a></p></div>
-<div><p>1. Install with Node.js and npx in your terminal.</p>{command(install)}
-<p>2. Paste this in Codex. In Claude Code, use <code>/rigger</code> in place of <code>$rigger</code>.</p>{command(PROMPT)}
-<p>Requires Python 3.9+. The example simulates feedback, saves nothing and never contacts a customer. <a href="guide/">Check your result →</a></p></div></div></section>"""
+    start = f"""<section id="start" class="dark"><div class="wrap try">
+<small>Rigger’s social team</small> <a class="install-link" href="#install">Skip to installation ↓</a><h2>One brief. Your first social posts.</h2>
+{social_team("guide/learning/#packing")}
+<div class="start" id="install"><div class="first-run"><h3>1. Install Rigger in your terminal</h3>
+<p>You’ll need Node.js with npx and Python 3.9 or later.</p>{command(install)}
+<a href="guide/assistants/">Set up ChatGPT or Claude on the web →</a></div>
+<div class="first-run"><h3>2. Give Rigger your brief</h3>
+<p>Attach your brand guide or a post you like in a new chat.</p>{starter()}
+<a href="guide/#results">See how to brief your team →</a></div></div></div></section>"""
     launch = (HERE / "launch.html").read_text(encoding="utf-8")
+    launch = re.sub(r"{{art:([a-z]+)}}", lambda m: illustration(m[1]), launch)
     page(out, "", "Rigger · AI workflows that learn from mistakes",
-         "Turn AI skills into workflows that learn from mistakes. Connect layered factories and share approved decisions across disciplines with Rigger.",
-         commands(launch) + start + f"""<section class="wrap gallery" id="examples"><p class="kicker">Field guide</p>
-<h2>You can also use Rigger for…</h2><p class="intro">A jammed lid. A surprising lab result. A sensor that went quiet. Try a prompt and see how one small correction can change the next run.</p>
+         "Rigger gives your AI skills memory, process and teamwork. See how a correction becomes a check your assistant can use on the next job.",
+         commands(launch) + start + f"""<section class="wrap gallery" id="examples"><div id="who"><p class="kicker">Illustrated team stories</p>
+<h2>Who’s Rigger for?</h2><p class="intro"><a href="examples/components/">Developers</a> can check a release across three apps. <a href="#demo">Solo founders</a> can roll out a new price. See what a team set up for your work could do.</p></div>
 <div class="grid">{''.join(cards)}
-<div class="invite"><h3>Have a method worth sharing?</h3><p>If you’ve figured out how to spot a mistake others keep making, turn your method into a <a href="guide/blueprints/">Blueprint</a>. Include a fictional example so someone else can try it safely.</p>
+<div class="invite"><h3>Have a method worth sharing?</h3><p>Turn a check that saved you time into a <a href="guide/blueprints/">Blueprint</a>. Include a fictional example so someone else can try it safely.</p>
 <a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>""", public,
          image_alt="Rigger — AI workflows that learn from mistakes. A crane lifts a checklist and a megaphone.")
     if public and account_guide:
@@ -227,10 +349,10 @@ Rigger is an agent skill that connects existing skills into workflows with learn
 
 ## Getting started with Rigger
 
-- [Rigger]({BASE}): Follow one price change through five workflows and catch a mismatch at checkout.
-- [Quickstart]({BASE}guide/): Install Rigger and try an offline marketing review.
+- [Rigger]({BASE}): Learn how Rigger combines your skills, sources and approved checks for recurring work.
+- [Quickstart]({BASE}guide/): Install Rigger, update a reminder and try a correction.
 
-## Core v1.0.0 documentation
+## Core v1.1.0 documentation
 
 {guide_links}
 

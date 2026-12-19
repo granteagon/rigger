@@ -1,39 +1,81 @@
 Shared skills and sources
-A skill gives your AI a method it can reuse. Connect it to the source that can answer the question, and ask the reviewer to show what it checked.
-<pre>$rigger The approved monthly price for new customers is $29.99. My page says $29.99. I haven’t supplied checkout evidence. Which claim can you verify? What should I provide next? Don’t change anything.</pre>
-<p>The page matches the offer. Checkout still needs a test session, a current export or an authorized read of the price the button uses.</p>
+Rigger can reuse your existing skills without editing them. Your assistant follows the skill’s instructions alongside the decisions you approve for the job.
 <h2 id="reuse">Can I use a skill I already have?</h2>
-<p>Yes. Name the skills you trust and the job you want done. One assistant can follow several skills. Ask Rigger to show you the plan before it sets anything up.</p>
-<pre>$rigger Plan a team for my shop. I have a brand voice skill and a price checker. Show where each fits, the sources it needs, what it hands over and what happens if a source is missing. Plan only.</pre>
+<p>Yes. Rigger keeps the guidance you approve separate from the skill. A writer can switch clients without bringing one client’s rules to the next.</p>
+<p>Suppose you write ads for a bakery. Name the skills you trust and ask for a plan.</p>
+<pre>$rigger My bakery has a writing skill and a price checker. How could they work together on our ads?</pre>
 <table><thead><tr><th>Who</th><th>What they use</th><th>What you can inspect</th></tr></thead><tbody>
 <tr><td>Writer</td><td>Your voice guide and product brief</td><td>A draft ad and the phrases borrowed from your brief</td></tr>
 <tr><td>Price checker</td><td>Your current catalog</td><td>Each advertised price and its matching catalog entry</td></tr>
 <tr><td>You</td><td>The draft and the comparison</td><td>A list of promises you can approve or send back</td></tr></tbody></table>
-<p>Try removing the catalog from the brief. The price should stay unverified. If the checker is unavailable, ask for a manual comparison or supply a trusted skill. Naming a role gives it no access to your accounts.</p>
-<h2>Look inside the factory</h2>
-<p>Ask for <code>$rigger structure</code> in your selected project to see how the work is organized. For a closer look, ask to see the skill instructions, sources and review record you have permission to read.</p>
-<pre>$rigger Walk me through the last review I selected. Show the skill used, the source and date for each claim, anything it couldn’t verify and the next decision that needs me. Change nothing.</pre>
-<p>For a repository factory, the specialist catalog connects a job to a skill, its owner and the decisions it may read. You can reuse a skill across projects and keep each project’s decisions separate. <a href="../../#teams">Try another team brief</a>.</p>
-<h2 id="proof">How do I know it’s done?</h2>
-<p>Decide what evidence would convince you. A saved draft proves the reply is ready. To say it went out, you need a matching record from the mail service.</p>
-<pre>$rigger Review this activity log. 9 am, reply drafted. 9:15 am, manager approved it. Which steps can you verify? What evidence is missing? Don’t send or retry anything.</pre>
-<div class="answer"><b>Expected review</b><p>Drafted and approved. Sending remains unverified. Check the sent folder or a matching message ID and send status before taking action.</p></div>
-<p>For a code change, ask for the exact revision, command, exit status and failing checks. A passing test on yesterday’s revision leaves today’s change unverified.</p>
+<p>Without access to the product catalog, the price should stay unverified. If the checker is missing, ask for a manual comparison. Naming a role grants no account access.</p>
+<h2 id="memory">Where does the memory live?</h2>
+<p>You change “Order soon” to “Order by Thursday at noon.” That edit stays with the draft. The bakery owner can approve a more useful rule for the writer and reviewer.</p>
+<div class="answer"><b>Example rule</b><p>Include the order cutoff from the current menu. If the menu gives no cutoff, ask before promising a pickup date.</p></div>
+<p>Next week’s cutoff might be Wednesday. The rule tells the writer where to look.</p>
+<ul><li><b>In a repository</b>, a catalog points to the skill and separate Markdown files. The assistant searches the files it may read for decisions that apply.</li>
+<li><b>In a workspace</b>, Rigger keeps a private record of decisions. Each workflow receives its current approved decisions when it starts or resumes.</li></ul>
+<p><b>What if I call the skill directly?</b> It won’t automatically load Rigger’s decisions. Updating the skill leaves those decisions in place. If the skill moves or changes, check the connection with a familiar job.</p>
+<p><a href="../learning/#editorial">Try a voice check for two clients</a> or <a href="../memory/#experiment">test what changes when you withdraw a decision</a>.</p>
+<h2 id="inspect">Rigger is not a black box</h2>
+<p>Can the bakery promise Friday pickup? Compare its menu with the draft ad.</p>
+<dl><dt>Menu</dt><dd>“Order by Wednesday at noon.”</dd><dt>Draft ad</dt><dd>“Order by Wednesday and pick up on Friday.”</dd></dl>
+<pre>$rigger Where did Friday come from? Show me the source.</pre>
+<div class="answer"><b>Example review</b><p>The menu gives an order deadline. Only the draft mentions Friday. Confirm the pickup date before you send the ad.</p></div>
+<p>Compare the answer with the menu. If the team couldn’t read it, the pickup date stays unverified. A saved rule tells the reviewer where to look. The current menu supplies the facts.</p>
+<h2>Check which skill and decisions apply</h2>
+<p>Use <code>$rigger structure</code> to see how your project is organized. For a closer look, ask for the evidence behind a review.</p>
+<pre>$rigger How did you check the prices in that last ad?</pre>
+<pre>$rigger Which skill did you use? What did it remember from last time?</pre>
+<p>Look for a skill reference and the decisions that apply. An empty list is fine. If a file is missing, ask which one. <a href="#teams">Try another team brief</a>.</p>
+<h2 id="proof">Did the customer get the new cutoff?</h2>
+<p>The bakery’s menu says Wednesday. The writer updated the reply. How can you tell whether the customer received it?</p>
+<pre>$rigger We drafted the new cutoff at 9 and the manager approved it at 9:15. Can we tell if the customer got it?</pre>
+<div class="answer"><b>Expected review</b><p>Drafted and approved. Sending remains unverified. Check the mail service for a matching message ID and delivery status.</p></div>
+<h2 id="sources">Connect the right source</h2>
+<p>The menu settles the cutoff. Only the mail service can confirm delivery. Use the same approach to choose evidence for other jobs.</p>
+<p>Choose a source for each question. Give your assistant only the access it needs. A dated export may be enough.</p>
+<table><thead><tr><th>Question</th><th>Source</th><th>Evidence to request</th></tr></thead><tbody>
+<tr><td>What did we agree to build?</td><td>Jira ticket and Confluence reference</td><td>Acceptance criteria and the document revision</td></tr>
+<tr><td>Does the result match?</td><td>Figma and Chromatic</td><td>The frame, build and affected screenshots</td></tr>
+<tr><td>What will a new subscriber pay?</td><td>Test checkout and Stripe</td><td>Plan, amount, currency and billing interval</td></tr>
+<tr><td>Can we pack Friday’s orders?</td><td>Read-only inventory database or API</td><td>Available stock, reserved units and timestamp</td></tr></tbody></table>
+<pre>$rigger What would you need to check the prices in this ad?</pre>
+<p>A design frame shows how a component should look. The spec describes its behavior. A screenshot shows what the browser rendered. A reader skill finds the right evidence in an authorized service or export.</p>
+<pre>$rigger These two price lists disagree. Which one should we use?</pre>
+<p>If a design link won’t open, supply an export. When prices disagree, the reviewer should check the dates and ask the owner which list applies. Keep credentials in the connection.</p>
+<p><a href="@skills/rigger/references/source-bindings.md">Record evidence and freshness</a> · <a href="@skills/rigger/references/specialist-memory.md">Specialist memory and catalogs</a></p>
 <h2>Build one reviewer, use it in three places</h2>
 <table><thead><tr><th>Workflow</th><th>Give the reviewer</th><th>Ask it to return</th></tr></thead><tbody>
 <tr><td>Engineering</td><td>Test results and release notes</td><td>Each claim and its supporting check</td></tr>
 <tr><td>Marketing</td><td>Approved facts and a headline</td><td>The strongest accurate wording</td></tr>
 <tr><td>Sales</td><td>Approved facts and a buyer’s question</td><td>A draft reply with open questions flagged</td></tr></tbody></table>
 <p>In a workspace, reference the same specialist ID in each workflow. Resolve that ID to a trusted skill in your catalog. Give it only the selected workflow’s view of the evidence. A shared reviewer never inherits another reader’s account or conversation.</p>
-<h2 id="sources">Connect the right source</h2>
-<p>Pick one question, name the trusted source and give your assistant the minimum access it needs. Use a connector, a read-only API or a dated export. Keep secrets in the connection settings. Rigger can use tools your assistant can reach.</p>
-<table><thead><tr><th>Question</th><th>Source</th><th>Evidence to request</th></tr></thead><tbody>
-<tr><td>What did we agree to build?</td><td>Jira ticket and Confluence reference</td><td>Acceptance criteria and the document revision</td></tr>
-<tr><td>Does the result match?</td><td>Figma and Chromatic</td><td>The frame, build and affected screenshots</td></tr>
-<tr><td>What will a new subscriber pay?</td><td>Test checkout and Stripe</td><td>Plan, amount, currency and billing interval</td></tr>
-<tr><td>Can we pack Friday’s orders?</td><td>Read-only inventory database or API</td><td>Available stock, reserved units and timestamp</td></tr></tbody></table>
-<pre>$rigger Plan a source check for my workflow. For each claim, name the tool, the access it needs and the evidence it should return. If a source is missing or stale, stop that check and tell me what to supply. Read only.</pre>
-<p>For a component, a design frame answers “How should it look?” The written specification answers “How should it behave?” A browser screenshot answers “What did we ship?” A reader skill uses an authorized connector, CLI or supplied export to retrieve each answer.</p>
-<pre>$rigger Which source supports each claim? Show the revision or date, what you could verify, and where the sources disagree. Use only the files I supplied.</pre>
-<p>If a design link is inaccessible, ask for an export. If an old price sheet disagrees with a current plan, hold the price claim until the owner identifies the right source. Keep credentials in the existing connection.</p>
-<p><a href="@skills/rigger/references/source-bindings.md">Record evidence and freshness</a> · <a href="@skills/rigger/references/specialist-memory.md">Specialist memory and catalogs</a></p>
+<h2 id="teams">Try a review with sample evidence</h2>
+<p>Pick a task. Compare the answer with the evidence before you approve the next step.</p>
+    <div class="team-list">
+      <details name="brief" open>
+        <summary>Review a price change</summary>
+        <p>Which price would a new customer pay?</p>
+        <pre>$rigger We raised the price to $29.99 a month for new customers. The page says $29.99, but Stripe still shows $19 at checkout. Is the page ready? I’m still waiting for the ad.</pre>
+        <p><b>Sample review</b> The page matches the offer. Checkout still charges $19. Fix checkout before launch and check the ad when it arrives.</p>
+      </details>
+      <details name="brief">
+        <summary>Check a component</summary>
+        <p>A change to a shared style can move a button on a screen you never opened.</p>
+        <pre>$rigger The tests passed, but Chromatic flagged a change at checkout. Are we ready to ship?</pre>
+        <p><b>Sample review</b> Review the checkout screenshot before clearing the change. The tests passed, but the visual change still needs a look.</p>
+      </details>
+      <details name="brief">
+        <summary>Prepare a video</summary>
+        <p>The camera was sideways. The Reel needs to be vertical.</p>
+        <pre>$rigger Can you plan a vertical Reel and a YouTube embed from this landscape clip? I’m still waiting for our approved music list.</pre>
+        <p><b>Sample review</b> Plan the vertical crop and the YouTube embed now. Choose music once the approved list arrives.</p>
+      </details>
+      <details name="brief">
+        <summary>Plan fulfillment</summary>
+        <p>Do you have enough supplies to meet the deadline?</p>
+        <pre>$rigger Can we pack 30 orders by Friday? Each needs a box and a card. We have 24 boxes and 40 cards.</pre>
+        <p><b>Sample review</b> You’re short 6 boxes. You have 10 cards to spare.</p>
+      </details>
+    </div>

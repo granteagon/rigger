@@ -1,0 +1,541 @@
+{
+  "components": {
+    "title": "Roll out a new design system across three apps",
+    "request": "Get the new buttons into all three apps before Monday.",
+    "memory": "A previous release hid the payment button on small screens. The team now checks every app that uses a shared style.",
+    "handoffs": [
+      {
+        "agents": "Design → Engineering",
+        "source": "Figma · Checkout / Button",
+        "record": "Pay · Default, pressed, disabled",
+        "work": "Design sends the three states and the smallest supported screen width to Engineering.",
+        "graphic": "states",
+        "caption": "Draw three button states."
+      },
+      {
+        "agents": "Engineering → QA",
+        "source": "GitHub · Shared Button imports",
+        "record": "Store · Account · Admin",
+        "work": "Engineering finds three apps using the same button. The build passes, so QA opens each preview at 360 pixels.",
+        "graphic": "apps",
+        "caption": "Find all three apps that use Pay."
+      },
+      {
+        "agents": "QA → Design",
+        "source": "Playwright · Store screenshot",
+        "record": "360 px screen · Pay ends at 392 px",
+        "work": "QA marks the missing 32 pixels on the screenshot. Design traces them to the billing label and proposes shortening it.",
+        "graphic": "clip",
+        "caption": "At 360 px, 32 px of Pay is cut off."
+      }
+    ],
+    "decision": [
+      "Can the team shorten the price label?",
+      "You keep the full billing period and approve a two-line layout. That choice changes the shared component in all three apps."
+    ],
+    "result": [
+      "The price and Pay button fit in all three apps",
+      "With your release approval, the team ships the corrected component and checks all three live apps. The payment button and the full price are visible together."
+    ],
+    "headline": "The tests pass. The Pay button is offscreen.",
+    "receipt": "Playwright · 3 apps checked at 360 px · 3 full prices and Pay buttons visible",
+    "map": {
+      "rule": "Check every app at phone width.",
+      "applies_to": 3,
+      "choice": "Keep the full price. Use two lines.",
+      "finish": "Design + QA",
+      "outcome": "Pay fits in all three apps.",
+      "graphic": "fixed"
+    }
+  },
+  "brand": {
+    "title": "Rename a business without losing its history",
+    "request": "We’re Willow Arc now. Get everything ready for the launch.",
+    "memory": "On the last rebrand, a blanket replacement changed old press quotes. The editor now separates current branding from historical references.",
+    "handoffs": [
+      {
+        "agents": "Research → Design",
+        "source": "Google Drive · Brand inventory",
+        "record": "Gift certificate.pdf · Press archive · 2019",
+        "work": "Research flags the certificate for a new logo and marks the quoted 2019 review to keep its original wording.",
+        "graphic": "archive",
+        "caption": "Separate old quotes from current artwork."
+      },
+      {
+        "agents": "Design → Web",
+        "source": "Figma · Willow Arc launch kit",
+        "record": "Wordmark v3 · Gift certificate v2",
+        "work": "Web uses the new artwork on the site and in the download. A test order follows the old address to the new store.",
+        "graphic": "gift",
+        "caption": "Update the gift certificate and logo."
+      },
+      {
+        "agents": "Web → Support",
+        "source": "Shopify · Test order 1042",
+        "record": "From Juniper Lane · Your gift certificate",
+        "work": "The download is right. The sender is wrong. Support drafts a receipt that returning customers will recognize.",
+        "graphic": "receipt",
+        "caption": "Catch the old name on a test receipt."
+      }
+    ],
+    "decision": [
+      "Which name should appear on receipts?",
+      "You choose “Willow Arc, formerly Juniper Lane” for the first month. The email and support teams use the same transition date."
+    ],
+    "result": [
+      "New receipts, original press quotes",
+      "After approval, the team publishes the new identity, verifies redirects and checks a test receipt. The original press quotes and founding story remain intact."
+    ],
+    "headline": "The website says Willow Arc. The receipt still says Juniper Lane.",
+    "receipt": "Test order 1043 · From Willow Arc, formerly Juniper Lane · Gift certificate v2 attached",
+    "map": {
+      "rule": "Keep the original names in press quotes.",
+      "applies_to": 1,
+      "choice": "Use both names for one month.",
+      "finish": "Support",
+      "outcome": "“Willow Arc, formerly Juniper Lane.”",
+      "graphic": "sent"
+    }
+  },
+  "garden": {
+    "title": "Get the farm through a night of frost",
+    "request": "We’re getting a freeze tonight. Get the crew ready.",
+    "memory": "The west bed runs colder than the weather station. The crew checks it in person whenever its sensor is more than 30 minutes late.",
+    "handoffs": [
+      {
+        "agents": "Weather → Field planning",
+        "source": "Home Assistant · 6 pm readings",
+        "record": "East 3 °C · West last seen 3 pm · Freeze forecast 10 pm",
+        "work": "The west reading is three hours old. The planning agent sends someone to check the bed while it pulls up the planting map.",
+        "graphic": "frost",
+        "caption": "Flag a three-hour gap in the west bed."
+      },
+      {
+        "agents": "Field planning → Inventory",
+        "source": "FarmOS · West block map",
+        "record": "W1–W2 squash · W3 beans · W4 starts in 12 trays",
+        "work": "The scout confirms the cold spot. Planning sends all four rows to Inventory and flags W4 as movable.",
+        "graphic": "rows",
+        "caption": "Map three planted rows and one row of trays."
+      },
+      {
+        "agents": "Inventory → Crew lead",
+        "source": "Google Sheets · Shed and greenhouse",
+        "record": "3 row covers · 12 free tray spaces",
+        "work": "The crew lead reserves two covers for squash and checks that all 12 trays will fit indoors. The last cover can go on W3 or W4.",
+        "graphic": "covers",
+        "caption": "Find three covers and room for 12 trays."
+      }
+    ],
+    "decision": [
+      "Which crop gets the last cover?",
+      "You choose the beans. The crew lead assigns W1–W3 to the cover crew and sends a second crew to move the 12 trays."
+    ],
+    "result": [
+      "Three rows covered and the trays indoors",
+      "The crew’s check-ins confirm three rows covered and the trays indoors. The team puts the silent sensor on the maintenance list and schedules a morning inspection."
+    ],
+    "headline": "Four rows need protection. The shed has three covers.",
+    "receipt": "Crew log · 9:10 pm · W1–W3 covered · W4 moved indoors, 12 of 12 trays · West sensor repair assigned",
+    "map": {
+      "rule": "Check a silent sensor in person after 30 minutes.",
+      "applies_to": 1,
+      "choice": "Cover the beans. Bring row four indoors.",
+      "finish": "Field crew",
+      "outcome": "Three rows covered. All 12 trays inside.",
+      "graphic": "farm"
+    }
+  },
+  "printer": {
+    "title": "Get 200 custom brackets ready for Friday",
+    "request": "Can we fill the 200-piece order by Friday?",
+    "memory": "A six-hour print once jammed at assembly. Before a batch starts, the team checks fit with a short test piece in the actual material.",
+    "handoffs": [
+      {
+        "agents": "Design → Prototyping",
+        "source": "FreeCAD · Bracket B7",
+        "record": "Drawing 2.0 mm · Last fit log 2.2 mm",
+        "work": "The modeler exports a single test piece with both slots so the operator can try them on the actual rail.",
+        "graphic": "bracket",
+        "caption": "Model two slot widths."
+      },
+      {
+        "agents": "Prototyping → Production",
+        "source": "PrusaSlicer · B7 test plate",
+        "record": "Black PETG · 2.0 mm binds · 2.2 mm slides",
+        "work": "The operator reports the fit. Production slices the 2.2 mm revision and compares the material estimate with the spool weights.",
+        "graphic": "printer",
+        "caption": "Test both. Only 2.2 mm fits."
+      },
+      {
+        "agents": "Production → Sales",
+        "source": "Print queue · Friday cutoff",
+        "record": "Black 160 · Gray 40 · New black stock Monday",
+        "work": "Sales sends two options to the customer. Take 160 black on Friday and 40 on Monday, or take all 200 on Friday in two colors.",
+        "graphic": "filament",
+        "caption": "Find enough black filament for 160."
+      }
+    ],
+    "decision": [
+      "Is color or delivery date more important?",
+      "The customer approves the 2.2 mm slot and 40 gray brackets. Production schedules a gray fit sample before the second run."
+    ],
+    "result": [
+      "All 200 brackets accounted for",
+      "After both samples pass and the operator clears production, the packing team reconciles 160 black and 40 gray pieces against the approved order."
+    ],
+    "headline": "The slot fits. The black filament runs out at 160.",
+    "receipt": "Packing slip B7 · 2.2 mm slot · Both fit samples passed · 160 black + 40 gray = 200",
+    "map": {
+      "rule": "Test the fit in each material first.",
+      "applies_to": 2,
+      "choice": "Approve 40 gray parts and a second fit test.",
+      "finish": "Packing",
+      "outcome": "160 black + 40 gray. All 200 packed.",
+      "graphic": "parcel"
+    }
+  },
+  "network": {
+    "title": "Keep the whole house online during a network upgrade",
+    "request": "Replace our old Wi-Fi setup without interrupting work or the cameras.",
+    "memory": "Last time, the printer and two cameras needed a 2.4 GHz connection. The inventory keeps them on the migration list.",
+    "handoffs": [
+      {
+        "agents": "Diagnostics → Planning",
+        "source": "UniFi · Office connection log",
+        "record": "10:14 am · Wi-Fi disconnected · Wired stream active",
+        "work": "Diagnostics marks the office on the floor plan. The planner checks nearby devices before moving the access point.",
+        "graphic": "wifi",
+        "caption": "Isolate the dropouts to Wi-Fi."
+      },
+      {
+        "agents": "Planning → Installation",
+        "source": "Home Assistant · Device inventory",
+        "record": "Hall camera, garage camera, printer · 2.4 GHz only",
+        "work": "Planning adds a second check for the doorbell, which still needs the original network name. The installer tests the office location first.",
+        "graphic": "camera",
+        "caption": "Map the older devices."
+      },
+      {
+        "agents": "Installation → Verification",
+        "source": "UniFi · Placement trial",
+        "record": "Office call steady · Hall camera offline",
+        "work": "Verification asks the installer to try the landing. The camera reconnects during a test call. The original settings go into the rollback plan.",
+        "graphic": "offline",
+        "caption": "Fix calls but lose the hall camera."
+      }
+    ],
+    "decision": [
+      "When can the network switch over?",
+      "You pick the gap between calls. The team saves the working settings and gives the installer a rollback plan."
+    ],
+    "result": [
+      "The doorbell and cameras are back online",
+      "After the approved switch, the team verifies calls, streaming, the doorbell, cameras and printing. The final map records which devices still use the older band."
+    ],
+    "headline": "Moving the access point fixes calls and drops a camera.",
+    "receipt": "Cutover log · Landing · Video call, stream, doorbell, both camera feeds and test page passed",
+    "map": {
+      "rule": "Keep the cameras and printer on 2.4 GHz.",
+      "applies_to": 2,
+      "choice": "Switch between calls, after the landing test.",
+      "finish": "Verification",
+      "outcome": "Calls stay up. Both cameras are online.",
+      "graphic": "online"
+    }
+  },
+  "shop": {
+    "title": "Deliver 300 shirts for opening night",
+    "request": "Get the festival order printed and delivered by Friday.",
+    "memory": "Paid custom orders of 12 shirts or more need a signed proof before production. The team checks the artwork against the order, even when the invoice is paid.",
+    "handoffs": [
+      {
+        "agents": "Sales → Art",
+        "source": "Shopify · Order 302",
+        "record": "300 navy shirts · 6 sponsors · Paid",
+        "work": "Sales sends the size breakdown and six logos to Art. The designer counts only five logos on the signed proof and stops the print run.",
+        "graphic": "shirt",
+        "caption": "Find five logos for six sponsors."
+      },
+      {
+        "agents": "Art → Production",
+        "source": "Adobe Illustrator · Proof 302-B",
+        "record": "6 logos · Customer approved Thursday 9 am",
+        "work": "Production matches the revised proof to the order. The stock sheet shows only 276 navy blanks, 24 short.",
+        "graphic": "proof-art",
+        "caption": "Get the sixth logo approved."
+      },
+      {
+        "agents": "Production → Delivery",
+        "source": "Supplier portal · Navy blanks",
+        "record": "24 local · Pickup 11 am · Courier cutoff 4 pm",
+        "work": "Delivery compares the supplier windows with the press schedule. Shipped blanks would arrive tomorrow. A local pickup leaves time to print today.",
+        "graphic": "truck",
+        "caption": "Locate 24 missing blanks nearby."
+      }
+    ],
+    "decision": [
+      "Can the shop use a local supplier?",
+      "You approve the extra cost for the same navy stock. The team updates the job cost, press schedule and pickup time together."
+    ],
+    "result": [
+      "All 300 shirts arrive before opening night",
+      "The press operator checks the first print against the signed proof. Packing reconciles all 300 by size and delivery records the handoff before opening night."
+    ],
+    "headline": "The order is paid. A sponsor is missing from the artwork.",
+    "receipt": "Dispatch 302 · Proof B · 276 stock + 24 local · 300 shirts signed for Friday",
+    "map": {
+      "rule": "Check proofs for paid custom orders of 12 or more.",
+      "applies_to": 1,
+      "choice": "Approve the extra cost for local pickup.",
+      "finish": "Delivery",
+      "outcome": "276 in stock + 24 local. All 300 delivered.",
+      "graphic": "parcel"
+    }
+  },
+  "social": {
+    "title": "Fill a workshop without overselling it",
+    "request": "Launch our Saturday workshop across email, Instagram and LinkedIn.",
+    "memory": "A sold-out class once kept advertising open seats. The booking calendar is now the source for every invitation.",
+    "handoffs": [
+      {
+        "agents": "Bookings → Campaign",
+        "source": "Eventbrite · Saturday class",
+        "record": "18 of 24 booked · 6 seats left",
+        "work": "The writer drafts an email and two social posts. Design crops the workshop photo for each channel and passes the previews to Web.",
+        "graphic": "calendar",
+        "caption": "Count six open seats."
+      },
+      {
+        "agents": "Campaign → Web",
+        "source": "Instagram · Profile link",
+        "record": "Profile → Friday class · Email and LinkedIn → Saturday",
+        "work": "Web replaces the old profile link. It opens the Saturday booking page to check the destination before scheduling.",
+        "graphic": "campaign",
+        "caption": "Prepare invitations for three channels."
+      },
+      {
+        "agents": "Web → Scheduling",
+        "source": "Eventbrite · Group booking 84",
+        "record": "6 more tickets · 24 of 24 booked",
+        "work": "Scheduling pauses all three invitations. The site still says “Reserve a seat,” so the team includes the booking page in the rewrite.",
+        "graphic": "tickets",
+        "caption": "Catch a group booking for all six."
+      }
+    ],
+    "decision": [
+      "Open a waitlist or add another session?",
+      "You choose a waitlist. The team revises the landing page, all three messages and the confirmation email."
+    ],
+    "result": [
+      "New signups go to the waitlist",
+      "After approval, the team publishes the waitlist links and tests a signup. A reader gets a waitlist confirmation with no charge or promised seat."
+    ],
+    "headline": "Six seats disappear while the invitations are in review.",
+    "receipt": "Test signup · Waitlist position 1 · $0 charged · Confirmation says “We’ll email you if a seat opens.”",
+    "map": {
+      "rule": "Check bookings again before sending.",
+      "applies_to": 3,
+      "choice": "Open the waitlist. Keep the class size.",
+      "finish": "Scheduling",
+      "outcome": "One test signup. No charge or promised seat.",
+      "graphic": "sent"
+    }
+  },
+  "lab": {
+    "title": "Take a physics class from raw notes to a defensible result",
+    "request": "Help us get the pendulum project ready for the science fair.",
+    "memory": "Every graph needs a traceable time and swing count. A missing count stays open until someone checks the notebook.",
+    "handoffs": [
+      {
+        "agents": "Data review → Analysis",
+        "source": "Class notebook · Page 7",
+        "record": "A 16 s / 10 swings · B 32 s / 20 · C 16 s / count missing",
+        "work": "The spreadsheet assumes ten swings for every row. Data review sends the original counts to Analysis and flags C for the teacher.",
+        "graphic": "pendulum",
+        "caption": "Find 20 swings entered as 10."
+      },
+      {
+        "agents": "Analysis → Visuals",
+        "source": "Google Sheets · Seconds per swing",
+        "record": "A 16 ÷ 10 = 1.6 · B 32 ÷ 20 = 1.6",
+        "work": "Analysis corrects B and leaves C blank. Visuals plots A and B with a link to page 7 on each point.",
+        "graphic": "notes",
+        "caption": "Recalculate both trials at 1.6 seconds."
+      },
+      {
+        "agents": "Visuals → Writing",
+        "source": "Slides · Science fair poster",
+        "record": "Old caption · “B takes twice as long.”",
+        "work": "The writer replaces the claim with the matching times per swing. The team marks the missing count on the methods sheet.",
+        "graphic": "graph",
+        "caption": "Catch the misleading bar on the poster."
+      }
+    ],
+    "decision": [
+      "Can the class repeat the missing trial?",
+      "You arrange a repeat measurement. The students supply a new time and count. The team adds it as a separate trial and keeps the original notes."
+    ],
+    "result": [
+      "Every point on the chart leads back to the lab notes",
+      "The class gets a corrected chart, a methods section and a short explanation of the false discovery. Every plotted value links back to a recorded observation."
+    ],
+    "headline": "One pendulum looks twice as slow. Did anyone count the swings?",
+    "receipt": "Poster data · A 1.6 s · B 1.6 s · C repeat 16.1 s / 10 swings = 1.61 s · Original C excluded",
+    "map": {
+      "rule": "Only plot trials with a recorded swing count.",
+      "applies_to": 2,
+      "choice": "Repeat the trial with the missing count.",
+      "finish": "Writing",
+      "outcome": "Every plotted time links to a counted trial.",
+      "graphic": "plot"
+    }
+  },
+  "search": {
+    "title": "Get holiday pickup dates right everywhere customers look",
+    "request": "Update our pickup promises for the holiday weekend.",
+    "memory": "Preparation takes two business days after the cutoff. The team counts open days from the next business day for orders placed by noon.",
+    "handoffs": [
+      {
+        "agents": "Operations → Web",
+        "source": "Google Calendar · Holiday hours",
+        "record": "Monday closed · Tuesday and Wednesday open",
+        "work": "Operations counts two open days for a Friday morning order. Web finds a Tuesday promise in checkout and the confirmation email.",
+        "graphic": "closed",
+        "caption": "Mark Monday as closed."
+      },
+      {
+        "agents": "Web → Content",
+        "source": "Shopify · Test order 81",
+        "record": "Friday 11:59 am → Wednesday pickup",
+        "work": "Web fixes the calendar calculation. Content uses the same date in the pickup page, search description and support reply.",
+        "graphic": "calendar",
+        "caption": "Move Friday morning orders to Wednesday."
+      },
+      {
+        "agents": "Content → QA",
+        "source": "Store handbook · Noon cutoff",
+        "record": "Friday 12:01 pm → Thursday expected · Wednesday shown",
+        "work": "QA places a second test order just after noon. Checkout ignores the late-order rule in the handbook, so the team asks which policy to use.",
+        "graphic": "clock",
+        "caption": "Find a cutoff conflict in the handbook."
+      }
+    ],
+    "decision": [
+      "Which rule applies after noon?",
+      "You confirm that late orders start one business day later. The team updates the date calculation and the public wording together."
+    ],
+    "result": [
+      "Checkout and email show the same pickup date",
+      "After release approval, test orders show Wednesday before the cutoff and Thursday afterward. Checkout, the confirmation email and the pickup page agree."
+    ],
+    "headline": "A Friday order still promises pickup on Tuesday.",
+    "receipt": "Test orders 81 and 82 · 11:59 am → Wednesday · 12:01 pm → Thursday · Page, checkout and email agree",
+    "map": {
+      "rule": "Count two open days after a morning order.",
+      "applies_to": 1,
+      "choice": "Start late orders one business day later.",
+      "finish": "QA",
+      "outcome": "Wednesday before noon. Thursday after.",
+      "graphic": "date-ok"
+    }
+  },
+  "maintenance": {
+    "title": "Upgrade a shared dependency across two repositories",
+    "request": "Get both apps onto version 2.4 and ship them together.",
+    "memory": "Each repository needs passing tests on the exact revision being released. A green build in one never clears the other.",
+    "handoffs": [
+      {
+        "agents": "Maintenance → Engineering",
+        "source": "GitHub Actions · Dependency 2.4",
+        "record": "Web a72c passed · Worker c60b timed out on job 418",
+        "work": "Maintenance sends the failing job and both lockfile changes to Engineering. The worker still needs to read an older message format.",
+        "graphic": "branch",
+        "caption": "Find a timeout on job 418."
+      },
+      {
+        "agents": "Engineering → QA",
+        "source": "GitHub · Worker revision e91d",
+        "record": "Job 418 v1 · Job 419 v2 · Both replayed twice",
+        "work": "Engineering adds a reader for both formats. QA confirms one result per job even after retry and reruns the build on e91d.",
+        "graphic": "replay",
+        "caption": "Replay old and new jobs after the fix."
+      },
+      {
+        "agents": "QA → Release",
+        "source": "Release manifest · Passing builds",
+        "record": "Web a72c writes v2 · Worker e91d reads v1 and v2",
+        "work": "Release compares the manifest to the running worker. It reads only v1, so the usual web-first release could strand new jobs.",
+        "graphic": "queue",
+        "caption": "Spot a worker that reads only old jobs."
+      }
+    ],
+    "decision": [
+      "Can the worker go first?",
+      "You approve a staged release. The team deploys the backward-compatible worker and confirms it still handles old messages before switching the web app."
+    ],
+    "result": [
+      "Both apps process the test job once",
+      "The approved release finishes with a test job from the live web app. The worker handles it once. Both revisions and the rollback order are recorded together."
+    ],
+    "headline": "The new web app can send jobs the old worker can’t read.",
+    "receipt": "Release log · Worker e91d → Web a72c · Job 420 processed once · Roll back web first",
+    "map": {
+      "rule": "Check the exact revision in each repository.",
+      "applies_to": 3,
+      "choice": "Release the compatible worker first.",
+      "finish": "Release",
+      "outcome": "Both apps on 2.4. Job 420 runs once.",
+      "graphic": "merge"
+    }
+  },
+  "house": {
+    "title": "Get the house ready for two weeks away",
+    "request": "Make sure the house is ready before we leave on Friday.",
+    "memory": "A quiet sensor might be offline. The home check now pairs each reading with the last time the device reported.",
+    "handoffs": [
+      {
+        "agents": "Monitoring → Maintenance",
+        "source": "Home Assistant · Laundry room",
+        "record": "Dry · Last update Tuesday 8 am · Checked Thursday",
+        "work": "Monitoring flags the stale reading. Maintenance asks the homeowner to inspect the laundry room and check the battery.",
+        "graphic": "drop",
+        "caption": "Find a dry reading from Tuesday."
+      },
+      {
+        "agents": "Maintenance → Planning",
+        "source": "Shared checklist · Laundry room",
+        "record": "Floor dry · Battery replaced · Thursday 4 pm reading received",
+        "work": "Planning closes the repair and checks for other visits during the trip. The shared calendar shows a delivery that needs a signature.",
+        "graphic": "battery",
+        "caption": "Confirm a fresh reading after repair."
+      },
+      {
+        "agents": "Planning → House sitter",
+        "source": "Google Calendar · Water delivery",
+        "record": "Monday 9–11 am · Signature required",
+        "work": "Planning compares the delivery with the sitter’s Tuesday visit. It drafts a Monday visit and finds a delivery window after the family returns.",
+        "graphic": "calendar",
+        "caption": "Spot a delivery that needs a signature."
+      }
+    ],
+    "decision": [
+      "Move the delivery or arrange a visit?",
+      "You move the delivery. The team revises the sitter’s schedule and removes the unnecessary visit from the shared calendar."
+    ],
+    "result": [
+      "The sensor is reporting again",
+      "The homeowner confirms the new battery and a fresh dry reading. The sitter gets the revised schedule and contact list. Private travel details stay out of the brief."
+    ],
+    "headline": "The dashboard says dry. The sensor went quiet on Tuesday.",
+    "receipt": "Sitter brief · Tuesday visit · Check laundry room · Repair contact attached · Monday visit removed",
+    "map": {
+      "rule": "Check when each sensor last reported.",
+      "applies_to": 1,
+      "choice": "Move the delivery until after the trip.",
+      "finish": "House sitter",
+      "outcome": "One visit removed. The sensor is back online.",
+      "graphic": "home-ok"
+    }
+  }
+}

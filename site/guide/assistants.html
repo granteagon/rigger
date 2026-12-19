@@ -1,22 +1,20 @@
 Use Rigger with ChatGPT and Claude
-For work that needs local files, Git or saved runs, use Codex or Claude Code on your computer. In ChatGPT or Claude on the web, start with a sample and check which tools your workspace lets the skill use.
-<h2>First, choose a source you trust</h2>
-<p>Pick a task you already know how to judge. For a price check, bring an approved offer and a test checkout. For a design review, bring a Figma frame and a screenshot. A pasted excerpt works for the first run. <a href="../skills/#sources">Connect a live source</a> when freshness matters.</p>
+Use Rigger in an assistant that supports skills. Choose Codex or Claude Code for local files, Git and saved runs. On the web, check which tools your workspace supports.
 <h2>Codex and Claude Code</h2>
-<p>Install Node.js with npx and Python 3.9 or later. Run this in a terminal and select your client when the installer asks.</p>
+<p>Install Node.js with npx and Python 3.9 or later. Run this command in a terminal. When prompted, select your client.</p>
 {{install}}
 <dl><dt>Codex</dt><dd>Open a fresh session in your project. Type <code>$</code> and select Rigger. Try the prompt below. If you installed by hand, check <code>~/.agents/skills/rigger/SKILL.md</code> for a user install. <a href="https://learn.chatgpt.com/docs/build-skills">Codex skill discovery</a></dd>
 <dt>Claude Code</dt><dd>Open your project and type <code>/rigger</code>. Use that in place of <code>$rigger</code> at the start of each example. A personal install belongs under <code>~/.claude/skills/rigger/</code>. <a href="https://code.claude.com/docs/en/skills">Claude Code skill discovery</a></dd></dl>
 <pre>$rigger version</pre>
 <pre>/rigger version</pre>
-<p>Check the reported Core version and factory contract. If the skill is missing, check the selected client, restart it and try again. <a href="@docs/install.md">Manual installation and troubleshooting</a></p>
+<p>Look for the Core version and factory contract. If Rigger is missing, check which client you selected. Restart that client. Try again. <a href="@docs/install.md">Manual installation and troubleshooting</a></p>
 <h2>ChatGPT and Claude on the web</h2>
-<p>A local install doesn’t install the skill in a browser workspace. If your workspace allows custom skills, review the <a href="https://github.com/granteagon/rigger/tree/v1.0.0/skills/rigger">complete Rigger folder</a> first. Keep its scripts, references, fixtures and Blueprints together. To make a ZIP from a trusted checkout, run this inside the repository’s <code>skills</code> directory.</p>
+<p>Web workspaces need a separate installation. If yours supports custom skills, review the <a href="https://github.com/granteagon/rigger/tree/v1.1.0/skills/rigger">complete Rigger folder</a>. Keep its scripts, references, fixtures and Blueprints together. To create the ZIP, run this command in the <code>skills</code> directory of a trusted checkout.</p>
 <pre>zip -r rigger.zip rigger</pre>
 <dl><dt>ChatGPT</dt><dd>Open Skills, choose Add, then upload the skill from your computer. After the scan, select Rigger with <code>@</code> in a new chat. <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">ChatGPT skill settings</a></dd>
 <dt>Claude</dt><dd>Enable code execution if your workspace permits it. Open Skills, choose the upload option, add the ZIP and enable Rigger. Ask Claude to use Rigger by name. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude skill settings</a></dd></dl>
 <h2>Verify your first run</h2>
-<p>Select the skill, then give it the following task.</p>
-<pre>Run the marketing example offline. Show both drafts and explain what changed. Save nothing.</pre>
-<div class="answer"><b>Look for the reason behind the decision</b><p>Both drafts favor the workshop. The second explains that the product update got three qualified replies and needed five. Ask which fixture and command produced the answer.</p></div>
-<p>If the assistant can’t run the bundled Python scripts, treat its answer as a walkthrough. Use a local client for a verifiable run. For saved work, confirm that you can resume the same run in a new session. Your Git checkout, private memory and service connections don’t automatically travel between clients.</p>
+<p>Select the skill and try this built-in example. It needs no external accounts.</p>
+<pre>Show me the Solo Founder example. What needs my attention?</pre>
+<div class="answer"><b>Look for the search update</b><p>The plan should flag search before release. Two tests failed. <a href="../#sample">Try the offline example</a>.</p></div>
+<p>If the assistant can’t run Python, treat the answer as a walkthrough. Use a local client to verify the result. For work you want to <a href="../#resume">resume later</a>, choose a client with persistent storage. Your checkout, private memory and connections don’t transfer automatically.</p>

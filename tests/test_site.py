@@ -65,6 +65,99 @@ class SiteTest(unittest.TestCase):
             "Revision 2 (revoked): none",
             "Recheck after revocation: reply only"])
 
+    def check_starter(self, text):
+        before, after = text.split(SITE["PROMPT"], 1)
+        self.assertIn(SITE["PROMPT"].replace("$rigger", "/rigger", 1), after)
+        preview = before.split("npx skills add", 1)[0].lower()
+        self.assertRegex(preview, r"\bx\b")
+        for detail in ("without rigger", "with rigger", "linkedin", "simulated", "shirts", "proof"):
+            self.assertIn(detail, preview)
+        self.assertIn("social media team", SITE["PROMPT"].lower())
+        self.assertIn("posts", SITE["PROMPT"].lower())
+
+    def test_starter_explains_each_hold_without_acting(self):
+        script = SITE["ROOT"] / "skills/rigger/scripts/examples.py"
+        with tempfile.TemporaryDirectory() as home:
+            actual = json.loads(subprocess.check_output(
+                [sys.executable, "-I", "-B", script, "solo-founder"], env={"HOME": home}, cwd=home))
+            self.assertEqual(list(Path(home).iterdir()), [])
+        expected = {"Rush delivery": ("19", "30"), "Color choices": ("2", "3"),
+                    "Search update": ("2 failed checks",), "Product update": ("3", "5")}
+        self.assertCountEqual([r["first"]["held"][0] for r in actual], expected)
+        for review in actual:
+            item, = review["first"]["held"]
+            self.assertNotIn("hold_reasons", review["first"])
+            self.assertEqual(review["first"]["draft"], review["later"]["draft"])
+            ready, = review["first"]["draft"]
+            self.assertTrue(any(ready in row and item in row
+                                for row in (SITE["ROOT"] / "docs/walkthrough.md").read_text().splitlines()))
+            for fact in expected[item]:
+                self.assertIn(fact, review["later"]["hold_reasons"][item])
+            self.assertFalse(review["action_authorized"])
+
+    def test_founder_priorities_distinguish_pickup_feedback_from_the_held_request(self):
+        data = json.loads((SITE["ROOT"] / "skills/rigger/fixtures/product-management.json").read_text())
+        mentions = {row["item"]: row["value"] for row in data["records"]}
+        self.assertEqual(mentions["Unclear pickup time"], 4)
+        self.assertGreaterEqual(mentions["Unclear pickup time"], data["limit"])
+        self.assertLess(mentions["Color choices"], data["limit"])
+        guide = (SITE["ROOT"] / "docs/walkthrough.md").read_text()
+        product, = [row for row in guide.splitlines() if "Unclear pickup time" in row]
+        self.assertIn("four", product.lower())
+        self.assertIn("Color choices", product)
+        self.assertIn("twice", product)
+
+    def test_packing_comparison_matches_saved_decisions(self):
+        study = SITE["ROOT"] / "examples/learning-study"
+        packing = json.loads((study / "cases.json").read_text())["cases"]["packing"]
+        observed = json.loads((study / "observed.json").read_text())
+        before, after = [observed[t]["reply"]["answers"] for t in ("p0", "p1")]
+        self.assertEqual(after, packing["expected"])
+        self.assertEqual({k for k in before if before[k] != after[k]}, {"B", "E"})
+        labels = {"pack": "Pack", "proof": "Send for proof", "hold": "Hold"}
+        guide = (SITE["HERE"] / "guide/learning.html").read_text()
+        for key, order in packing["items"].items():
+            if "custom print" in order:
+                payment, _, quantity = order.lower().split(", ")
+                item = quantity.split()[0] + " " + payment
+                row = re.search(r"<tr><td>" + item + r"</td>(.*?)</tr>", guide)[1]
+                self.assertEqual(re.findall(r"<td>(.*?)</td>", row.replace("<b>", "").replace("</b>", "")),
+                                 [labels[before[key]], labels[after[key]]])
+
+    def test_a_reader_can_verify_a_hold_without_installing(self):
+        root = SITE["ROOT"]
+        source = "skills/rigger/fixtures/engineering.json"
+        sample = json.loads((root / source).read_text())
+        search, = (item for item in sample["records"] if item["item"] == "Search update")
+        self.assertTrue(sample["synthetic"])
+        self.assertEqual((sample["rule"], sample["limit"], search["value"]), ("at-most", 0, 2))
+        self.assertEqual(set(search), {"item", "value"})  # No individual test names in this source.
+        with tempfile.TemporaryDirectory() as tmp:
+            SITE["build"](Path(tmp))
+            web = Path(tmp) / "rigger"
+            home = (web / "index.html").read_text()
+            guide = (web / "guide/index.html").read_text()
+            skills = (web / "guide/skills/index.html").read_text()
+        readme = (root / "README.md").read_text()
+        walkthrough = (root / "docs/walkthrough.md").read_text()
+        for page in (readme, walkthrough, guide, home):
+            self.assertIn("not a black box", page.split("npx skills add", 1)[0].lower())
+        self.assertIn("docs/walkthrough.md#why-was-the-search-update-on-hold", readme)
+        self.assertIn("../" + source, walkthrough)
+        self.assertTrue(Document(home).find("a", href="#evidence"))
+        menu, draft = skills.split('id="inspect"', 1)[1].split("<dt>Draft ad</dt>", 1)
+        self.assertIn("Wednesday", menu)
+        self.assertNotIn("Friday", menu.split("<dt>Menu</dt>", 1)[1])
+        self.assertIn("Friday", draft.split("</dd>", 1)[0])
+        self.assertTrue(Document(guide).find("a", href="#inspect"))
+        self.assertTrue(Document(guide).find("a", href=SITE["STABLE"] + source))
+        self.assertTrue(Document(skills).find("h2", id="inspect"))
+        for text in (walkthrough, guide):
+            example = text.split("Why was the search update on hold?", 1)[1].split("Run a job", 1)[0]
+            self.assertLess(example.index("zero"), example.index("Show me what you checked"))
+            for fact in ("zero", "two", "sample", "didn’t run"):
+                self.assertIn(fact, example.lower())
+
     def test_readme_quickstart_matches_guide(self):
         readme = (SITE["ROOT"] / "README.md").read_text()
         recipes = re.findall(r"```(?:sh|text)\n(.+?)\n```", readme, re.S)
@@ -72,6 +165,15 @@ class SiteTest(unittest.TestCase):
             self.assertIn(f"]({BASE}{route})", readme)
         self.assertTrue(recipes[0].startswith("npx skills add "))
         self.assertEqual(recipes[1], SITE["PROMPT"])
+        self.assertEqual(recipes[2], recipes[1].replace("$rigger", "/rigger", 1))
+        self.assertTrue(recipes[1].startswith("$rigger "))
+        self.assertIn("brand", recipes[1].lower())
+        self.check_starter(readme)
+        walkthrough = (SITE["ROOT"] / "docs/walkthrough.md").read_text()
+        self.check_starter(walkthrough)
+        self.assertIn("docs/walkthrough.md#what-needs-my-attention", readme)
+        self.assertIn("## What needs my attention?", walkthrough)
+        self.assertLess(walkthrough.index(recipes[1]), walkthrough.index("order export"))
         self.assertLess(readme.index(recipes[1]), readme.index("## What’s a factory?"))
 
     def test_stories_keep_their_own_shape_and_escape_text(self):
@@ -81,19 +183,20 @@ class SiteTest(unittest.TestCase):
             examples.mkdir()
             (examples / "note.md").write_text("Evidence")
             intro = "## Shop\n\n![A shirt](shop.svg)\n\n**Concept** · [Read](note.md)\n\n"
-            story = ("### One <two> & three\n\nA question\n\n> $rigger Check <this> & that"
-                     "\n\n#### Inside Rigger\n\n- **A → B** See <data>"
-                     "\n\n#### Sample <list>\n\n- **<script>** Test & verify\n\nA <script>draft</script>")
+            story = ("### One <two> & three\n\nA question\n\n> $rigger Check <this> & that\n>\n> Notes <script> & data"
+                     "\n\n#### Sample <list>\n\n- **<script>** Test & verify\n\nA <script>draft</script>"
+                     "\n\n#### Inside Rigger\n\n- **A → B** See <data>")
             source = examples / "README.md"
             with patch.dict(SITE["workflows"].__globals__, ROOT=root, EXAMPLES=examples):
-                for extra in ("", "\n\nOne more paragraph."):
-                    source.write_text("Intro\n" + intro + story + extra)
+                for extra in ("", "One more paragraph.\n\n"):
+                    source.write_text("Intro\n" + intro + story.replace("#### Inside", extra + "#### Inside"))
                     row, = SITE["workflows"]()
                     self.assertEqual(row[4], "One &lt;two&gt; &amp; three")
                     self.assertIn("&lt;script&gt;", row[6])
                     self.assertIn("$rigger Check &lt;this&gt; &amp; that", row[9])
+                    self.assertIn("<p>Notes &lt;script&gt; &amp; data</p>", row[9])
                     self.assertNotIn("<script>", row[6])
-                    self.assertIn("Sample &lt;list&gt;", row[6])
+                    self.assertIn("Sample answer</small>&lt;list&gt;", row[6])
                     self.assertIn("See &lt;data&gt;", row[6])
                     self.assertEqual("One more paragraph." in row[6], bool(extra))
                 for token in ("> $rigger ", "#### Inside Rigger", "- **A → B** ", "#### Sample "):
@@ -217,13 +320,34 @@ class SiteTest(unittest.TestCase):
             self.assertTrue(all("alt" in img for img in doc.find("img")))
             if "/examples/" in route:
                 self.assertIn('class="story-copy"', html)
-                self.assertNotIn("?", re.search("<h1>(.*?)</h1>", html)[1])
-                prompt, = re.findall(r"<code>(.*?)</code>", html)
-                self.assertTrue(prompt.startswith("$rigger "))
+                self.assertTrue(re.search("<h1>(.*?)</h1>", html)[1].strip())
+                slug = route.split("/")[-2]
+                story = json.loads((SITE["HERE"] / "stories.json").read_text())[slug]
+                team, exercise = html.split("<details>", 1)
+                self.assertIn("Fictional team", team)
+                self.assertIn(story["title"], unescape(team))
+                self.assertGreaterEqual(len(story["handoffs"]), 2)
+                sequence = [story["request"], story["memory"]]
+                sequence.append(story["headline"])
+                for step in story["handoffs"]:
+                    self.assertIn(" → ", step["agents"])
+                    for key in ("agents", "source", "record", "work"):
+                        self.assertTrue(step[key].strip())
+                        sequence.append(step[key])
+                sequence.extend(story["decision"])
+                sequence.extend([story["result"][1], story["receipt"]])
+                positions = [unescape(team).index(text) for text in sequence]
+                self.assertEqual(positions, sorted(positions))
+                request = unescape(re.search(r'<div class="ask">(.*?)</div>', exercise, re.S)[1])
+                materials = unescape(re.search(r'<div class="material">(.*?)</div>', exercise, re.S)[1])
+                self.assertTrue(materials.strip())
+                self.assertTrue(request.removeprefix("$rigger ").strip())
+                self.assertTrue(request.startswith("$rigger "))
+                self.assertNotIn("\n>", materials)
                 self.assertEqual(len(doc.find("button")), 1)
-                self.assertLess(html.index(prompt), html.index("<h2>Inside Rigger"))
-                self.assertLess(html.index("<h2>Inside Rigger"), html.index("<h2>Sample "))
-                steps, result = re.findall(r"<dl>(.*?)</dl>", html, re.S)
+                self.assertLess(exercise.index("data-both"), exercise.index("Sample answer"))
+                self.assertLess(exercise.index("Sample answer"), exercise.index("Inside Rigger"))
+                result, steps = re.findall(r"<dl>(.*?)</dl>", html, re.S)
                 self.assertGreaterEqual(steps.count(" → "), 2)
                 self.assertGreaterEqual(result.count("<dt>"), 2)
                 expected = {"printer": "Try 2.2 mm", "lab": "1.6 seconds per swing",
@@ -231,8 +355,11 @@ class SiteTest(unittest.TestCase):
                             "shop": "12 plain shirts", "garden": "West bed · Check now",
                             "components": "B and E", "brand": "We opened as Juniper Lane",
                             "maintenance": "Worker · B", "social": "Instagram", "search": "Wednesday"}
-                slug = route.split("/")[-2]
                 self.assertIn(expected[slug], result)
+                if slug == "components":
+                    # The source carries the evidence. The reader needn't prescribe the verdict.
+                    self.assertIn("Only D has a screenshot", materials)
+                    self.assertNotIn("B and E", request)
                 if slug in ("printer", "lab", "network", "house"):
                     self.assertIn("Next time,", html.split("</dl></section>")[1])
                     self.assertIn("fictional data", html)
@@ -243,73 +370,65 @@ class SiteTest(unittest.TestCase):
                 self.assertTrue(evidence.startswith(SITE["STABLE"]))
             if route == "/rigger/":
                 headline = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S)[1]
-                self.assertEqual(re.sub("<[^>]+>", "", headline), "Rigger turns AI skills into workflows that learn.")
-                self.assertTrue(doc.find("a", href="#teams"))
-                self.assertTrue(doc.find("a", href="#launch"))
-                self.assertTrue(doc.find("a", href="guide/skills/#reuse"))
-                briefs = re.findall(r'<details name="brief"[^>]*>(.*?)</details>', html, re.S)
-                self.assertEqual(len(briefs), 4)
-                for brief, role, source, limit in zip(
-                        briefs, ("Review a price change", "Check a component", "Prepare a video", "Plan fulfillment"),
-                        ("Stripe", "Chromatic", "YouTube", "24 boxes"),
-                        ("Change nothing", "Don’t merge anything", "Don’t publish", "Don’t place an order")):
-                    self.assertIn(f"<summary>{role}</summary>", brief)
-                    prompt, = re.findall(r"<code>(.*?)</code>", brief)
-                    self.assertTrue(prompt.startswith("$rigger "))
-                    self.assertIn(source, prompt)
-                    self.assertIn(limit, prompt)
-                    self.assertEqual(len(Document(brief).find("button")), 1)
-                pricing = re.search(r"<code>(.*?)</code>", briefs[0])[1]
+                headline = re.sub("<[^>]+>", "", headline)
+                for target in ("#start", "#demo", "#examples", "guide/skills/#memory",
+                               "guide/learning/#editorial", "guide/learning/#packing",
+                               "examples/garden/", "examples/printer/"):
+                    self.assertTrue(doc.find("a", href=target), target)
                 readme = (SITE["ROOT"] / "README.md").read_text()
-                self.assertIn(pricing, readme)
-                intro = ("Rigger is a skill for your AI assistant. Connect your tools and reference material, "
-                         "then turn the corrections you approve into checks your whole team can reuse.")
-                self.assertIn(intro, html)
-                self.assertIn(intro, readme)
-                self.assertIn("You can also use Rigger for…", html)
+                self.assertIn(headline, readme.split("## ", 1)[0])
+                for text in (readme, html):
+                    intro, audience = text.split("Who’s Rigger for?", 1)
+                    for concept in ("skill", "AI assistant", "memory", "process", "teamwork"):
+                        self.assertIn(concept, intro)
+                    audience = re.split(r"</section>|\n## ", audience, 1)[0]
+                    for reader in ("Developers", "Solo founders", "Farmers", "3D print", "Shop owners", "Teachers"):
+                        self.assertIn(reader, audience)
+                    self.assertLess(audience.index("Developers"), audience.index("Solo founders"))
+                    self.check_starter(text)
+                self.assertEqual(len(doc.find("svg", **{"class": "symbol", "aria-hidden": "true"})), 3)
+                self.assertEqual(len(doc.find("button", **{"aria-controls": "rollout"})), 2)
+                self.assertTrue(doc.find("div", role="log"))
+                self.assertTrue(doc.find("a", href="guide/#results"))
+                self.assertIn("<noscript>", html)
+                # Check what the visitor can learn and do without freezing the page order.
+                for anchor in ("demo", "how", "who", "evidence", "layers", "start", "examples"):
+                    self.assertEqual(html.count(f'id="{anchor}"'), 1)
+                intro, demo = html.split('id="demo"', 1)
+                for concept in ("AI assistant", "skills", "memory", "process", "teamwork", "approve"):
+                    self.assertIn(concept, intro)
+                self.assertTrue(doc.find("a", href="guide/disciplines/#launch"))
+                self.assertIn("simulation", demo.split("</section>", 1)[0].lower())
+                self.assertIn("welcome email", demo.split("</section>", 1)[0])
+                trace = html.split('id="evidence"', 1)[1].split("</section>", 1)[0]
+                self.assertRegex(trace, r"Website → Checkout.*?\$29\.99")
+                self.assertRegex(trace, r"Email → Checkout.*?\$19")
+                self.assertTrue(doc.find("div", id="launch-record", **{"aria-live": "polite"}))
+                self.assertTrue(doc.find("a", href="#install"))
                 cards = doc.find("a", **{"class": "card"})
                 self.assertEqual(len(cards), 11)
                 self.assertEqual([c["href"] for c in cards[:5]], [
-                    f"examples/{name}/" for name in ("printer", "garden", "lab", "network", "house")])
+                    f"examples/{name}/" for name in ("components", "brand", "garden", "printer", "network")])
                 for slug, title, _, _, heading, *_ in SITE["workflows"]():
                     self.assertIn("examples/workflows/" + slug + ".svg", readme)
                     self.assertIn("README.md#" + title.lower().replace(" ", "-"), readme)
                     self.assertIn(heading, readme)
-                self.assertLess(html.index("Layered factories"), html.index('id="teams"'))
-                self.assertIn("same review skill", html)
                 self.assertIn("Layered factories and shared memory", readme)
                 self.assertIn("budget review never receives", readme)
-                self.assertLess(len(html.split('<aside class="built">')[1].split('</aside>')[0].split()), 60)
-                layout = json.loads(get("/rigger/launch.json")[1])
-                for name, article in re.findall(r'<article id="(.*?)">(.*?)</article>', html, re.S):
-                    workflow = layout["workflows"][name]
-                    self.assertEqual(workflow["specialists"], ["claims"])
-                    factory = layout["factories"][workflow["factory"]]
-                    self.assertIn(factory["discipline"].title() + " discipline", article)
-                    self.assertIn("factory</small>", article)
-                self.assertIn("What’s a factory?", html)
-                self.assertEqual(len(doc.find("svg", **{"aria-hidden": "true"})), 3)
-                self.assertIn("Stripe still charges $19", html)
-                self.assertIn("Hold the launch", html)
-                self.assertIn("Fulfill orders more reliably", html)
-                self.assertLess(html.index("reference guide"), html.index("npx skills add"))
-                self.assertLess(readme.index("read-only database"), readme.index("npx skills add"))
                 self.assertIn("Share a lesson with your team", readme)
                 self.assertTrue(doc.find("a", href="guide/assistants/"))
-                self.assertIn("Run the marketing example offline", html)
-                self.assertLess(html.index("learning loop"), html.index("Field guide"))
-                self.assertEqual([a["id"] for a in doc.find("article")],
-                                 ["checkout", "page", "ad", "design", "reply"])
-                self.assertEqual(len(doc.find("del")), 5)
-                self.assertEqual(len(doc.find("strong")), 5)
+                self.assertIn("writing skill", html)
             if "/guide/" in route:
                 self.assertEqual(len(doc.find("a", **{"aria-current": "page"})), 1)
                 self.assertTrue(doc.find("button"))
                 self.assertNotRegex(html, r"\{\{|href=\"@|<pre>")
-                self.assertIn("v1.0.0", html)
+                self.assertIn("v1.1.0", html)
             if route == "/rigger/guide/":
                 self.assertLess(html.index("npx skills add"), html.index(SITE["PROMPT"]))
-                self.assertIn("three replies", html)
+                self.assertTrue(doc.find("h2", id="results"))
+                self.assertIn(SITE["social_team"]("learning/#packing"), html)
+                self.check_starter(html)
+                self.assertTrue(doc.find("a", href="learning/#evidence"))
             if route == "/rigger/guide/assistants/":
                 for command in ("$rigger version", "/rigger version", "zip -r rigger.zip rigger"):
                     self.assertIn(f"<code>{command}</code>", html)
@@ -319,15 +438,67 @@ class SiteTest(unittest.TestCase):
             if route == "/rigger/guide/disciplines/":
                 self.assertIn("How do skills share memories?", html)
                 self.assertIn("no access to the support conversation", html)
-                self.assertTrue(doc.find("a", href="../../#launch"))
+                layout = json.loads(get("/rigger/launch.json")[1])
+                for name, article in re.findall(r'<article id="(.*?)">(.*?)</article>', html, re.S):
+                    workflow = layout["workflows"][name]
+                    self.assertEqual(workflow["specialists"], ["claims"])
+                    factory = layout["factories"][workflow["factory"]]
+                    self.assertIn(factory["discipline"].title() + " discipline", article)
+                    self.assertIn("factory</small>", article)
+                self.assertIn("Stripe still charges $19", html)
+                self.assertIn("Hold the launch", html)
+                self.assertEqual([a["id"] for a in doc.find("article") if a["id"] != "article"],
+                                 ["checkout", "page", "ad", "design", "reply"])
+                self.assertEqual(len(doc.find("del")), 5)
+                self.assertEqual(len(doc.find("strong")), 5)
+                self.assertTrue(doc.find("a", href="../skills/#teams"))
             if route == "/rigger/guide/memory/":
                 self.assertIn("$rigger share", html)
                 self.assertIn("when they pull", html)
                 self.assertIn("private workspace decision stays local", html)
+            if route == "/rigger/guide/learning/":
+                # The next request must exercise recall without supplying the saved check.
+                followup, = re.findall(r"<code>(\$rigger [^<]+)</code>", html.split('id="evidence"')[0])
+                self.assertNotIn("screenshot", followup.lower())
+                self.assertIn("screenshot", html.split(followup, 1)[1].split('id="evidence"')[0])
+                self.assertTrue(doc.find("h2", id="editorial"))
+                self.assertTrue(doc.find("a", href="../../content.json"))
+                self.assertTrue(doc.find("a", href="../skills/#memory"))
+                answer = "Rigger can reuse your existing skills without editing them."
+                self.assertIn(answer, get("/rigger/guide/skills/")[1])
+                self.assertIn("without changing the skill", html)
+                readme = (SITE["ROOT"] / "README.md").read_text()
+                self.assertIn("leaves the skill unchanged", readme)
+                self.assertIn("without carrying that voice over", readme)
+                self.assertIn("docs/walkthrough.md#where-does-a-skills-memory-live", readme)
+            if route == "/rigger/guide/operations/":
+                steps = re.findall(r"<li>(.*?)</li>", html)
+                self.assertEqual(len(steps), 6)
+                for step, expected in zip(steps, ("backup", "$rigger update", "stop here",
+                                                 "assistant again", "$rigger version", "workflow")):
+                    self.assertIn(expected, step)
             if route == "/rigger/guide/skills/":
+                self.assertTrue(doc.find("h2", id="memory"))
+                self.assertIn("won’t automatically load Rigger’s decisions", html)
                 self.assertIn("price should stay unverified", html)
-                self.assertIn("Show the skill used", html)
-                self.assertTrue(doc.find("a", href="../../#teams"))
+                self.assertTrue(doc.find("h2", id="proof"))
+                # The log proves approval, but it has no delivery receipt.
+                proof = html.split('id="proof"', 1)[1].split("<h2", 1)[0]
+                self.assertIn("approved", proof)
+                self.assertIn("delivery status", proof)
+                briefs = re.findall(r'<details name="brief"[^>]*>(.*?)</details>', html, re.S)
+                self.assertEqual(len(briefs), 4)
+                for brief, sources, outcome in zip(
+                        briefs, (("Stripe", "$29.99", "$19"), ("Chromatic", "checkout"),
+                                 ("YouTube", "music"), ("24 boxes", "30 orders", "40 cards")),
+                        ("$19", "screenshot", "music", "6 boxes")):
+                    prompt, = re.findall(r"<code>(.*?)</code>", brief, re.S)
+                    self.assertTrue(prompt.startswith("$rigger "))
+                    for source in sources:
+                        self.assertIn(source, prompt)
+                    self.assertIn(outcome, brief.split("</code>", 1)[1])
+                    self.assertEqual(len(Document(brief).find("button")), 1)
+                self.assertTrue(doc.find("a", href="#teams"))
             if route.endswith("/garden/"):
                 self.assertIn("at or below 4 °C", html)
         self.assertEqual(len(images), len(pages))
@@ -348,6 +519,19 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(url.netloc, urlsplit(BASE).netloc)
                 self.assertTrue(url.path.startswith("/rigger/"))
                 if tag == "a":
+                    if url.path == "/rigger/content.json":
+                        layout = json.loads(get(url.path)[1])
+                        self.assertEqual(layout, json.loads((SITE["HERE"] / "content.json").read_text()))
+                        for job in ("web", "readme", "guides"):
+                            self.assertTrue({"strategist", "writer", "editor"} <= set(layout["workflows"][job]["specialists"]))
+                            self.assertIn(job, layout["workflows"]["design-plan"]["handoffs"])
+                            self.assertEqual(set(layout["workflows"][job]["handoffs"]), {"design-critique"})
+                        self.assertEqual(set(layout["workflows"]["design-critique"]["handoffs"]), {"design-review"})
+                        design = layout["workflows"]["design-review"]
+                        self.assertEqual(layout["factories"][design["factory"]]["discipline"], "design")
+                        self.assertIn("check", design["handoffs"])
+                        self.assertNotIn("decisions", layout)
+                        continue
                     if url.path == "/rigger/launch.json":
                         layout = json.loads(get(url.path)[1])
                         self.assertEqual(layout["workflows"]["ad"]["specialists"], ["claims"])

@@ -1,34 +1,63 @@
 # Rigger
 
-**Rigger turns AI skills into workflows that learn.**
+**Stop correcting the same mistake.**
 
-Rigger is a skill for your AI assistant. Connect your tools and reference material, then turn the corrections you approve into checks your whole team can reuse.
+**Rigger gives your AI skills memory, process and teamwork.**
 
-You shouldn’t have to write the perfect prompt every time you do the same job. Tell Rigger how you work, where to find the facts and what counts as done. Start with one task. Share the parts that work with other teams.
+Rigger is a skill for your AI assistant. Give it a goal. It brings your existing skills together, checks their work and remembers the fixes you approve.
 
-[Website](https://granteagon.github.io/rigger/) · [Documentation](https://granteagon.github.io/rigger/guide/) · [Explore the examples](https://granteagon.github.io/rigger/#examples)
+[Get started](#getting-started) · [Website](https://granteagon.github.io/rigger/) · [Documentation](https://granteagon.github.io/rigger/guide/) · [Explore the examples](https://granteagon.github.io/rigger/#examples)
 
-## Catch the mistake before it reaches a customer
+## One price change, from request to checkout
 
-You raise the price of a subscription. The website says $29.99. The signup button still opens a $19 checkout.
+> Raise the Pro plan to $29.99 a month.
 
-> $rigger We raised the monthly price for new subscribers to $29.99. Our pricing page shows $29.99. A test checkout through the signup button shows $19 a month in Stripe. The ad is missing. Tell me what matches, what needs fixing and what you can’t verify. Propose a check for next time. Change nothing.
+The pricing page shows $29.99. Ready to ship?
 
-| Source | What a reviewer should tell you |
-| --- | --- |
-| Pricing page | The monthly price matches the offer. |
-| Stripe test checkout | Hold the launch. Check which price the signup button uses, then test the same path after the fix. |
-| Ad | Still unverified. Ask for the draft and its destination link. |
+**Rigger is not a black box.** You can trace the team’s answer back to three things.
 
-**Keep the check even when the price changes.** Approve the new price for the teams that need it. Give them a reusable way to verify the plan, amount and billing period. Next time you change the price, you won’t have to remember to ask about checkout.
+- **Your last launch.** You approved a check to follow every signup link to checkout.
+- **The welcome email.** QA follows its link and lands on the old $19 checkout. Engineering fixes the link.
+- **The billing records.** Fourteen people started trials at $19. Should they keep that price or agree to $29.99 first?
+
+Your answer sets both the billing terms and the reply Support sends. After you approve the release, QA checks the website, app and email again.
+
+[Try both choices in the demo](https://granteagon.github.io/rigger/#demo). This simulation assumes a team with access to the store and release tools.
+
+## Who’s Rigger for?
+
+- **Developers** roll out a shared design across three apps and catch a checkout button that disappears on phones.
+- **Solo founders** take a price change from checkout to customer support.
+- **Farmers** plan for a freeze, from [which beds need covers](examples/workflows/README.md#garden-care) to who can get there before dark.
+- **3D printing enthusiasts** [check the fit](examples/workflows/README.md#3d-printing) before committing to a 200-piece order.
+- **Shop owners** coordinate proofs, production and pickup for a festival order.
+- **Teachers** help a class trace each science fair result back to its lab notes.
 
 ## Getting started
 
-Choose a source your AI can check. A ticket and a Figma frame give a developer a target. A read-only database view can tell a shipping team whether it has enough boxes. Start with a pasted example or an export. Connect an API or service when the job needs fresh data.
+### One brief. Your first social posts.
 
-[Choose a client and set up tools](docs/install.md) · [Connect a reference or service](skills/rigger/references/source-bindings.md)
+**Without Rigger**, you pick the skills, connect your tools and brief Strategy, Brand, Marketing, Ad Production and Social Media. Change the angle and you’re back in every chat.
 
-The offline sample includes its own data. For local use you’ll need a skill-capable assistant, Node.js with npx and Python 3.9 or newer.
+**With Rigger**, you give the team one brief. Your specialists share the brand guide, check the facts and write for each channel.
+
+Here are two adapted drafts from *Teach It Once*, Rigger’s first campaign.
+
+**X**
+
+> 11 custom shirts? Pack them. 12? Send a proof first.
+>
+> We taught our AI that rule, then opened a fresh chat. It got all six simulated orders right.
+
+**LinkedIn**
+
+> Would your AI remember a correction tomorrow?
+>
+> Our simulated print shop needed proofs for large custom orders. In a fresh chat, the assistant missed two. With the rule we’d approved, it caught both.
+
+[Try one edit across both posts](https://granteagon.github.io/rigger/#start) · [See how the team made them](docs/walkthrough.md#your-first-social-posts)
+
+You’ll need a skill-capable assistant, Node.js with npx and Python 3.9 or later. [Choose a client](docs/install.md).
 
 **1. Install Rigger** in your terminal. Choose your assistant if prompted.
 
@@ -36,80 +65,98 @@ The offline sample includes its own data. For local use you’ll need a skill-ca
 npx skills add granteagon/rigger --skill rigger -g
 ```
 
-**2. Open a fresh chat** in Codex and paste this. In Claude Code, replace the first word with `/rigger`.
+**2. Give Rigger your brief.** Attach a brand guide or a post you like and tell Rigger what you’re promoting.
+
+**Codex**
 
 ```text
-$rigger Run the marketing example offline. Show both drafts and explain what changed. Save nothing.
+$rigger Build me a social media team that sounds like my brand. Keep going until my first posts are ready to review.
 ```
 
-Both drafts recommend the workshop invitation. **The difference is what you learn about the campaign that didn’t make the cut.** The first draft puts the product update on hold. After a request to explain each hold, the second tells you it got three qualified replies and needed five.
+**Claude Code**
 
-The example simulates that feedback. It saves no rule, contacts no one and spends nothing.
+```text
+/rigger Build me a social media team that sounds like my brand. Keep going until my first posts are ready to review.
+```
 
-[Installation help](docs/install.md) · [Try the garden example](skills/rigger/references/starters.md) · [See the sample data](skills/rigger/fixtures/marketing.json)
+You decide what goes live. Prefer a built-in example? [Try Solo Founder offline](docs/walkthrough.md#what-needs-my-attention) and [trace a decision to the test report](docs/walkthrough.md#why-was-the-search-update-on-hold).
 
-## What’s a factory?
+## How it works
 
-A **factory** brings together the skills, sources and checks your AI needs for a recurring job. Start with one that reviews your pricing page.
+- **Memory.** Approve a check once. Rigger brings it back when the next job needs it, even in a fresh chat.
+- **Process.** Your assistant follows the agreed steps, checks the result and brings you the decisions that need your judgment.
+- **Teamwork.** The writer, reviewer and release team can use the same approved price without asking you to repeat it.
 
-### Layered factories and shared memory
+## Can a new agent use yesterday’s correction?
 
-Now you’re buying ads. You want a second pair of eyes on a campaign before it spends a dollar. Give ads its own factory and group it with the page factory under one **discipline**, Marketing. Connect Marketing to Engineering, Design and Support in a **workspace**.
+A print shop owner corrected one order. Paid custom orders of 12 shirts or more need a proof before packing. Two fresh agents sorted the same six simulated orders.
 
-In the [price change example](site/launch.json), five workflows use one review skill. You approve the offer once and choose which workflows can recall it.
-
-| Discipline | Factory | What the same skill checks |
+| Custom orders | Without the saved rule | With the saved rule |
 | --- | --- | --- |
-| Marketing | Content | Does the page show $29.99 a month? |
-| Marketing | Paid ads | Does the ad make the same offer as its destination? |
-| Engineering | Billing | Does the signup button open the right checkout? |
-| Design | Interface | Does the mobile layout still show the billing period? |
-| Support | Help desk | Does the reply explain who keeps the $19 price? |
+| 11 paid shirts | Pack | Pack |
+| 12 and 18 paid shirts | Pack both | **Send both for proof** |
+| 20 unpaid shirts | Hold | Hold |
 
-The ad writer and support writer can share the price without sharing a customer’s message. The budget review never receives the price. [Run the local experiment](site/README.md#edit-and-test-the-guides) to see what happens when you withdraw the decision.
-
-Ask `$rigger structure` to see how your current work fits together. [Explore a layered workspace](skills/rigger/references/workspaces.md) · [Share a decision](skills/rigger/references/shared-knowledge.md) · [Browse Blueprints](skills/rigger/references/blueprints.md)
-
-### Share a lesson with your team
-
-Ask `$rigger share` to prepare a local change. Approve the specific lesson for team use, review the files and commit them through your usual process. When teammates pull the change and use the team factory, their next review can use the same check. Private conversations and run histories stay local.
-
-[Team setup and sharing](skills/rigger/references/factory-lifecycle.md#share-with-the-team) · [Choose who sees each decision](skills/rigger/references/shared-knowledge.md)
-
-## Did the next run catch the mistake?
-
-![A paid order for 12 custom shirts changed from Pack to Proof first after owner feedback.](assets/proof.svg)
-
-In a synthetic print-shop study, an owner required a proof for paid custom orders of 12 or more shirts. Fresh sessions reviewing the same six orders went from **four correct labels to six** with that decision. All four unrelated errands stayed correct. Revoking the rule removed it from the next review.
+Both agents also packed the two standard orders. Only the two orders that needed proofs changed.
 
 [Replay the study](examples/learning-study/README.md) · [Inspect the saved answers](examples/learning-study/observed.json)
 
+## Keep your skills. Give them memory.
+
+A skill gives your assistant instructions. Rigger stores approved decisions separately and leaves the skill unchanged. Calling the skill directly won’t automatically load those decisions.
+
+### How we use Rigger to write about Rigger
+
+Content and [Design](site/design.md) assess each request separately, then agree on [one brief](site/content.md#one-brief-for-content-and-design). A fresh reviewer compares the layouts. You can [inspect the test](tests/test_demo.cjs) that checks whether the team honors your price decision when you switch from chat to terminal.
+
+The website, README and guides share [one voice](site/voice.md). We can use the same skills for another project without carrying that voice over. [See the five reviews](site/content.md#five-reviews-for-every-draft).
+
+[Inspect the Content and Design workflows](site/content.json) · [See where decisions live](docs/walkthrough.md#where-does-a-skills-memory-live)
+
+## Tell the whole team once
+
+Share a decision with the jobs that need it. The original conversation stays private. Change or withdraw the decision and Rigger can show you which drafts need another look. [Test who receives it](site/README.md#edit-and-test-the-guides).
+
+## What’s a factory?
+
+A **factory** brings together the skills, sources and checks for recurring work. If a different person owns the approvals for another job, you can give that job its own factory.
+
+### Layered factories and shared memory
+
+Group related factories under a **discipline**. Use a **workspace** to connect them. You choose which workflows can use each decision. Sharing a rule leaves the original conversation private.
+
+In the [price change example](site/launch.json), five jobs use one review skill to check the same offer. The budget review never receives the price. [Compare the reviews](https://granteagon.github.io/rigger/guide/disciplines/).
+
+Ask `$rigger structure` to inspect your setup. [Explore a workspace](skills/rigger/references/workspaces.md) · [Share a decision](skills/rigger/references/shared-knowledge.md) · [Browse Blueprints](skills/rigger/references/blueprints.md)
+
+### Share a lesson with your team
+
+Use `$rigger share` to prepare a local change. Approve each lesson for the team. Review and commit the files. Teammates can use the checks when they pull the change and use the team factory. Private conversations and run histories stay local.
+
+[Team setup and sharing](skills/rigger/references/factory-lifecycle.md#share-with-the-team) · [Choose who sees each decision](skills/rigger/references/shared-knowledge.md)
+
 ## You can also use Rigger for…
+
+Try `$rigger Walk me through the offline marketing example. What changed in the second draft?` [Check the sample data](skills/rigger/fixtures/marketing.json).
 
 | Workflow | What you can improve |
 | --- | --- |
-| <img src="examples/workflows/printer.svg" width="116" alt="Printer and test piece"> | [3D printing](examples/workflows/README.md#3d-printing) · Check the fit before you spend six hours printing. **Concept** |
-| <img src="examples/workflows/garden.svg" width="116" alt="Seedling and thermometer"> | [Garden care](examples/workflows/README.md#garden-care) · Protect seedlings with timely frost checks. **Replay** |
-| <img src="examples/workflows/lab.svg" width="116" alt="Pendulum and stopwatch"> | [Physics lab](examples/workflows/README.md#physics-lab) · Catch a counting error before it becomes a discovery. **Concept** |
-| <img src="examples/workflows/network.svg" width="116" alt="Router and screens"> | [Home network](examples/workflows/README.md#home-network) · Find the pattern behind movie night dropouts. **Concept** |
-| <img src="examples/workflows/house.svg" width="116" alt="House and water sensor"> | [Whole-house monitoring](examples/workflows/README.md#whole-house-monitoring) · Catch a silent leak sensor before you leave town. **Concept** |
-| <img src="examples/workflows/shop.svg" width="116" alt="Shirt and proof sheet"> | [Print shop](examples/workflows/README.md#print-shop) · Fulfill orders more reliably with learning loops. **Replay** |
-| <img src="examples/workflows/brand.svg" width="116" alt="Wordmark and swatches"> | [Brand launch](examples/workflows/README.md#brand-launch) · Keep your brand consistent across channels. **Concept** |
-| <img src="examples/workflows/search.svg" width="116" alt="Magnifier over a source"> | [SEO and GEO](examples/workflows/README.md#search-visibility) · Give customers clear answers before they order. **Concept** |
-| <img src="examples/workflows/social.svg" width="116" alt="Phone and envelope"> | [Social campaign](examples/workflows/README.md#social-campaign) · Keep every campaign in sync with bookings. **Concept** |
 | <img src="examples/workflows/components.svg" width="116" alt="Button spacing measurement"> | [Design systems](examples/workflows/README.md#design-systems) · Catch visual regressions before you merge. **Replay** |
+| <img src="examples/workflows/brand.svg" width="116" alt="Wordmark and swatches"> | [Brand launch](examples/workflows/README.md#brand-launch) · Keep your brand consistent across channels. **Concept** |
+| <img src="examples/workflows/garden.svg" width="116" alt="Seedling and thermometer"> | [Garden care](examples/workflows/README.md#garden-care) · Protect seedlings with timely frost checks. **Replay** |
+| <img src="examples/workflows/printer.svg" width="116" alt="Printer and test piece"> | [3D printing](examples/workflows/README.md#3d-printing) · Check the fit before you spend six hours printing. **Concept** |
+| <img src="examples/workflows/network.svg" width="116" alt="Router and screens"> | [Home network](examples/workflows/README.md#home-network) · Find the pattern behind movie night dropouts. **Concept** |
+| <img src="examples/workflows/shop.svg" width="116" alt="Shirt and proof sheet"> | [Print shop](examples/workflows/README.md#print-shop) · Fulfill orders more reliably with learning loops. **Replay** |
+| <img src="examples/workflows/social.svg" width="116" alt="Phone and envelope"> | [Social campaign](examples/workflows/README.md#social-campaign) · Keep every campaign in sync with bookings. **Concept** |
+| <img src="examples/workflows/lab.svg" width="116" alt="Pendulum and stopwatch"> | [Physics lab](examples/workflows/README.md#physics-lab) · Catch a counting error before it becomes a discovery. **Concept** |
+| <img src="examples/workflows/search.svg" width="116" alt="Magnifier over a source"> | [SEO and GEO](examples/workflows/README.md#search-visibility) · Give customers clear answers before they order. **Concept** |
 | <img src="examples/workflows/maintenance.svg" width="116" alt="Two independent checkouts"> | [Repository maintenance](examples/workflows/README.md#repository-maintenance) · Verify dependency updates across repositories. **Concept** |
-
-## How we use Rigger to write about Rigger
-
-Rigger started with a missed visual change. A reviewer spotted a change on a screen we hadn’t touched. We made visual review part of every fix. Now we use the same learning loop to write this site.
-
-Our website, guides and README now share a [trial voice](site/voice.md). A separate reviewer checks what we can prove. [Explore the Content discipline](site/content.md) or [inspect the workspace definition](site/content.json).
+| <img src="examples/workflows/house.svg" width="116" alt="House and water sensor"> | [Whole-house monitoring](examples/workflows/README.md#whole-house-monitoring) · Catch a silent leak sensor before you leave town. **Concept** |
 
 ## Take it further
 
 - **Pick up where you left off.** Keep the run ID and ask Rigger to resume it in a fresh chat. [How private checkpoints work](skills/rigger/references/ordinary-tasks.md)
-- **Verify a result.** Ask for the evidence behind each claim and what still needs checking. [Follow a real bug fix from failing test to handoff](examples/click/README.md)
+- **Verify a result.** Compare the result with the evidence from each step. [Follow a real bug fix from failing test to handoff](examples/click/README.md)
 - **Build a team around your work.** [Connect trusted sources](skills/rigger/references/source-bindings.md), [reuse a specialist](skills/rigger/references/specialist-memory.md) or [contribute a Blueprint](CONTRIBUTING.md).
 
 [Detailed walkthrough](docs/walkthrough.md) · [Core 1.x compatibility](docs/compatibility.md) · [Updates and rollback](docs/updates.md) · [Releases](https://github.com/granteagon/rigger/releases)
