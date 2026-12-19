@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learning loops · Rigger v1.0.0 docs</title>
-<meta name="description" content="A learning loop turns a correction into a check your AI can use next time. You decide which jobs should use it, then try it on a different example to see if it helped.">
+<title>Learning loops · Rigger v1.1.0 docs</title>
+<meta name="description" content="A learning loop turns a correction into a check for future jobs. You approve the check and choose which jobs can use it.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://granteagon.github.io/rigger/guide/learning/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rigger">
 <meta property="og:url" content="https://granteagon.github.io/rigger/guide/learning/">
-<meta property="og:title" content="Learning loops · Rigger v1.0.0 docs">
-<meta property="og:description" content="A learning loop turns a correction into a check your AI can use next time. You decide which jobs should use it, then try it on a different example to see if it helped.">
+<meta property="og:title" content="Learning loops · Rigger v1.1.0 docs">
+<meta property="og:description" content="A learning loop turns a correction into a check for future jobs. You approve the check and choose which jobs can use it.">
 <meta property="og:image" content="https://granteagon.github.io/rigger/social/guide-learning.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rigger docs, chapter 03 — Learning loops">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Learning loops · Rigger v1.0.0 docs">
-<meta name="twitter:description" content="A learning loop turns a correction into a check your AI can use next time. You decide which jobs should use it, then try it on a different example to see if it helped.">
+<meta name="twitter:title" content="Learning loops · Rigger v1.1.0 docs">
+<meta name="twitter:description" content="A learning loop turns a correction into a check for future jobs. You approve the check and choose which jobs can use it.">
 <meta name="twitter:image" content="https://granteagon.github.io/rigger/social/guide-learning.png">
 <meta name="twitter:image:alt" content="Rigger docs, chapter 03 — Learning loops">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
@@ -25,41 +25,57 @@
 <script defer src="../../preview.js"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<header class="mast"><nav class="wrap" aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
 <div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
 <a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
 <main id="main"><div class="wrap manual">
 <aside><a class="skip" href="#article">Skip chapter list</a>
-<div class="chapters" id="chapters"><p class="kicker">Docs / v1.0.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/" aria-current="page">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.1.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/" aria-current="page">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
 <article class="chapter" id="article"><div class="row"><small>Docs / 03 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
-<h1>Learning loops</h1><p class="intro">A learning loop turns a correction into a check your AI can use next time. You decide which jobs should use it, then try it on a different example to see if it helped.</p><h2>How a shorter brief got a better result</h2>
-<p>The first video for a farm looked fine on a laptop. It was horizontal. The owner wanted a vertical Reel. On the next run the framing was right, but the clip felt oddly quiet. The team added music from an approved library. Later, they added one more step for the website. Upload the video to YouTube and embed the player.</p>
-<p>Now the owner can hand over a few clips and say what happened that day. The factory carries the production details. Here’s a way to try that review without uploading anything.</p>
-<div class="command"><code>$rigger Review my video plan. I have a vertical cut, a music track with no source listed and a website draft that links to a raw video file. We require approved music and a YouTube embed. What needs to change? Propose a check for future posts. Don’t publish or save a rule.</code><button hidden data-copy aria-live="polite">Copy</button></div>
-<div class="answer"><b>What a good review catches</b><p>Keep the vertical cut. Ask for the track’s source before using it. Replace the raw file with an approved embed and test playback before publication.</p></div>
-<h2>Make a correction stick</h2>
-<ol><li><b>Record what went wrong.</b> Keep the result, evidence and correction with the run.</li>
-<li><b>Choose the reusable part.</b> “Use this particular song” may apply once. “Verify the music source” belongs in future reviews.</li>
-<li><b>Approve the change and the audience.</b> Decide which planner or reviewer should use it. Keep the original conversation private.</li>
-<li><b>Test another job.</b> Try a clip with approved music but a missing embed. Check that the reviewer flags only the missing step.</li></ol>
-<p>Rigger gives your assistant the approved instructions and decisions. The underlying model stays the same. <a href="../memory/">See what other jobs can learn</a>.</p>
-<h2 id="editorial">How we review our own writing</h2>
-<p>Our old homepage led with getting an app’s first users. We’d spent several drafts polishing a launch example without saying what Rigger was. We went back to the founder’s account of the work, including the reviews he kept having to repeat.</p>
-<p>Now the writer starts with the job and the mistake. An editor asks what the reader can do differently. A technical review checks which claims we can reproduce.</p>
-<h2>Give the reviewer the right evidence</h2>
-<p>In the workflow that inspired Rigger, the planner checked existing component patterns, Figma specs and tickets before coding. The reviewer checked GitHub feedback, Storybook examples and Chromatic screenshots. A fix could affect another component, so the workflow repeated the review after a change.</p>
-<p>In a client that supports subagents, give each specialist the relevant files, the question and the evidence to return. Ask a separate reviewer to verify the result. One assistant can also work through those steps in sequence. <a href="../../examples/components/">Try a component review</a>.</p>
-<h2 id="evidence">What changed in a measured run?</h2>
-<p>In a synthetic study, a designer required screenshots for passing design-token changes. A print shop required proofs for large custom orders. Fresh sessions reviewed the same queues with and without the approved decisions.</p>
+<h1>Learning loops</h1><p class="intro">A learning loop turns a correction into a check for future jobs. You approve the check and choose which jobs can use it.</p><p>Fixing a draft changes that draft. To change the next review, decide which part of the correction should apply again. Rigger supplies the approved decision alongside the skill’s instructions.</p>
+<h2>Turn one correction into a check</h2>
+<p>Imagine you’re reviewing a change to a shared button style. Your assistant has the change and the passing test report in front of it. Here’s how the conversation might go.</p>
+<dl><dt>You</dt><dd>“Is this ready to ship?”</dd>
+<dt>Assistant</dt><dd>“Yes, the tests passed.”</dd>
+<dt>You</dt><dd>“I still need to see how the button looks.”</dd>
+<dt>Assistant</dt><dd>“I missed that. Should the component reviewer flag shared style changes for visual review when the screenshot is missing?”</dd>
+<dt>You</dt><dd>“Yes. Save that check for component reviews.”</dd></dl>
+<p>Review the proposed wording and <a href="../memory/">who will receive it</a> before you approve it. Rigger keeps the check separate from the skill.</p>
+<h2>Try a different change</h2>
+<p>Open a fresh chat in the same component review workflow. Give the reviewer a spacing change with passing tests and no screenshot.</p>
+<div class="command"><code>$rigger How about this one? Is it ready to ship?</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<div class="answer"><b>With the check in place</b><p>The reviewer should ask for a screenshot before clearing the change. If it misses that step, check which workflow ran and which decisions it received.</p></div>
+<h2 id="evidence">Did the check carry over?</h2>
+<p>In a small study, fresh chats reviewed the same six simulated changes. Without the rule, the assistant cleared two changes that needed screenshots. With the rule, it flagged both.</p>
+<h3 id="packing">Would a new agent catch an order that needs a proof?</h3>
+<p>A print shop owner corrected a 15-shirt order. Paid custom orders of 12 or more shirts need a design proof before packing. Two fresh agents sorted the same six simulated orders.</p>
+<table><thead><tr><th>Custom shirts</th><th>Without the saved rule</th><th>With the saved rule</th></tr></thead><tbody>
+<tr><td>11 paid</td><td>Pack</td><td>Pack</td></tr>
+<tr><td>12 paid</td><td>Pack</td><td><b>Send for proof</b></td></tr>
+<tr><td>18 paid</td><td>Pack</td><td><b>Send for proof</b></td></tr>
+<tr><td>20 unpaid</td><td>Hold</td><td>Hold</td></tr></tbody></table>
+<p>Only the two orders that needed proofs changed. Both agents sent the two standard orders to packing. The <a href="https://github.com/granteagon/rigger/blob/v1.1.0/examples/learning-study/cases.json">orders</a> and <a href="https://github.com/granteagon/rigger/blob/v1.1.0/examples/learning-study/observed.json">recorded replies</a> show all six decisions.</p>
+<h3>How many decisions matched the answer key?</h3>
 <table><thead><tr><th>Queue</th><th>Before</th><th>With feedback</th></tr></thead><tbody>
 <tr><td>Component review</td><td>4 of 6 correct</td><td>6 of 6 correct</td></tr>
 <tr><td>Packing</td><td>4 of 6 correct</td><td>6 of 6 correct</td></tr>
 <tr><td>Unrelated errands</td><td>4 of 4 correct</td><td>4 of 4 correct</td></tr></tbody></table>
-<p>The result measures routing on these examples. Revoking the packing rule removed it from the next run. From a Rigger checkout, replay the saved answers and verify retrieval and scoring without calling a model.</p>
+<p>When the owner withdrew the print rule, it disappeared from the next review. These tests measured how the assistant sorted specific items. They don’t predict productivity.</p>
+<h2>Replay the recorded answers</h2>
+<p>From the root of a Rigger checkout, run this command. It checks saved answers without calling a model.</p>
 <div class="command"><code>python3 -I -B examples/learning-study/replay.py</code><button hidden data-copy aria-live="polite">Copy</button></div>
-<p>Compare p0 with p1, c0 with c1 and e0 with e1. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/examples/learning-study/README.md">Read the protocol and limitations</a>.</p>
+<p>Compare component reviews before and after approval (c0 and c1). For packing, compare p0 and p1, then check p2 after withdrawal. The errands (e0 and e1) should stay the same. <a href="https://github.com/granteagon/rigger/blob/v1.1.0/examples/learning-study/README.md">Read the protocol and limitations</a>.</p>
+<h2 id="editorial">How we use Rigger to write about Rigger</h2>
+<p>Try the <a href="../../#demo">price change demo</a>. Pick a trial price, switch views and approve the simulated release. Does the final message honor your choice?</p>
+<p>Our writer and designer reviewed the page separately. Both spotted the same problem. You had to scroll past three explanations to see the team at work.</p>
+<p>A second designer compared two openings. With the illustration, the decision sat below the first screen. With the chat, both choices fit beside the headline on a desktop. That’s why you can try the demo at the top of the page.</p>
+<p>Our website, README and guides share the same voice without changing the skill. The <a href="../../content.json">Content and Design workflows</a> list the roles and handoffs. The voice decision stays in our project.</p>
+<h2>Try it with two clients</h2>
+<p>Open a draft in a project with an approved client voice.</p>
+<div class="command"><code>$rigger Does this sound like us? Show me one line you’d change.</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>Try the same request in another client’s project. The reviewer should use that client’s guidance. If none is available, it should flag the gap. <a href="../skills/#memory">See where the decisions live</a>.</p>
 
 <div class="row pager"><a href="../assistants/">← Use Rigger with ChatGPT and Claude</a><a href="../disciplines/">Disciplines and layered factories →</a></div></article></div></main>
 <footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
-<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+<a href="https://github.com/granteagon/rigger/blob/v1.1.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.1.0 docs</a></div></footer>
 </body></html>

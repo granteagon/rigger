@@ -1,40 +1,117 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verify dependency updates across repositories · Repository maintenance · Rigger</title>
-<meta name="description" content="Both lockfiles changed. The web app passed its tests. The worker timed out. Which maintainer can you ask for a review?">
+<title>Upgrade a shared dependency across two repositories · Repository maintenance · Rigger</title>
+<meta name="description" content="Follow a fictional Rigger team from one request to the result. “Get both apps onto version 2.4 and ship them together.”">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://granteagon.github.io/rigger/examples/maintenance/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rigger">
 <meta property="og:url" content="https://granteagon.github.io/rigger/examples/maintenance/">
-<meta property="og:title" content="Verify dependency updates across repositories · Repository maintenance · Rigger">
-<meta property="og:description" content="Both lockfiles changed. The web app passed its tests. The worker timed out. Which maintainer can you ask for a review?">
+<meta property="og:title" content="Upgrade a shared dependency across two repositories · Repository maintenance · Rigger">
+<meta property="og:description" content="Follow a fictional Rigger team from one request to the result. “Get both apps onto version 2.4 and ship them together.”">
 <meta property="og:image" content="https://granteagon.github.io/rigger/social/examples-maintenance.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rigger — Repository maintenance. Verify dependency updates across repositories. Two separate repository branches with independent check marks.">
+<meta property="og:image:alt" content="Rigger — Repository maintenance. Upgrade a shared dependency across two repositories. Two separate repository branches with independent check marks.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Verify dependency updates across repositories · Repository maintenance · Rigger">
-<meta name="twitter:description" content="Both lockfiles changed. The web app passed its tests. The worker timed out. Which maintainer can you ask for a review?">
+<meta name="twitter:title" content="Upgrade a shared dependency across two repositories · Repository maintenance · Rigger">
+<meta name="twitter:description" content="Follow a fictional Rigger team from one request to the result. “Get both apps onto version 2.4 and ship them together.”">
 <meta name="twitter:image" content="https://granteagon.github.io/rigger/social/examples-maintenance.png">
-<meta name="twitter:image:alt" content="Rigger — Repository maintenance. Verify dependency updates across repositories. Two separate repository branches with independent check marks.">
+<meta name="twitter:image:alt" content="Rigger — Repository maintenance. Upgrade a shared dependency across two repositories. Two separate repository branches with independent check marks.">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../style.css">
 <script defer src="../../preview.js"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<header class="mast"><nav class="wrap" aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
 <div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
 <a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
-<main id="main"><article class="wrap story"><div><p class="kicker">Repository maintenance / Concept</p>
-<h1>Verify dependency updates across repositories</h1><p class="intro">Both lockfiles changed. The web app passed its tests. The worker timed out. Which maintainer can you ask for a review?</p>
-<h2>What you ask</h2><div class="command"><code>$rigger Prepare a review note for a dependency update from 2.3 to 2.4. The web lockfile changed at revision A and its tests passed there. The worker lockfile changed at revision B and its test run timed out. Tell me what’s verified in each repo and what to rerun. Don’t run commands, open a PR or merge.</code><button hidden data-copy aria-live="polite">Copy</button></div><img src="../../maintenance.svg" alt="Two separate repository branches with independent check marks" width="420" height="236"></div>
-<div class="story-copy"><h2>Inside Rigger</h2><p>One possible setup, organized by <a href="../../guide/disciplines/">discipline and factory</a>.</p><dl><dt>Engineering → Web maintenance</dt><dd>Pair the web lockfile change with the passing test report for revision A. Hand that evidence to the web maintainer.</dd><dt>Engineering → Worker maintenance</dt><dd>Check revision B against its own test log. The same review skill applies, but the web result can’t clear the worker.</dd></dl><section class="result"><h2>Sample maintainer notes</h2><dl><dt>Web · A · Ready for review</dt><dd>Dependency 2.3 → 2.4. Tests passed at A. No rerun needed for that revision.</dd><dt>Worker · B · Verification pending</dt><dd>Dependency 2.3 → 2.4. The run timed out. Rerun the worker suite at B and attach the result before requesting review.</dd></dl></section><p>Keep the revision beside every test result. If the worker changes again, the next reviewer can tell immediately which evidence needs refreshing.</p>
-<p class="caption">This example uses fictional data. Explore the underlying method. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/tests/test_workspace.py">Inspect the two-repository test ↗</a></p>
-<div class="row pager"><a href="../../#examples">All examples</a>
-<a href="../printer/">Next · 3D printing →</a></div></div></article></main>
+<main id="main"><svg width="0" height="0" aria-hidden="true" class="drawings"><defs><g xmlns="http://www.w3.org/2000/svg" id="art-approval">
+  <path d="M19 91 44 80 62 96 51 113 15 109Z" fill="#82c6ff" />
+  <path d="m42 80 9-22 19-26q7-8 13-3l18 17-2 29-21 19-17 6Z" fill="#ffc094" />
+  <path d="m52 74 70-59 13 15-71 59-19 5z" fill="#ffb841" />
+  <path d="m122 15 7-6q4-3 8 2l7 9q3 4-1 7l-8 5Z" fill="#ff7847" />
+  <path d="m51 75 13 14-19 5z" fill="#fffaf0" />
+  <path d="m48 71 24-19 24 1q6 12-14 14l-8 13M93 57q16-8 14 6l-4 6q7 3 0 13L88 94l-16 2" fill="#ffc094" />
+  <path d="M86 108h55" stroke-dasharray="5 6" /><use href="#art-tick" x="37" y="31" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-branch">
+  <path d="M47 22v75M47 76q0-22 31-22t31-29" stroke-width="8" />
+  <circle cx="47" cy="23" r="15" fill="#ff7847" /><circle cx="47" cy="96" r="15" fill="#dbf475" /><circle cx="109" cy="24" r="15" fill="#80c4ff" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-merge"><use href="#art-branch" /><use href="#art-tick" x="110" y="83" /></g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-note">
+  <path d="M23 32 53 8l89 11-11 78-32 16-83-16z" fill="#152f33" />
+  <path d="m22 33 77 12 41-25-83-10z" fill="#fffaf0" />
+  <path d="m22 33 77 12-9 62-75-12z" fill="#ffb544" />
+  <path d="m99 45 41-25-10 69-40 18z" fill="#ff7847" />
+  <path d="m34 37 34-23 55 7M48 39l34-22M56 40l33-21" stroke-width="2" />
+  <path d="M72 31 51 46l-3 26 12-6 8 10 4-27 21-14z" fill="#bba6fd" />
+  <path d="m28 83 44 7" />
+  <use href="#art-spark" x="132" y="20" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-queue">
+  <use href="#art-letter" transform="translate(43 -2) scale(.72)" /><use href="#art-letter" transform="translate(10 32) scale(.72)" />
+  <use href="#art-alert" x="122" y="84" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-alert">
+  <circle r="16" fill="#ff7847" /><path d="M0-8V2m0 5v1" stroke-width="4" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-letter">
+  <path d="m12 45 67-39 69 39v62H12Z" fill="#ffb544" />
+  <use href="#art-sheet" x="49" y="12" />
+  <path d="m12 45 68 42 68-42v62H12z" fill="#82c6ff" /><path d="m12 107 53-29m30 0 53 29" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-replay">
+  <path d="M49 17Q100-9 133 46M132 29l1 17-18-3M111 103Q51 130 26 76m-2 18 2-18 18 4" />
+  <rect x="29" y="37" width="49" height="46" rx="5" fill="#80c4ff" />
+  <rect x="83" y="37" width="49" height="46" rx="5" fill="#dbf475" />
+  <path d="m42 60 8 8 15-16m31 8 8 8 15-16" stroke-width="5" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-sheet">
+  <path d="M0 0h48l14 14v69H0z" fill="#fffaf0" /><path d="M48 0v14h14M12 28h36M12 40h24M12 52h36M12 64h30" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-spark">
+  <path d="M0-13Q1 0 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13Z" fill="#ffba42" stroke-width="2.4" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-tick">
+  <circle r="18" fill="#dbf475" /><path d="m-9 0 6 6L9-7" stroke-width="5" />
+</g>
+</defs></svg><article class="crew"><div class="wrap scene-title">
+<p class="kicker">Repository maintenance · Fictional team</p><h1>Upgrade a shared dependency across two repositories</h1>
+<p class="request">“Get both apps onto version 2.4 and ship them together.”</p></div>
+<section class="journey" aria-label="How this team works">
+<div class="wrap">
+<ol class="flow rule-3">
+<li class="stage step-1"><svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-branch"/></svg>
+<div><b>Maintenance</b>Find a timeout on job 418.</div></li><li class="stage step-2"><svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-replay"/></svg>
+<div><b>Engineering</b>Replay old and new jobs after the fix.</div></li><li class="remember"><svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-note"/></svg>
+<div><b>Saved check</b>Check the exact revision in each repository.</div></li><li class="stage step-3"><svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-queue"/></svg>
+<div><b>QA</b>Spot a worker that reads only old jobs.</div></li>
+<li class="owner"><svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-approval"/></svg><div><b>Your decision</b>Release the compatible worker first.</div></li>
+<li class="stage delivery"><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-merge"/></svg><div><b>Release</b>Both apps on 2.4. Job 420 runs once.</div></li>
+</ol></div></section>
+<div class="story-copy">
+<p class="caption">Fictional example. The team uses tools connected by the owner.</p>
+<details class="records"><summary>Inspect the sources and decisions</summary>
+<p><b>Saved check</b> Each repository needs passing tests on the exact revision being released. A green build in one never clears the other.</p><h2>The new web app can send jobs the old worker can’t read.</h2>
+<ol><li><b>Maintenance → Engineering</b><div class="source"><small>GitHub Actions · Dependency 2.4</small>Web a72c passed · Worker c60b timed out on job 418</div>Maintenance sends the failing job and both lockfile changes to Engineering. The worker still needs to read an older message format.</li><li><b>Engineering → QA</b><div class="source"><small>GitHub · Worker revision e91d</small>Job 418 v1 · Job 419 v2 · Both replayed twice</div>Engineering adds a reader for both formats. QA confirms one result per job even after retry and reruns the build on e91d.</li><li><b>QA → Release</b><div class="source"><small>Release manifest · Passing builds</small>Web a72c writes v2 · Worker e91d reads v1 and v2</div>Release compares the manifest to the running worker. It reads only v1, so the usual web-first release could strand new jobs.</li></ol>
+<div class="turn"><small>Back to you</small><h3>Can the worker go first?</h3><p>You approve a staged release. The team deploys the backward-compatible worker and confirms it still handles old messages before switching the web app.</p></div>
+<section class="finish"><h2>Both apps process the test job once</h2><p>The approved release finishes with a test job from the live web app. The worker handles it once. Both revisions and the rollback order are recorded together.</p><div class="source"><small>Sample record</small>Release log · Worker e91d → Web a72c · Job 420 processed once · Roll back web first</div></section>
+</details>
+<details><summary>Try a smaller task with sample data</summary>
+<p class="kicker">Repository maintenance / Concept</p><h2>Verify dependency updates across repositories</h2><p>Both lockfiles changed. The web app passed its tests. The worker timed out. Which maintainer can you ask for a review?</p>
+<div class="inputbox"><h3>Your request</h3><div class="ask">$rigger Which update can I send for review? What’s left to check?</div><h3>Sample material you provide</h3><div class="material"><p>Dependency 2.3 → 2.4 — Web lockfile updated at revision A. Tests passed at A. Worker lockfile updated at revision B. The test run at B timed out.</p></div><button hidden data-both aria-live="polite">Copy request + sample material</button></div><section class="result"><h3><small>Sample answer</small>Maintainer notes</h3><dl><dt>Web · A · Ready for review</dt><dd>Dependency 2.3 → 2.4. Tests passed at A. No rerun needed for that revision.</dd><dt>Worker · B · Verification pending</dt><dd>Dependency 2.3 → 2.4. The run timed out. Rerun the worker suite at B and attach the result before requesting review.</dd></dl></section><p>Keep the revision with each result so the next reviewer knows which tests to repeat.</p><h3>Inside Rigger</h3><p>One possible setup, organized by <a href="../../guide/disciplines/">discipline and factory</a>.</p><dl><dt>Engineering → Web maintenance</dt><dd>Pair the web lockfile change with the passing test report for revision A. Hand that evidence to the web maintainer.</dd><dt>Engineering → Worker maintenance</dt><dd>Check revision B against its own test log. The same review skill applies, but the web result can’t clear the worker.</dd></dl>
+<p class="caption">This example uses fictional data. Explore the underlying method. <a href="https://github.com/granteagon/rigger/blob/v1.1.0/tests/test_workspace.py">Inspect the two-repository test ↗</a></p></details>
+<nav aria-label="Team stories"><a href="../../#examples">All team stories</a>
+<a href="../house/">Next · Whole-house monitoring →</a></nav></div></article></main>
 <footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
-<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+<a href="https://github.com/granteagon/rigger/blob/v1.1.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.1.0 docs</a></div></footer>
 </body></html>

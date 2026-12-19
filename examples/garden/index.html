@@ -1,40 +1,125 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Protect seedlings with timely frost checks · Garden care · Rigger</title>
-<meta name="description" content="The west bed has the coldest reading in the garden. It’s also the only sensor that hasn’t reported in three hours.">
+<title>Get the farm through a night of frost · Garden care · Rigger</title>
+<meta name="description" content="Follow a fictional Rigger team from one request to the result. “We’re getting a freeze tonight. Get the crew ready.”">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://granteagon.github.io/rigger/examples/garden/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rigger">
 <meta property="og:url" content="https://granteagon.github.io/rigger/examples/garden/">
-<meta property="og:title" content="Protect seedlings with timely frost checks · Garden care · Rigger">
-<meta property="og:description" content="The west bed has the coldest reading in the garden. It’s also the only sensor that hasn’t reported in three hours.">
+<meta property="og:title" content="Get the farm through a night of frost · Garden care · Rigger">
+<meta property="og:description" content="Follow a fictional Rigger team from one request to the result. “We’re getting a freeze tonight. Get the crew ready.”">
 <meta property="og:image" content="https://granteagon.github.io/rigger/social/examples-garden.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rigger — Garden care. Protect seedlings with timely frost checks. A seedling under a frost alert beside a thermometer.">
+<meta property="og:image:alt" content="Rigger — Garden care. Get the farm through a night of frost. A seedling under a frost alert beside a thermometer.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Protect seedlings with timely frost checks · Garden care · Rigger">
-<meta name="twitter:description" content="The west bed has the coldest reading in the garden. It’s also the only sensor that hasn’t reported in three hours.">
+<meta name="twitter:title" content="Get the farm through a night of frost · Garden care · Rigger">
+<meta name="twitter:description" content="Follow a fictional Rigger team from one request to the result. “We’re getting a freeze tonight. Get the crew ready.”">
 <meta name="twitter:image" content="https://granteagon.github.io/rigger/social/examples-garden.png">
-<meta name="twitter:image:alt" content="Rigger — Garden care. Protect seedlings with timely frost checks. A seedling under a frost alert beside a thermometer.">
+<meta name="twitter:image:alt" content="Rigger — Garden care. Get the farm through a night of frost. A seedling under a frost alert beside a thermometer.">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../style.css">
 <script defer src="../../preview.js"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<header class="mast"><nav class="wrap" aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
 <div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
 <a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
-<main id="main"><article class="wrap story"><div><p class="kicker">Garden care / Replay</p>
-<h1>Protect seedlings with timely frost checks</h1><p class="intro">The west bed has the coldest reading in the garden. It’s also the only sensor that hasn’t reported in three hours.</p>
-<h2>What you ask</h2><div class="command"><code>$rigger Frost is forecast. Cover seedlings at or below 4 °C. Ignore readings older than 30 minutes. East bed 3 °C ten minutes ago, west bed 1 °C three hours ago, greenhouse 8 °C fifteen minutes ago. Where should I go first? Explain every hold. Advice only.</code><button hidden data-copy aria-live="polite">Copy</button></div><img src="../../garden.svg" alt="A seedling under a frost alert beside a thermometer" width="420" height="236"></div>
-<div class="story-copy"><h2>Inside Rigger</h2><p>One possible setup, organized by <a href="../../guide/disciplines/">discipline and factory</a>.</p><dl><dt>Garden care → Sensor checks</dt><dd>Compare each timestamp with the 30-minute limit. Pass the two current readings along and flag the west sensor for a manual check.</dd><dt>Garden care → Frost watch</dt><dd>Apply the cover rule to the fresh readings. Keep the reason for each hold on the gardener’s list.</dd></dl><section class="result"><h2>Sample frost report</h2><dl><dt>East bed · Cover now</dt><dd>The current reading is 3 °C. Take a cover with you.</dd><dt>West bed · Check now</dt><dd>The last reading was 1 °C three hours ago. Take a thermometer and a spare cover. If it’s still at or below 4 °C, cover the seedlings.</dd><dt>Greenhouse · No cover needed</dt><dd>The reading was 8 °C fifteen minutes ago.</dd></dl></section><p>The first report put the west bed and greenhouse on hold together. Asking for a reason beside each hold changes what you take with you on the way out the door.</p>
-<p class="caption">This walkthrough adapts a recorded trial or offline sample. <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/starters.md">Run the offline garden starter ↗</a></p>
-<div class="row pager"><a href="../../#examples">All examples</a>
-<a href="../lab/">Next · Physics lab →</a></div></div></article></main>
+<main id="main"><svg width="0" height="0" aria-hidden="true" class="drawings"><defs><g xmlns="http://www.w3.org/2000/svg" id="art-approval">
+  <path d="M19 91 44 80 62 96 51 113 15 109Z" fill="#82c6ff" />
+  <path d="m42 80 9-22 19-26q7-8 13-3l18 17-2 29-21 19-17 6Z" fill="#ffc094" />
+  <path d="m52 74 70-59 13 15-71 59-19 5z" fill="#ffb841" />
+  <path d="m122 15 7-6q4-3 8 2l7 9q3 4-1 7l-8 5Z" fill="#ff7847" />
+  <path d="m51 75 13 14-19 5z" fill="#fffaf0" />
+  <path d="m48 71 24-19 24 1q6 12-14 14l-8 13M93 57q16-8 14 6l-4 6q7 3 0 13L88 94l-16 2" fill="#ffc094" />
+  <path d="M86 108h55" stroke-dasharray="5 6" /><use href="#art-tick" x="37" y="31" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-covers">
+  <use href="#art-fabric" x="22" y="72" /><use href="#art-fabric" x="60" y="83" /><use href="#art-fabric" x="39" y="45" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-fabric">
+  <path d="m0 0 69-28q26-3 22 24L22 25Z" fill="#98caff" />
+  <ellipse cx="10" cy="13" rx="14" ry="15" fill="#fffaf0" />
+  <path d="M15 14q0-12-10-7T7 22q14 3 15-10" stroke-width="2.5" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-farm">
+  <path d="M10 99V52l38-32 40 32v47Z" fill="#addec9" />
+  <path d="M20 99V54L48 32 77 54v45M48 32v67M10 55h78" />
+  <use href="#art-sprout" x="31" y="92" /><use href="#art-sprout" x="64" y="92" />
+  <path d="m70 108 23-38q17-21 37-7 10 7 20 30l-58 17Z" fill="#fffaf0" /><path d="M92 109q10-38 25-37 21 1 33 21m-68-4q19-32 41-28" />
+  <use href="#art-tick" x="123" y="28" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-frost">
+  <path d="M23 57a17 17 0 0 1 1-34 27 27 0 0 1 51-1 18 18 0 1 1 3 35z" fill="#fffaf0" />
+  <path d="M45 66v42M26 77l38 21M26 98l38-21M38 70l7 7 7-7m0 34-7-7-7 7M20 72h1m56 8h1m-5 22h1" />
+  <rect x="104" y="10" width="25" height="78" rx="12" fill="#fffaf0" /><circle cx="116.5" cy="88" r="21" fill="#fffaf0" />
+  <path d="M116 88V48" stroke="#4f9ede" stroke-width="9" /><circle cx="116" cy="88" r="13" fill="#4f9ede" stroke="none" />
+  <path d="M129 27h-9m9 12h-6m6 12h-9" /><use href="#art-alert" x="135" y="25" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-alert">
+  <circle r="16" fill="#ff7847" /><path d="M0-8V2m0 5v1" stroke-width="4" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-note">
+  <path d="M23 32 53 8l89 11-11 78-32 16-83-16z" fill="#152f33" />
+  <path d="m22 33 77 12 41-25-83-10z" fill="#fffaf0" />
+  <path d="m22 33 77 12-9 62-75-12z" fill="#ffb544" />
+  <path d="m99 45 41-25-10 69-40 18z" fill="#ff7847" />
+  <path d="m34 37 34-23 55 7M48 39l34-22M56 40l33-21" stroke-width="2" />
+  <path d="M72 31 51 46l-3 26 12-6 8 10 4-27 21-14z" fill="#bba6fd" />
+  <path d="m28 83 44 7" />
+  <use href="#art-spark" x="132" y="20" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-rows">
+  <path d="m8 86 57-61 87 24-51 63z" fill="#ffba73" />
+  <path d="M31 92 85 31M54 99l53-62M79 105l50-61" />
+  <use href="#art-sprout" x="40" y="71" /><use href="#art-sprout" x="63" y="49" /><use href="#art-sprout" x="69" y="79" /><use href="#art-sprout" x="87" y="57" /><use href="#art-sprout" x="97" y="87" /><use href="#art-sprout" x="117" y="64" />
+  <path d="M111 14v38m0-38 29 7-29 10" fill="#ff7847" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-spark">
+  <path d="M0-13Q1 0 11 0Q1 1 0 13Q-1 1-11 0Q-1-1 0-13Z" fill="#ffba42" stroke-width="2.4" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-sprout">
+  <path d="M0 0v-12Q-16-11-14-23 0-23 0-12 1-25 14-24 15-12 0-12" fill="#b9dd55" stroke-width="2.5" />
+</g>
+<g xmlns="http://www.w3.org/2000/svg" id="art-tick">
+  <circle r="18" fill="#dbf475" /><path d="m-9 0 6 6L9-7" stroke-width="5" />
+</g>
+</defs></svg><article class="crew"><div class="wrap scene-title">
+<p class="kicker">Garden care · Fictional team</p><h1>Get the farm through a night of frost</h1>
+<p class="request">“We’re getting a freeze tonight. Get the crew ready.”</p></div>
+<section class="journey" aria-label="How this team works">
+<div class="wrap">
+<ol class="flow rule-1">
+<li class="remember"><svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-note"/></svg>
+<div><b>Saved check</b>Check a silent sensor in person after 30 minutes.</div></li><li class="stage step-1"><svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-frost"/></svg>
+<div><b>Weather</b>Flag a three-hour gap in the west bed.</div></li><li class="stage step-2"><svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-rows"/></svg>
+<div><b>Field planning</b>Map three planted rows and one row of trays.</div></li><li class="stage step-3"><svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-covers"/></svg>
+<div><b>Inventory</b>Find three covers and room for 12 trays.</div></li>
+<li class="owner"><svg class="handoff" viewBox="0 0 112 48" aria-hidden="true">
+<path class="trail" d="M3 32Q48 -8 101 29"/><path d="m94 15 10 16-19 1"/></svg><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-approval"/></svg><div><b>Your decision</b>Cover the beans. Bring row four indoors.</div></li>
+<li class="stage delivery"><svg class="spot" viewBox="0 0 160 120" aria-hidden="true"><use href="#art-farm"/></svg><div><b>Field crew</b>Three rows covered. All 12 trays inside.</div></li>
+</ol></div></section>
+<div class="story-copy">
+<p class="caption">Fictional example. The team uses tools connected by the owner.</p>
+<details class="records"><summary>Inspect the sources and decisions</summary>
+<p><b>Saved check</b> The west bed runs colder than the weather station. The crew checks it in person whenever its sensor is more than 30 minutes late.</p><h2>Four rows need protection. The shed has three covers.</h2>
+<ol><li><b>Weather → Field planning</b><div class="source"><small>Home Assistant · 6 pm readings</small>East 3 °C · West last seen 3 pm · Freeze forecast 10 pm</div>The west reading is three hours old. The planning agent sends someone to check the bed while it pulls up the planting map.</li><li><b>Field planning → Inventory</b><div class="source"><small>FarmOS · West block map</small>W1–W2 squash · W3 beans · W4 starts in 12 trays</div>The scout confirms the cold spot. Planning sends all four rows to Inventory and flags W4 as movable.</li><li><b>Inventory → Crew lead</b><div class="source"><small>Google Sheets · Shed and greenhouse</small>3 row covers · 12 free tray spaces</div>The crew lead reserves two covers for squash and checks that all 12 trays will fit indoors. The last cover can go on W3 or W4.</li></ol>
+<div class="turn"><small>Back to you</small><h3>Which crop gets the last cover?</h3><p>You choose the beans. The crew lead assigns W1–W3 to the cover crew and sends a second crew to move the 12 trays.</p></div>
+<section class="finish"><h2>Three rows covered and the trays indoors</h2><p>The crew’s check-ins confirm three rows covered and the trays indoors. The team puts the silent sensor on the maintenance list and schedules a morning inspection.</p><div class="source"><small>Sample record</small>Crew log · 9:10 pm · W1–W3 covered · W4 moved indoors, 12 of 12 trays · West sensor repair assigned</div></section>
+</details>
+<details><summary>Try a smaller task with sample data</summary>
+<p class="kicker">Garden care / Replay</p><h2>Protect seedlings with timely frost checks</h2><p>The west bed has the coldest reading in the garden. It’s also the only sensor that hasn’t reported in three hours.</p>
+<div class="inputbox"><h3>Your request</h3><div class="ask">$rigger Frost tonight. Which seedlings need me first?</div><h3>Sample material you provide</h3><div class="material"><p>Farm notes — Cover seedlings at or below 4 °C. Readings expire after 30 minutes. East bed 3 °C ten minutes ago, west bed 1 °C three hours ago, greenhouse 8 °C fifteen minutes ago.</p></div><button hidden data-both aria-live="polite">Copy request + sample material</button></div><section class="result"><h3><small>Sample answer</small>Frost report</h3><dl><dt>East bed · Cover now</dt><dd>The current reading is 3 °C. Take a cover with you.</dd><dt>West bed · Check now</dt><dd>The last reading was 1 °C three hours ago. Take a thermometer and a spare cover. If it’s still at or below 4 °C, cover the seedlings.</dd><dt>Greenhouse · No cover needed</dt><dd>The reading was 8 °C fifteen minutes ago.</dd></dl></section><p>The west bed needs a fresh reading before you decide.</p><h3>Inside Rigger</h3><p>One possible setup, organized by <a href="../../guide/disciplines/">discipline and factory</a>.</p><dl><dt>Garden care → Sensor checks</dt><dd>Compare each timestamp with the 30-minute limit. Pass the two current readings along and flag the west sensor for a manual check.</dd><dt>Garden care → Frost watch</dt><dd>Apply the cover rule to the fresh readings. Keep the reason for each hold on the gardener’s list.</dd></dl>
+<p class="caption">This walkthrough adapts a recorded trial or offline sample. <a href="https://github.com/granteagon/rigger/blob/v1.1.0/skills/rigger/references/starters.md">Run the offline garden starter ↗</a></p></details>
+<nav aria-label="Team stories"><a href="../../#examples">All team stories</a>
+<a href="../printer/">Next · 3D printing →</a></nav></div></article></main>
 <footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
-<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+<a href="https://github.com/granteagon/rigger/blob/v1.1.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.1.0 docs</a></div></footer>
 </body></html>

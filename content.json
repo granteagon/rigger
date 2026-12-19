@@ -1,0 +1,75 @@
+{
+  "name": "Rigger editorial",
+  "factories": {
+    "editorial": {"owner": "Rigger editor", "discipline": "content"},
+    "verification": {"owner": "Rigger reviewer", "discipline": "content"},
+    "interface": {"owner": "Rigger design lead", "discipline": "design"}
+  },
+  "specialists": {
+    "voice": "Use the Rigger voice guide and this workflow’s approved decisions",
+    "research": "Trace each scene to a permitted source or label it illustrative",
+    "strategist": "Define the audience, page purpose and sequence of reader questions. Return gaps or digressions for restructuring",
+    "art-direction": "Choose the feeling, type, illustration and contrast that help the reader recognize the product",
+    "information-architecture": "Order the reader’s questions, primary action, proof and next step on wide and narrow screens",
+    "creative-exploration": "Render distinct compositions and explain a tradeoff and failure case for each",
+    "independent-critique": "Give a fresh reading of the rendered options before seeing the creators’ preferences. Record a blocking issue or a reason to proceed",
+    "visual-acceptance": "Compare the revised candidate, competing direction and previous version at matched sizes. Require evidence for the choice and retest fixes",
+    "design-lead": "Plan hierarchy and reading order with the content strategist. Identify the reader action, an observable result and a failure case",
+    "interaction": "Specify and exercise prompts, controls, state changes, recovery and keyboard navigation",
+    "accessibility": "Check names, focus, contrast, heading order, zoom and nonvisual alternatives in the rendered work",
+    "visual-review": "Compare the same states at narrow and wide widths against the previous version. Record differences and retest repairs",
+    "writer": "Write for the reader’s next decision",
+    "editor": "Read the draft aloud and flag generic or unsupported claims",
+    "technical": "Try the example against the referenced Rigger version",
+    "search": "Check discoverability, direct answers and the root guide"
+  },
+  "workflows": {
+    "content-assess": {
+      "factory": "editorial", "purpose": "Independently assess reader intent, evidence and a failure case before the shared brief",
+      "specialists": ["strategist", "research"]
+    },
+    "design-assess": {
+      "factory": "interface", "purpose": "Independently assess the first impression, hierarchy and possible directions before the shared brief",
+      "specialists": ["art-direction", "information-architecture"]
+    },
+    "design-plan": {
+      "factory": "interface", "purpose": "Reconcile both independent assessments and plan competing designs with Content",
+      "specialists": ["design-lead", "interaction", "accessibility", "art-direction", "information-architecture", "creative-exploration"],
+      "handoffs": {"web": "Homepage or story brief and layout plan", "readme": "GitHub reading order and first task", "guides": "Chapter brief, prerequisites and proof"}
+    },
+    "web": {
+      "factory": "editorial", "purpose": "Write the Rigger homepage and field stories",
+      "specialists": ["voice", "research", "strategist", "writer", "editor"],
+      "handoffs": {"design-critique": "Reader task, previous version and rendered alternatives with sources, without the authors’ preference"}
+    },
+    "readme": {
+      "factory": "editorial", "purpose": "Introduce Rigger on GitHub with a runnable first task",
+      "specialists": ["voice", "research", "strategist", "writer", "editor"],
+      "handoffs": {"design-critique": "Reader task, previous version and rendered alternatives with sources, without the authors’ preference"}
+    },
+    "guides": {
+      "factory": "editorial", "purpose": "Teach a task in the Rigger documentation",
+      "specialists": ["voice", "research", "strategist", "writer", "editor"],
+      "handoffs": {"design-critique": "Reader task, previous version and rendered alternatives with sources, without the authors’ preference"}
+    },
+    "design-critique": {
+      "factory": "interface", "purpose": "Critique rendered alternatives independently of the authors",
+      "specialists": ["independent-critique"],
+      "handoffs": {"design-review": "Independent findings and candidate references for comparison and repair"}
+    },
+    "design-review": {
+      "factory": "interface", "purpose": "Check the rendered revision against the shared brief and previous layout",
+      "specialists": ["design-lead", "interaction", "accessibility", "visual-review", "visual-acceptance"],
+      "handoffs": {"check": "Reviewed candidate, supporting sources and design findings resolved on this revision"}
+    },
+    "check": {
+      "factory": "verification", "purpose": "Verify the draft against public evidence and local results",
+      "specialists": ["technical"],
+      "handoffs": {"discovery": "Checked page revision and public links"}
+    },
+    "discovery": {
+      "factory": "verification", "purpose": "Review the website candidate for search and answer quality",
+      "specialists": ["search"]
+    }
+  }
+}

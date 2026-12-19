@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Disciplines and layered factories · Rigger v1.0.0 docs</title>
-<meta name="description" content="A factory is the way you do a recurring job, written down so your AI can follow it. A discipline groups related factories. The people who write your product pages and run your ads might both work in Marketing.">
+<title>Disciplines and layered factories · Rigger v1.1.0 docs</title>
+<meta name="description" content="A factory brings together the skills, sources and checks for recurring work. Group related factories into a discipline when they have different owners but need to work together.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://granteagon.github.io/rigger/guide/disciplines/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rigger">
 <meta property="og:url" content="https://granteagon.github.io/rigger/guide/disciplines/">
-<meta property="og:title" content="Disciplines and layered factories · Rigger v1.0.0 docs">
-<meta property="og:description" content="A factory is the way you do a recurring job, written down so your AI can follow it. A discipline groups related factories. The people who write your product pages and run your ads might both work in Marketing.">
+<meta property="og:title" content="Disciplines and layered factories · Rigger v1.1.0 docs">
+<meta property="og:description" content="A factory brings together the skills, sources and checks for recurring work. Group related factories into a discipline when they have different owners but need to work together.">
 <meta property="og:image" content="https://granteagon.github.io/rigger/social/guide-disciplines.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rigger docs, chapter 04 — Disciplines and layered factories">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Disciplines and layered factories · Rigger v1.0.0 docs">
-<meta name="twitter:description" content="A factory is the way you do a recurring job, written down so your AI can follow it. A discipline groups related factories. The people who write your product pages and run your ads might both work in Marketing.">
+<meta name="twitter:title" content="Disciplines and layered factories · Rigger v1.1.0 docs">
+<meta name="twitter:description" content="A factory brings together the skills, sources and checks for recurring work. Group related factories into a discipline when they have different owners but need to work together.">
 <meta name="twitter:image" content="https://granteagon.github.io/rigger/social/guide-disciplines.png">
 <meta name="twitter:image:alt" content="Rigger docs, chapter 04 — Disciplines and layered factories">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
@@ -25,37 +25,80 @@
 <script defer src="../../preview.js"></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><nav aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
+<header class="mast"><nav class="wrap" aria-label="Main"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a>
 <div class="links"><a href="../../#examples">Examples</a><a href="../../guide/">Docs</a>
 <a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
 <main id="main"><div class="wrap manual">
 <aside><a class="skip" href="#article">Skip chapter list</a>
-<div class="chapters" id="chapters"><p class="kicker">Docs / v1.0.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/">Learning loops</a><a href="../disciplines/" aria-current="page">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.1.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/">Learning loops</a><a href="../disciplines/" aria-current="page">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
 <article class="chapter" id="article"><div class="row"><small>Docs / 04 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
-<h1>Disciplines and layered factories</h1><p class="intro">A factory is the way you do a recurring job, written down so your AI can follow it. A discipline groups related factories. The people who write your product pages and run your ads might both work in Marketing.</p><p>Start with one job. For example, compare the promises on your landing page with the features in your release notes. The steps you follow are the <b>workflow</b>. Each time you follow them for a new release, that’s a <b>run</b>. One person can own the whole factory.</p>
+<h1>Disciplines and layered factories</h1><p class="intro">A factory brings together the skills, sources and checks for recurring work. Group related factories into a discipline when they have different owners but need to work together.</p><p>In the <a href="../../#demo">price change demo</a>, a team handles a rollout. Here you can inspect one part of that job. How do five reviewers use the same price?</p>
+<p>Check your pricing page against the approved offer. The steps form a <b>workflow</b>. Each price change gets a new <b>run</b> of that workflow.</p>
 <div class="command"><code>$rigger structure</code><button hidden data-copy aria-live="polite">Copy</button></div>
-<p>Ask in the project or workspace you want to inspect. This read-only view shows the selected structure. With no selection, Rigger won’t search your other projects.</p>
+<p>Use this read-only command in your project or workspace. If no project is selected, Rigger won’t search other projects.</p>
 <h2>When should I split the work?</h2>
 <table><thead><tr><th>What changed?</th><th>What to add</th></tr></thead><tbody>
-<tr><td>Another release</td><td>A new <b>run</b> of the same page review.</td></tr>
-<tr><td>Beta questions need a different review from landing pages</td><td>A <b>workflow</b> with its own sources, steps and checks.</td></tr>
+<tr><td>Another price change</td><td>A new <b>run</b> of the same page review.</td></tr>
+<tr><td>Customer replies need different checks from pricing pages</td><td>A <b>workflow</b> with its own sources, steps and checks.</td></tr>
 <tr><td>Only the campaign lead may approve ad spend</td><td>A <b>factory</b> with separate ownership, permissions and lessons.</td></tr>
 <tr><td>The page and ad teams want to organize their work together</td><td>A <b>discipline</b> called Marketing for those two factories.</td></tr>
-<tr><td>Product, marketing and sales need to coordinate</td><td>A <b>workspace</b> to connect independent factories and declare handoffs.</td></tr></tbody></table>
-<h2>Two factories, one discipline</h2>
-<p>Inside Engineering, a component factory reads design frames and documentation, builds a component and requests a visual comparison. A maintenance factory reads an inventory across repositories and needs a test result from each checkout. Both can use the same UI repository and a code-review skill.</p>
-<p>The component team can approve a screenshot without gaining merge rights in a second repository. Discipline labels organize the view. They grant no access or automatic memory sharing.</p>
-<div class="command"><code>$rigger Compare the completed runs I select for component delivery and maintenance. Show where evidence, reviewers or permissions differ. Recommend the smallest split and preview its effect on readers. Change nothing.</code><button hidden data-copy aria-live="polite">Copy</button></div>
-<p>Use several representative runs you’re authorized to compare. One unusual job may need only an extra check. If the pattern recurs, review the proposed layout and reader changes before applying it. Older runs keep their original selection.</p>
-<h2>See the layers in a price change</h2>
-<p>Open the <a href="../../launch.json">sample workspace definition</a>. Try the <a href="../../#launch">five reviews</a> in turn. Pick Pricing page, then Ad campaign. You’ve changed factories but stayed inside Marketing. Pick Customer reply and you’ve crossed into Support.</p>
+<tr><td>Marketing, engineering and support need to coordinate</td><td>A <b>workspace</b> to connect independent factories and declare handoffs.</td></tr></tbody></table>
+<h2 id="launch">How does one price change affect five jobs?</h2>
+<p>This fictional team has separate groups for design, engineering, marketing and support. Your project can start with one reviewer. Here the website says $29.99. Stripe still charges $19. The same review skill checks the offer in five places. Choose a job to compare the first draft with the review.</p>
+  <div class="lesson">
+    <div><small>Shared memory / What changed</small><p>New subscribers pay $29.99 a month. Existing subscriptions stay at their current price.</p></div>
+    <div><small>Shared skill / What to check</small><p>Check the plan, who qualifies, the price and the billing period against the approved offer. Flag anything you can’t verify.</p></div>
+  </div>
+  <div class="walk" data-walk>
+    <div class="choices" hidden aria-label="Explore the team's checks" role="group"></div>
+    <div class="drafts">
+      <article id="checkout">
+        <h3>Checkout</h3><small>Engineering discipline · Billing factory</small><p>Test the path a new subscriber takes.</p>
+        <del>The pricing page is correct. Ready to launch.</del>
+        <strong>Hold the launch. The signup button still opens the $19 monthly plan.</strong>
+        <p>Check which Stripe price the button uses. After an authorized fix, repeat the test through that same button. Stop before payment.</p>
+      </article>
+      <article id="page">
+        <h3>Pricing page</h3><small>Marketing discipline · Content factory</small><p>Check the offer where people sign up.</p>
+        <del>Replace every mention of $19.</del>
+        <strong>Keep the $29.99 monthly offer. The $19 example in the help article describes an existing subscriber.</strong>
+        <p>The decision covers new subscriptions. A global replacement would give existing customers the wrong answer.</p>
+      </article>
+      <article id="ad">
+        <h3>Ad campaign</h3><small>Marketing discipline · Paid ads factory</small><p>Check the ad and its destination.</p>
+        <del>The site looks right. Start the campaign.</del>
+        <strong>Keep the campaign on hold. We still need the ad draft, and checkout shows a different price.</strong>
+        <p>Ask for the actual ad and its destination link. A campaign can point to a different checkout than the homepage.</p>
+      </article>
+      <article id="design">
+        <h3>Mobile design</h3><small>Design discipline · Interface factory</small><p>Check the mobile signup screen.</p>
+        <del>The desktop price card looks good.</del>
+        <strong>The mobile mockup still says $19. Update the price and check that “per month” fits beside it.</strong>
+        <p>Compare the current Figma frame with a phone-width screenshot. A design change alone tells you nothing about what Stripe will charge.</p>
+      </article>
+      <article id="reply">
+        <h3>Customer reply</h3><small>Support discipline · Help desk factory</small><p>“I already pay $19. Will my next bill go up?”</p>
+        <del class="quoted">The new monthly price is $29.99 for everyone.</del>
+        <strong class="quoted">This change only affects new subscribers. You’ll keep your $19 monthly price.</strong>
+        <p>The approved decision answers the policy question. To confirm a specific invoice, check the account with permission.</p>
+      </article>
+    </div>
+  </div>
+<p>Compare Pricing page and Ad campaign. Both belong to Marketing, but only the campaign lead can approve spending. Customer reply belongs to Support. <a href="../../launch.json">Inspect the sample workspace</a> or <a href="../skills/#teams">try the price check</a>.</p>
+<h2>Does your team need a separate factory?</h2>
+<p>Compare several completed runs you’re allowed to read. One unusual job may need only an extra check.</p>
+<div class="command"><code>$rigger Looking at these reviews, would it help to split the ad work from the website work?</code><button hidden data-copy aria-live="polite">Copy</button></div>
+<p>Review the proposed changes before applying them. Older runs keep their original selection. A discipline name alone grants no access.</p>
+<h2>When does a reviewer need a separate discipline?</h2>
+<p>A writer can check a headline while drafting. If someone also owns the reading order, keyboard controls and phone layout across several pages, give that work a clear owner.</p>
+<p>For this site, Content and Design each review the request before they agree on a brief. Design tries different layouts. A fresh reviewer compares them, then the team tests the chosen page on a phone and a desktop. <a href="../learning/#editorial">Try the check on our price demo</a>.</p>
 <h2>How do skills share memories?</h2>
-<p>The ad writer and the support writer need the same answer to “Who pays $29.99?” Approve the offer for both workflows. Each writer can use that memory. Both can also call the same review skill to check what they wrote.</p>
+<p>Who pays $29.99? Approve the offer for ads and support. Both writers can use the decision and the same review skill.</p>
 <p>In Support, the reviewer can use the customer’s question. In Marketing, it can use the ad draft. Reusing the skill gives the ad writer no access to the support conversation. If the ad is missing, the reviewer can explain the offer but can’t clear the ad.</p>
 <p>Now suppose the next offer bills annually. Revise the shared decision once. The review skill still checks the billing period. Follow the <a href="../memory/#experiment">memory experiment</a> to see who receives the revision and which jobs need another look.</p>
-<p><a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/workspaces.md">Workspace commands and layout format</a> · <a href="https://github.com/granteagon/rigger/blob/v1.0.0/skills/rigger/references/retrospectives.md">Compare completed runs</a></p>
+<p><a href="https://github.com/granteagon/rigger/blob/v1.1.0/skills/rigger/references/workspaces.md">Workspace commands and layout format</a> · <a href="https://github.com/granteagon/rigger/blob/v1.1.0/skills/rigger/references/retrospectives.md">Compare completed runs</a></p>
 
 <div class="row pager"><a href="../learning/">← Learning loops</a><a href="../memory/">Shared memory →</a></div></article></div></main>
 <footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
-<a href="https://github.com/granteagon/rigger/blob/v1.0.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.0.0 docs</a></div></footer>
+<a href="https://github.com/granteagon/rigger/blob/v1.1.0/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.1.0 docs</a></div></footer>
 </body></html>
