@@ -4,7 +4,7 @@
 
 **Rigger gives your AI skills memory, process and teamwork.**
 
-Rigger is a skill for your AI assistant. Give it a goal. It brings your existing skills together, checks their work and remembers the fixes you approve.
+Rigger is a skill for your AI assistant. It coordinates the skills you already use, checks their work and remembers the fixes you approve.
 
 [Get started](#getting-started) · [Website](https://granteagon.github.io/rigger/) · [Documentation](https://granteagon.github.io/rigger/guide/) · [Explore the examples](https://granteagon.github.io/rigger/#examples)
 
@@ -12,17 +12,17 @@ Rigger is a skill for your AI assistant. Give it a goal. It brings your existing
 
 > Raise the Pro plan to $29.99 a month.
 
-The pricing page shows $29.99. Ready to ship?
+The pricing page says $29.99. The welcome email still sends customers to the $19 checkout.
 
-**Rigger is not a black box.** You can trace the team’s answer back to three things.
+**Rigger is not a black box.** You can see why the team checked that email and what still needs your call.
 
 - **Your last launch.** You approved a check to follow every signup link to checkout.
-- **The welcome email.** QA follows its link and lands on the old $19 checkout. Engineering fixes the link.
+- **The welcome email.** QA flags the old price. Engineering fixes the link.
 - **The billing records.** Fourteen people started trials at $19. Should they keep that price or agree to $29.99 first?
 
 Your answer sets both the billing terms and the reply Support sends. After you approve the release, QA checks the website, app and email again.
 
-[Try both choices in the demo](https://granteagon.github.io/rigger/#demo). This simulation assumes a team with access to the store and release tools.
+[Try both choices in the demo](https://granteagon.github.io/rigger/#demo). This simulation assumes a team with access to the store and release tools. [See the test for both choices](tests/test_demo.cjs).
 
 ## Who’s Rigger for?
 
@@ -41,7 +41,7 @@ Your answer sets both the billing terms and the reply Support sends. After you a
 
 **With Rigger**, you give the team one brief. Your specialists share the brand guide, check the facts and write for each channel.
 
-Here are two adapted drafts from *Teach It Once*, Rigger’s first campaign.
+We adapted these two drafts from *Teach It Once*, Rigger’s first campaign.
 
 **X**
 
@@ -107,11 +107,11 @@ A skill gives your assistant instructions. Rigger stores approved decisions sepa
 
 ### How we use Rigger to write about Rigger
 
-Content and [Design](site/design.md) assess each request separately, then agree on [one brief](site/content.md#one-brief-for-content-and-design). A fresh reviewer compares the layouts. You can [inspect the test](tests/test_demo.cjs) that checks whether the team honors your price decision when you switch from chat to terminal.
+An early draft of our guide said “Fixing a draft changes that draft.” It didn’t tell you how to make the fix stick. [See the edit](https://granteagon.github.io/rigger/guide/learning/#editorial).
 
-The website, README and guides share [one voice](site/voice.md). We can use the same skills for another project without carrying that voice over. [See the five reviews](site/content.md#five-reviews-for-every-draft).
+Content and [Design](site/design.md) read the request separately, then agree on [one brief](site/content.md#one-brief-for-content-and-design). Our editor uses [Humanizer](site/content.md#the-final-edit) for a last read before Design checks the layout. Rigger supplies [our voice guide](site/voice.md) for the website, README and docs. We can reuse the same skills on another project without carrying that voice over.
 
-[Inspect the Content and Design workflows](site/content.json) · [See where decisions live](docs/walkthrough.md#where-does-a-skills-memory-live)
+[See the five reviews](site/content.md#five-reviews-for-every-draft) · [Inspect the Content and Design workflows](site/content.json) · [See where decisions live](docs/walkthrough.md#where-does-a-skills-memory-live)
 
 ## Tell the whole team once
 

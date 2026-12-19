@@ -154,9 +154,11 @@ class SiteTest(unittest.TestCase):
         self.assertTrue(Document(skills).find("h2", id="inspect"))
         for text in (walkthrough, guide):
             example = text.split("Why was the search update on hold?", 1)[1].split("Run a job", 1)[0]
-            self.assertLess(example.index("zero"), example.index("Show me what you checked"))
-            for fact in ("zero", "two", "sample", "didn’t run"):
-                self.assertIn(fact, example.lower())
+            evidence, _ = example.lower().split("show me what you checked", 1)
+            self.assertRegex(evidence, r"zero failed checks|every test has to pass")
+            self.assertRegex(evidence, r"two tests failed|shows two for the search update")
+            for fact in ("sample", "didn’t run"):
+                self.assertIn(fact, evidence)
 
     def test_readme_quickstart_matches_guide(self):
         readme = (SITE["ROOT"] / "README.md").read_text()
@@ -462,6 +464,15 @@ class SiteTest(unittest.TestCase):
                 self.assertNotIn("screenshot", followup.lower())
                 self.assertIn("screenshot", html.split(followup, 1)[1].split('id="evidence"')[0])
                 self.assertTrue(doc.find("h2", id="editorial"))
+                # The editing example quotes the actual opening, even without JS.
+                edit = html.split('id="editorial"', 1)[1].split("<h2", 1)[0]
+                original, revised = re.findall(r"<dd>(.*?)</dd>", edit)
+                self.assertNotEqual(original, revised)
+                self.assertIn(revised, html.split("<h2", 1)[0].split("<h1>", 1)[1])
+                self.assertIn("Humanizer", edit)
+                self.assertTrue(doc.find("h2", id="clients"))
+                exercise = html.split('id="clients"', 1)[1].split("<h2", 1)[0]
+                self.assertIn("<code>$rigger ", exercise)
                 self.assertTrue(doc.find("a", href="../../content.json"))
                 self.assertTrue(doc.find("a", href="../skills/#memory"))
                 answer = "Rigger can reuse your existing skills without editing them."
@@ -478,6 +489,7 @@ class SiteTest(unittest.TestCase):
                                                  "assistant again", "$rigger version", "workflow")):
                     self.assertIn(expected, step)
             if route == "/rigger/guide/skills/":
+                self.assertTrue(doc.find("a", href="../learning/#clients"))
                 self.assertTrue(doc.find("h2", id="memory"))
                 self.assertIn("won’t automatically load Rigger’s decisions", html)
                 self.assertIn("price should stay unverified", html)

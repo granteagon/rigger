@@ -59,6 +59,14 @@ If a review fails, the owner revises the draft and repeats the check in context.
 
 The writer states the point, tries two angles, cuts repetition and writes a fresh version from the idea. The editor chooses the clearest version in context. Keep warmth, prerequisites, limits and the expected result. Record the alternatives and the reason privately. Use simplified technical English for instructions where it helps.
 
+### The final edit
+
+Our editor uses [Humanizer](https://github.com/blader/humanizer) on the website, README and guides after copy editing and technical review. It’s a separate skill we chose for this project. Rigger supplies our [voice guide](voice.md) without editing the skill.
+
+Read the whole draft. Cut repetition where it gets in the reader’s way. Keep good lines, even if they break a pattern. Compare the edit with the source. Check quotes, commands, numbers and links. Make sure the reader still knows what needs approval and what the team could verify. Record the reason for the edit or leave the passage alone. Send the checked draft to Design.
+
+### Check the layout
+
 After layout, the strategist repeats the positioning check on the finished copy and records the result privately. Then the strategist reads from the entry point with a newcomer’s knowledge. Read the large headings first. Cover the small labels and illustrations. Can someone tell what each section is about? Put essential context in the heading and use the label for supporting detail. Then read the full page. Where would someone ask “What does that mean?” or “Why am I seeing this now?” Check that each section advances the page’s job and that the next action follows from the answer.
 
 The design reviewer checks the same sequence on desktop and mobile. For Markdown, inspect the headings, lists, links and code in reading order. Can someone find the result without opening a control? Do the most prominent words and visuals make the same promise? Can they take the next step?

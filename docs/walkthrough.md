@@ -1,14 +1,14 @@
 # Working with Rigger
 
-Rigger is a skill for your AI assistant that puts other skills to work together. It brings back the checks you’ve approved so you can start the next job without repeating yourself.
+Rigger helps your AI assistant use several skills on one job. It remembers the checks you approve so you don’t have to explain them again.
 
 ## Your first social posts
 
 **Without Rigger**, you find the skills, connect your tools and brief each specialist. A new opening means another round of instructions to every writer and designer.
 
-**With Rigger**, one brief goes to the team. Strategy picks the audience. Brand supplies the voice guide. Marketing finds a story in the evidence. Ad production illustrates it. Social media writes for each channel.
+**With Rigger**, you brief the team once. Strategy picks the audience and Brand supplies the voice guide. Marketing finds a story in the evidence, Ad Production illustrates it and Social Media writes for each channel.
 
-For *Teach It Once*, we built Rigger’s team in stages. The first batch included three X posts, a LinkedIn post, a Reddit discussion and three YouTube pieces. They went to review. Connecting accounts and publishing are separate decisions.
+For *Teach It Once*, we built Rigger’s team in stages. The first batch included three X posts, a LinkedIn post, a Reddit discussion and three YouTube pieces. The team sent all eight drafts for review. You decide which accounts to connect and what to publish.
 
 ### What does one edit change?
 
@@ -67,7 +67,7 @@ Try the offline Solo Founder example with simulated reports. It saves nothing.
 
 ### Why was the search update on hold?
 
-The rule allows zero failed checks. The [sample data](../skills/rigger/fixtures/engineering.json) shows two for the search update. It doesn’t name the tests. Rigger didn’t run them.
+Two tests failed on the search update. Every test has to pass. The [sample data](../skills/rigger/fixtures/engineering.json) gives the count, but it doesn’t name the tests. Rigger didn’t run them.
 
 After trying the sample, ask in the same chat.
 
@@ -158,7 +158,7 @@ The project catalog records where and when to look. If access fails, you can sup
 
 ## Where does a skill’s memory live?
 
-Rigger keeps approved decisions separate from your installed skill. You can reuse a read-only skill across projects. Each project can have its own rules.
+Rigger keeps approved decisions separate from your installed skill. Our editor uses Humanizer to [review the wording in this guide](https://granteagon.github.io/rigger/guide/learning/#editorial). Rigger supplies our voice guide for that job. You can use the same skill with a different client’s rules without editing the skill.
 
 | What the assistant needs | Where it looks |
 | --- | --- |
