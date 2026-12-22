@@ -53,19 +53,26 @@ def reconcile(jobs):
 
     counts = Counter(item["worker"] for item in assessments.values())
     independent = {item["worker"] for item in assessments.values() if item["isolated"]}
+    # Separate host workers can represent the same specialist on different
+    # jobs. Standalone assessments may identify contributors by worker alone.
+    specialists = {name: jobs[name].get("specialist", item["worker"])
+                   for name, item in assessments.items()}
+    reviewers = {specialists[name] for name, item in assessments.items() if item["isolated"]}
+    assignments = Counter(specialists.values())
     missing = []
     for name, row in sorted(jobs.items()):
         if row.get("advisory") and not row.get("pending_review"):
             continue
         if name not in assessments:
             missing.append(name)
-        elif row.get("independent") and (not row["isolated"] or counts[row["worker"]] > 1):
+        elif row.get("independent") and (not row["isolated"] or counts[row["worker"]] > 1
+                                         or assignments[specialists[name]] > 1):
             # A required blind reviewer may not also perform another job.
             missing.append(name)
 
     conflicts = sorted(subject for subject, terms in conditions.items()
                        if len({term["value"] for term in terms.values()}) > 1)
-    if missing or len(independent) < 2:
+    if missing or len(independent) < 2 or len(reviewers) < 2:
         finding = "insufficient-participation"
     elif len(positions) > 1 or conflicts or objections:
         finding = "unresolved-disagreement"

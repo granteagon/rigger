@@ -89,6 +89,13 @@ class ReconciliationTest(unittest.TestCase):
         self.assertEqual(reconcile(pair)["missing"], ["terms"])
         self.assertEqual(reconcile(pair)["finding"], "insufficient-participation")
 
+    def test_required_specialist_cannot_take_another_job_through_a_second_worker(self):
+        jobs = {"one": dict(assessment("worker-a"), specialist="alex", independent=True),
+                "two": dict(assessment("worker-b"), specialist="alex"),
+                "three": dict(assessment("worker-c"), specialist="bea")}
+        self.assertEqual(reconcile(jobs)["missing"], ["one"])
+        self.assertEqual(reconcile(jobs)["finding"], "insufficient-participation")
+
     def test_invalid_assessment_cannot_serve_as_a_return(self):
         good = assessment("alex")
         for change in [dict(position="Order now"), dict(recommendation=" "), dict(uncertainty=None),

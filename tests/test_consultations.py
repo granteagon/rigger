@@ -58,6 +58,26 @@ class ConsultationTest(WorkspaceCase):
         plan["needs"]["bill"]["independent"] = "false"
         self.preview(brief, "consensus", ok=False)
 
+    def test_two_workers_for_one_specialist_cannot_establish_agreement(self):
+        for kind, key in (("board", "business"), ("leadership", "leads")):
+            for second in ("alex", "bea"):
+                with self.subTest(kind=kind, second=second):
+                    brief = example()
+                    plan = brief["plan"]
+                    plan["specialists"]["alex"].update(plan["specialists"]["bea"])
+                    events = []
+                    for job, person in (("bill", second), ("page", "alex")):
+                        plan["needs"][job].update(independent=False, specialist=person)
+                        receipt = dict(job=job, worker="worker-" + job, ticket=len(events) + 1)
+                        events.extend([dict(op="reserve", job=job, revision="A", access="Own input"),
+                                       dict(op="assign", specialist=person, isolated=True, **receipt),
+                                       dict(op="return", revision="A", result=response(), **receipt)])
+                    audience = ["alex"] if second == "alex" else ["alex", "bea"]
+                    result = self.preview(brief, kind, events, **{key: audience})["review"]
+                    self.assertEqual(len(result["assessments"]), 2)
+                    expected = "insufficient-participation" if second == "alex" else "agreement"
+                    self.assertEqual(result["finding"], expected)
+
     def test_business_and_lead_scopes_narrow_the_same_plan(self):
         for kind, alias, key in (("board", "board-decision", "business"),
                                  ("leadership", "ask-leadership", "leads")):
