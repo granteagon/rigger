@@ -8,7 +8,7 @@ First, run `$rigger version`. If you use an older version, check its migration n
 
 Back up your installation, installer record and private Rigger data before updating. Core 1.4.0 requires no migration. Existing workspaces keep their pinned Blueprints. Ask Rigger to [preview SaaS Startup](../skills/rigger/references/profiles.md) for your first task. Review the matching skills before you save a private profile. [Sharing a Blueprint](../skills/rigger/references/exchange.md) leaves those choices out.
 
-Before rolling back, pause work that uses task-specific activities or private profiles. Preserve those records and resume with a compatible Core.
+Before rolling back, pause work that uses task-specific activities or private profiles. Also pause any workspace where a workflow uses a plugin skill such as `kit:review`. Core 1.3.0 cannot open that workspace, even if it predates Blueprints. Preserve the records and return to Core 1.4.0 or later to resume.
 
 ## Moving from 1.2.0
 

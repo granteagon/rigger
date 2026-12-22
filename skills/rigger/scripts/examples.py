@@ -124,6 +124,7 @@ def rehearse(plan, data, *, compatible=True):
                 selected.append({"item": row["item"], "roles": roles})
             else:
                 holds[row["item"]] = "No matching activity. Leave this task outside the plan."
+        require(selected, "include a matching activity and a held case")
     elif data["rule"] == "packing":
         selected, holds = packing(data)
     elif data["rule"] == "customer-care":

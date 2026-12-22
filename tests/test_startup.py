@@ -103,6 +103,31 @@ class StartupTest(WorkspaceCase):
         self.assertTrue(self.call("preview", script="setup",
                                   data={"choice": {"starters": [starter]}})["ready"])
 
+    def test_activity_example_needs_a_match_and_a_held_item(self):
+        name = "saas-startup.json"
+        plan = json.loads((self.pkg / "blueprints" / name).read_bytes())
+        fixture = json.loads((self.pkg / "fixtures" / name).read_bytes())
+        for rows, expected in [(fixture["records"][-1:], []),
+                               (fixture["records"][:-1], fixture["expected"])]:
+            packet = {"manifest": plan, "fixture": dict(fixture, records=rows, expected=expected)}
+            self.assertIn("held case", self.call("add", script="exchange", data=packet, ok=False))
+        self.assertFalse((self.home / ".rigger").exists())
+
+    def test_uninstall_preserves_profile_until_explicitly_cleared(self):
+        name = "saas-startup"
+        skills = {"motion-review": "studio:motion"}
+        self.save_profile(skills)
+        for op in ("install", "uninstall"):
+            preview = self.call(op, name, data={}, script="exchange")
+            self.call(op, name, "--apply", preview["digest"], data={}, script="exchange")
+        args = ("match", name, "--mine")
+        packet = {"available": list(skills.values()), "activities": ["motion"]}
+        self.assertEqual(self.profile(*args, data=packet)["skills"], skills)
+        self.assertEqual(self.save_profile({})["revision"], 2)
+        match = self.profile(*args, data=packet)
+        self.assertEqual(match["skills"], {})
+        self.assertEqual(match["missing"], ["motion-review"])
+
     def test_unrelated_host_tools_cannot_block_matching(self):
         packet = {"available": ["author", "land-and-deploy", "skill-installer"],
                   "skills": {"marketing-copy": "author"}, "activities": ["copy"]}

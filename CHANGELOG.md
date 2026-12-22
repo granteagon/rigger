@@ -4,7 +4,7 @@
 
 - Ask Rigger to find a Blueprint for a video ad. [Browse the library](skills/rigger/references/exchange.md), try an example, install a local copy and adjust its checks. Review a portable copy before sharing it. Uninstalling leaves existing workspaces and their history intact.
 - [Start a SaaS project](skills/rigger/references/profiles.md) with a brief. Choose which skills to reuse for each task. Rigger checks those choices against the next project's available skills. Personal choices stay out of shared copies.
-- Existing Blueprints keep working. Task-specific activities and private profiles require Core 1.4.0. After rollback, use a compatible Core for those entries and their pinned workspaces.
+- Existing Blueprints keep working. Task-specific activities and private profiles require Core 1.4.0. Before rolling back, pause those tasks and any workspace with a plugin skill override such as `kit:review`. Resume with Core 1.4.0 or later.
 
 ## 1.3.0 (2026-12-21)
 

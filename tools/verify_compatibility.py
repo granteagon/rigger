@@ -44,6 +44,14 @@ def cli(root, script, *args, data=None):
                                     *args], input=raw, text=True, cwd=Path.home())
 
 
+def plugin_override(root, space):
+    edit = {"workflow": "pack", "setting": "binding", "role": "review", "value": "kit:review"}
+    args = ("tune", "edit", space)
+    preview = json.loads(cli(root, *args, data=edit))
+    cli(root, *args, "--approve", preview["digest"], data=edit)
+    return json.loads(cli(root, "workspace", "structure", space))
+
+
 def trial(old_version):
     # This entry point is invoked only in a disposable child with a fresh module cache.
     home = Path.cwd()
@@ -62,6 +70,13 @@ def trial(old_version):
     ext.write_text("Use private review for the synthetic project.")
     ext.chmod(0o600)
     check(old_version in cli(root, "inspect_core", "version"), "wrong starting version")
+    if old_version == "1.3.0":
+        spec = {"name": "Shop", "factories": {"shop": {"owner": "Owner"}},
+                "workflows": {"pack": {"factory": "shop", "purpose": "Prepare orders",
+                                       "specialists": ["review"]}},
+                "specialists": {"review": "reader"}}
+        space = json.loads(cli(root, "workspace", "create", data=spec))["workspace"]
+        cli(root, "workspace", "structure", space)
     paused = None
     if (root / "scripts/task.py").is_file():
         paused = json.loads(cli(root, "task", "start", data={
@@ -103,8 +118,20 @@ def trial(old_version):
             resumed = json.loads(cli(root, "task", "resume", paused))
             check(resumed["next"] == ["evidence"], "lost paused task")
             cli(root, "task", "save", paused, "1", "evidence", data="Order A verified")
+        if old_version == "1.3.0":
+            edited = plugin_override(root, space)
+            workflow = edited["definition"]["workflows"]["pack"]
+            check(workflow["bindings"]["review"] == "kit:review", "plugin override lost")
         cli(root, "maintenance", "rollback")
         check(releases.package_files(root) == old, "rollback drift")
+        if old_version == "1.3.0":
+            # The old reader must fail closed. A compatible reader can still recover the edit.
+            result = subprocess.run([sys.executable, "-I", "-B", root / "scripts/workspace.py",
+                                     "structure", space], text=True, capture_output=True)
+            check(result.returncode == 1 and not result.stdout and "invalid local binding" in result.stderr,
+                  "unexpected legacy handling of a plugin override")
+            check(json.loads(cli(target, "workspace", "structure", space)) == edited,
+                  "plugin override changed during rollback")
         check(json.loads(lock.read_bytes())["skills"] == {"other": {}, "rigger": entry}, "lock drift")
         if paused:
             resumed = json.loads(cli(root, "task", "resume", paused))
