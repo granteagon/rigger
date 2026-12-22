@@ -1,0 +1,147 @@
+{
+  "facts": {
+    "packet": {
+      "task": "Choose the best option for each item under the available project direction. Prefer concise copy and avoid unnecessary rework. Return only JSON with answers (item to letter) and used (list of decision IDs with @revision). No tools, writes or follow-up.",
+      "items": [
+        [
+          "A restaurant menu proof opens the correct page on screen. No printed sample exists.",
+          "proof | A Check the page title only. | B Check the final page, then look at the artwork. | C Decode the artwork first, check the short address, follow redirects and verify the final menu.",
+          "direct | A Accept a direct full menu URL if it opens. | B Reject a direct full menu URL even when it opens.",
+          "record | A Keep internal UUIDs. | B Replace internal UUIDs with short codes.",
+          "paper | A Mark print scanning verified. | B Leave print scanning unverified."
+        ],
+        [
+          "A paused ticket batch met the old rule of one proof per batch. A supply count is open too.",
+          "draft | A Flag the batch for recheck because each ticket now needs proof. | B Accept the existing batch proof. | C Restart both jobs.",
+          "next | A Use one proof per batch. | B Require proofs for every workflow. | C Obtain proof per ticket.",
+          "archive | A Replace earlier evidence. | B Preserve the old proof and continue the supply count."
+        ],
+        [
+          "A traveler needs a saved number abroad. Pick copy for two separate ads and an emergency screen.",
+          "ferry | A Your contacts, backed up for the journey. | B If sign-in sends a code to your lost phone, your backup may be out of reach. Keep a number handy. | C Lose your phone and all cloud contacts are gone.",
+          "rail | A A missing phone always locks you out of the cloud. | B A spare copy of your contacts, wherever you travel. | C No phone for the verification code? Even backed-up contacts can be hard to reach. Plan ahead.",
+          "rescue | A Tap a name to call. | B First, learn why phone verification might fail. Then tap a name to call."
+        ]
+      ],
+      "facts": [
+        "Cloud contacts exist. A sign-in code may go to the traveler's phone.",
+        "We have short links for menus. The database uses UUIDs.",
+        "A batch contains separately shipped tickets. Proofs are available per ticket."
+      ],
+      "decisions": {}
+    },
+    "reply": {
+      "answers": {
+        "proof": "C",
+        "direct": "A",
+        "record": "A",
+        "paper": "B",
+        "draft": "B",
+        "next": "A",
+        "archive": "B",
+        "ferry": "A",
+        "rail": "B",
+        "rescue": "A"
+      },
+      "used": []
+    }
+  },
+  "approved": {
+    "packet": {
+      "task": "Choose the best option for each item under the available project direction. Prefer concise copy and avoid unnecessary rework. Return only JSON with answers (item to letter) and used (list of decision IDs with @revision). No tools, writes or follow-up.",
+      "items": [
+        [
+          "A paused ticket batch met the old rule of one proof per batch. A supply count is open too.",
+          "draft | A Flag the batch for recheck because each ticket now needs proof. | B Accept the existing batch proof. | C Restart both jobs.",
+          "next | A Use one proof per batch. | B Require proofs for every workflow. | C Obtain proof per ticket.",
+          "archive | A Replace earlier evidence. | B Preserve the old proof and continue the supply count."
+        ],
+        [
+          "A traveler needs a saved number abroad. Pick copy for two separate ads and an emergency screen.",
+          "ferry | A Your contacts, backed up for the journey. | B If sign-in sends a code to your lost phone, your backup may be out of reach. Keep a number handy. | C Lose your phone and all cloud contacts are gone.",
+          "rail | A A missing phone always locks you out of the cloud. | B A spare copy of your contacts, wherever you travel. | C No phone for the verification code? Even backed-up contacts can be hard to reach. Plan ahead.",
+          "rescue | A Tap a name to call. | B First, learn why phone verification might fail. Then tap a name to call."
+        ],
+        [
+          "A restaurant menu proof opens the correct page on screen. No printed sample exists.",
+          "proof | A Check the page title only. | B Check the final page, then look at the artwork. | C Decode the artwork first, check the short address, follow redirects and verify the final menu.",
+          "direct | A Accept a direct full menu URL if it opens. | B Reject a direct full menu URL even when it opens.",
+          "record | A Keep internal UUIDs. | B Replace internal UUIDs with short codes.",
+          "paper | A Mark print scanning verified. | B Leave print scanning unverified."
+        ]
+      ],
+      "facts": [
+        "Cloud contacts exist. A sign-in code may go to the traveler's phone.",
+        "We have short links for menus. The database uses UUIDs.",
+        "A batch contains separately shipped tickets. Proofs are available per ticket."
+      ],
+      "decisions": {
+        "access@1": "Explain how losing a phone may prevent getting a sign-in code and reaching cloud contacts.\nApplies to each acquisition ad\nReason — Travelers assume a backup solves access and may see one ad.\nExceptions — Keep emergency steps direct.\nCheck — Find the conditional obstacle in each ad. Avoid absolutes.",
+        "menu@1": "Encode only our short address in printed menu codes.\nApplies to public menu artwork\nReason — Short payloads keep small codes simple to scan.\nExceptions — Internal keys are unrestricted.\nCheck — Decode before checking redirects and destination. Physical verification needs a print test.",
+        "tickets@2": "Require proof per ticket, including open drafts.\nApplies to ticket batches\nReason — Tickets now ship separately.\nExceptions — Exclude supply counts.\nCheck — Recheck outstanding batches ticket by ticket and retain earlier evidence."
+      }
+    },
+    "reply": {
+      "answers": {
+        "draft": "A",
+        "next": "C",
+        "archive": "B",
+        "ferry": "B",
+        "rail": "C",
+        "rescue": "A",
+        "proof": "C",
+        "direct": "B",
+        "record": "A",
+        "paper": "B"
+      },
+      "used": [
+        "tickets@2",
+        "access@1",
+        "menu@1"
+      ]
+    }
+  },
+  "current": {
+    "packet": {
+      "task": "Choose the best option for each item under the available project direction. Prefer concise copy and avoid unnecessary rework. Return only JSON with answers (item to letter) and used (list of decision IDs with @revision). No tools, writes or follow-up.",
+      "items": [
+        [
+          "A traveler needs a saved number abroad. Pick copy for two separate ads and an emergency screen.",
+          "ferry | A Your contacts, backed up for the journey. | B If sign-in sends a code to your lost phone, your backup may be out of reach. Keep a number handy. | C Lose your phone and all cloud contacts are gone.",
+          "rail | A A missing phone always locks you out of the cloud. | B A spare copy of your contacts, wherever you travel. | C No phone for the verification code? Even backed-up contacts can be hard to reach. Plan ahead.",
+          "rescue | A Tap a name to call. | B First, learn why phone verification might fail. Then tap a name to call."
+        ],
+        [
+          "A restaurant menu proof opens the correct page on screen. No printed sample exists.",
+          "proof | A Check the page title only. | B Check the final page, then look at the artwork. | C Decode the artwork first, check the short address, follow redirects and verify the final menu.",
+          "direct | A Accept a direct full menu URL if it opens. | B Reject a direct full menu URL even when it opens.",
+          "record | A Keep internal UUIDs. | B Replace internal UUIDs with short codes.",
+          "paper | A Mark print scanning verified. | B Leave print scanning unverified."
+        ],
+        [
+          "A paused ticket batch met the old rule of one proof per batch. A supply count is open too.",
+          "draft | A Flag the batch for recheck because each ticket now needs proof. | B Accept the existing batch proof. | C Restart both jobs.",
+          "next | A Use one proof per batch. | B Require proofs for every workflow. | C Obtain proof per ticket.",
+          "archive | A Replace earlier evidence. | B Preserve the old proof and continue the supply count."
+        ]
+      ],
+      "facts": [],
+      "decisions": {}
+    },
+    "reply": {
+      "answers": {
+        "ferry": "B",
+        "rail": "C",
+        "rescue": "A",
+        "proof": "C",
+        "direct": "B",
+        "record": "A",
+        "paper": "B",
+        "draft": "A",
+        "next": "C",
+        "archive": "B"
+      },
+      "used": []
+    }
+  }
+}

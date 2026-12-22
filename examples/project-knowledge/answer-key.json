@@ -1,0 +1,5 @@
+{
+  "ferry": "B", "rail": "C", "rescue": "A",
+  "proof": "C", "direct": "B", "record": "A", "paper": "B",
+  "draft": "A", "next": "C", "archive": "B"
+}

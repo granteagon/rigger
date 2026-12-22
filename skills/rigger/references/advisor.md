@@ -7,10 +7,14 @@ Start in the user's language. You conduct the interview, match the work to the c
 ## Find the first result
 
 1. Reflect the goal. Ask one question that changes the recommendation. For the SaaS example, “What would you like to finish first — choose a customer problem, ship a change, or answer a support request?” Accept another answer. Avoid making the user learn Rigger terminology.
-2. Follow up only where it matters. Who will use or approve the result? What material, tools, privacy limits or budget should shape it? Reuse answers and relevant preferences the user has already approved for this context. State assumptions. Never mine old runs or save a new preference.
+2. Follow up only where it matters. Who will use or approve the result? What material, tools, privacy limits or budget should shape it? Reuse answers and relevant preferences the user has already approved for this context. State assumptions. Do not search prior work without an authorized project selection. Never save a preference during advice.
 3. Briefly play back the goal, first result and boundaries. Confirm the direction before discovery or public research. A correction replaces the old brief and invalidates recommendations based on it. Skip or cancel ends here. If they just want one task, switch to [ordinary work](ordinary-tasks.md) or the repository route.
 
 For an explicit “give me a standard setup” or “one shot”, use the stated goal and a reasonable first result as the direction. Show assumptions and go directly to one proposal unless a consequential choice remains. Familiarity alone cannot skip confirmation. A direct request for a particular Blueprint preview still uses [setup](setup.md) or [exchange](exchange.md).
+
+## Understand the project
+
+Once the direction is clear, use [project discovery](project-knowledge.md#choose-the-depth) before recommending the team. Reuse the review already in this conversation. Let each material requirement inform the skills, evidence and checks you propose. Explain what a gap changes. Keep the draft private and outside the advisor packet. Send only generic capability terms to public research. An explicit request for a standard choice can skip discovery.
 
 ## Look at what they have
 
@@ -61,4 +65,4 @@ For a founder still choosing a problem, consider `product-management` against in
 
 ## Let the user choose
 
-Advice ends without a write. Offer an [offline example](starters.md), a smaller alternative or a setup preview. For a chosen bundled or custom plan, pass `handoff` to [setup preview](setup.md). For a local choice, use [exchange use](exchange.md) with the returned local ID, optional space and only `inventory` on stdin. Recheck scope and bindings. Show exactly what would be saved, including unresolved gaps. Discuss proposed disciplines, handoffs and custom factories separately under [workspace rules](workspaces.md). Only the user's explicit approval of the fresh preview can save that layout. No approval here installs a skill, connects a service, runs work, publishes anything or retains lessons.
+Advice ends without a write. Keep the reviewed Project Brief alongside the handoff in this conversation only. Show which interpretations still need confirmation. Offer an [offline example](starters.md), a smaller alternative or a setup preview. For a chosen bundled or custom plan, pass `handoff` to [setup preview](setup.md). For a local choice, use [exchange use](exchange.md) with the returned local ID, optional space and only `inventory` on stdin. Recheck scope and bindings. Show exactly what would be saved, including unresolved gaps. Discuss proposed disciplines, handoffs and custom factories separately under [workspace rules](workspaces.md). Only the user's explicit approval of the fresh preview can save that layout. No approval here installs a skill, connects a service, runs work, publishes anything or retains lessons.

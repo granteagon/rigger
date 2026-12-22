@@ -116,11 +116,11 @@ def swap(a, b):
 
 
 @contextmanager
-def exclusive(folder):
+def exclusive(folder, *, wait=False):
     import fcntl
     fd = os.open(folder, os.O_RDONLY)
     try:
-        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(fd, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
         yield
     finally:
         os.close(fd)

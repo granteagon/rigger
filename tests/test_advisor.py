@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 from test_workspace import WorkspaceCase
+from test_project_brief import packet as project_packet
 
 
 class AdvisorTest(WorkspaceCase):
@@ -11,6 +12,21 @@ class AdvisorTest(WorkspaceCase):
 
     def advise(self, data, **kwargs):
         return self.call(script="advisor", data=data, **kwargs)
+
+    def test_advice_and_setup_leave_project_preview_unsaved(self):
+        review = self.call("preview", script="project_brief", data=project_packet())
+        self.assertIn("Private founder wording", json.dumps(review))
+        choice = {"outcome": "Write a launch announcement"}
+        advice = self.advise(dict(self.project, choice=choice))
+        self.assertEqual(advice["handoff"], {"choice": choice})
+        self.advise(dict(self.project, choice=choice, brief=review), ok=False)
+        report = self.call("preview", script="setup", data=advice["handoff"])
+        self.assertNotIn("Private founder wording", json.dumps(report))
+        self.assertFalse((self.home / ".rigger").exists())
+        for name in ("advisor", "setup"):
+            guide = (self.pkg / "references" / (name + ".md")).read_text()
+            self.assertIn("project-knowledge.md", guide)
+            self.assertNotIn("Never mine old runs", guide)
 
     def test_clarify_before_discovery_and_reconfirm_corrections(self):
         # Discovery would fail if it tried to open the catalog.

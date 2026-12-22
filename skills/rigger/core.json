@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "factory_contract": 2,
-  "changes": "Rigger chooses specialists for the decision at hand. Ask for consensus, a business recommendation or a delivery check. Preview a setup that fits your project. Record a review only with your approval. No factory migration or new permissions are required."
+  "changes": "Try $rigger advise or $rigger setup for a new or existing project. You approve the rules and who can use them. Rigger can check each draft when requirements change. No history imports or factory upgrades happen automatically."
 }

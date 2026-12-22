@@ -1,6 +1,7 @@
 """Exercise recall through fresh interpreter processes and isolated workspace state."""
 import json
 from test_workspace import WorkspaceCase
+from test_project_brief import packet
 
 
 class KnowledgeTest(WorkspaceCase):
@@ -27,6 +28,60 @@ class KnowledgeTest(WorkspaceCase):
 
     def recall(self, name):
         return self.call("recall", self.space, name)
+
+    def projection(self):
+        brief = packet()
+        brief["project"] = self.space
+        for source in brief["coverage"]:
+            source["project"] = self.space
+            source["account"] = "Private supporting evidence"
+        target = dict(id="promise", owner="brand", scope="shared", revision=1, layout=1)
+        return dict(brief=brief, subject="promise", target=target)
+
+    def test_project_projection_respects_layout_and_readers(self):
+        data = self.projection()
+        def prepare(ok=True):
+            return self.call("decision", self.space, script="project_brief", data=data, ok=ok)
+        row = prepare()
+        self.assertEqual(row["audience"], ["web", "social"])
+        self.assertIn("Private founder wording", row["rationale"])
+        self.assertIn("Dec 10", row["evidence"])
+        self.assertFalse((self.base / "decisions").exists())
+        data["target"]["approval"] = "approved in an old conversation"
+        prepare(False)
+        del data["target"]["approval"]
+        item = data["brief"]["entries"][0]
+        item["question"] = "Unresolved scope"
+        prepare(False)
+        del item["question"]
+        self.assertEqual(self.recall("web")["decisions"], [])
+        item["readers"] = ["unknown"]
+        prepare(False)
+        item["readers"] = ["web", "social"]
+        pending = self.preview(row)
+        self.call("decide", self.space, "--approve", pending["preview"], "--broaden",
+                  data=row, ok=False)
+        self.assertFalse(self.recall("social")["decisions"])
+        row["approval"] = "Synthetic controlling owner receipt"
+        token = self.preview(row)["preview"]
+        self.call("decide", self.space, "--approve", token, "--broaden",
+                  data=dict(row, audience=["web", "water"]), ok=False)
+        self.spec["workflows"]["water"]["purpose"] = "Review garden"
+        self.call("revise", self.space, 1, data=self.spec)
+        prepare(False)
+        self.call("decide", self.space, "--approve", token, "--broaden", data=row, ok=False)
+        data["target"]["layout"] = 2
+        self.approve(dict(prepare(), approval="New synthetic owner receipt"))
+        prepare(False)  # lost response cannot silently create a new revision
+        self.assertEqual(self.recall("water")["decisions"], [])
+        view = self.recall("social")
+        self.assertNotIn("Private founder wording", json.dumps(view))
+        self.assertNotIn("Private supporting evidence", json.dumps(view))
+        self.assertNotIn("Dec 10", json.dumps(view))
+        for key in ("interpretation", "reason", "scope", "check", "exceptions"):
+            self.assertIn(item[key], view["decisions"][0]["value"])
+        self.approve(dict(row, revision=2, status="revoked"))
+        self.assertFalse(self.recall("web")["decisions"])
 
     def test_revision_changes_only_dependent_runs(self):
         self.approve(self.rule)
@@ -137,3 +192,136 @@ class KnowledgeTest(WorkspaceCase):
         self.assertEqual(receipt["target"], "search")
         self.assertEqual(self.call("resume", receipt["run"])["knowledge"]["decisions"][0]["value"],
                          "Juniper Lane")
+
+    def test_changed_rule_during_pause(self):
+        self.approve(dict(self.rule, audience=["web"]))
+        web = self.start("web")["run"]
+        self.call("save", web, 1, "evidence", data="Existing evidence")
+        self.call("save", web, 2, "draft", data="Draft under revision 1")
+        other = self.start("water")["run"]
+        new_reader = self.start("social")["run"]
+        row = dict(self.rule, revision=2, value="New name")
+        report = self.call("impact", self.space, script="project_brief", data=row)
+        self.assertEqual(set(report["readers"]), {"web", "social"})
+        self.assertEqual({item["run"]: item["pinned"] for item in report["potential"]},
+                         {web: 1, new_reader: None})
+        self.assertNotIn("Draft under", json.dumps(report))
+        self.assertNotIn("New name", json.dumps(report))
+        self.assertEqual(self.recall("web")["decisions"][0]["revision"], 1)
+        self.approve(row)
+        self.assertEqual(self.call("resume", new_reader)["recheck"], ["identity"])
+        stale = self.call("resume", web)
+        self.assertEqual(stale["history"][2]["content"], "Draft under revision 1")
+        self.assertEqual(stale["recheck"], ["identity"])
+        self.call("save", web, 3, "reviewed", data="ready", ok=False)
+        self.assertFalse(self.call("resume", other)["recheck"])
+        self.assertEqual(self.call("impact", self.space, "identity")["recheck"][0]["run"], web)
+        self.approve(dict(self.rule, id="topic", subject="headline", value="Keep this"))
+        self.approve(dict(self.rule, revision=3))
+        self.assertEqual({d["value"] for d in self.recall("web")["decisions"]},
+                         {"Juniper Lane", "Keep this"})
+        self.assertEqual(self.call("resume", web)["recheck"], ["identity", "topic"])
+        self.assertFalse(self.call("resume", other)["recheck"])
+
+    def test_impact_distinguishes_review_use_and_incomplete_runs(self):
+        self.approve(self.rule)
+        web = self.start("web")["run"]
+        self.call("save", web, 1, "evidence", data="private evidence")
+        self.call("save", web, 2, "draft", data="private copy")
+        self.call("save", web, 3, "reviewed", "--trace",
+                  data=dict(summary="private notes", checks={}, trace=dict(
+                      skills=[], decisions={"identity": 1}, outcome="ready", holds=[])))
+        (self.base / "runs" / ("a" * 16)).mkdir(mode=0o700)
+        row = dict(self.rule, status="revoked", revision=2)
+        report = self.call("impact", self.space, script="project_brief", data=row)
+        self.assertEqual(report["reviewed"], [web])
+        self.assertEqual(report["unknown"], 1)
+        self.assertNotIn("private", json.dumps(report))
+        self.call("impact", self.space, script="project_brief", data=dict(row, revision=4), ok=False)
+        self.approve(dict(self.rule, id="competing", value="Contradiction"))
+        still_disputed = dict(self.rule, revision=2, value="Third name")
+        report = self.call("impact", self.space, script="project_brief", data=still_disputed)
+        self.assertEqual(report["reviewed"], [web])
+        self.assertEqual(report["potential"], [dict(run=web, workflow="web", pinned=1)])
+        self.assertEqual(report["conflicts"], ["social", "web"])
+        self.assertEqual(report["readers"], [])
+
+    def test_competing_subject_invalidates_pending_approval(self):
+        token = self.preview(self.rule)["preview"]
+        self.approve(dict(self.rule, id="competing", value="Contradiction"))
+        self.call("decide", self.space, "--approve", token, "--broaden", data=self.rule, ok=False)
+        self.assertEqual(self.recall("web")["decisions"][0]["id"], "competing")
+
+    def stalled_input(self, *args, change, data):
+        """Run another real command exactly when this writer asks for its input."""
+        import select
+        import subprocess
+        import sys
+        hook = """
+import runpy, sys
+class Input:
+    def read(self, *args):
+        print("waiting", flush=True)
+        return sys.__stdin__.read(*args)
+sys.stdin = Input()
+sys.argv.pop(0)
+runpy.run_path(sys.argv[0], run_name="__main__")
+"""
+        cmd = [sys.executable, "-I", "-B", "-c", hook, self.pkg / "scripts/workspace.py", *args]
+        with subprocess.Popen(cmd, cwd=self.home, env=self.env, text=True, stdin=subprocess.PIPE,
+                              stdout=subprocess.PIPE, stderr=subprocess.PIPE) as worker:
+            try:
+                self.assertTrue(select.select([worker.stdout], [], [], 30)[0])
+                self.assertEqual(worker.stdout.readline().strip(), "waiting")
+                change()
+                output, error = worker.communicate(json.dumps(data), timeout=30)
+            finally:
+                if worker.poll() is None:
+                    worker.kill()
+            self.assertNotEqual(worker.returncode, 0, output)
+            self.assertNotIn("Traceback", error)
+            return error
+
+    def test_review_waiting_for_input_cannot_accept_changed_rule(self):
+        self.approve(self.rule)
+        run = self.start("web")["run"]
+        self.call("save", run, 1, "evidence", data="Proof")
+        self.call("save", run, 2, "draft", data="Original")
+        review = dict(summary="Ready", checks={}, trace=dict(
+            skills=[], decisions={"identity": 1}, outcome="ready", holds=[]))
+        error = self.stalled_input("save", run, "3", "reviewed", "--trace", data=review,
+                                   change=lambda: self.approve(dict(self.rule, revision=2, value="New")))
+        self.assertIn("knowledge changed", error)
+        self.assertEqual(len(self.call("resume", run)["history"]), 3)
+
+    def test_approval_waiting_for_input_cannot_use_previous_reader(self):
+        token = self.preview(self.rule)["preview"]
+        self.spec["factories"]["site"]["owner"] = "Different owner"
+        error = self.stalled_input("decide", self.space, "--approve", token, "--broaden",
+                                   data=self.rule, change=lambda: self.call(
+                                       "revise", self.space, 1, data=self.spec))
+        self.assertIn("approval differs", error)
+        self.assertFalse((self.base / "decisions").exists())
+
+    def test_interrupted_publish_and_competing_decision(self):
+        import subprocess
+        import sys
+        self.approve(self.rule)
+        row = dict(self.rule, value="Revised", revision=2)
+        # A preview abandoned before publication leaves revision 1 in effect.
+        preview = self.preview(row)
+        self.assertEqual(self.recall("web")["decisions"][0]["revision"], 1)
+        cmd = [sys.executable, "-I", "-B", self.pkg / "scripts/workspace.py",
+               "decide", self.space, "--approve", preview["preview"], "--broaden"]
+        workers = [subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                    stderr=subprocess.PIPE, env=self.env, cwd=self.home)
+                   for _ in range(2)]
+        for worker in workers:
+            worker.stdin.write(json.dumps(row).encode())
+            worker.stdin.close()
+            worker.stdin = None
+        for worker in workers:
+            worker.communicate(timeout=30)
+        self.assertEqual(sorted(w.returncode == 0 for w in workers), [False, True])
+        self.assertEqual(self.recall("web")["decisions"][0]["revision"], 2)
+        self.assertEqual(len(list((self.base / "decisions").glob("*.json"))), 2)

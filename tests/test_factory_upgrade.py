@@ -87,9 +87,33 @@ class FactoryTest(unittest.TestCase):
         self.assertEqual(later.read_text(), "approved and proposed")
         self.assertRaises(ValueError, self.factory.rollback)
 
+    def test_existing_factory_retains_decision_ownership(self):
+        self.setup_factory(version=None)
+        record = self.state / "data/decisions.md"
+        record.write_text("Local-only outcome. Original wording survives.")
+        self.catalog.write_text("[Writer](../writer/SKILL.md) reads data/decisions.md")
+        self.entry.write_text("Local intro\n" + f.LEGACY_BLOCK + "Local footer")
+        before = r.package_files(self.temp)
+        one = self.factory.plan()
+        self.assertEqual(one, self.factory.plan())
+        self.assertEqual(r.package_files(self.temp), before)
+        self.apply()
+        updated = self.entry.read_text()
+        self.assertIn("each deliverable", updated)
+        self.assertIn("Local footer", updated)
+        self.assertEqual(updated.count(f.BEGIN), 1)
+        self.assertNotIn("Local-only", updated)
+        self.assertEqual(record.read_text(), "Local-only outcome. Original wording survives.")
+        self.assertEqual(self.factory.plan()["before"], self.factory.plan()["after"])
+        self.assertFalse((self.temp / ".rigger/workspaces").exists())
+
     def test_team_and_subsequent_edit(self):
         self.setup_factory("team")
+        (self.state / "data/private.md").write_text("PRIVATE-OWNER-CORRECTION")
         self.apply()
+        self.assertIn("direct specialist call", self.entry.read_text())
+        for item in (self.catalog, self.entry):
+            self.assertNotIn("PRIVATE-OWNER-CORRECTION", item.read_text())
         info = json.loads(self.pointer.read_text())
         self.assertEqual(info["delivery_skill"]["anchor"], "checkout")
         self.assertEqual(info["data_root"]["anchor"], "state")

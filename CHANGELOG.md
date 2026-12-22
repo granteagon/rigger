@@ -1,5 +1,11 @@
 # Rigger changes
 
+## 1.3.0 (2026-12-21)
+
+- Start with `$rigger advise` or `$rigger setup` for a new or existing project. Review [project knowledge](skills/rigger/references/project-knowledge.md) from sources you authorize. You approve each standing rule and its readers. Advice saves nothing.
+- [Coordinate specialists](skills/rigger/references/coordination.md) and check each deliverable. See which open drafts need another review when a rule changes.
+- Factory contract 2 and Blueprint schema 1 stay current. No migration is required. Existing factory upgrades are optional. After rollback, [keep newer runs for a compatible Core](docs/updates.md#moving-from-120).
+
 ## 1.2.0 (2026-12-21)
 
 - [Ask for a decision](skills/rigger/references/participation.md) without picking the team. Rigger selects qualified specialists and flags any checks it couldn’t cover.

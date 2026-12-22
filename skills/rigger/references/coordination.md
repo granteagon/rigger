@@ -26,6 +26,25 @@ Do not retry a rejected packet without its restrictions. If the helper is unavai
 4. Match each observed return to the original job, recipient, ticket and revision. Verify the cited evidence and the host's isolation before counting it. If the host cannot delegate or isolate, record the gap and give only a qualified personal assessment. Never simulate a review. Wait for actual results. Let dependent work use only verified, permitted inputs. An available job is never permission to publish, install, buy or change a service.
 5. Use the local helper below to compare the returns. If Python is unavailable, apply the same rules in chat and explain that automated verification and resumption are unavailable. Never silently retry a failed dispatch or fall back to a different workspace.
 
+## Supply project criteria
+
+For a workspace brief, include the selected `workspace` and, for jobs that need approved knowledge, `criteria`. The outer keys are job IDs and the inner keys are decision IDs with their exact revisions. Add these fields to the brief alongside the normal plan, revision, scope and inputs.
+
+```json
+{
+  "workspace":{"space":"w-0123456789abcdef","workflow":"social","layout":1},
+  "criteria":{"writer":{"promise":2},"reviewer":{"promise":2}}
+}
+```
+
+Use the host-selected space and reader. Resolve each job's eligibility before including a decision. On reservation the helper adds `project-promise` to those jobs' text inputs with `promise@2` and the reader-visible value. Leave that key free. Each job still needs its own scoped task inputs. A separate workflow has its own brief and recall. Unknown jobs, missing access, changed revisions and conflicting decisions stop the affected dispatch. Check current permissions even when the helper can read the record.
+
+For work governed by project criteria, include this check in the job instructions. Use it in the same pass for a direct assignment. Keep the check out of the finished copy.
+
+Read each deliverable on its own. Make the relevant cause and consequence explicit in each one. For a changed requirement, state the old and new criteria, why they changed, which open work needs rechecking and what can continue. Fix any gaps before returning the work. Keep unverified claims open.
+
+Deliver only the job's packet. Give reviewers the applicable decision and the actual deliverables. Keep the author's verdict out of an independent assessment. Request the exact words, frame, test result or other evidence for each check. A received rule or an event recording use cannot demonstrate compliance. Compare the work with the approved criterion and [record each result](workspaces.md#check-each-deliverable).
+
 ## Keep advice transient
 
 Use `python3 -I -B "<skill-directory>/scripts/coordination.py" preview`. Supply literal JSON on stdin. Recompute from the brief and events in chat. This creates no run. A generated plan alone is insufficient when the user requested a recommendation.

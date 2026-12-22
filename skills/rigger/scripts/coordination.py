@@ -16,7 +16,7 @@ from task import require, text
 from workspace import current, fields, identifier, mapping, space_path
 
 
-def scope_snapshot(context):
+def scope_view(context):
     fields(context, ["space", "workflow", "layout"])
     require(text(context["space"]) and identifier(context["workflow"]) and
             type(context["layout"]) is int, "invalid workspace context")
@@ -25,11 +25,17 @@ def scope_snapshot(context):
     require(version == context["layout"], "workspace changed, recheck authority")
     view = knowledge.recall(spec, knowledge.journal(base)[0], context["workflow"])
     require(not view["conflicts"], "resolve conflicting decisions first")
-    return knowledge.dependencies(view)
+    return view
+
+
+def scope_snapshot(context):
+    return knowledge.dependencies(scope_view(context))
 
 
 def bind_scope(brief):
-    fields(brief, ["plan", "scope", "revision", "inputs"], ["workspace", "capacity"])
+    fields(brief, ["plan", "scope", "revision", "inputs"], ["workspace", "capacity", "criteria"])
+    if "criteria" in brief:
+        require("workspace" in brief and mapping(brief["criteria"]), "select a workspace and jobs")
     if "workspace" in brief:
         return dict(brief, _knowledge=scope_snapshot(brief["workspace"]))
     return brief
@@ -298,6 +304,22 @@ def transition(state, brief, event):
     state["index"] += 1
 
 
+def add_criteria(brief, state):
+    """Resolve selected job inputs at dispatch, never store the reader values in history."""
+    view = scope_view(brief["workspace"])
+    require(knowledge.dependencies(view) == brief["_knowledge"], "recheck changed decisions")
+    rows = {r["id"]: r for r in view["decisions"]}
+    for job, pins in brief["criteria"].items():
+        require(job in state["jobs"] and mapping(pins), "select a job and its decisions")
+        for key, revision in pins.items():
+            require(type(revision) is int and key in rows and rows[key]["revision"] == revision,
+                    "use a current decision for this reader")
+            label = "project-" + key
+            require(label not in state["inputs"][job], "project input already supplied")
+            if job in state["packets"]:
+                state["packets"][job]["inputs"][label] = f"{key}@{revision} {rows[key]['value']}"
+
+
 def replay(brief, events):
     state = initial(brief)
     for event in events:
@@ -309,9 +331,11 @@ def replay(brief, events):
                             if not row.get("advisory") and row["status"] != "returned")
     state["packets"] = {
         name: dict(job=name, ticket=row["ticket"], decision=state["decision"], revision=row["revision"],
-                   capability=row["capability"], purpose=row["why"], inputs=state["inputs"][name],
+                   capability=row["capability"], purpose=row["why"], inputs=dict(state["inputs"][name]),
                    question=row.get("question"), independent=row.get("independent", False))
         for name, row in jobs.items() if row["status"] == "reserved" and not state["paused"]}
+    if "criteria" in brief:
+        add_criteria(brief, state)
     state["authority"] = "consultation only"
     return state
 

@@ -2,6 +2,12 @@
 
 For bare `$rigger setup`, use `python3 -I -B "<skill-directory>/scripts/setup.py" options`. Lead with “Give me one task and the material to use.” Offer to [talk through a project](advisor.md), describe a repeatable outcome, browse the [installed starters](starters.md), or skip. No account, company, project or sign-in is needed. A task goes straight to [ordinary work](ordinary-tasks.md). Skip or cancel ends setup without creating a workspace. Without Python, offer one task or explain the local setup requirement.
 
+## Reuse the project review
+
+For project setup use [project discovery](project-knowledge.md#choose-the-depth) once, directly or through the advisor. If the owner already gave the objective or selected a review depth, honor it. Carry a prior draft forward in the conversation. Recheck the project, source revisions, decisions and permitted readers before relying on it. Reopen only material changes. Keep the draft outside every setup packet, including pause. An explicitly saved choice can resume without its transient brief. Explain that limit when pausing.
+
+For an existing workspace, preserve the layout when only reviewing knowledge. Use its current reader view and offer the proposed knowledge separately. Never recreate a factory to fill a gap. For a selected repository, [locate its existing catalog](factory-lifecycle.md#preview-project-knowledge-in-this-checkout). Keep discovery transient and use the owning specialist file for separately approved local decisions.
+
 ## Show the choice
 
 If the user is starting a project or wants help choosing, offer “Tell me what you want to do and I'll suggest a setup.” Use the [project advisor](advisor.md) for that choice. Return here with the selected packet for a fresh preview. Keep direct choices and ordinary tasks short.
@@ -27,3 +33,9 @@ Only when asked to save, send just the inner choice to `pause`. Return its priva
 ## Grow later
 
 Use [workspace structure](workspaces.md#show-the-structure) to read the selected workspace. To group related factories, propose adding only a `discipline` to each selected factory, for example `{"owner":"Local owner","discipline":"home"}`. Before confirmation, explain that a discipline change alters who can see scoped decisions. Finish active work first or start a new run afterward. On approval pass the complete updated definition to `workspace.py revise SPACE CURRENT_REVISION`. Keep all original IDs, owners and Blueprint history. Earlier runs remain readable against their pinned layout. A changed reader context blocks further saves to those runs.
+
+## Keep selected project knowledge
+
+Once the workspace exists, offer a separate [decision review](shared-knowledge.md#from-a-project-brief) for the selected entries. Show what will change for each reader. The owner can edit, defer, decline, use an exception for this task alone or approve the exact permanent change. Saving a layout never saves a brief. Leave workspaces without retained knowledge usable.
+
+For an established project, show the current brief from authorized workflow recall and dated observations from the selected sources. Label observations with their date and freshness. Identify disputed subjects, open research questions and coverage gaps separately. Keep raw discovery outside the workspace. Confirm what actually changed by checking the approved reader view.

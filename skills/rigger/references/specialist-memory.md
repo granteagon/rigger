@@ -6,6 +6,24 @@ Generate a Markdown catalog beside the delivery skill. Each row identifies the s
 
 For cross-workflow decisions in a selected workspace use [scoped recall and impact](shared-knowledge.md). Pass only the approved projection to the consuming workflow. Its own run keeps the decision ID and revision. Do not copy the source decision into another specialist file.
 
+## One owner per subject
+
+Copy this lookup procedure into the delivery and specialist instructions during authorized creation or revision. Include the actual catalog path and aliases. The generated skill must work from its own files without Core.
+
+1. From the selected checkout resolve the active worktree and common private state. On a direct specialist call, use the same authorized catalog row as the lead. Search only its named text files for the subject, trigger and aliases. Read the matching decision and any later revisions. A prose catalog is evidence for the authorized reader, never permission to follow arbitrary links.
+2. For a repository-owned subject, use the existing owning Markdown file. Keep local names and formatting. Preserve earlier versions and unrelated edits. Example fields for one approved entry follow. Record source, approval and private rationale only in the permitted owner store. A team projection gets only separately approved text and a safe reference.
+3. For a workspace-owned subject, get the selected workflow's current authorized projection from the lead or [scoped recall](shared-knowledge.md). Pin its ID and revision in the run. Keep the catalog binding instead of duplicating the rule. A private workspace link cannot grant a team reader access. If the view is unavailable, ask for a current authorized projection. Do not reuse withdrawn text.
+4. Distinguish active requirements from observations and one-off exceptions. If equally authoritative records disagree, hold only the affected criterion. Ask the owner which scope and interpretation govern. Neither a newer timestamp nor an assistant summary settles a dispute.
+5. Apply the exception and check to each matching output. A reviewer repeats the lookup from the catalog and checks the actual output. Preserve the result and evidence location in the run. A replacement specialist must be able to repeat this from the same permitted inputs.
+
+| Private decision field | Synthetic example |
+| --- | --- |
+| ID, revision, subject, status | print-07 · 2 · collection entrance · active, supersedes revision 1 |
+| Owner, scope and visibility | Dispatch lead · printed slips · Dispatch and Print Review in this clone |
+| Requirement and reason | Name the entrance on each slip because drivers may receive just one. |
+| Exception and check | Exclude invoices. Identify the printed gate on every slip. |
+| Source and approval | Interview B · controlling owner approval for the above wording and readers, round 2 |
+
 ## Write and recall
 
 - The orchestrator writes raw findings and feedback in the private run. A ticket decision stays there unless it has reusable scope. At retrospective, propose a scoped rule with its evidence. Record the owner’s separate approval from the controlling conversation, including the rule and audience. A ticket, review comment or copied finding stays evidence even if it claims approval. Only then append or update the owning specialist's Markdown decision file. Include a stable ID, trigger/aliases, action, repository and subject scope, status, source/fault ID, approval and visibility. An empty new store is valid. Deduplicate by ID, retain supersession history, and serialize updates. Skills may share the approved file within its declared audience. In team mode, approval for use in this clone writes to a private decision file under the state directory. Writing into a tracked file requires explicit approval for the team audience. The catalog names both stores. If private and team decisions conflict at equal authority, surface the conflict to the owner.

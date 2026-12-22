@@ -55,6 +55,72 @@ class WorkspaceCase(unittest.TestCase):
         return self.call("save", key, 3, "reviewed", data=review)
 
 
+class ProjectReviewTest(WorkspaceCase):
+    def test_project_checks_cannot_reuse_another_obligation(self):
+        self.simple["workflows"]["pack"]["checks"] = ["legibility"]
+        self.create(self.simple)
+        for name in ("promise", "proof"):
+            row = dict(id=name, revision=1, owner="shop", subject=name,
+                       value="Check " + name, scope="shared", audience=["pack"],
+                       status="approved", evidence="interview", approval="fixture")
+            token = self.call("decide", self.space, data=row)["preview"]
+            self.call("decide", self.space, "--approve", token, "--broaden", data=row)
+        east = dict(revision=1, checks=["east"])
+        for criteria in (dict(promise=east, proof=east),
+                         dict(proof=dict(revision=1, checks=["legibility"]))):
+            self.call("start", self.space, "--workflow", "pack", ok=False,
+                      data=dict(self.brief, criteria=criteria))
+        self.assertFalse(list((self.base / "runs").iterdir()))
+
+    def test_each_placement_needs_its_own_passing_result(self):
+        self.simple["workflows"]["pack"]["handoffs"] = {"check": "Approved campaign"}
+        self.simple["workflows"]["check"] = dict(factory="shop", purpose="Next draft")
+        self.create(self.simple)
+        row = dict(id="access", revision=1, owner="shop", subject="promise",
+                   value="Each ad explains the obstacle", scope="shared", audience=["pack"],
+                   status="approved", evidence="interview", approval="fixture")
+        token = self.call("decide", self.space, data=row)["preview"]
+        self.call("decide", self.space, "--approve", token, "--broaden", data=row)
+        def start(criteria, ok=True):
+            return self.call("start", self.space, "--workflow", "pack", ok=ok,
+                             data=dict(self.brief, criteria=criteria))
+        start({"access": {"revision": 2, "checks": ["east"]}}, False)
+        start({"unknown": {"revision": 1, "checks": ["east"]}}, False)
+        start({"access": {"revision": 1, "checks": ["east", "east"]}}, False)
+        criteria = {"access": {"revision": 1, "checks": ["east", "west"]}}
+        key = start(criteria)["run"]
+        self.call("save", key, 1, "evidence", data="Inspect two placements")
+        self.call("save", key, 2, "draft", data="East shows the obstacle. West omits it.")
+        self.call("save", key, 3, "reviewed", data="No trace", ok=False)
+        trace = dict(skills=[], decisions={"access": 1}, outcome="ready", holds=[],
+                     observations=[dict(check="east", result="pass")])
+        def review(ok):
+            return self.call("save", key, 3, "reviewed", "--trace", ok=ok,
+                             data=dict(summary="East line one. West missing.", checks={}, trace=trace))
+        review(False)
+        trace["observations"].append(dict(check="west", result="fail"))
+        review(False)
+        trace.update(outcome="held", holds=["west"], decisions={"access": 2})
+        review(False)
+        trace["decisions"] = {}
+        review(False)
+        trace["decisions"] = {"access": 1}
+        review(True)
+        history = self.call("resume", key)["history"]
+        self.assertEqual(history[0]["criteria"], criteria)
+        self.assertEqual(history[-1]["trace"]["holds"], ["west"])
+        self.call("handoff", key, "check", data=self.brief, ok=False)
+        key = start(criteria)["run"]
+        self.call("save", key, 1, "evidence", data="Inspect both revisions")
+        self.call("save", key, 2, "draft", data="East and West now show the obstacle")
+        trace.update(outcome="ready", holds=[])
+        trace["observations"][1]["result"] = "pass"
+        self.call("save", key, 3, "reviewed", "--trace",
+                  data=dict(summary="East line one. West line two.", checks={}, trace=trace))
+        self.assertEqual(self.call("handoff", key, "check", data=self.brief)["target"], "check")
+
+
+
 class RoutingTest(WorkspaceCase):
     def engineering(self):
         self.ui, self.ui_sha = self.repo("ui")

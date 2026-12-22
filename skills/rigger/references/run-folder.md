@@ -2,6 +2,8 @@
 
 Adapt these example paths and fields to existing project conventions. Put the resulting contract alongside the generated factory skill. Resolve the example data paths below under the factory’s private state directory by default, including in team mode. Preserve the recorded location of existing runs.
 
+For project decisions, record the source authority, decision ID, revision and permitted scope at intake. In the plan, connect each affected deliverable to its required check and exception. In review, give the observed result, reviewed artifact revision and evidence location for each check. Record an inaccessible or disputed requirement as a gap. Resume against the current authorized view and preserve the earlier evidence. Keep workspace-owned values out of reusable repository records.
+
 Create a distinct `data/runs/<ticket>/r<n>/` during intake. Allocate a fresh run directory without overwriting another run. Resume an explicitly selected run in place. The orchestrator owns the following records:
 
 | Record | Write point |

@@ -1,3 +1,6 @@
+import json
+
+from test_project_brief import packet as project_packet
 from test_workspace import WorkspaceCase
 
 
@@ -5,6 +8,16 @@ class SetupTest(WorkspaceCase):
     def setup_cli(self, *args, data=None, ok=True):
         return self.call(*args, data={} if data is None else data, script="setup", ok=ok,
                          env=dict(self.env, PATH=""))
+
+    def test_pause_retains_only_the_selected_choice(self):
+        review = self.call("preview", script="project_brief", data=project_packet())
+        choice = {"outcome": "Prepare a draft"}
+        self.setup_cli("pause", data=dict(choice, brief=review), ok=False)
+        self.setup_cli("preview", data={"choice": choice, "brief": review}, ok=False)
+        draft = self.setup_cli("pause", data=choice)["draft"]
+        saved = self.home / ".rigger/setup" / (draft + ".json")
+        self.assertEqual(json.loads(saved.read_bytes()), choice)
+        self.assertNotIn("Private founder wording", json.dumps(self.setup_cli("resume", draft)))
 
     def test_skip_cancel_or_preview_without_state(self):
         options = self.setup_cli("options")

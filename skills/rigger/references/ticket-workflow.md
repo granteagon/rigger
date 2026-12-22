@@ -10,6 +10,10 @@ At intake and review, extract the requested product behavior. Record any propose
 
 Scope run identity to repository, tracker or site, and ticket. Reuse the active run when continuing the same ticket. If several runs match, ask which one. A retry must not silently start a second implementation. If the reader is missing or access fails, report the exact missing source and accept an export, pasted context or another authorized source. Stop only when the missing information affects the next decision.
 
+## Carry the approved project brief
+
+Resolve the [owning decision](specialist-memory.md#one-owner-per-subject) before selecting participants. Map each applicable subject to its current ID and revision, approved explanation, exceptions, deliverables and observable checks. Give the worker only its permitted view. Record evidence for each output in the review round. A citation cannot replace the check. Recheck reader access, revision and conflicting evidence before acceptance and resume. Preserve prior results, identify affected work and repeat the checks that changed. If an approval is missing, keep the proposal in this assignment.
+
 ## Evaluate the gate after each phase
 
 Advance when the phase evidence supports the next action. After the first development pass, compare the actual implementation and tests with the ticket, decisions, and relevant shared notes. Search the applicable specialists’ approved text files through the generated catalog. Check earlier answers before asking again. Record the decision ID, source and effect on the criterion, or the unresolved question. A new discrepancy that changes acceptance, design, or safe delivery is a reason to pause even if tests pass. Log an incidental improvement as a follow-up when it falls outside scope.

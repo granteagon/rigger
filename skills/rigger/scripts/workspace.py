@@ -12,6 +12,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from task import ID, NEXT, directory, history, publish, read, require, text, validate
 from bindings import assess
+from core_update import exclusive
 import knowledge
 
 SPACE = "w-" + ID
@@ -146,7 +147,8 @@ def configure(args, spec, importing=False):
                     "keep existing workflow identities and factory assignments")
         check_new_routes(base, previous, spec)
         revision = number + 1
-    publish(base / "layouts" / f"{revision:08d}.json", spec)
+    with exclusive(base, wait=True):
+        publish(base / "layouts" / f"{revision:08d}.json", spec)
     return {"workspace": space, "revision": revision}
 
 
@@ -247,6 +249,10 @@ def handoff(key, target, brief):
     folder = run_folder(key)
     records, allowed = history(folder, key)
     require(not allowed or allowed == ["learning"], "review the source draft before handoff")
+    if records[0].get("criteria"):
+        review = next(row for row in reversed(records) if row["step"] == "reviewed")
+        require(review.get("trace", {}).get("outcome") == "ready",
+                "resolve held project checks before handoff")
     selected = records[0]["selection"]
     require(target in selected["handoffs"], "handoff not declared")
     base = folder.parent.parent
@@ -257,11 +263,16 @@ def handoff(key, target, brief):
     # One receiver per declared edge. A retry cannot launch another copy.
     token = handoff_token(key, target)
     receipt = {"from": selected["workflow"], "deliverable": selected["handoffs"][target]}
-    child = begin(base, records[0]["layout"], spec, target, brief, token, receipt)
+    child = begin(base, records[0]["layout"], spec, target, brief, token, receipt, records[0])
     return {"run": child["run"], "target": target}
 
 
-def begin(base, revision, spec, name, brief, token=None, receipt=None):
+def begin(base, revision, spec, name, brief, token=None, receipt=None, parent=None):
+    criteria = {}
+    if isinstance(brief, dict) and "criteria" in brief:
+        brief = dict(brief)
+        criteria = mapping(brief.pop("criteria"))
+        require(criteria, "supply at least one project criterion")
     validate("start", brief)
     view = knowledge.recall(spec, knowledge.journal(base)[0], name)
     require(not view["conflicts"], "conflicting decisions, use recall before starting")
@@ -270,15 +281,36 @@ def begin(base, revision, spec, name, brief, token=None, receipt=None):
     folder = directory(base / "runs") / key.split("/")[1]
     first = {"run": key, "step": "start", "content": brief, "layout": revision, "selection": selected,
              "decisions": knowledge.dependencies(view)}
+    if criteria:
+        checks = set(selected.get("checks", []))
+        if "review_blueprint" in selected:
+            checks.add(selected["review_blueprint"]["check"])
+        for decision, criterion in criteria.items():
+            fields(criterion, ["revision", "checks"])
+            number, names = criterion["revision"], criterion["checks"]
+            require(type(number) is int and first["decisions"].get(decision) == number,
+                    "use a current decision for this reader")
+            require(strings(names) and names and all(map(identifier, names)),
+                    "name each deliverable check once")
+            require(checks.isdisjoint(names), "use a separate check ID for each obligation")
+            checks.update(names)
+        require(len(checks) <= 100, "split work into smaller reviews")
+        first["criteria"] = criteria
     if receipt:
         first["handoff"] = receipt
-    try:
-        folder.mkdir(mode=0o700)
-    except FileExistsError:
-        prior = read(directory(folder) / "00000000.json")
-        require(receipt and first == prior, "handoff already started with different inputs")
-    else:
-        publish(folder / "00000000.json", first)
+    # Resolve inputs and Git resources before serializing the final local checks.
+    with exclusive(base, wait=True):
+        require(current(base)[1] == spec, "layout changed, recheck the selected reader")
+        if parent:
+            check_knowledge(base, spec, parent)
+        check_knowledge(base, spec, first)
+        try:
+            folder.mkdir(mode=0o700)
+        except FileExistsError:
+            prior = read(directory(folder) / "00000000.json")
+            require(receipt and first == prior, "handoff already started with different inputs")
+        else:
+            publish(folder / "00000000.json", first)
     return dict(report(key, *history(folder, key)), knowledge=view)
 
 
@@ -350,6 +382,15 @@ def validate_trace(trace, start):
     if "review_blueprint" in selection:
         required.add(selection["review_blueprint"]["check"])
     require(required <= seen, "missing workflow check result")
+    results = {o["check"]: o["result"] for o in observations}
+    for decision, criterion in start.get("criteria", {}).items():
+        require(trace["decisions"].get(decision) == criterion["revision"],
+                "cite the applicable project decision")
+        for name in criterion["checks"]:
+            require(name in results, "missing deliverable check")
+            require(results[name] == "pass" or
+                    (trace["outcome"] == "held" and name in trace["holds"]),
+                    "hold each unverified deliverable by check ID")
     return trace
 
 
@@ -369,8 +410,8 @@ def advance(args):
                 result[name] = "unavailable"
         return {"run": args.run, "resources": result}
     base = folder.parent.parent
-    status = check_knowledge(base, current(base)[1], records[0], args.command != "resume")
     if args.command == "resume":
+        status = check_knowledge(base, current(base)[1], records[0], False)
         return dict(report(args.run, records, allowed), history=records, **status)
     require(args.index == len(records) and args.step in allowed, "stale or invalid step, resume first")
     sources = records[0]["content"]["sources"]
@@ -379,7 +420,8 @@ def advance(args):
     trace = getattr(args, "trace", False)
     require(not trace or args.step == "reviewed", "record usage at review only")
     selection = records[0]["selection"]
-    if args.step == "reviewed" and (selection.get("checks") or selection.get("review_blueprint")):
+    if args.step == "reviewed" and (selection.get("checks") or selection.get("review_blueprint")
+                                    or records[0].get("criteria")):
         require(trace, "record workflow checks with reviewed --trace")
     if args.command == "bind":
         content = json.load(sys.stdin)
@@ -400,7 +442,9 @@ def advance(args):
         require(args.step != "evidence" or len(sources) == 1, "use bind for multi-source evidence")
         content = sys.stdin.read().strip()
     validate(args.step, content, sources)
-    publish(folder / f"{args.index:08d}.json", dict(record, content=content))
+    with exclusive(base, wait=True):
+        check_knowledge(base, current(base)[1], records[0])
+        publish(folder / f"{args.index:08d}.json", dict(record, content=content))
     result = report(args.run, *history(folder, args.run))
     usage = record.get("trace", {})
     if usage.get("holds") or any(o["result"] != "pass" for o in usage.get("observations", [])):
@@ -460,9 +504,12 @@ def main():
     if args.command in ("save", "resume", "bind", "verify"):
         return advance(args)
     base = space_path(args.space)
-    revision, spec = current(base)
     if args.command == "decide":
-        return knowledge.decide(base, revision, spec, json.load(sys.stdin), args.approve, args.broaden)
+        row = json.load(sys.stdin)
+        with exclusive(base, wait=True):
+            revision, spec = current(base)
+            return knowledge.decide(base, revision, spec, row, args.approve, args.broaden)
+    revision, spec = current(base)
     if args.command == "recall":
         return knowledge.recall(spec, knowledge.journal(base)[0], args.name)
     if args.command == "impact":

@@ -42,6 +42,26 @@ Offer a choice from the ten most recent permitted runs. Show the pinned route, r
 
 For a single draft, compare its pinned `layout` with `since_run.revision`. The report lists changes to skill references, visible decision revisions, Blueprint identity and version, and resource checks. It names changed local settings without printing old voice text. If the writer changed after the draft, cite the old binding and the recorded role before attributing the draft to that writer. A new layout alone does not prove the writer changed.
 
+### Check each deliverable
+
+For the Project Brief pilot, recall the authorized workflow before starting. When an approved standard applies, include `criteria` in the workspace start brief. For each decision ID, pin its current revision and name an observable check for each applicable output. Use distinct check IDs and keep them separate from unrelated workflow checks. Omit this optional field for ordinary work with no applicable project requirements.
+
+```json
+{"task":"Prepare two independent collection slips","sources":["order summary"],
+ "criteria":{"pickup":{"revision":1,"checks":["north-gate","south-gate"]}}}
+```
+
+A reviewer must inspect both actual slips and identify evidence for each in the private summary. Use `reviewed --trace` as below. Include all other required workflow and resource checks.
+
+```json
+{"summary":"North line 2 names Gate A. South gives a street without a gate.",
+ "checks":{},"trace":{"skills":[],"decisions":{"pickup":1},"outcome":"held",
+ "holds":["south-gate"],"observations":[{"check":"north-gate","result":"pass"},
+ {"check":"south-gate","result":"fail"}]}}
+```
+
+The helper checks pinned revisions, coverage and holds. A missing result cannot pass. Record an unavailable input as `missing-input` and hold its check ID. The host verifies that the inventory is complete and the evidence actually supports the result. A citation alone is insufficient. Return a failed draft for revision before acceptance. A recorded held review authorizes no handoff or release. Recheck the current reader and decisions before further work.
+
 ### Record use during review
 
 When you can account for the skills and decisions actually used, add `--trace` to `workspace.py save RUN INDEX reviewed`. Include the usual check receipts, or an empty object without resources. For example, a reviewer who used the assigned voice specialist and a pinned rule could supply this record.
@@ -122,6 +142,8 @@ Omit resources and uses for a workflow without repositories or persistent source
 ## Route and resume
 
 Use [shared knowledge](shared-knowledge.md) to check the selected workflow's authorized decisions. Check `knowledge` on start and resume. Apply relevant decisions and cite the ID and revision in the run. Stop on conflicts, changed reader context or stale dependencies. Never use another owner’s run ID as permission to read their history.
+
+For approved project standards, [check each deliverable](#check-each-deliverable) and include applicable checks at start. An outcome with no applicable standards needs no discovery interview.
 
 1. Use `route SPACE` with the explicit `--workflow ID` or `--factory ID` first. Otherwise narrow by a known `--resource ID` or an unambiguous match to the purpose. A `choose` result names the remaining candidates. Ask only when the intended outcome cannot distinguish them. Never guess, try another workspace or scan sibling repositories.
 2. Use `start SPACE` with the same selection and a brief such as `{"task":"Review the fix","sources":["approved brief"]}`. The helper reads Git HEAD only for selected checkout roots. Record the returned run ID. The first checkpoint pins the owner, workflow, layout revision, resources, revisions, access and checks.

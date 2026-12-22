@@ -9,6 +9,12 @@ The foreman is the lead accountable for the result. Decide what expertise matter
 3. Map each material risk or required check to a capability and a concrete result. Include an optional opinion only when the uncertainty, stakes and likely benefit justify its cost. A request for “just your view” gets personal advice without delegation. Explain any unmet requirement and withhold the affected acceptance.
 4. Use only the selected workflow's authorized roles, the applicable [project catalog](specialist-memory.md) or qualified contributors already available within the task's scope. Check relevant results, availability, permitted inputs, cost and [approved decisions](shared-knowledge.md). A title, installed skill or discipline alone proves neither competence nor access. Never scan other projects or import another reader's history. Reassess after an authorized first-time setup makes a catalog available.
 
+## Apply project decisions before choosing jobs
+
+For an established workspace, first [recall the selected workflow's decisions](shared-knowledge.md). Resolve binding standards by subject, scope, exceptions and the requested outcome. Map each applicable rule to a concrete check per deliverable before assigning work. An unfamiliar task description can still trigger the same obligation. If coverage is ambiguous, check the authorized source or ask about the affected result. Keep direct questions direct.
+
+Choose the capabilities needed to produce and verify those results. Supply only the approved reader explanation and [selected revisions per job](coordination.md#supply-project-criteria). Keep private notes and other workflows' decisions out of the packet. Recheck on transfer, correction and resume. A new contributor gets only the current job's authorized inputs. For a direct specialist invocation through this workflow, apply the same checks.
+
 ## Set review depth
 
 The foreman can verify routine work with clear evidence. Require independent specialist review for substantial implementation, research, consequential recommendations, conflicts of interest or an explicit independent review. For security, persistent state, production readiness and comparable high-impact changes, require verification by an independent factory. Match that job only to a verified representative of a separate authorized factory. Distinct IDs alone cannot establish this. Preserve stricter project checks.

@@ -39,6 +39,37 @@ class CoordinationTest(WorkspaceCase):
         self.act("assign", isolated=True, **args)
         return dict(args, revision=packet["revision"])
 
+    def test_current_rule_reaches_only_authorized_jobs(self):
+        self.simple["workflows"]["help"] = {"factory": "shop", "purpose": "Recovery"}
+        self.create(self.simple)
+        row = dict(id="promise", revision=1, owner="shop", subject="access",
+                   value="Show the obstacle in each ad. Exclude recovery.",
+                   scope="shared", audience=["pack"], status="approved",
+                   evidence="private interview", rationale="private words", approval="fixture")
+        token = self.call("decide", self.space, data=row)["preview"]
+        self.call("decide", self.space, "--approve", token, "--broaden", data=row)
+        brief = example()
+        brief.update(workspace=dict(space=self.space, workflow="pack", layout=1),
+                     criteria={"page": {"promise": 1}, "bill": {"promise": 1}})
+        brief["plan"]["decision"] = "Write and check two ads"
+        brief["plan"]["needs"]["bill"].update(capability="review", why="Review both ads")
+        brief["plan"]["specialists"]["bea"] = {"review": "Reviewed campaigns"}
+        brief["inputs"] = {"page": {"draft": "Write"}, "bill": {"draft": "Check"}}
+        self.begin(brief)
+        for name in ("page", "bill"):
+            state = self.act("reserve", job=name, revision="A", access="Scoped")
+            packet = state["packets"][name]
+            self.assertIn(row["value"], packet["inputs"]["project-promise"])
+            self.assertIn("promise@1", packet["inputs"]["project-promise"])
+            self.assertNotIn("private", json.dumps(packet))
+        self.assertNotIn(row["value"], json.dumps(self.coord("history", self.key)))
+        brief["workspace"]["workflow"] = "help"
+        self.coord("start", data=brief, ok=False)
+        del brief["criteria"]
+        self.begin(brief)
+        self.assertNotIn(row["value"], json.dumps(self.act("reserve", job="page",
+                                                         revision="A", access="Help")))
+
     def test_private_packets_interruptions_and_actual_returns(self):
         self.begin()
         self.assertEqual(self.state["ready"], ["bill", "page"])

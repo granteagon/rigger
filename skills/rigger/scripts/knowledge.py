@@ -8,6 +8,7 @@ from task import ID, directory, read, publish, require, text
 REQUIRED = {"id", "revision", "owner", "subject", "value", "scope", "audience",
             "evidence", "status", "approval"}
 PUBLIC = ("id", "revision", "subject", "value", "owner", "scope")
+PENDING_APPROVAL = "Pending owner review — preview only"
 
 
 def digest(value):
@@ -45,7 +46,8 @@ def context(spec, workflow):
     return digest([factory, spec["factories"][factory], flow["purpose"]])
 
 
-def decide(base, layout, spec, row, approve, broaden):
+def prepare(base, layout, spec, row):
+    """Validate one candidate against one journal snapshot, without publishing it."""
     require(isinstance(row, dict) and REQUIRED <= row.keys() <= REQUIRED | {"rationale"},
             "missing or unexpected decision fields")
     require(all(text(row[k]) for k in row.keys() - {"revision", "audience"})
@@ -80,14 +82,24 @@ def decide(base, layout, spec, row, approve, broaden):
             any(previous["readers"].get(name) != stamp for name, stamp in readers.items()))))
     event = {"workspace": base.name, "layout": layout, "record": row, "readers": readers,
              "authority": digest(owner), "broader_sharing": wider}
-    token = digest(event)
+    return latest, count, event
+
+
+def decide(base, layout, spec, row, approve, broaden):
+    latest, count, event = prepare(base, layout, spec, row)
+    wider = event["broader_sharing"]
+    # Competing decisions can alter the proposed reader view without changing this ID.
+    peers = {key: other["record"]["revision"] for key, other in latest.items()
+             if key != row["id"] and other["record"]["subject"] == row["subject"]}
+    token = digest([event, peers]) if peers else digest(event)
     if approve is None:
-        return {"preview": token, "broader_sharing": wider, "audience": audience,
+        return {"preview": token, "broader_sharing": wider, "audience": row["audience"],
                 "status": row["status"], "revision": row["revision"]}
+    require(row["approval"].strip() != PENDING_APPROVAL, "replace pending review with owner approval")
     require(approve == token, "approval differs from the preview")
     require(not wider or broaden, "broader sharing needs explicit authorization")
     path = directory(base / "decisions", True)
-    publish(path / f"{count + 1:08d}.json", dict(event, digest=token))
+    publish(path / f"{count + 1:08d}.json", dict(event, digest=digest(event)))
     return {"id": row["id"], "revision": row["revision"], "status": row["status"]}
 
 

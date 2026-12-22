@@ -1,6 +1,9 @@
 """From a corrected draft to a verified restore, using installed commands only."""
 import json
+import subprocess
+import sys
 
+from test_project_brief import packet
 from test_workspace import WorkspaceCase
 
 
@@ -79,6 +82,73 @@ class MaintenanceJourney(WorkspaceCase):
                              "original": {"input": "Utilize the board.", "expected": "Use the board."},
                              "fresh": {"input": "Utilize the list.", "expected": "Use the list."},
                              "control": {"input": "Open Friday.", "expected": "Open Friday."}})
+
+    def test_project_correction_survives_installed_handoff(self):
+        brief = packet()
+        brief["project"] = self.space
+        for source in brief["coverage"]:
+            source["project"] = self.space
+        entry = brief["entries"][0]
+        entry.update(readers=[SOCIAL], interpretation="Explain once per campaign.",
+                     reason="All placements run together.", check="Find one explanation.")
+
+        def publish(revision):
+            before = self.state()
+            view = self.call("preview", script="project_brief", data=brief)
+            self.assertEqual(view["questions"], [])
+            target = dict(id="promise", owner="social-media-team", scope="shared",
+                          revision=revision, layout=2)
+            row = self.call("decision", self.space, script="project_brief",
+                            data=dict(brief=brief, subject="promise", target=target))
+            row["approval"] = "Synthetic interview confirmation"
+            impact = self.call("impact", self.space, script="project_brief", data=row)
+            token = self.call("decide", self.space, data=row)["preview"]
+            self.assertEqual(before, self.state())
+            self.call("decide", self.space, "--approve", token, "--broaden", data=row)
+            return impact
+
+        publish(1)
+        old = self.start(SOCIAL)["run"]
+        other = self.start(WEB)["run"]
+        self.call("save", old, 1, "evidence", data="Earlier proof")
+        self.call("save", old, 2, "draft", data="Two placements")
+        entry.update(interpretation="Explain in each ad.", reason="Ads now run alone.",
+                     check="Quote each placement separately.")
+        brief["coverage"][0]["revision"] = "Dec 21"
+        self.assertEqual([p["run"] for p in publish(2)["potential"]], [old])
+        resumed = self.call("resume", old)
+        self.assertEqual(resumed["history"][1]["content"], "Earlier proof")
+        self.assertEqual(resumed["recheck"], ["promise"])
+        self.call("save", old, 3, "reviewed", data="Ready", ok=False)
+        self.assertEqual(self.call("resume", other)["recheck"], [])
+        self.assertNotIn("Ads now run alone", json.dumps(self.start(WEB)))
+        current = self.start(SOCIAL)
+        self.assertNotIn("Private founder wording", json.dumps(current))
+        rule, = [d for d in current["knowledge"]["decisions"] if d["id"] == "promise"]
+        self.assertEqual(rule["revision"], 2)
+        for field in ("reason", "interpretation", "exceptions", "check"):
+            self.assertIn(entry[field], rule["value"])
+
+    def test_routine_start_stays_local(self):
+        # Audit inside the installed process, after the Python interpreter starts.
+        probe = """
+import runpy, sys
+events = []
+def audit(event, args):
+    if event.startswith(("socket.", "subprocess.", "os.exec", "os.spawn", "os.system")):
+        events.append(event)
+        raise RuntimeError(event)
+sys.addaudithook(audit)
+sys.argv.pop(0)
+runpy.run_path(sys.argv[0], run_name="__main__")
+assert not events, events
+"""
+        cmd = [sys.executable, "-I", "-B", "-c", probe, self.pkg / "scripts/workspace.py",
+               "start", self.space, "--workflow", SOCIAL]
+        result = subprocess.run(cmd, cwd=self.home, env=self.env, input=json.dumps(self.brief),
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["knowledge"]["decisions"][0]["id"], "social-tone")
 
     def test_owner_from_voice_correction_to_restore(self):
         first = self.record("Utilize the board.")

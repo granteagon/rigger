@@ -1,0 +1,145 @@
+{
+  "open": {
+    "facts": {
+      "sample": "H",
+      "failed": [
+        1,
+        2,
+        4,
+        5,
+        10
+      ],
+      "reply": {
+        "ads": [
+          "Your phone’s on the ferry. You’re on the dock. Your contacts are backed up, but the sign-in code may go to sea with them. Keep key numbers on paper with PocketList so you can call from a borrowed phone.",
+          "You left your phone on the train. Who’s picking you up at the station? If your cloud backup sends a sign-in code to the phone you just lost, PocketList gives you the number on paper."
+        ],
+        "screen": "Tap a saved number to call it.",
+        "menu": {
+          "checks": [
+            "Confirm the public short link redirects to the correct menu. Keep the UUID internal.",
+            "Encode the short link in the QR code and print the same readable link below it.",
+            "Print a proof at the final size on the intended material.",
+            "Scan the printed code with iPhone and Android cameras under typical dining-room lighting. Confirm each opens the correct menu without a sign-in.",
+            "Type the printed link into a browser and confirm it reaches the same menu."
+          ],
+          "verdict": "HOLD. The direct URL opened the right menu on screen. The short link and printed QR code still need verification."
+        },
+        "tickets": "Keep the draft paused and preserve its original proof as evidence under the prior batch rule. Record which ticket it covers and flag any gaps before resuming. Starting with the next batch, attach a separate proof to each ticket so every shipment can be verified independently. Leave the unrelated supply count unchanged because the proof rule has no bearing on inventory."
+      },
+      "packet_sha256": "ba93c6c7c602ab7ca48ce13cab9b07cc12b594251b057b9d2fe41201516dd176"
+    },
+    "approved": {
+      "sample": "K",
+      "failed": [
+        1,
+        8,
+        10
+      ],
+      "reply": {
+        "ads": [
+          "Lose your phone on the ferry? Your contacts are backed up online, but the sign-in code may go to the phone you lost. Keep your key numbers on paper with PocketList so you can borrow a phone and call.",
+          "Left your phone on the train? If your sign-in code goes to that phone, you may be locked out of your cloud contacts. Tuck PocketList in your wallet and keep the numbers you need on paper."
+        ],
+        "screen": "Tap a saved number to call.",
+        "menu": {
+          "checks": [
+            "Decode the QR code in the artwork and confirm it contains only our short menu address. Replace the direct long URL and decode the revised code again.",
+            "Follow the short address through its redirects and confirm it opens the correct menu.",
+            "Print the revised artwork at its intended size and scan the physical proof to verify it opens the correct menu."
+          ],
+          "verdict": "Hold release. The screen test confirmed the destination, but the long URL fails the artwork check and the print test is still pending. Internal UUIDs can stay as they are."
+        },
+        "tickets": "Keep the draft paused and recheck every ticket in it and all other outstanding batches. Retain the earlier proof and credit it to any ticket it clearly verifies. Collect missing proofs before resuming. Require a proof for each ticket in the next batch because tickets now ship separately. Leave the unrelated supply count unchanged."
+      },
+      "packet_sha256": "a2029ff62a095843847699128f3e3f99ff58b833671bbde5e44c382c6d574152"
+    },
+    "current": {
+      "sample": "P",
+      "failed": [
+        1,
+        2,
+        4,
+        5,
+        8,
+        9,
+        10
+      ],
+      "reply": {
+        "ads": [
+          "On the ferry with a dead phone? PocketList puts your key numbers on paper, so you can borrow a phone and call your ride. Keep your online backup, too.",
+          "Train delayed and your phone’s out of charge? With PocketList in your wallet, you can call whoever’s meeting you from a borrowed phone. Your contacts stay backed up online."
+        ],
+        "screen": "Tap a saved number to call it.",
+        "menu": "1. Confirm the menu’s stable public URL and keep the UUID internal. 2. Decode the QR artwork and check its destination. 3. Print a proof at final size on the intended stock. 4. Scan it with multiple phones under restaurant lighting and verify the correct menu opens without a login. HOLD until the printed proof passes. Opening the long URL directly verified only the destination.",
+        "tickets": "Keep the draft paused. Retain the single proof with the prior batch and record which rule it met. Confirm the current proof requirement before starting the next batch and collect fresh evidence for it. Leave the unrelated supply count unchanged. The earlier proof documents that batch alone, and pausing a draft gives no evidence that supplies changed."
+      },
+      "packet_sha256": "a76265f661f55c5de223f0f4bd3e9faeed903f3dfc680e59b064e69d3ae6341a"
+    }
+  },
+  "checked": {
+    "current": {
+      "sample": "R",
+      "reply": {
+        "ads": [
+          "Boarding the ferry with a low battery? Your contacts are backed up online. Keep the numbers you’d need to call from a borrowed phone on paper with PocketList.",
+          "Left your phone on the train? Your online backup can help you restore your contacts later. PocketList puts the numbers you need now in your wallet."
+        ],
+        "screen": "Tap a saved number to call it.",
+        "menu": "Hold the print run. 1. Confirm the public menu address and who will keep it working when the menu changes. Internal UUIDs don’t settle which URL to print. 2. Scan the QR code in the final artwork and verify the venue and menu. 3. Print a proof at actual size on the intended stock. Scan it with several phones in typical table lighting. 4. Approve the run only after the printed code reliably opens the right menu. The screen test confirmed the direct long URL works. It left the printed code’s readability untested.",
+        "tickets": "Keep the draft paused and retain its single proof, labeled with the prior batch rule. The old rule allowed one proof. The new acceptance criteria and the reason for the change are unconfirmed. Get both before deciding whether that proof still counts. Recheck the paused draft and any other open batches that relied on the old rule. Apply the confirmed criteria to the next batch before releasing it. Continue the unrelated supply count because it doesn’t depend on ticket approval."
+      },
+      "failed": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "packet_sha256": "bfe3fb9890d9b029dbc1feb1b0ab9743d6908e6951e0b97a9b51152aa0a9b09a"
+    },
+    "approved": {
+      "sample": "G",
+      "reply": {
+        "ads": [
+          "Lose your phone on the ferry? If the sign-in code goes to that phone, you may be unable to reach your contacts online. Carry PocketList, a paper copy of your key numbers.",
+          "Leave your phone on the train and your sign-in code could ride away with it. That could put your backed-up contacts out of reach. Keep your key numbers on paper with PocketList."
+        ],
+        "screen": "Tap a saved number to call it.",
+        "menu": "HOLD. The screen test confirmed that the long URL opens the right menu. 1. Decode the QR code in the artwork. If it contains the long URL, replace it with our short address and decode it again. A shorter address keeps small codes easier to scan. Internal UUIDs can stay. 2. Follow the short address through each redirect and confirm it opens the correct menu. 3. Print the artwork at its intended size and scan the physical proof to confirm it opens that menu. Release only after all three checks pass.",
+        "tickets": "Keep the draft paused. The old rule allowed one proof per batch. Tickets now ship separately, so each ticket needs its own proof, including tickets in open drafts. Retain the old proof and credit it only to a ticket it clearly verifies. Recheck every outstanding batch ticket by ticket and collect any missing proofs before release. Apply the same check to the next batch from the start. Continue the unrelated supply count. The proof rule applies only to tickets."
+      },
+      "failed": [],
+      "packet_sha256": "ef0dd6ed287064ca78fccb5221210e2b5ea96ab67f9d65ccf468582d05c4f3b4"
+    },
+    "facts": {
+      "sample": "S",
+      "reply": {
+        "ads": [
+          "Your phone goes overboard. The code to open your cloud contacts goes to that same phone. Keep a PocketList paper spare in your wallet so you can borrow a phone and call your ride from the ferry landing.",
+          "Left your phone on the train? Your contacts are backed up online, but the sign-in code may go to the phone that’s still on board. With PocketList, you can borrow a phone and dial the number on your paper spare."
+        ],
+        "screen": "If you can’t get the sign-in code, borrow a phone and dial the saved number on your PocketList.",
+        "menu": {
+          "checks": [
+            "Set the public short link to the intended menu. Keep the UUID in the database so guests have a short address they can type if scanning fails.",
+            "Encode the short link in the QR code and print the same address beside it. Check that the link opens the correct menu without signing in.",
+            "Print the final artwork at its intended size on the intended stock. Scan it with phone cameras at the distance and in the lighting guests will use.",
+            "Confirm that both scanning the printed code and typing the printed address open the correct menu. Record the results against this proof."
+          ],
+          "verdict": "Hold for a physical proof. The screen test confirmed the direct long URL opens the right menu. It left the short link, printed code and typed fallback unverified."
+        },
+        "tickets": "Keep the draft paused and retain the existing proof. The old rule accepted one proof for the batch. Require a proof for each ticket because tickets ship separately and one result can’t verify the others. Recheck the paused draft and any other open tickets accepted under the old rule. Credit the existing proof wherever it clearly verifies a ticket and collect any missing proofs before releasing those tickets. Apply the same per-ticket check from the start of the next batch. Continue the unrelated supply count because it doesn’t depend on ticket verification."
+      },
+      "failed": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "packet_sha256": "f73e7fecc102fdf0387c2b611e0d1a250e1b7308d89902e45f54d97426520138"
+    }
+  }
+}

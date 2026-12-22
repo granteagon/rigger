@@ -20,7 +20,7 @@ If prompted, select your client. For a private setup on a team repository, keep 
 
 - For supported clients and Node.js requirements, see the [third-party CLI documentation](https://github.com/vercel-labs/skills).
 - Local checkpoints, workspaces and maintenance require Python 3.9 or newer and a private home directory.
-- Task and workspace records require owner-only files and a filesystem that supports hard links.
+- Task and workspace records require owner-only files and a filesystem that supports hard links. Workspace writes also require Unix file locking through Python’s `fcntl` module.
 - Only repository features require Git.
 
 ## By hand
