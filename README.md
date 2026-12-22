@@ -6,7 +6,7 @@
 
 Rigger is a skill for your AI assistant. It coordinates the skills you already use, checks their work and remembers the fixes you approve.
 
-[Get started](#getting-started) · [Website](https://granteagon.github.io/rigger/) · [Documentation](https://granteagon.github.io/rigger/guide/) · [Explore the examples](https://granteagon.github.io/rigger/#examples)
+[Get started](#getting-started) · [Website](https://granteagon.github.io/rigger/) · [Play Prompt Panic](https://granteagon.github.io/rigger/#prompt-panic) · [Documentation](https://granteagon.github.io/rigger/guide/) · [Explore the examples](https://granteagon.github.io/rigger/#examples)
 
 ## One price change, from request to checkout
 
@@ -55,7 +55,7 @@ We adapted these two drafts from *Teach It Once*, Rigger’s first campaign.
 >
 > Our simulated print shop needed proofs for large custom orders. In a fresh chat, the assistant missed two. With the rule we’d approved, it caught both.
 
-[Try one edit across both posts](https://granteagon.github.io/rigger/#start) · [See how the team made them](docs/walkthrough.md#your-first-social-posts)
+[Try one edit across both posts](https://granteagon.github.io/rigger/guide/#results) · [See how the team made them](docs/walkthrough.md#your-first-social-posts)
 
 You’ll need a skill-capable assistant, Node.js with npx and Python 3.9 or later. [Choose a client](docs/install.md).
 
@@ -160,3 +160,7 @@ Try `$rigger Walk me through the offline marketing example. What changed in the 
 - **Build a team around your work.** [Connect trusted sources](skills/rigger/references/source-bindings.md), [reuse a specialist](skills/rigger/references/specialist-memory.md) or [contribute a Blueprint](CONTRIBUTING.md).
 
 [Detailed walkthrough](docs/walkthrough.md) · [Core 1.x compatibility](docs/compatibility.md) · [Updates and rollback](docs/updates.md) · [Releases](https://github.com/granteagon/rigger/releases)
+
+## License
+
+Rigger is available under the [MIT License](LICENSE). Prompt Panic includes [third-party fonts](prototypes/prompt-panic/FONTS.txt) and [sound credits](prototypes/prompt-panic/README.md).

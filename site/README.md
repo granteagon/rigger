@@ -8,7 +8,7 @@ python3 -I -B site/build.py "$preview"
 python3 -m http.server 8742 --bind 127.0.0.1 --directory "$preview"
 ```
 
-Open [the project preview](http://127.0.0.1:8742/rigger/). The default build marks all pages noindex and omits the public guide. Check that the opening explains Rigger without the examples. Try both trial decisions in the price demo. Switch between Desktop and Terminal before approving. Confirm that the final message respects the selected price or requires consent. Check the billing and support records after you change your answer and reset. In the social team example, update X and LinkedIn separately without Rigger. With Rigger, apply one edit to both posts. Check that each mode keeps its own edits and resets. Verify the drafts and the underlying study remain readable without JavaScript. Compare the packing decisions with the [saved study](../examples/learning-study/README.md). Check the copy buttons and the five price reviews in the disciplines chapter. Without JavaScript, the price scenario and all five guide reviews should remain readable.
+Open [the project preview](http://127.0.0.1:8742/rigger/). The default build marks all pages noindex and omits the public guide. Check that the opening explains Rigger without the examples. Try both trial decisions in the price demo. Switch between Desktop and Terminal before approving. Confirm that the final message respects the selected price or requires consent. Check the billing and support records after you change your answer and reset. Follow **Play Prompt Panic** to the character game. The builder packages the game from [its standalone source](../prototypes/prompt-panic/README.md). Check that the silent demo waits until it comes into view. Choose a character on a phone, scroll away and resume. Try Rigger, check the automatic congratulations at 12 lights and play again as a different character. Check that both **Get Rigger** and **Skip to installation** bypass the game. Expand **See how one edit changes two sample posts** or open Quickstart. In the social team example, update X and LinkedIn separately without Rigger. With Rigger, apply one edit to both posts. Check that each mode keeps its own edits and resets. Verify the drafts and the underlying study remain readable without JavaScript. Compare the packing decisions with the [saved study](../examples/learning-study/README.md). Check the copy buttons and the five price reviews in the disciplines chapter. Without JavaScript, the price scenario and all five guide reviews should remain readable.
 
 ## Edit an illustrated handoff
 
@@ -46,6 +46,8 @@ python3 -B -m unittest discover -s tests -p test_site.py -v
 
 Publish only the contents of the generated `rigger/` directory, including its empty `.nojekyll`, to the root of the project’s dedicated `gh-pages` branch. The canonical destination is [Rigger](https://granteagon.github.io/rigger/). Leave account-level settings, other projects and the source branch separate.
 
+The public build serves a Rigger-only guide at [the project root](https://granteagon.github.io/rigger/llms.txt). Its links point to indexable pages. The standalone game is excluded from search because the homepage already embeds it.
+
 The project shares a host with other sites. For this GitHub Pages launch the owner chose to skip the account-wide `/llms.txt`. The project does not control the host root. Record this exception with the release. If the host owner later requests a proposed shared guide, build with `--candidate --account-guide` in an empty directory. Review the separate root file and all its links before any separately authorized publication.
 
 ## Launch decision
@@ -61,7 +63,7 @@ Build a local preview as above. Use Node.js 22.13 or newer. Install the DOM test
 ```sh
 tools=$(mktemp -d)
 npm install --prefix "$tools" --ignore-scripts jsdom@27
-RIGGER_PREVIEW="$preview" NODE_PATH="$tools/node_modules" node --test tests/test_demo.cjs
+RIGGER_PREVIEW="$preview" GAME_FILE="$preview/rigger/prompt-panic.html" NODE_PATH="$tools/node_modules" node --test tests/test_demo.cjs prototypes/prompt-panic/test.cjs
 ```
 
 Check the rendered page at phone and desktop widths. Switch views during the conversation, change the trial decision, approve the simulated release and start over. Check keyboard focus, transcript scrolling and both trial outcomes. Read the large headings without the small labels. Each should make sense on its own.

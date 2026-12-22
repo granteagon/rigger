@@ -4,6 +4,7 @@ import json
 from html import escape
 from pathlib import Path
 import re
+import runpy
 import shutil
 from xml.etree import ElementTree
 
@@ -311,15 +312,30 @@ def build(origin, public=False, *, account_guide=False):
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     install = re.search(r"```sh\n(npx skills add [^\n]+)\n```", readme)[1]
     chapters = documentation(out, install, public)
-    start = f"""<section id="start" class="dark"><div class="wrap try">
-<small>Rigger’s social team</small> <a class="install-link" href="#install">Skip to installation ↓</a><h2>One brief. Your first social posts.</h2>
+    # Reuse the tested offline game, keeping its styles and sounds out of the main page.
+    arcade = runpy.run_path(str(ROOT / "prototypes/prompt-panic/bundle.py"))
+    (out / "prompt-panic.html").write_text(arcade["build"](), encoding="utf-8")
+    start = f"""<section class="dark" id="prompt-panic" aria-labelledby="campaign-title"><div class="wrap try">
+<div class="arcade">
+<div class="challenge">
+<small class="kicker">Prompt Panic · Arcade game</small>
+<h2 id="campaign-title">Can you keep up when the plan changes?</h2>
+<p>The forecast changed. Your AI still has the crew covering the wrong beds. Play as a farmer, developer, solo founder, social media manager, print shop owner or science teacher.</p>
+<p class="play-invite">You have 45 seconds. How many changes can you handle? Try Rigger to see the team fix the affected work and finish the job in the game.</p>
+<noscript><p>Turn on JavaScript to play Prompt Panic, or expand the sample posts below to compare the edits.</p></noscript>
+<a class="install-link" href="#install">Skip to installation ↓</a>
+</div>
+<iframe data-arcade title="Prompt Panic — choose a character and play" src="prompt-panic.html" loading="lazy"></iframe>
+</div>
+<details class="walkthrough"><summary>See how one edit changes two sample posts</summary>
 {social_team("guide/learning/#packing")}
-<div class="start" id="install"><div class="first-run"><h3>1. Install Rigger in your terminal</h3>
+</details>
+<div id="start" tabindex="-1"><div class="start" id="install" tabindex="-1"><div class="first-run"><h3>1. Install Rigger in your terminal</h3>
 <p>You’ll need Node.js with npx and Python 3.9 or later.</p>{command(install)}
 <a href="guide/assistants/">Set up ChatGPT or Claude on the web →</a></div>
 <div class="first-run"><h3>2. Give Rigger your brief</h3>
 <p>Attach your brand guide or a post you like in a new chat.</p>{starter()}
-<a href="guide/#results">See how to brief your team →</a></div></div></div></section>"""
+<a href="guide/#results">See how to brief your team →</a></div></div></div></div></section>"""
     launch = (HERE / "launch.html").read_text(encoding="utf-8")
     launch = re.sub(r"{{art:([a-z]+)}}", lambda m: illustration(m[1]), launch)
     page(out, "", "Rigger · AI workflows that learn from mistakes",
@@ -330,27 +346,18 @@ def build(origin, public=False, *, account_guide=False):
 <div class="invite"><h3>Have a method worth sharing?</h3><p>Turn a check that saved you time into a <a href="guide/blueprints/">Blueprint</a>. Include a fictional example so someone else can try it safely.</p>
 <a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>""", public,
          image_alt="Rigger — AI workflows that learn from mistakes. A crane lifts a checklist and a megaphone.")
-    if public and account_guide:
-        write_account_guide(origin, chapters)
+    if public:
+        write_guides(origin, chapters, account_guide)
 
 
-def write_account_guide(origin, chapters):
-    """Only for a host owner who has requested a separate account guide."""
+def write_guides(origin, chapters, account_guide):
     guide_links = "\n".join(
         f"- [{title}]({BASE}guide/{slug}/): {answer.split('. ')[0]}."
         for slug, (title, answer, _) in chapters.items() if slug != "start")
-    (origin / "llms.txt").write_text(f"""# Grant Eagon’s projects
-
-> Public documentation for Rigger and support for the What a Loser app.
-
-## Rigger
-
-Rigger is an agent skill that connects existing skills into workflows with learning loops and shared decisions.
-
-## Getting started with Rigger
+    project = f"""## Getting started
 
 - [Rigger]({BASE}): Learn how Rigger combines your skills, sources and approved checks for recurring work.
-- [Quickstart]({BASE}guide/): Install Rigger, update a reminder and try a correction.
+- [Quickstart]({BASE}guide/): Install Rigger and revise two social posts from one brief.
 
 ## Core v1.1.0 documentation
 
@@ -360,7 +367,23 @@ Rigger is an agent skill that connects existing skills into workflows with learn
 
 - [Garden care]({BASE}examples/garden/): Review stale observations and the 4 °C frost threshold.
 - [Print shop]({BASE}examples/shop/): See which paid orders need a proof before packing.
+"""
+    (origin / "rigger/llms.txt").write_text(f"""# Rigger
 
+> Rigger is an AI assistant skill that coordinates other skills, checks their work and remembers corrections you approve.
+
+{project}""", encoding="utf-8")
+    if not account_guide:
+        return
+    (origin / "llms.txt").write_text(f"""# Grant Eagon’s projects
+
+> Public documentation for Rigger and support for the What a Loser app.
+
+## Rigger
+
+Rigger is an agent skill that connects existing skills into workflows with learning loops and shared decisions.
+
+{project}
 ## What a Loser
 
 - [Support and FAQ](https://granteagon.github.io/what-a-loser-support/): Find answers about weight goals, manual entries and optional Apple Health access on iPhone and Apple Watch.

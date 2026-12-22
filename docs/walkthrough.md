@@ -26,7 +26,7 @@ Here are two adapted drafts based on the [six-order print shop test](../examples
 >
 > Our simulated print shop needed proofs for large custom orders. In a fresh chat, the assistant missed two. With the rule we’d approved, it caught both.
 
-Tell the team **“Lead with the results.”** The X post now opens with “4 out of 6 orders right. Then 6 out of 6.” LinkedIn opens with “Two missed proofs dropped to zero.” [Try the edit on both posts](https://granteagon.github.io/rigger/#start).
+Tell the team **“Lead with the results.”** The X post now opens with “4 out of 6 orders right. Then 6 out of 6.” LinkedIn opens with “Two missed proofs dropped to zero.” [Try the edit on both posts](https://granteagon.github.io/rigger/guide/#results).
 
 **Rigger is not a black box.** Ask which source backs a number or which brand rule shaped a draft. Approve a rule for future posts if you want the team to use it again.
 

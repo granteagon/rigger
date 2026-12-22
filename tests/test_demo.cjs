@@ -281,3 +281,44 @@ test('The illustrated handoffs and source records work without JavaScript', () =
   }
   assert.equal(stages.size, slugs.length);
 });
+
+test('The homepage offers the arcade, a readable comparison and direct installation', () => {
+  const dom = preview();
+  const doc = dom.window.document;
+  const section = doc.querySelector(doc.querySelector('a[href="#prompt-panic"]').hash);
+  const games = doc.querySelectorAll('iframe');
+  assert.equal(games.length, 1);
+  const game = games[0];
+  assert.ok(section.contains(game));
+  assert.match(game.title, /Prompt Panic/);
+  assert.match(game.title, /choose a character/);
+  const invitation = section.querySelector('.challenge').textContent;
+  for (const role of ['developer', 'farmer', 'solo founder', 'social media manager', 'print shop owner', 'science teacher'])
+    assert.ok(invitation.includes(role));
+  assert.match(invitation, /45 seconds/);
+  assert.doesNotMatch(invitation, /for your approval/);
+  assert.equal(game.getAttribute('loading'), 'lazy');
+  const file = fs.readFileSync(path.join(root, game.getAttribute('src')), 'utf8');
+  const arcade = new JSDOM(file);
+  const cabinet = arcade.window.document;
+  assert.equal(cabinet.querySelector('meta[name=robots]').content, 'noindex,nofollow');
+  assert.equal(cabinet.querySelectorAll('audio[src^="data:audio/"]').length, 21 + 5 * 13);
+  assert.ok(cabinet.querySelector('[aria-label="Campaign switches"]'));
+  assert.equal(doc.querySelectorAll('#board').length, 0);
+  const details = section.querySelector('details');
+  assert.ok(!details.open && details.querySelector('.social-demo'));
+  details.querySelector('summary').click();
+  assert.ok(details.open);
+  for (const link of [doc.querySelector('a[href="#start"]'), section.querySelector('a[href="#install"]')]) {
+    const install = doc.querySelector(link.hash);
+    assert.match(install.textContent, /npx skills add/);
+    assert.equal(install.closest('details'), null);
+    install.focus();
+    assert.equal(doc.activeElement, install);
+    assert.ok(!install.contains(game));
+  }
+  const guide = preview('guide');
+  assert.equal(guide.window.document.querySelector('iframe'), null);
+  assert.ok(guide.window.document.querySelector('.social-demo'));
+  for (const view of [arcade, guide, dom]) view.window.close();
+});

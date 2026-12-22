@@ -48,7 +48,7 @@ class SiteTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             origin = Path(tmp)
             SITE["build"](origin)
-            self.assertFalse((origin / "llms.txt").exists())
+            self.assertFalse(list(origin.rglob("llms.txt")))
             pages = list(origin.rglob("index.html"))
             self.assertEqual(len(pages), 21)
             for page in pages:
@@ -226,7 +226,7 @@ class SiteTest(unittest.TestCase):
             origin = Path(tmp)
             SITE["build"](origin, public=True)
             self.assertEqual(list(origin.iterdir()), [origin / "rigger"])
-            self.assertFalse(list(origin.rglob("llms.txt")))
+            self.assertEqual(list(origin.rglob("llms.txt")), [origin / "rigger/llms.txt"])
             self.assertTrue((origin / "rigger/.nojekyll").is_file())
             self.assertIn('content="index,follow"', (origin / "rigger/index.html").read_text())
 
@@ -304,7 +304,14 @@ class SiteTest(unittest.TestCase):
             "guide/skills/", "guide/blueprints/", "guide/ecosystem/", "guide/operations/",
             "examples/garden/", "examples/shop/")])
         self.assertIn("4 °C", guide)
-        self.assertFalse((origin / "rigger/llms.txt").exists())
+        media, project = get("/rigger/llms.txt")
+        self.assertEqual(media, "text/plain; charset=utf-8")
+        self.assertTrue(project.startswith("# Rigger\n\n> Rigger is an AI assistant skill"))
+        self.assertEqual(re.findall(r'\]\(([^)]+)\)', project), urls[:-1])
+        self.assertNotIn("What a Loser", project)
+        media, game = get("/rigger/prompt-panic.html")
+        self.assertTrue(media.startswith("text/html"))
+        self.assertIn('content="noindex,nofollow"', game)
         pages = {}
         images = set()
         for file in origin.rglob("index.html"):

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Prompt Panic · Rigger Arcade</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<main>
+ <nav aria-label="Arcade controls">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><rect x="1" y="1" width="46" height="46" rx="11" fill="#ff7847" stroke="currentColor" stroke-width="2"/><path d="M8 16h32L18 8l-6 8m6 0v23m-7 0h14m9-23v10c-9 1-6 12 1 9l3-3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>Rigger <span>Arcade</span></div>
+  <div class="tools">
+   <button id="audio" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg><span>Sound on</span></button>
+   <button id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.5a2.7 2.7 0 1 1 4.3 2.1q-1.7 1-1.7 2.3m0 2.8v.1"/></svg>How to play</button>
+  </div>
+ </nav>
+ <section class="machine" aria-label="Prompt Panic arcade cabinet">
+ <header>
+  <div class="bulbs" aria-hidden="true"></div>
+  <svg class="mascot" viewBox="0 0 210 156" aria-hidden="true">
+   <g fill="#ff8a50" stroke="#0d292e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-13 107 83)">
+    <path d="M65 117l-17 19q-3 5 3 6h10l17-18m56-6 14 20h12q6 0 2-6l-15-23"/>
+    <path d="M68 52 54 31m76 20 11-25" stroke="#ffdf8b" stroke-width="9"/>
+    <g class="ring">
+     <path d="M28 45C18 11 62-2 77 23Z M114 20C134-5 173 10 163 42Z"/>
+     <path d="M32 29q6-13 22-13M134 13q10 1 16 7" stroke="#fff2c5" fill="none"/>
+    </g>
+    <path d="M95 34V19m-6 0h13" stroke="#ffde85" stroke-width="6"/>
+    <circle cx="97" cy="82" r="55" fill="#d9542a"/>
+    <circle cx="103" cy="79" r="53"/>
+    <circle cx="103" cy="79" r="43" fill="#fff4d4"/>
+    <path d="M103 41v4m38 34h-4m-34 38v-4m-38-34h4" stroke-width="3"/>
+    <path d="M80 56l15 5m16 0 15-6" fill="none"/>
+    <g fill="#122f33" stroke="none"><ellipse cx="93" cy="74" rx="6" ry="11"/><ellipse cx="118" cy="74" rx="6" ry="11"/><path d="M87 99q20-27 35 1c-14-4-25-3-35-1"/></g>
+    <path d="M95 69v2m25-2v2" stroke="#fffaf0" stroke-width="3"/>
+    <path d="M132 79q10 14 2 14t-2-14" fill="#65c3c0" stroke-width="2.5"/>
+    <path d="M46 86Q16 73 15 104m139-17q19 10 23-16" stroke="#0b252a" fill="none" stroke-width="8"/>
+    <g fill="#fff2d0" stroke-width="3.5"><path d="M27 108q9 13 2 16-5 2-8-4 5 17-2 17-5 0-5-10-2 12-8 7-5-3-2-15-7-4 2-13Z"/><rect x="5" y="99" width="23" height="10" rx="4"/>
+    <path d="M167 67q-14-10-9-17 5-4 11 5-4-23 4-22 5 0 5 17 6-20 12-12 2 3-2 14 9-6 11 1 1 8-13 17Z"/><rect x="164" y="65" width="24" height="11" rx="5"/></g>
+   </g>
+   <path d="M21 28 6 21m23-3L21 4m152 101 15 5m-21 7 10 11" stroke="#fcd576" fill="none" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <div class="title">
+   <h1><span>PROMPT</span> <em>PANIC</em></h1>
+   <div class="tagline">Six jobs. One clock. “One last change.”</div>
+  </div>
+  <div id="player" aria-hidden="true"></div>
+  <svg class="horn" viewBox="0 0 210 156" aria-hidden="true">
+   <g transform="rotate(-20 98 80)" stroke="#0c292d" stroke-width="4.5" stroke-linejoin="round">
+    <path fill="#ff8349" d="M46 95l7 40q1 9 14 8h12q6 0 3-9l-10-38Z"/><path d="M54 113h13m-12 9h14m-12 9h15" stroke-width="3"/>
+    <path d="M39 65H19q-8 2-8 17t9 17h23Z" fill="#ffb85e"/>
+    <rect x="26" y="52" width="55" height="57" rx="14" fill="#f77a42"/>
+    <path d="M36 65h10m-10 9h10m-10 9h10" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M68 53q40-4 76-38v121q-31-27-76-29Z" fill="#ffefc5"/>
+    <path d="M70 90q42 1 69 22v19q-31-22-69-26" stroke="none" fill="#e9b870"/>
+    <path d="M56 52h15v57H56Z" fill="#66c5be"/>
+    <ellipse cx="145" cy="76" rx="27" ry="62" fill="#ff8a50"/>
+    <ellipse cx="147" cy="76" rx="18" ry="49" fill="#9f432e"/>
+    <path d="M131 58q24 0 23 18t-23 18q-4-16 0-36" fill="#f9c771"/>
+    <path d="M185 74h21m-25-19 16-8m-17 43 15 8" stroke="#ffe389" stroke-linecap="round" stroke-width="6"/>
+   </g>
+   <path d="M39 11l4 12 13 4-13 4-4 12-4-12-13-4 13-4Zm138 103 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" fill="#fff6d5"/>
+  </svg>
+  <div class="bulbs" aria-hidden="true"></div>
+ </header>
+ <div class="controls">
+  <div id="buttons"></div>
+  <div class="slot" aria-hidden="true"></div>
+ </div>
+ <div class="console">
+  <div class="instrument time"><span id="timeLabel">Time left</span><output id="clock" role="timer" aria-live="off">0:45</output></div>
+  <div class="brief"><div id="phase"></div><div id="message" role="status"></div></div>
+  <div class="instrument count"><span id="countLabel">Lights on</span><output id="score" aria-live="off" hidden>00</output><div id="lampCount"><output id="count" aria-live="off">00</output><small> / 12</small></div></div>
+ </div>
+ <div class="field" id="field">
+  <div class="screws" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <svg id="wires" aria-hidden="true"></svg>
+  <div id="board" tabindex="-1" role="group" aria-label="Campaign switches"></div>
+  <svg id="pointer" viewBox="0 0 39 46" aria-hidden="true"><path d="M5 3v34l9-9 7 15 8-4-7-14 13-1Z" fill="#fffaf0" stroke="#0c2529" stroke-width="4" stroke-linejoin="round"/></svg>
+ </div>
+ </section>
+ <div class="fine">Arcade simulation <span>★</span> No real work is sent.</div>
+</main>
+<dialog id="modal" aria-labelledby="heading" aria-describedby="explanation">
+ <div class="ticket"><div id="eyebrow"></div><h2 id="heading"></h2><div id="explanation"></div><div id="choices"></div></div>
+</dialog>
+<div id="confetti" aria-hidden="true"></div>
+<audio id="announcer" preload="auto" src="announcer.mp3"></audio>
+<audio id="call-rigger" preload="auto" src="rigger.mp3"></audio>
+<audio id="call-date" preload="auto" src="date.mp3"></audio>
+<audio id="call-brand" preload="auto" src="brand.mp3"></audio>
+<audio id="call-rate" preload="auto" src="rate.mp3"></audio>
+<audio id="call-studio" preload="auto" src="studio.mp3"></audio>
+<audio id="call-links" preload="auto" src="links.mp3"></audio>
+<audio id="call-music" preload="auto" src="music.mp3"></audio>
+<audio id="call-price" preload="auto" src="price.mp3"></audio>
+<audio id="call-sponsor" preload="auto" src="sponsor.mp3"></audio>
+<audio id="call-map" preload="auto" src="map.mp3"></audio>
+<audio id="call-mugs" preload="auto" src="mugs.mp3"></audio>
+<audio id="call-thumb" preload="auto" src="thumb.mp3"></audio>
+<!-- Load a role’s voice lines only when the game calls for them. -->
+<audio id="call-developer-intro" preload="none" src="voices/developer-intro.mp3"></audio>
+<audio id="call-developer-rigger" preload="none" src="voices/developer-rigger.mp3"></audio>
+<audio id="call-developer-width" preload="none" src="voices/developer-width.mp3"></audio>
+<audio id="call-developer-price" preload="none" src="voices/developer-price.mp3"></audio>
+<audio id="call-developer-import" preload="none" src="voices/developer-import.mp3"></audio>
+<audio id="call-developer-focus" preload="none" src="voices/developer-focus.mp3"></audio>
+<audio id="call-developer-double" preload="none" src="voices/developer-double.mp3"></audio>
+<audio id="call-developer-zoom" preload="none" src="voices/developer-zoom.mp3"></audio>
+<audio id="call-developer-minimum" preload="none" src="voices/developer-minimum.mp3"></audio>
+<audio id="call-developer-timeout" preload="none" src="voices/developer-timeout.mp3"></audio>
+<audio id="call-developer-skipped" preload="none" src="voices/developer-skipped.mp3"></audio>
+<audio id="call-developer-swap" preload="none" src="voices/developer-swap.mp3"></audio>
+<audio id="call-developer-payment" preload="none" src="voices/developer-payment.mp3"></audio>
+<audio id="call-founder-intro" preload="none" src="voices/founder-intro.mp3"></audio>
+<audio id="call-founder-rigger" preload="none" src="voices/founder-rigger.mp3"></audio>
+<audio id="call-founder-cents" preload="none" src="voices/founder-cents.mp3"></audio>
+<audio id="call-founder-trials" preload="none" src="voices/founder-trials.mp3"></audio>
+<audio id="call-founder-link" preload="none" src="voices/founder-link.mp3"></audio>
+<audio id="call-founder-annual" preload="none" src="voices/founder-annual.mp3"></audio>
+<audio id="call-founder-weekend" preload="none" src="voices/founder-weekend.mp3"></audio>
+<audio id="call-founder-discounts" preload="none" src="voices/founder-discounts.mp3"></audio>
+<audio id="call-founder-account" preload="none" src="voices/founder-account.mp3"></audio>
+<audio id="call-founder-expired" preload="none" src="voices/founder-expired.mp3"></audio>
+<audio id="call-founder-preview" preload="none" src="voices/founder-preview.mp3"></audio>
+<audio id="call-founder-fixture" preload="none" src="voices/founder-fixture.mp3"></audio>
+<audio id="call-founder-invoice" preload="none" src="voices/founder-invoice.mp3"></audio>
+<audio id="call-farmer-intro" preload="none" src="voices/farmer-intro.mp3"></audio>
+<audio id="call-farmer-rigger" preload="none" src="voices/farmer-rigger.mp3"></audio>
+<audio id="call-farmer-freeze" preload="none" src="voices/farmer-freeze.mp3"></audio>
+<audio id="call-farmer-sensor" preload="none" src="voices/farmer-sensor.mp3"></audio>
+<audio id="call-farmer-cloth" preload="none" src="voices/farmer-cloth.mp3"></audio>
+<audio id="call-farmer-bench" preload="none" src="voices/farmer-bench.mp3"></audio>
+<audio id="call-farmer-gate" preload="none" src="voices/farmer-gate.mp3"></audio>
+<audio id="call-farmer-wind" preload="none" src="voices/farmer-wind.mp3"></audio>
+<audio id="call-farmer-cart" preload="none" src="voices/farmer-cart.mp3"></audio>
+<audio id="call-farmer-row" preload="none" src="voices/farmer-row.mp3"></audio>
+<audio id="call-farmer-forecast" preload="none" src="voices/farmer-forecast.mp3"></audio>
+<audio id="call-farmer-weights" preload="none" src="voices/farmer-weights.mp3"></audio>
+<audio id="call-farmer-mud" preload="none" src="voices/farmer-mud.mp3"></audio>
+<audio id="call-printer-intro" preload="none" src="voices/printer-intro.mp3"></audio>
+<audio id="call-printer-rigger" preload="none" src="voices/printer-rigger.mp3"></audio>
+<audio id="call-printer-pickup" preload="none" src="voices/printer-pickup.mp3"></audio>
+<audio id="call-printer-stock" preload="none" src="voices/printer-stock.mp3"></audio>
+<audio id="call-printer-sponsor" preload="none" src="voices/printer-sponsor.mp3"></audio>
+<audio id="call-printer-sizes" preload="none" src="voices/printer-sizes.mp3"></audio>
+<audio id="call-printer-dock" preload="none" src="voices/printer-dock.mp3"></audio>
+<audio id="call-printer-ink" preload="none" src="voices/printer-ink.mp3"></audio>
+<audio id="call-printer-stages" preload="none" src="voices/printer-stages.mp3"></audio>
+<audio id="call-printer-jam" preload="none" src="voices/printer-jam.mp3"></audio>
+<audio id="call-printer-van" preload="none" src="voices/printer-van.mp3"></audio>
+<audio id="call-printer-box" preload="none" src="voices/printer-box.mp3"></audio>
+<audio id="call-printer-address" preload="none" src="voices/printer-address.mp3"></audio>
+<audio id="call-teacher-intro" preload="none" src="voices/teacher-intro.mp3"></audio>
+<audio id="call-teacher-rigger" preload="none" src="voices/teacher-rigger.mp3"></audio>
+<audio id="call-teacher-count" preload="none" src="voices/teacher-count.mp3"></audio>
+<audio id="call-teacher-missing" preload="none" src="voices/teacher-missing.mp3"></audio>
+<audio id="call-teacher-repeat" preload="none" src="voices/teacher-repeat.mp3"></audio>
+<audio id="call-teacher-axis" preload="none" src="voices/teacher-axis.mp3"></audio>
+<audio id="call-teacher-rounding" preload="none" src="voices/teacher-rounding.mp3"></audio>
+<audio id="call-teacher-link" preload="none" src="voices/teacher-link.mp3"></audio>
+<audio id="call-teacher-claim" preload="none" src="voices/teacher-claim.mp3"></audio>
+<audio id="call-teacher-duplicate" preload="none" src="voices/teacher-duplicate.mp3"></audio>
+<audio id="call-teacher-total" preload="none" src="voices/teacher-total.mp3"></audio>
+<audio id="call-teacher-fault" preload="none" src="voices/teacher-fault.mp3"></audio>
+<audio id="call-teacher-conclusion" preload="none" src="voices/teacher-conclusion.mp3"></audio>
+<audio id="groan" preload="auto" src="groan.mp3"></audio>
+<audio id="boo" preload="auto" src="boo.mp3"></audio>
+<!-- CC0 recordings from Freesound. Audience by AlaskaRobotics (221568), register by CapsLok (184438). -->
+<audio id="cheer" preload="auto" src="cheer.mp3"></audio>
+<audio id="cheerb" preload="auto" src="cheerb.mp3"></audio>
+<audio id="cheerc" preload="auto" src="cheerc.mp3"></audio>
+<audio id="kaching" preload="auto" src="kaching.mp3"></audio>
+<audio id="buzzer" preload="auto" src="buzzer.mp3"></audio>
+<audio id="ovation" preload="auto" src="ovation.mp3"></audio>
+<script src="audio.js"></script>
+<script src="portraits.js"></script>
+<script src="scenarios.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
