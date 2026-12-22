@@ -1,5 +1,7 @@
 # Help me choose a setup
 
+For a new SaaS product starting from a brief, consider `saas-startup` and [personal skill choices](profiles.md). It needs no campaign history or billing access. Use `saas-company` for a duplicate charge.
+
 > I'm starting a SaaS. What would you set up for me?
 
 Start in the user's language. You conduct the interview, match the work to the catalog and research candidates. The offline helper checks inventory and previews your recommendation. Keep the conversation private. Never require a checkout, account, installation or a saved profile.

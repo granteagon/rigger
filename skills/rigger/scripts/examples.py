@@ -11,7 +11,7 @@ import campaign
 import release_review
 import settlements
 from bindings import freshness, timestamp
-from blueprint import compose, portable, unique, validate
+from blueprint import activity_roles, compose, portable, unique, validate
 from setup import ROOT, catalog, expand, manifest
 from task import require, text
 from workspace import fields, identifier, strings
@@ -114,13 +114,24 @@ def rehearse(plan, data, *, compatible=True):
         result = REHEARSALS[data["rule"]].rehearsal(data)
         return {"id": plan["id"], "task": plan["examples"][0], **result, "simulated": True,
                 "needs_permission": {"approval_required": True, **boundary}, "action_authorized": False}
-    if data["rule"] == "packing":
+    if data["rule"] == "activity-plan":
+        fields(data, BASE)
+        selected, holds = [], {}
+        for row in rows:
+            fields(row, ["item", "activities"])
+            roles = activity_roles(plan, row["activities"])
+            if roles:
+                selected.append({"item": row["item"], "roles": roles})
+            else:
+                holds[row["item"]] = "No matching activity. Leave this task outside the plan."
+    elif data["rule"] == "packing":
         selected, holds = packing(data)
     elif data["rule"] == "customer-care":
         selected, holds = replies(data)
     else:
         selected, holds = shortlist(data)
-    require(strings(data["expected"]) and selected == data["expected"] and holds,
+    require((data["rule"] == "activity-plan" or strings(data["expected"]))
+            and selected == data["expected"] and holds,
             "check the expected draft and include a held case")
     first = {"draft": selected, "held": list(holds)}
     return {"id": plan["id"], "task": plan["examples"][0], "first": first,

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "blueprint": "saas-startup",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": [],
+  "needs_permission": {
+    "approver": "owner",
+    "action": "adopt-plan"
+  },
+  "rule": "activity-plan",
+  "records": [
+    {
+      "item": "Repair duplicate reservations",
+      "activities": [
+        "code",
+        "regression"
+      ]
+    },
+    {
+      "item": "Create a video ad",
+      "activities": [
+        "video-ad"
+      ]
+    },
+    {
+      "item": "Distribute the ad",
+      "activities": []
+    }
+  ],
+  "expected": [
+    {
+      "item": "Repair duplicate reservations",
+      "roles": [
+        "coding-practice",
+        "acceptance-testing",
+        "regression-test"
+      ]
+    },
+    {
+      "item": "Create a video ad",
+      "roles": [
+        "creative-review",
+        "motion-review"
+      ]
+    }
+  ]
+}

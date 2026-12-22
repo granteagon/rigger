@@ -38,6 +38,12 @@ def valid_capability(value):
             and re.sub("[-_]", "", value) not in FORBIDDEN)
 
 
+def valid_provider(value):
+    # A plugin-qualified local binding is never a portable capability ID.
+    return (text(value) and not UNSAFE.search(value) and value.count(":") <= 1
+            and all(valid_capability(part) for part in value.split(":")))
+
+
 def version(value):
     require(text(value) and VERSION.fullmatch(value), "expected a stable major.minor.patch version")
     return tuple(map(int, value.split(".")))
@@ -78,7 +84,7 @@ def portable(value):
 
 def validate(plan, *, compatible=True):
     fields(plan, ["schema", "id", "version", "core", "contract", "visibility", "required",
-                  "optional", "sources", "workflow", "learning", "examples", "verification"])
+                  "optional", "sources", "workflow", "learning", "examples", "verification"], ["activities"])
     portable(plan)
     require(type(plan["schema"]) is int and plan["schema"] == 1, "unsupported Blueprint schema")
     require(identifier(plan["id"]) and plan["visibility"] == "private", "invalid identity or visibility")
@@ -92,6 +98,15 @@ def validate(plan, *, compatible=True):
     for name in ("required", "optional"):
         require(strings(plan[name]) and all(map(valid_capability, plan[name])), "invalid capability IDs")
     require(not set(plan["required"]).intersection(plan["optional"]), "ambiguous capability")
+    if "activities" in plan:
+        require(lower >= (1, 4, 0), "activities need Core 1.4.0 or later")
+        roles = set(plan["required"] + plan["optional"])
+        activities = mapping(plan["activities"])
+        require(activities, "expected at least one activity")
+        for trigger in activities.values():
+            fields(trigger, ["when", "roles"])
+            require(text(trigger["when"]) and strings(trigger["roles"]) and trigger["roles"]
+                    and set(trigger["roles"]) <= roles, "expected declared activity roles")
     require(all(map(text, mapping(plan["sources"]).values())), "invalid source placeholder")
     fields(plan["workflow"], ["id", "purpose"])
     require(identifier(plan["workflow"]["id"]) and text(plan["workflow"]["purpose"]),
@@ -99,6 +114,12 @@ def validate(plan, *, compatible=True):
     require(text(plan["learning"]) and all(strings(plan[k]) and plan[k] for k in ("examples", "verification")),
             "provide learning, examples and verification")
     return plan
+
+
+def activity_roles(plan, names):
+    activities = plan.get("activities", {})
+    require(strings(names) and set(names) <= activities.keys(), "unknown or repeated activity")
+    return list(dict.fromkeys(role for name in names for role in activities[name]["roles"]))
 
 
 def fingerprint(value):
@@ -111,7 +132,7 @@ def compose(packet, space):
     plans = [validate(item) for item in packet["blueprints"]]
     skills = mapping(packet.get("skills", {}))
     connections = packet.get("connections", [])
-    require(all(map(valid_capability, skills.values())) and strings(connections) and all(map(identifier, connections)),
+    require(all(map(valid_provider, skills.values())) and strings(connections) and all(map(identifier, connections)),
             "inventory must contain only approved local IDs")
     portable([skills, connections])
     if space:
@@ -139,6 +160,8 @@ def compose(packet, space):
                                 "to": plan["version"], "workflow": name,
                                 "purpose": plan["workflow"]["purpose"], "sources": plan["sources"],
                                 "verification": plan["verification"], "visibility": plan["visibility"]})
+        if "activities" in plan:
+            report["plans"][-1]["activities"] = plan["activities"]
         if key in seen:
             report["conflicts"].append("duplicate Blueprint: " + key)
             continue

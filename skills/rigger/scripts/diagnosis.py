@@ -1,7 +1,7 @@
 """Review only selected, currently readable observations. No discovery or activation."""
 from collections import defaultdict
 
-from blueprint import fingerprint, valid_capability
+from blueprint import fingerprint, valid_provider
 from inspection import binding, run_view
 import knowledge
 from setup import manifest
@@ -14,10 +14,12 @@ def validate_catalog(catalog):
     for key in ("blueprints", "capabilities"):
         names = catalog.get(key, [])
         require(strings(names) and all(map(identifier, names)), "invalid catalog selection")
-    for key, item in mapping(catalog.get("skills", {})).items():
+    skills = catalog.get("skills", {})
+    require(isinstance(skills, dict), "invalid skills catalog")
+    for key, item in skills.items():
         fields(item, ["role", "version", "checks"], ["requires", "description", "rehearsal"])
         needs = item.get("requires", [])
-        require(valid_capability(key) and identifier(item["role"]) and text(item["version"])
+        require(valid_provider(key) and identifier(item["role"]) and text(item["version"])
                 and strings(item["checks"]) and all(map(identifier, item["checks"]))
                 and strings(needs) and all(map(identifier, needs)), "invalid skill entry")
 

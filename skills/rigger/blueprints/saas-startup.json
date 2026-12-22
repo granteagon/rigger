@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "id": "saas-startup",
+  "version": "1.0.0",
+  "core": {
+    "min": "1.4.0",
+    "before": "2.0.0"
+  },
+  "contract": 2,
+  "visibility": "private",
+  "required": [],
+  "optional": [
+    "commercial-review",
+    "product-priorities",
+    "positioning",
+    "coding-practice",
+    "architecture",
+    "regression-test",
+    "independent-review",
+    "benchmark-review",
+    "interface-design",
+    "component-design",
+    "payment-integration",
+    "marketing-copy",
+    "copy-review",
+    "search-review",
+    "creative-review",
+    "motion-review",
+    "photographic-production",
+    "acceptance-testing",
+    "release-review"
+  ],
+  "sources": {},
+  "workflow": {
+    "id": "plan-startup",
+    "purpose": "Start a SaaS project from a brief. Pick the first customer outcome and match each task to the skills it needs."
+  },
+  "activities": {
+    "business": {
+      "when": "Choose a customer, test demand, set a price or compare business models.",
+      "roles": [
+        "commercial-review"
+      ]
+    },
+    "prioritize": {
+      "when": "Decide what to build next from evidence. Skip for an already selected task.",
+      "roles": [
+        "product-priorities"
+      ]
+    },
+    "positioning": {
+      "when": "Define the buyer, the alternatives and the promise, or revisit those choices.",
+      "roles": [
+        "positioning"
+      ]
+    },
+    "code": {
+      "when": "Plan or change code. State the outcome and a way to disprove it. Include acceptance checks.",
+      "roles": [
+        "coding-practice",
+        "acceptance-testing"
+      ]
+    },
+    "architecture": {
+      "when": "Change state ownership, concurrency, a shared interface or a dependency.",
+      "roles": [
+        "architecture"
+      ]
+    },
+    "regression": {
+      "when": "Reproduce a bug cheaply or use an explicitly requested test-first approach.",
+      "roles": [
+        "regression-test"
+      ]
+    },
+    "risk-review": {
+      "when": "Independently check a material change, its callers and failure paths.",
+      "roles": [
+        "independent-review"
+      ]
+    },
+    "performance": {
+      "when": "Make a quantitative performance claim or assess a benchmark.",
+      "roles": [
+        "benchmark-review"
+      ]
+    },
+    "design": {
+      "when": "Design or redesign a web interface or landing page.",
+      "roles": [
+        "interface-design"
+      ]
+    },
+    "components": {
+      "when": "Build reusable UI components with keyboard and accessibility checks.",
+      "roles": [
+        "component-design"
+      ]
+    },
+    "billing": {
+      "when": "Design or change a payment integration. Match the actual payment provider.",
+      "roles": [
+        "payment-integration"
+      ]
+    },
+    "copy": {
+      "when": "Draft a landing page, product page or pricing page.",
+      "roles": [
+        "marketing-copy"
+      ]
+    },
+    "edit-copy": {
+      "when": "Polish existing marketing copy while preserving supported claims.",
+      "roles": [
+        "copy-review"
+      ]
+    },
+    "public-page": {
+      "when": "Prepare or revise a public page, launch a site or change search visibility. Recheck before handoff.",
+      "roles": [
+        "search-review"
+      ]
+    },
+    "ad": {
+      "when": "Brief, create or revise an ad or organic social post, including stills. Skip reporting and distribution alone.",
+      "roles": [
+        "creative-review"
+      ]
+    },
+    "motion": {
+      "when": "Plan or review moving work, from storyboard through final playback. Skip stills.",
+      "roles": [
+        "motion-review"
+      ]
+    },
+    "video-ad": {
+      "when": "Create or revise a moving ad or social video. Check the buyer problem, proof and playback.",
+      "roles": [
+        "creative-review",
+        "motion-review"
+      ]
+    },
+    "photo-commercial": {
+      "when": "Produce a photographic commercial using stills, dialogue and product footage.",
+      "roles": [
+        "creative-review",
+        "motion-review",
+        "photographic-production"
+      ]
+    },
+    "qa": {
+      "when": "Plan acceptance examples or independently verify the candidate against them.",
+      "roles": [
+        "acceptance-testing"
+      ]
+    },
+    "release": {
+      "when": "Assess release readiness, recovery or rollout evidence. Shipping needs separate approval.",
+      "roles": [
+        "release-review"
+      ]
+    }
+  },
+  "examples": [
+    "A florist wants customers to reserve a pickup slot. Plan the first change and a short video ad.",
+    "A repeated click reserves two slots. Reproduce the bug and verify the fix."
+  ],
+  "verification": [
+    "Name the customer, first result and smallest test. Identify any assumption that could change the plan.",
+    "Use only relevant skills. Check availability, explain gaps and keep project overrides.",
+    "Check the result against a failure case and an unaffected example. Leave purchases, access, publication and release to the owner."
+  ],
+  "learning": "After the first task, note any repeated skill request and propose a change to the project setup."
+}

@@ -1,5 +1,7 @@
 # Repository factory lifecycle
 
+When the owner selects a Blueprint for a checkout, follow [personal skill choices](profiles.md) before proposing bindings. Record only reviewed choices with their triggers in the private catalog. Recheck them during planning and dispatch. A library install never configures this checkout.
+
 Treat setup, upgrade, and share as natural-language intents after `$rigger`. A bare ticket means build if missing, then run. Setup only builds. Upgrade only reconciles. Share prepares an inspectable local change for team use.
 
 For multiple practices sharing a checkout or work spanning several repositories, use the optional [workspace procedure](workspaces.md). A workspace does not replace this clone's pointer. Keep historical runs with their original factory.

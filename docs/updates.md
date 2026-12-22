@@ -1,8 +1,14 @@
 # Updates and recovery
 
-Update Core to change the installed builder. Upgrade a factory to change one project’s workflow. You can do either independently. Core 1.3.0 supports factory contract 2.
+Update Core to change the installed builder. Upgrade a factory to change one project’s workflow. You can do either independently. Core 1.4.0 supports factory contract 2.
 
 First, run `$rigger version`. If you use an older version, check its migration notes below. Otherwise, [check for an update](#check-without-installing), [replace Core](#replace-core) or [upgrade one factory](#upgrade-one-factory).
+
+## Moving from 1.3.0
+
+Back up your installation, installer record and private Rigger data before updating. Core 1.4.0 requires no migration. Existing workspaces keep their pinned Blueprints. Ask Rigger to [preview SaaS Startup](../skills/rigger/references/profiles.md) for your first task. Review the matching skills before you save a private profile. [Sharing a Blueprint](../skills/rigger/references/exchange.md) leaves those choices out.
+
+Before rolling back, pause work that uses task-specific activities or private profiles. Preserve those records and resume with a compatible Core.
 
 ## Moving from 1.2.0
 

@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "factory_contract": 2,
-  "changes": "Try $rigger advise or $rigger setup for a new or existing project. You approve the rules and who can use them. Rigger can check each draft when requirements change. No history imports or factory upgrades happen automatically."
+  "changes": "Browse and search Blueprints, try SaaS Startup, match your own skills to the work, and review a copy before sharing it. Existing workspaces keep their pinned versions."
 }
