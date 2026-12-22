@@ -1,8 +1,10 @@
 # Optional setup
 
-For `$rigger setup`, use `python3 -I -B "<skill-directory>/scripts/setup.py" options`. Lead with “Give me one task and the material to use.” Offer to describe a repeatable outcome in their own words, browse the [installed starters](starters.md), or skip. No account, company, project or sign-in is needed. A task goes straight to [ordinary work](ordinary-tasks.md). Skip or cancel ends setup without creating a workspace. Without Python, offer one task or explain the local setup requirement.
+For bare `$rigger setup`, use `python3 -I -B "<skill-directory>/scripts/setup.py" options`. Lead with “Give me one task and the material to use.” Offer to [talk through a project](advisor.md), describe a repeatable outcome, browse the [installed starters](starters.md), or skip. No account, company, project or sign-in is needed. A task goes straight to [ordinary work](ordinary-tasks.md). Skip or cancel ends setup without creating a workspace. Without Python, offer one task or explain the local setup requirement.
 
 ## Show the choice
+
+If the user is starting a project or wants help choosing, offer “Tell me what you want to do and I'll suggest a setup.” Use the [project advisor](advisor.md) for that choice. Return here with the selected packet for a fresh preview. Keep direct choices and ordinary tasks short.
 
 Pass JSON on stdin. Keep the working directory unchanged. Use `preview` with one of these packets.
 

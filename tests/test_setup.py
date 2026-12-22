@@ -10,6 +10,7 @@ class SetupTest(WorkspaceCase):
         options = self.setup_cli("options")
         self.assertIn("packing", options["starters"])
         self.assertIn("one task", options["default"])
+        self.assertIn("suggest a setup", options["advisor"])
         for command in ("skip", "cancel"):
             self.assertFalse(self.setup_cli(command)["workspace_changed"])
         for names in (["../packing"], ["packing", "packing"], [], ["unknown"]):

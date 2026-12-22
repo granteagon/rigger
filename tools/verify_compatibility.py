@@ -18,6 +18,7 @@ RELEASES = {
     "0.3.0": "f27872236376f7f7a1c167410aa42e2d4bbfb4d9",
     "0.4.0": "c59d3ee8c0a664357cc1c761c996a7b77eaba37c",
     "0.5.0": "f0ebf70698a1f07a379c4d670b4d6ab555c335bc",
+    "1.1.0": "1741a042c937095b2dc67b5de461d008cc071fdc",
     "1.0.0": "4f0c4dfba20b66cb19b0523ad5f6c6eb118c54a3",
 }
 

@@ -1,5 +1,13 @@
 # Rigger changes
 
+## 1.2.0 (2026-12-21)
+
+- [Ask for a decision](skills/rigger/references/participation.md) without picking the team. Rigger selects qualified specialists and flags any checks it couldn’t cover.
+- [Ask for independent judgments](skills/rigger/references/coordination.md#consultation-shortcuts) with `$rigger consensus`. Try `$rigger board` for an investment decision or `$rigger leadership` to check a deadline. All three stop at advice.
+- [Preview a setup](skills/rigger/references/advisor.md) based on what you want to finish first and what your project already has.
+- [Resume a recorded review](skills/rigger/references/coordination.md#continue-a-recorded-review) after an interruption. Recording requires your explicit approval.
+- Factory contract 2 and Blueprint schema 1 stay current. No factory migration or new permissions are required.
+
 ## 1.1.0 (2026-12-18)
 
 - [Trace a draft](skills/rigger/references/workspaces.md#inspect-rigger) to the writer and voice decisions its reviewer recorded. See what changed since that run. A host can limit the report to one workflow.

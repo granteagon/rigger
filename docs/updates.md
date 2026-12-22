@@ -1,8 +1,14 @@
 # Updates and recovery
 
-Update Core to change the installed builder. Upgrade a factory to change one project’s workflow. You can do either independently. Core 1.1.0 supports factory contract 2.
+Update Core to change the installed builder. Upgrade a factory to change one project’s workflow. You can do either independently. Core 1.2.0 supports factory contract 2.
 
 First, run `$rigger version`. If you use an older version, check its migration notes below. Otherwise, [check for an update](#check-without-installing), [replace Core](#replace-core) or [upgrade one factory](#upgrade-one-factory).
+
+## Moving from 1.1.0
+
+No factory migration is required. Try [a consultation](../skills/rigger/references/coordination.md#consultation-shortcuts) in a fresh session. Independent judgments require a host that can isolate reviewers. Advice alone creates no saved review.
+
+If you roll back to 1.1.0, preserve your private review records. Return to Core 1.2.0 or later to resume them.
 
 ## Moving from 1.0.0
 

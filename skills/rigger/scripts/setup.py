@@ -95,6 +95,7 @@ def main():
     args = parser.parse_args()
     if args.command == "options":
         return {"default": "Start one task with supplied material", "custom": "Describe an outcome",
+                "advisor": "Tell me what you want to do and I'll suggest a setup.",
                 "starters": catalog(), "optional": ["skip", "pause", "resume", "cancel"]}
     draft = getattr(args, "draft", None)
     if draft:

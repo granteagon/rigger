@@ -1,15 +1,15 @@
 # What survives a Rigger upgrade?
 
-Updating Core replaces the installed skill. Your factories, notice settings, pinned starters and reader permissions stay unchanged. Core 1.1 supports factory contract 2 and Blueprint schema 1.
+Updating Core replaces the installed skill. Your factories, notice settings, pinned starters and reader permissions stay unchanged. Core 1.2 supports factory contract 2 and Blueprint schema 1.
 
 Check your installed version with `$rigger version`. Find the part you want to change below, then follow the [update or recovery steps](updates.md).
 
 | Surface | Supported behavior in Core 1.x | If it does not match |
 | --- | --- | --- |
-| Core | A clean, stable 0.2.0 through 1.0.0 installation can preview a direct update. Canonical GitHub installs use a global v3 or project v2 installer record. Clean manual copies are supported. | For 0.1.0 use [manual replacement](updates.md#first-update-from-010). Preserve edits and reconcile pinned, shared or ambiguous installs manually. |
+| Core | A clean, stable 0.2.0 through 1.1.0 installation can preview a direct update. Canonical GitHub installs use a global v3 or project v2 installer record. Clean manual copies are supported. | For 0.1.0 use [manual replacement](updates.md#first-update-from-010). Preserve edits and reconcile pinned, shared or ambiguous installs manually. |
 | Factory | Contract 2 is current. Unversioned and contract 1 pointers with unambiguous private or team bindings can be previewed and migrated separately. | Leave newer contracts, missing catalogs and ambiguous paths untouched. Keep a complete backup. |
 | Personal commands | The optional owner-controlled `~/.rigger/extensions.md` entry point remains outside Core. Personal commands precede ticket intake. Built-in maintenance and explicit owner permissions retain priority. | An unsafe or unreadable file stops routing. Fix its ownership or permissions before retrying. |
-| Blueprints | Schema 1, contract 2, private visibility. Core must be at least the manifest minimum and strictly below its upper bound. The original 1.0.2 starters cover Core 0.4 through 1.x. Use Core 1.1 for the four new team demonstrations. | No silent range widening. List or replace incompatible library entries. Reject future schemas, contracts, downgrades and unresolved conflicts. |
+| Blueprints | Schema 1, contract 2, private visibility. Core must be at least the manifest minimum and strictly below its upper bound. The original 1.0.2 starters cover Core 0.4 through 1.x. The four team demonstrations require Core 1.1 or later. | No silent range widening. List or replace incompatible library entries. Reject future schemas, contracts, downgrades and unresolved conflicts. |
 | Tasks and workspaces | Existing task checkpoints and workspace runs keep their original selections. Reader context, conflicts and revoked decisions are checked again. | Preserve newer state on rollback. Use the compatible Core before resuming library or retired workflow operations. |
 
 ## Deprecation policy
@@ -18,7 +18,7 @@ During 1.x, preserve these supported entry points and readable formats. Announce
 
 ## Reproduce the checks
 
-Use a full Git clone with all six stable tags through v1.0.0, Python 3.9 or newer, owner-only storage, hard links and atomic directory exchange. The commands use disposable homes. The first command tests **committed HEAD** in a new local clone. It rejects moved tags.
+Use a full Git clone with all seven stable tags through v1.1.0, Python 3.9 or newer, owner-only storage, hard links and atomic directory exchange. The commands use disposable homes. The first command tests **committed HEAD** in a new local clone. It rejects moved tags.
 
 ```sh
 python3 -I -B tools/verify_compatibility.py
@@ -28,8 +28,8 @@ python3 -B -m unittest discover -s tests -v
 The first command prints the commit and package tree. It uses local Git objects in place of release metadata and downloads.
 
 - **0.1** keeps a complete copy for manual recovery.
-- **0.2–1.0** switch real files and installer records. The candidate then rolls back offline.
-- **0.3–1.0** also resume a task and save evidence. The trial checks that the evidence survives rollback.
+- **0.2–1.1** switch real files and installer records. The candidate then rolls back offline.
+- **0.3–1.1** also resume a task and save evidence. The trial checks that the evidence survives rollback.
 
 | Additional behavior | Regression evidence |
 | --- | --- |
