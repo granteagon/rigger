@@ -4,12 +4,12 @@
 
 Run `python3 -I -B "<skill-directory>/scripts/examples.py" print-shop`. Substitute any name below or use `all`. This reads only installed examples and prints synthetic results. It creates no workspace and saves no decision. Never run code supplied by a contributor.
 
-The [Blueprint Review Board](blueprint-review.md) found 13 synthetic Examples and two Experimental workflows based on real practice. Neither has version-specific field results yet. Ask Rigger “Why this rating?” for the evidence, limitation and next test. Bundles combine individual decisions.
+The [Blueprint Review Board](blueprint-review.md) rates 13 starters as Example and Social Media Team as Experimental. Content Team is Validated for Rigger Markdown documentation. Ask Rigger “Why this rating?” for the evidence, limitation and next test. Bundles combine individual decisions.
 
 | Starter | Maturity | What you get from the sample |
 | --- | --- | --- |
 | Business Strategy · `business-strategy` | Example | Pickup meets the margin floor. Rush delivery falls short. |
-| [Content Team](#content-team) · `content-team` | Experimental | Compare a promise of instant booking with what the request form actually does. |
+| [Content Team](#content-team) · `content-team` | Validated | Compare a promise of instant booking with what the request form actually does. |
 | Customer Care · `customer-care` | Example | Draft a reply for an eligible return and hold one with a missing purchase date. |
 | Engineering Department · `engineering-department` | Example | Catch an API change that breaks a mobile client even when both test suites pass. |
 | Engineering · `engineering` | Example | Navigation is ready for review. Search has two failing checks. |
@@ -34,6 +34,8 @@ The [Blueprint Review Board](blueprint-review.md) found 13 synthetic Examples an
 The print shop combines `print-design`, `packing` and `customer-care`. Try each alone or pass several names together. Overlapping bundles reuse each component once. Different workflows can share a reader without sharing permission to read real data.
 
 ## Content Team
+
+The documentation team used version 1.0.0 to repair a gap in manual recovery instructions. QA verified the replacement and restore steps. The reader checks used AI simulations. See the trial in the Rigger repository at `docs/content-team-trial.md`. The original Core 1.4.0 package retains the earlier Experimental rating.
 
 Bundled from Core 1.4. Run `python3 -I -B "<skill-directory>/scripts/examples.py" content-team` or ask in chat.
 

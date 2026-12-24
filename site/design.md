@@ -2,6 +2,8 @@
 
 Design owns what a reader sees first, what they can do next and how they know it worked. Content owns the message and its evidence. Both use [one brief](content.md#one-brief-for-content-and-design) for the website, README and guides.
 
+For all user-facing Markdown, apply the [Markdown review](../docs/markdown.md) before handoff.
+
 ## Two independent readings
 
 A website request starts both disciplines. The coordinator gives two fresh reviewers the same original request, previous revision, reader evidence and constraints. Neither sees a proposed solution or the other assessment. Content records the reader’s question, promise, evidence, next action and a way the words could mislead. Design records the expected first impression, reading order, main action, small-screen risk and a way the layout could mislead.

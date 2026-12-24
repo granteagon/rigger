@@ -308,6 +308,9 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(media, "text/plain; charset=utf-8")
         self.assertTrue(project.startswith("# Rigger\n\n> Rigger is an AI assistant skill"))
         self.assertEqual(re.findall(r'\]\(([^)]+)\)', project), urls[:-1])
+        version = json.loads((SITE["ROOT"] / "skills/rigger/core.json").read_text())["version"]
+        self.assertIn(f"## Core v{version} documentation", project)
+        self.assertEqual(SITE["STABLE"], f"https://github.com/granteagon/rigger/blob/v{version}/")
         self.assertNotIn("What a Loser", project)
         media, game = get("/rigger/prompt-panic.html")
         self.assertTrue(media.startswith("text/html"))
@@ -431,7 +434,13 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(len(doc.find("a", **{"aria-current": "page"})), 1)
                 self.assertTrue(doc.find("button"))
                 self.assertNotRegex(html, r"\{\{|href=\"@|<pre>")
-                self.assertIn("v1.4.0", html)
+                version = json.loads((SITE["ROOT"] / "skills/rigger/core.json").read_text())["version"]
+                self.assertIn(f"Docs / v{version}", html)
+                self.assertIn(f"Core v{version} docs", html)
+                if route == "/rigger/guide/assistants/":
+                    self.assertIn(f"/tree/v{version}/skills/rigger", html)
+                if route == "/rigger/guide/operations/":
+                    self.assertIn(f"Core {version} supports factory contract 2", html)
             if route == "/rigger/guide/blueprints/":
                 scripts = SITE["ROOT"] / "skills/rigger/scripts"
                 catalog = json.loads(subprocess.check_output(
@@ -444,7 +453,10 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(html.count('<div class="rating">'), len(reviews))
                 for name, row in reviews.items():
                     item = html.split(f"<code>{name}</code>", 1)[1].split("</li>", 1)[0]
-                    self.assertIn(f'<b>{row["level"]}</b> · {row["version"]}', item)
+                    badge = " · Verified by Rigger" if row["verified"] else ""
+                    self.assertIn(f'<b>{row["level"]}{badge}</b> · {row["version"]}', item)
+                    if row["verified"]:
+                        self.assertIn(row["trial"]["rerun"], item)
                     self.assertIn(row["limitation"], item.split("<details>")[0])
                     self.assertIn(row["next_test"], item)
                     self.assertIn(row["evidence"], item)

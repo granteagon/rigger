@@ -2,6 +2,8 @@
 
 The [voice guide](voice.md) is a starting point. Write for someone deciding whether to trust their assistant with a real job. Choose one thing that person should be able to do after reading.
 
+For all user-facing Markdown, apply the [Markdown review](../docs/markdown.md) before handoff.
+
 ## How we work
 
 [Design](design.md) plans how readers will use the page and checks the finished experience. Content writes the page and verifies its claims. One person or assistant can do both jobs. The [workspace layout](content.json) defines who receives each handoff. It grants no access and starts no work by itself.

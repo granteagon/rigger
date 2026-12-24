@@ -23,6 +23,20 @@ class ContributorTest(WorkspaceCase):
             (self.pkg / directory).mkdir(exist_ok=True)
             shutil.copyfile(self.folder / (name + ".json"), self.pkg / directory / "library.json")
 
+    def test_contributor_guide_cutoff_and_repair(self):
+        before = self.check()["example"]
+        self.assertEqual(before["first"], {"draft": ["Book A"], "held": ["Book B"]})
+        rows = self.files["fixture"]["records"]
+        rows[1]["value"] = 7
+        rows.append({"item": "Book C", "value": 6})
+        self.save("fixture", records=rows)
+        self.assertIn("expected draft", self.check(ok=False))
+        self.save("fixture", records=rows, expected=["Book A", "Book B"])
+        after = self.check()
+        self.assertEqual(after["example"]["first"], {"draft": ["Book A", "Book B"], "held": ["Book C"]})
+        self.assertTrue(after["review_required"])
+        self.assertFalse(after["example"]["action_authorized"])
+
     def test_submit_review_discover_opt_in_and_update(self):
         self.assertTrue(self.check()["review_required"])
         self.save("credit", author="Library team", terms="Synthetic test permission for redistribution")

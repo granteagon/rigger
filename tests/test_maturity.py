@@ -21,10 +21,14 @@ class MaturityTest(WorkspaceCase):
         self.assertEqual(rows["packing"]["id"], "print-orders")
         self.assertEqual(rows["customer-care"]["id"], "print-support")
         pilots = self.exchange("browse", "--level", "experimental")
-        self.assertEqual(set(pilots["bundled"]), {"content-team", "social-media-team"})
+        self.assertEqual(set(pilots["bundled"]), {"social-media-team"})
         self.assertFalse(pilots["bundles"])
         self.assertEqual(len(self.exchange("browse", "--level", "Example")["bundled"]), 13)
-        self.assertFalse(any(self.exchange("browse", "--verified").values()))
+        verified = self.exchange("browse", "--verified")
+        self.assertEqual(set(verified["bundled"]), {"content-team"})
+        self.assertFalse(verified["bundles"])
+        self.assertEqual(verified["bundled"]["content-team"]["maturity"]["trial"], rows["content-team"]["trial"])
+        self.assertEqual(rows["content-team"]["version"], "1.0.0")
         self.assertFalse(any(self.exchange("search", "marketing", "--level", "proven").values()))
         packet = self.exchange("review", "packing")["blueprints"][0]
         self.assertNotIn("maturity", packet)
@@ -36,9 +40,9 @@ class MaturityTest(WorkspaceCase):
     def test_exact_copy_only_and_no_portable_award(self):
         name = "content-team"
         preview = self.exchange("install", name)
-        self.assertEqual(preview["maturity"]["level"], "Experimental")
+        self.assertEqual(preview["maturity"]["level"], "Validated")
         self.exchange("install", name, "--apply", preview["digest"])
-        self.assertIn(name, self.exchange("browse", "--level", "experimental")["local"])
+        self.assertIn(name, self.exchange("browse", "--verified")["local"])
         setup = self.call("preview", script="setup", data={"choice": {"starters": [name]}})
         self.assertEqual(setup["plans"][0]["maturity"], preview["maturity"])
         self.assertEqual(self.exchange("use", name, data={})["maturity"], preview["maturity"])
@@ -50,7 +54,7 @@ class MaturityTest(WorkspaceCase):
         self.assertEqual(before["maturity"]["level"], "Unreviewed")
         self.exchange("edit", name, "--apply", before["digest"], data=edit)
         self.assertEqual(set(self.exchange("browse", "--level", "unreviewed")["local"]), {name})
-        self.assertFalse(self.exchange("browse", "--level", "experimental")["local"])
+        self.assertFalse(self.exchange("browse", "--verified")["local"])
 
     def test_reject_missing_orphaned_and_same_version_changes(self):
         self.records["other"] = self.records["marketing"]
@@ -73,7 +77,7 @@ class MaturityTest(WorkspaceCase):
 
     def test_verification_needs_outcome_and_separate_transfer(self):
         row = self.records["content-team"]
-        row["level"] = "Validated"
+        del row["trial"]
         self.save()
         self.exchange("audit", ok=False)
         row["trial"] = dict(project="A", baseline="Miss", outcome="Caught", change="Edited",
@@ -104,7 +108,7 @@ class MaturityTest(WorkspaceCase):
         token = self.exchange("install", name)["digest"]
         row = self.records[name]
         row.update(level="Deprecated", retirement="New defect. Stop using this.")
-        del row["practice"]
+        del row["practice"], row["trial"]
         self.save()
         self.assertIn("stale", self.exchange("install", name, "--apply", token, ok=False))
         self.assertFalse((self.home / ".rigger").exists())
