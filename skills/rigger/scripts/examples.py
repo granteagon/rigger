@@ -27,7 +27,7 @@ def age(at, observed, minutes):
     return freshness({"observed_at": observed, "max_age_minutes": minutes}, at)
 
 
-def shortlist(data):
+def shortlist(data, *, strict=True):
     weather = "forecast" in data
     fields(data, BASE + ["metric", "limit"] + (["as_of", "forecast", "max_age_minutes"] if weather else []))
     require(data["rule"] in ("at-most", "at-least") and type(data["limit"]) is int
@@ -43,6 +43,9 @@ def shortlist(data):
         fields(row, ["item", "value"] + (["observed_at"] if weather else []))
         item, value = row["item"], row["value"]
         require(type(value) is int, "expected an integer observation")
+        if strict and data["metric"].strip().casefold() in ("failed checks", "open review findings", "minutes",
+                                                 "qualified replies", "interviews", "microns"):
+            require(value >= 0, "expected a nonnegative observation")
         if weather:
             status = age(at, row["observed_at"], minutes)
             if outlook != "current" or status != "current":
@@ -111,7 +114,9 @@ def rehearse(plan, data, *, compatible=True):
     require(text(data["rule"]), "expected a rule name")
     if data["rule"] in REHEARSALS:
         fields(data, BASE)
-        result = REHEARSALS[data["rule"]].rehearsal(data)
+        # Older library entries must stay readable for replacement or removal.
+        options = {"strict": compatible} if data["rule"] == "campaign" else {}
+        result = REHEARSALS[data["rule"]].rehearsal(data, **options)
         return {"id": plan["id"], "task": plan["examples"][0], **result, "simulated": True,
                 "needs_permission": {"approval_required": True, **boundary}, "action_authorized": False}
     if data["rule"] == "activity-plan":
@@ -130,7 +135,7 @@ def rehearse(plan, data, *, compatible=True):
     elif data["rule"] == "customer-care":
         selected, holds = replies(data)
     else:
-        selected, holds = shortlist(data)
+        selected, holds = shortlist(data, strict=compatible)
     require((data["rule"] == "activity-plan" or strings(data["expected"]))
             and selected == data["expected"] and holds,
             "check the expected draft and include a held case")

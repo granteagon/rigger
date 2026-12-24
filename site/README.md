@@ -18,6 +18,8 @@ Draw each scene in a 160 by 120 view. The builder includes the required artwork 
 
 ## Edit and test the guides
 
+For each individual starter, include one `{{review:NAME}}` marker in its catalog row. The build replays the packaged examples and renders the matching Board decisions. Check the levels, limits and disclosures at both widths.
+
 The first two lines of each chapter in `guide/` are its title and direct answer. The rest is trusted HTML. Put plain text prompts in `<pre>` elements to get copy controls. A link beginning with `@` points into the pinned release. Keep chapter order in `GUIDES` in the builder. Check the generated guide links after changing any heading or summary.
 
 Run `python3 -I -B site/replay.py` to verify the audiences in the illustrative launch. It uses `launch.json` and disposable Core state. Expect no initial readers, then checkout, page, ad, design and reply, then none after revocation. Only the support reply needs review on resume. The budget job never received the pricing decision.

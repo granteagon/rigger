@@ -8,7 +8,8 @@ import sys
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from blueprint import CORE, compose, fingerprint, unique, validate
+from blueprint import CORE, compose, fingerprint, load, unique, validate
+from maturity import decision, register
 from task import ID, directory, publish, read, require, text
 from workspace import SPACE, configure, current, fields, identifier, space_path, strings
 
@@ -36,6 +37,15 @@ def manifest(name):
     return validate(json.loads(path.read_bytes(), object_pairs_hook=unique))
 
 
+def starter(name):
+    require(name in catalog() and name not in BUNDLES, "choose one bundled starter")
+    bundle = {"manifest": manifest(name), "fixture": load(ROOT / "fixtures" / (name + ".json"))}
+    credit = ROOT / "credits" / (name + ".json")
+    if credit.exists() or credit.is_symlink():
+        bundle["credit"] = load(credit)
+    return bundle
+
+
 def choice(data):
     fields(data, [], ["outcome", "starters", "space"])
     if "space" in data:
@@ -51,9 +61,12 @@ def choice(data):
 def preview(data, inventory, draft):
     space = data.get("space")
     if "starters" in data:
-        plans = [manifest(name) for name in expand(data["starters"])]
+        bundles = [starter(name) for name in expand(data["starters"])]
+        records = register()
+        plans = [item["manifest"] for item in bundles]
         report, spec = compose(dict(inventory, blueprints=plans), space)
-        for row, plan in zip(report["plans"], plans):
+        for row, plan, bundle in zip(report["plans"], plans, bundles):
+            row["maturity"] = decision(bundle, records)
             row.update(first_task=plan["examples"][0], learning=plan["learning"],
                        required=plan["required"], optional=plan["optional"])
         report["new_skills"] = report["missing_required"]

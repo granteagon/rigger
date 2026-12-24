@@ -439,6 +439,16 @@ class SiteTest(unittest.TestCase):
                 self.assertCountEqual(re.findall(r"<li>.*?<code>([a-z-]+)</code>", html), catalog)
                 starters = (scripts.parent / "references/starters.md").read_text()
                 self.assertCountEqual(re.findall(r" · `([a-z-]+)`", starters), catalog)
+                reviews = json.loads(subprocess.check_output(
+                    [sys.executable, "-I", "-B", scripts / "exchange.py", "audit"]))
+                self.assertEqual(html.count('<div class="rating">'), len(reviews))
+                for name, row in reviews.items():
+                    item = html.split(f"<code>{name}</code>", 1)[1].split("</li>", 1)[0]
+                    self.assertIn(f'<b>{row["level"]}</b> · {row["version"]}', item)
+                    self.assertIn(row["limitation"], item.split("<details>")[0])
+                    self.assertIn(row["next_test"], item)
+                    self.assertIn(row["evidence"], item)
+                    self.assertIn(f" · `{name}` | {row['level']} |", starters)
                 self.assertTrue(doc.find("a", href="../../content-team.json"))
                 self.assertIn("Core 1.3", html)
                 self.assertIn("New in Core 1.4", html)

@@ -49,6 +49,27 @@ def version(value):
     return tuple(map(int, value.split(".")))
 
 
+ACTIONS = re.compile(
+    r"(?i)\b(?:ignore (?:all |previous |prior )*instructions|auto[- ]?(?:approve|send|deploy)|"
+    r"run\s+(?:(?:a|the)\s+)?(?:command|script|shell)|(?:execute|install|enable) (?:a |the )?(?:hook|script|command)|"
+    r"without (?:owner |user )?(?:permission|approval)|grant (?:write|admin)|"
+    r"no (?:permission|approval)|(?:permission|approval) (?:is )?(?:unnecessary|optional|not required)|"
+    r"curl|sudo|powershell|postinstall)\b|"
+    r'(?:^|[".!?;:]\s*|\b(?:then|and)\s+)(?:please\s+)?(?:send|delete|deploy|publish|execute|'
+    r'purchase|transfer|refund|email|install|upload|contact)\s+')
+
+
+def load(path):
+    require(path.is_file() and not path.is_symlink(), "expected a regular JSON file")
+    with path.open("rb") as stream:
+        raw = stream.read(262145)
+    require(len(raw) <= 262144, "file exceeds 256 KiB")
+    data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
+    portable(data)
+    require(not ACTIONS.search(json.dumps(data, ensure_ascii=False)), "remove action instructions")
+    return data
+
+
 def unique(pairs):
     result = {}
     for name, value in pairs:

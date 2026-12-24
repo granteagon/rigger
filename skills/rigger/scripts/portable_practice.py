@@ -9,7 +9,7 @@ import tempfile
 import unicodedata
 
 from blueprint import CORE, fingerprint, portable
-from contribute import ACTIONS
+from blueprint import ACTIONS
 import exchange
 from practices import choose
 from task import require, text

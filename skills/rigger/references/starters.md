@@ -4,23 +4,25 @@
 
 Run `python3 -I -B "<skill-directory>/scripts/examples.py" print-shop`. Substitute any name below or use `all`. This reads only installed examples and prints synthetic results. It creates no workspace and saves no decision. Never run code supplied by a contributor.
 
-| Starter | What you get from the sample |
-| --- | --- |
-| Business Strategy · `business-strategy` | Pickup meets the margin floor. Rush delivery falls short. |
-| [Content Team](#content-team) · `content-team` | Compare a promise of instant booking with what the request form actually does. |
-| Customer Care · `customer-care` | Draft a reply for an eligible return and hold one with a missing purchase date. |
-| Engineering Department · `engineering-department` | Catch an API change that breaks a mobile client even when both test suites pass. |
-| Engineering · `engineering` | Navigation is ready for review. Search has two failing checks. |
-| Essentials · `essentials` | A 20-minute errand fits. A 45-minute repair exceeds the time available. |
-| Marketing · `marketing` | The workshop invitation clears five qualified replies. Outreach stays on hold. |
-| Packing · `packing` | Count paid shirts by size and color. Leave unpaid and shipped orders out. |
-| Print Design · `print-design` | Check which proof meets a minimum line width of 300 microns. |
-| Product Management · `product-management` | Pickup timing comes up in four interviews and merits a closer look. |
-| SaaS Company · `saas-company` | Investigate a double-charge report, draft a Support reply and hand the open question to Engineering. |
-| SaaS Startup · `saas-startup` | Match skills to a bug fix and a video ad. Hold distribution until a task matches. |
-| Sensor-informed garden · `garden` | With frost forecast, propose covering east bed seedlings. Request a new west bed reading. |
-| Social Media Team · `social-media-team` | Draft two launch posts. Find the claim the brief cannot support. |
-| Trading Floor · `trading-floor` | Reconcile a paper ledger. Find a duplicate fill and a stale quote. |
+The [Blueprint Review Board](blueprint-review.md) found 13 synthetic Examples and two Experimental workflows based on real practice. Neither has version-specific field results yet. Ask Rigger “Why this rating?” for the evidence, limitation and next test. Bundles combine individual decisions.
+
+| Starter | Maturity | What you get from the sample |
+| --- | --- | --- |
+| Business Strategy · `business-strategy` | Example | Pickup meets the margin floor. Rush delivery falls short. |
+| [Content Team](#content-team) · `content-team` | Experimental | Compare a promise of instant booking with what the request form actually does. |
+| Customer Care · `customer-care` | Example | Draft a reply for an eligible return and hold one with a missing purchase date. |
+| Engineering Department · `engineering-department` | Example | Catch an API change that breaks a mobile client even when both test suites pass. |
+| Engineering · `engineering` | Example | Navigation is ready for review. Search has two failing checks. |
+| Essentials · `essentials` | Example | A 20-minute errand fits. A 45-minute repair exceeds the time available. |
+| Marketing · `marketing` | Example | The workshop invitation clears five qualified replies. Outreach stays on hold. |
+| Packing · `packing` | Example | Count paid shirts by size and color. Leave unpaid and shipped orders out. |
+| Print Design · `print-design` | Example | Check which proof meets a minimum line width of 300 microns. |
+| Product Management · `product-management` | Example | Pickup timing comes up in four interviews and merits a closer look. |
+| SaaS Company · `saas-company` | Example | Investigate a double-charge report, draft a Support reply and hand the open question to Engineering. |
+| SaaS Startup · `saas-startup` | Example | Match skills to a bug fix and a video ad. Hold distribution until a task matches. |
+| Sensor-informed garden · `garden` | Example | With frost forecast, propose covering east bed seedlings. Request a new west bed reading. |
+| Social Media Team · `social-media-team` | Experimental | Draft two launch posts. Find the claim the brief cannot support. |
+| Trading Floor · `trading-floor` | Example | Reconcile a paper ledger. Find a duplicate fill and a stale quote. |
 
 ## Bundles
 

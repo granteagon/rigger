@@ -8,6 +8,14 @@ Pick one job and the decision that ends it. Describe the roles, inputs and obser
 
 For example, a content team might ask a reader to predict what a button opens. Record the prediction and the actual result. If the button promises a reservation but opens a request form, hold the draft. An offline example can count open findings. A person still has to read the page and follow the button.
 
+## What evidence should I bring?
+
+A new contributor can start with an **Example**. Show an invented input, the expected draft and a failure the workflow catches. Compare the decision with doing the job by hand. For instance, would both methods hold a notice at six days overdue? Say when a comparison or independent review is still missing.
+
+The [Blueprint Review Board](skills/rigger/references/blueprint-review.md) assesses each version. **Experimental** adds a real workflow and independent review. **Validated** adds successful use, a comparison, a refinement and a successful rerun. **Proven** adds independent success on another project. Only those last two earn **Verified by Rigger**. **Deprecated** explains why to retire a workflow and how to move on.
+
+Use the pull request description to request assessment or reassessment. Include the problem, intended user, independent domain review, limitations and links to evidence you can share. For a field trial, summarize the version, usual outcome, observed result, change and rerun. Keep raw material private. To challenge an existing level without changing files, open an issue with the version and a safe reproduction. Leave the rating to maintainers.
+
 ## Start from a working example
 
 From the repository root, copy the [three-file template](examples/blueprint-template) to a new folder. When reviewing a contribution, run the validator from a trusted checkout and point it at the submitted folder.
@@ -80,6 +88,8 @@ For a newer version of an existing local copy, replace `add` with `update`. Revi
 ## Maintainer review and adoption
 
 Inspect the whole diff before running anything. Reject links, binaries, extra files, commands, misleading authority claims or sensitive content. Run the **trusted base** validator on just the submitted folder. Pattern checks cannot prove privacy, safety, suitability or rights. Verify the example against the stated purpose, independently check a boundary case, review reuse and naming conflicts, and resolve rights and notice requirements with the project owner before accepting.
+
+Convene the four [Board reviewers](skills/rigger/references/blueprint-review.md#convene-a-review) before adoption. Record the decision separately from the three submitted files. Update the Pages catalog and run `python3 -I -B skills/rigger/scripts/exchange.py audit` after adoption.
 
 For a reviewed addition, move the three files to the installed locations above. Preserve the installed filename on updates. Retain all required notices. Add an entry to the [starter guide](skills/rigger/references/starters.md). Run `python3 -I -B skills/rigger/scripts/examples.py all` and `python3 -B -m unittest discover -s tests -v`. Verify setup preview, opt-in and upgrade in a disposable home.
 

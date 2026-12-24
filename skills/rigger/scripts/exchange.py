@@ -8,11 +8,11 @@ import sys
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from blueprint import CORE, compose, fingerprint, portable, unique, validate, version
-from contribute import ACTIONS, load
+from blueprint import ACTIONS, CORE, compose, fingerprint, portable, unique, validate, version
+from maturity import LEVELS, decision, packet as review_packet, register
 from core_update import exclusive
 from examples import rehearse
-from setup import BUNDLES, ROOT, catalog, expand, manifest
+from setup import BUNDLES, catalog, expand, manifest, starter
 from task import directory, publish, read, require, text
 from workspace import check_new_routes, configure, current, fields, identifier, space_path, versions
 
@@ -102,7 +102,7 @@ def entry(key):
     return legacy + newer, item
 
 
-def local_plans(conflicts):
+def local_bundles(conflicts):
     root = library()
     for path in sorted(root.iterdir()) if root else ():
         try:
@@ -111,18 +111,20 @@ def local_plans(conflicts):
             conflicts.append(path.name)
             continue
         if item:
-            yield path.name, item["manifest"]
+            yield path.name, item
 
 
 def inventory():
     conflicts = []
-    result = {"installed": catalog(), "local": {k: p["version"] for k, p in local_plans(conflicts)}}
+    result = {"installed": catalog(), "local": {k: p["manifest"]["version"] for k, p in local_bundles(conflicts)}}
     if conflicts:
         result["conflicts"] = conflicts
     return result
 
 
-def browse(query=None):
+def browse(query=None, level=None, verified=False):
+    records = register()
+
     def words(value):
         return value.casefold().replace("-", " ").replace("_", " ").split()
 
@@ -135,35 +137,48 @@ def browse(query=None):
 
     def results(plans):
         found = {}
-        for name, plan in plans:
+        for name, bundle in plans:
+            plan = bundle["manifest"]
+            rating = decision(bundle, records)
+            if (level and rating["level"] != level) or (verified and not rating["verified"]):
+                continue
             flow = plan["workflow"]
             activities = plan.get("activities", {})
             if matches([name, plan["id"], flow["id"], flow["purpose"], *plan["examples"],
                         *plan["required"], *plan["optional"], *plan["sources"], *activities,
                         *(activity["when"] for activity in activities.values())]):
                 found[name] = {k: plan[k] for k in ("id", "version", "workflow", "required", "optional")}
+                found[name]["maturity"] = rating
         return found
 
-    bundled = results((k, manifest(k)) for k in catalog() if k not in BUNDLES)
-    bundles = {k: members for k, members in BUNDLES.items()
+    bundled = results((k, starter(k)) for k in catalog() if k not in BUNDLES)
+    bundles = {} if level or verified else {k: members for k, members in BUNDLES.items()
                if matches([k]) or any(name in bundled for name in members)}
     conflicts = []
-    result = {"bundled": bundled, "bundles": bundles, "local": results(local_plans(conflicts))}
+    result = {"bundled": bundled, "bundles": bundles, "local": results(local_bundles(conflicts))}
     if conflicts:
         result["conflicts"] = conflicts
     return result
 
 
-def starter(name):
-    require(name in catalog() and name not in BUNDLES, "choose one bundled starter")
-    bundle = {"manifest": manifest(name), "fixture": load(ROOT / "fixtures" / (name + ".json"))}
-    credit = ROOT / "credits" / (name + ".json")
-    if credit.exists() or credit.is_symlink():
-        bundle["credit"] = load(credit)
-    return bundle
+def audit():
+    records = register()
+    results = {}
+    for name in catalog():
+        if name in BUNDLES:
+            continue
+        bundle = starter(name)
+        check(bundle)
+        key = bundle["manifest"]["id"]
+        row = decision(bundle, records)
+        require(row["level"] in LEVELS, f"missing or stale Board decision for {name}")
+        results[name] = dict(row, id=key)
+    require(len(results) == len(records) and {r["id"] for r in results.values()} == set(records),
+            "orphaned or duplicate Board decision")
+    return results
 
 
-def show(key, local):
+def show(key, local, review=False):
     if local:
         _, item = entry(key)
         require(item, "unknown local Blueprint")
@@ -173,6 +188,10 @@ def show(key, local):
     rows = []
     for item in items:
         row = {"manifest": item["manifest"], "example": check(item)}
+        if review:
+            row["review"] = review_packet(item)
+        else:
+            row["maturity"] = decision(item)
         if "credit" in item:
             row["credit"] = item["credit"]
         rows.append(row)
@@ -223,13 +242,14 @@ def store(operation, packet, approval, name=None):
         require("credit" not in old or "credit" in bundle, "preserve attribution")
     if operation in ("share", "install", "edit"):
         require(len(wire(bundle)) <= LIMIT, "bundle exceeds recipient limit of 256 KiB")
-    token = library_digest(operation, index, name, old, bundle, packet if operation == "edit" else None)
+    rating = decision(bundle or old)
+    token = library_digest(operation, index, name, old, bundle, rating, packet if operation == "edit" else None)
     result = {"id": key, "version": plan["version"], "workspace_changed": False}
     if operation == "uninstall":
         result.update(uninstalled=approval is not None, history_retained=True)
     if approval is None:
         return dict(result, digest=token, diff=diff(None if operation == "share" else old, bundle),
-                    example=example, review_required=True)
+                    example=example, maturity=rating, review_required=True)
     require(approval == token, "stale library preview")
     if operation == "share":
         return bundle
@@ -326,9 +346,10 @@ def use(key, space, packet, approval):
     if space:
         check_new_routes(space_path(space), previous, spec)
     prior = previous.get("blueprints", {}).get(key, {}).get("manifest")
+    report["maturity"] = decision(bundle)
     report["diff"] = diff(prior, bundle["manifest"])
     if "digest" in report:
-        report["digest"] = library_digest("use", index, report["digest"], bundle)
+        report["digest"] = library_digest("use", index, report["digest"], bundle, report["maturity"])
     if approval is None:
         return report
     require(report.get("digest") == approval, "blocked, unchanged or stale adoption")
@@ -343,11 +364,18 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list")
     sub.add_parser("demo").add_argument("key")
-    sub.add_parser("browse")
-    sub.add_parser("search").add_argument("query")
-    details = sub.add_parser("show")
-    details.add_argument("key")
-    details.add_argument("--local", action="store_true")
+    sub.add_parser("audit")
+    for name in ("browse", "search"):
+        listing = sub.add_parser(name)
+        if name == "search":
+            listing.add_argument("query")
+        filters = listing.add_mutually_exclusive_group()
+        filters.add_argument("--level", type=str.title, choices=(*LEVELS, "Unreviewed"))
+        filters.add_argument("--verified", action="store_true")
+    for name in ("show", "review"):
+        details = sub.add_parser(name)
+        details.add_argument("key")
+        details.add_argument("--local", action="store_true")
     for name in ("add", "update", "export", "use", "install", "edit", "uninstall", "share"):
         action = sub.add_parser(name)
         action.add_argument("--apply")
@@ -362,9 +390,11 @@ def main():
     if args.command == "list":
         return inventory()
     if args.command in ("browse", "search"):
-        return browse(getattr(args, "query", None))
-    if args.command == "show":
-        return show(args.key, args.local)
+        return browse(getattr(args, "query", None), args.level, args.verified)
+    if args.command == "audit":
+        return audit()
+    if args.command in ("show", "review"):
+        return show(args.key, args.local, args.command == "review")
     if args.command in ("install", "share", "uninstall"):
         return store(args.command, None, args.apply, args.key)
     if args.command == "demo":

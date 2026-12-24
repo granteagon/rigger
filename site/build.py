@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import runpy
 import shutil
+import subprocess
+import sys
 from xml.etree import ElementTree
 
 HERE = Path(__file__).resolve().parent
@@ -208,6 +210,33 @@ def social_team(study):
     return re.sub(r"{{art:([a-z-]+)}}", lambda m: illustration(m[1]), body)
 
 
+def reviewed_catalog(body):
+    # Always check the exact packaged examples, including their credits, offline.
+    records = json.loads(subprocess.check_output(
+        [sys.executable, "-I", "-B", ROOT / "skills/rigger/scripts/exchange.py", "audit"]))
+    for key, row in records.items():
+        marker = "{{review:" + key + "}}"
+        if body.count(marker) != 1:
+            raise ValueError(f"Expected one catalog entry for {key}")
+        label = escape(row["level"]) + (" · Verified by Rigger" if row["verified"] else "")
+        notes = "".join(f"<p>{escape(row[field])}</p>" for field in ("practice", "retirement") if field in row)
+        for field in ("trial", "transfer"):
+            if field in row:
+                notes += "".join(f"<p>{escape(k.replace('_', ' ').title())} · {escape(v)}</p>"
+                                 for k, v in row[field].items())
+        review = f"""
+<div class="rating"><b>{label}</b> · {escape(row["version"])}
+<p>{escape(row["limitation"])}</p>
+<details><summary>Why this rating? <span>({escape(key)})</span></summary>
+{notes}<p><b>Sample result</b> · {escape(row["evidence"])}</p>
+<p><b>Next test</b> · {escape(row["next_test"])}</p>
+<small>{escape(row["maintainer"])} · Reviewed {escape(row["reviewed"])}</small></details></div>"""
+        body = body.replace(marker, review)
+    if "{{review:" in body:
+        raise ValueError("Unknown starter in catalog")
+    return body
+
+
 def documentation(out, install, public):
     chapters = {}
     for slug in GUIDES:
@@ -235,6 +264,8 @@ def documentation(out, install, public):
             links.append('<a href="../../#examples">Explore examples →</a>')
         body = body.replace('href="@', f'href="{STABLE}')
         body = body.replace("{{install}}", command(install)).replace("{{task}}", starter())
+        if slug == "blueprints":
+            body = reviewed_catalog(body)
         if slug == "start":
             body = body.replace("{{social}}", social_team("learning/#packing"))
         body = commands(body)

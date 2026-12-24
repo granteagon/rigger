@@ -2,38 +2,17 @@
 import argparse
 import json
 from pathlib import Path
-import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from blueprint import portable, unique, validate, version
+from blueprint import load, validate, version
 from examples import rehearse
+from maturity import packet
 from setup import BUNDLES, catalog, manifest
 from task import require, text
 from workspace import fields
 
 FILES = {"manifest.json", "fixture.json", "credit.json"}
-ACTIONS = re.compile(
-    r"(?i)\b(?:ignore (?:all |previous |prior )*instructions|auto[- ]?(?:approve|send|deploy)|"
-    r"run\s+(?:(?:a|the)\s+)?(?:command|script|shell)|(?:execute|install|enable) (?:a |the )?(?:hook|script|command)|"
-    r"without (?:owner |user )?(?:permission|approval)|grant (?:write|admin)|"
-    r"no (?:permission|approval)|(?:permission|approval) (?:is )?(?:unnecessary|optional|not required)|"
-    r"curl|sudo|powershell|postinstall)\b|"
-    r'(?:^|[".!?;:]\s*|\b(?:then|and)\s+)(?:please\s+)?(?:send|delete|deploy|publish|execute|'
-    r'purchase|transfer|refund|email|install|upload|contact)\s+')
-
-
-def load(path):
-    require(path.is_file() and not path.is_symlink(), "expected a regular JSON file")
-    with path.open("rb") as stream:
-        raw = stream.read(262145)
-    require(len(raw) <= 262144, "file exceeds 256 KiB")
-    data = json.loads(raw.decode("utf-8"), object_pairs_hook=unique)
-    portable(data)
-    require(not ACTIONS.search(json.dumps(data, ensure_ascii=False)), "remove action instructions")
-    return data
-
-
 def check(folder, update=None):
     require(folder.is_dir() and not folder.is_symlink() and {p.name for p in folder.iterdir()} == FILES,
             "submit exactly manifest.json, fixture.json and credit.json")
@@ -57,7 +36,8 @@ def check(folder, update=None):
     fixture = load(folder / "fixture.json")
     example = rehearse(plan, fixture)
     require(example["first"]["draft"], "show a selected item and a hold")
-    return {"valid": True, "review_required": True, "version": plan["version"],
+    return {"review": packet(dict(manifest=plan, fixture=fixture, credit=credit)),
+            "valid": True, "review_required": True, "version": plan["version"],
             "required": plan["required"], "optional": plan["optional"], "example": example}
 
 

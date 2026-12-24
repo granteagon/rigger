@@ -35,6 +35,8 @@ Your answer sets both the billing terms and the reply Support sends. After you a
 
 ## Getting started
 
+The Blueprint Review Board found 13 Examples you can try offline and two Experimental workflows rooted in real work. [See how ratings work](skills/rigger/references/blueprint-review.md).
+
 [Browse all Blueprints](skills/rigger/references/starters.md) · [Try Content Team](skills/rigger/references/starters.md#content-team)
 
 ### One brief. Your first social posts.

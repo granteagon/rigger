@@ -586,3 +586,12 @@ td:first-child { font-weight:600 }
  .arcade iframe, .play-invite, a[href="#prompt-panic"] { display:none }
  .arcade { display:block }
 }
+
+/* Keep the decision and its limit visible even with the evidence closed. */
+.chapter .rating { margin:9px 0 24px; padding-left:15px; border-left:3px solid var(--line); font-size:16px }
+.rating > b { background:var(--lime); padding:1px 5px; border-radius:3px }
+.chapter .rating p { margin:5px 0 }
+.rating summary,.levels summary { cursor:pointer; font-weight:650; text-decoration:underline; text-underline-offset:4px; padding:8px 0 }
+.rating summary span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.levels { margin-bottom:18px }
+.chapter .levels[open] > summary + p,.chapter .rating details[open] > summary + p { margin-top:12px }

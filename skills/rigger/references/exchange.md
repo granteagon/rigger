@@ -8,6 +8,8 @@ To compare selected runs and test a new practice, use [practice curation](curati
 
 ## Browse and manage a library
 
+Show each starter’s version, maturity and limitation before recommending it. For “show proven marketing Blueprints” use `search marketing --level proven`. For “which are verified?” use `browse --verified`. Keep empty results empty. Offer to widen the search separately. For “why this rating?” use `show NAME`, explain the evidence, review date, maintainer and next test. Point out retirement advice on Deprecated entries. Never infer a rating from a matching name. For a new evaluation use the [Blueprint Review Board](blueprint-review.md).
+
 Use the owner's installed and local catalog. A request to browse or learn ends with a read. The catalog works offline. It cannot search remote registries. Supply the name as one argument and keep contributor text out of shell expressions.
 
 | Request | Operation and response |

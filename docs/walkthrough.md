@@ -6,7 +6,7 @@ Rigger helps your AI assistant use several skills on one job. It remembers the c
 
 [Browse the starter catalog](../skills/rigger/references/starters.md) for individual workflows and bundles. Ask `$rigger setup` what your installed version includes. Use **Social Media Team** for launch posts and **Content Team** to check whether readers understand a page and its next step.
 
-[Try Content Team](../skills/rigger/references/starters.md#content-team) in Core 1.4. The sample catches a promise of instant booking on a page that only takes requests. Try the example first, then preview the skills and sources your workspace would need.
+[Try Content Team](../skills/rigger/references/starters.md#content-team) in Core 1.4. The sample shows why a reviewer held a promise of instant booking on a page that only takes requests. Try the example first, then preview the skills and sources your workspace would need.
 
 ## Your first social posts
 

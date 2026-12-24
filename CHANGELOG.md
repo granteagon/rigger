@@ -2,10 +2,12 @@
 
 ## 1.4.0 (2026-12-24)
 
+- Check the [Blueprint Review Board’s decisions](skills/rigger/references/blueprint-review.md) before choosing a starter. All 15 have version-specific reviews. Content Team and Social Media Team are Experimental. The other 13 are Examples. None has earned verification yet.
+- Sample checks now reject negative counts. The campaign example also blocks a held metric in a draft or handoff, even if capitalization or spacing changes.
 - [Try Content Team](skills/rigger/references/starters.md#content-team) before you publish a page. See why “Book instantly” misleads a reader when staff still have to confirm the request. Review the draft with Content and Design before deciding what to publish.
 - Ask Rigger to find a Blueprint for a video ad. [Browse the library](skills/rigger/references/exchange.md), try an example, install a local copy and adjust its checks. Review a portable copy before sharing it. Uninstalling leaves existing workspaces and their history intact.
 - [Start a SaaS project](skills/rigger/references/profiles.md) with a brief. Choose which skills to reuse for each task. Rigger checks those choices against the next project's available skills. Personal choices stay out of shared copies.
-- Existing workspaces keep their pinned Blueprints. Task-specific activities and private profiles require Core 1.4.0. Before rolling back, pause those tasks and any workspace with a plugin skill override such as `kit:review`. Resume with Core 1.4.0 or later.
+- No migration is required from 1.3.0. Factory contract 2 and Blueprint schema 1 remain current. Existing workspaces keep their pinned Blueprints. Task-specific activities and private profiles require Core 1.4.0. Before [rolling back](docs/updates.md#moving-from-130), pause those tasks and any workspace with a plugin skill override such as `kit:review`. Resume with Core 1.4.0 or later.
 
 ## 1.3.0 (2026-12-21)
 

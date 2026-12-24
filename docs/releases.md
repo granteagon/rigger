@@ -11,6 +11,7 @@ Use `MAJOR.MINOR.PATCH`. Increment the patch for compatible fixes and the minor 
 ## Candidate checks
 
 1. Select an exact commit. Review the changes to the complete skill directory for private material, undeclared dependencies and portability. Update the manifest and [changelog](../CHANGELOG.md) in the candidate. Document applicable factory formats, any explicit migration, recovery instructions and known limitations.
+   Run `python3 -I -B skills/rigger/scripts/exchange.py audit`. Revisit Board evidence when Core changes the behavior of a starter.
 2. From a clean checkout run `python3 -B -m unittest discover -s tests -v`. The tests install the package in disposable homes and use local Git fixtures. Exercise a fresh agent session with and without a personal command as a separate routing check.
 3. Run the [compatibility matrix](compatibility.md) with all historical tags available. Record the package tree and any unverified environments. Run the following with the proposed stable tag. A development version must fail this check.
 

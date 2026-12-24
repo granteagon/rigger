@@ -1,0 +1,244 @@
+{
+  "business-strategy": {
+    "version": "1.0.2",
+    "fingerprint": "ff30cc3e05d79a26aa9905ac506529c6c6af2e8e1e6526c92b14186925ecf040",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "Pickup meets the 30% margin floor exactly. Rush delivery at 19% falls short.",
+    "limitation": "The demo accepts the margin someone entered.",
+    "next_test": "Recalculate margins from costs and compare with the owner’s decision."
+  },
+  "content-team": {
+    "version": "1.0.0",
+    "fingerprint": "1d1bb8cc01932e14d71436f866c38495a450b0c916776f1e7b74e46aec2fc2a4",
+    "level": "Experimental",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Experimental",
+      "product": "Experimental",
+      "qa": "Example",
+      "usability": "Experimental"
+    },
+    "evidence": "Only the revised room request has zero open findings. Three drafts stay on hold, including one with an outdated Design review.",
+    "limitation": "Counting findings can’t tell you what a reader understood.",
+    "next_test": "Compare two reviews of the same page. Ask a fresh reader what the button does, revise it and repeat on phone and desktop.",
+    "practice": "The starter credit traces this method to a product team’s editorial and design reviews. We have no measured reader outcome for this version."
+  },
+  "print-support": {
+    "version": "1.0.2",
+    "fingerprint": "abff23466ae20f58c4816ec6fe8ef05626a4a1cfd15399e1868391f9fac3a86c",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "The demo accepts an unworn item on day 7 and holds day 19 and a missing date.",
+    "limitation": "The reply assumes a policy and purchase date.",
+    "next_test": "Check a redacted exception against a dated policy and a support lead’s reply."
+  },
+  "engineering": {
+    "version": "1.0.2",
+    "fingerprint": "3825016db16884a944c680edc50b965cf4f4fabc09c2ae6002111d486863b96b",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "Navigation has zero reported failures. Search has two and stays on hold.",
+    "limitation": "Zero failures can hide a missing or unfinished test.",
+    "next_test": "Compare required checks with completed checks on the same revision. Hold a pending run."
+  },
+  "engineering-department": {
+    "version": "1.0.0",
+    "fingerprint": "87243c68f84007109eb4274a5e0bbab0999981b43f5e6af8c638fa0f65647d54",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "The mobile contract check catches two missing fields even when both test suites pass.",
+    "limitation": "A field can keep its name and change type.",
+    "next_test": "Replay the response with a real client decoder and a null total."
+  },
+  "essentials": {
+    "version": "1.0.2",
+    "fingerprint": "31c9e7e56de0f45ad3738b99b2c26d8ececa1de387fdc490cdf8e03d3a5e7cd7",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "A 20-minute errand fits the half hour. A 45-minute repair does not.",
+    "limitation": "The demo considers one task at a time and omits travel.",
+    "next_test": "Time the whole trip and compare it with the original estimate."
+  },
+  "garden": {
+    "version": "1.0.2",
+    "fingerprint": "b4c6a9c7e177689ea5879e1b87458fa6c4736b51c3772b28b174908981a2ab72",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "A current 3°C reading falls below the 4°C cutoff and prompts cover. A reading over 30 minutes old needs a new observation.",
+    "limitation": "The same cutoff may be wrong for another crop.",
+    "next_test": "Check the sensor time and compare the decision with a grower’s crop-specific rule."
+  },
+  "marketing": {
+    "version": "1.0.2",
+    "fingerprint": "d1bd698ff5b9538d3de7318774bbf4b62e130e2ad217075b354fd10f72d50a44",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "Seven qualified replies clear the bar of five. Three fall short.",
+    "limitation": "The demo accepts the supplied counts without checking for duplicate replies.",
+    "next_test": "Have a second reviewer count distinct qualified replies over equal periods."
+  },
+  "print-orders": {
+    "version": "1.0.2",
+    "fingerprint": "c0f5529ef09059084e26505a87c6c6c91eb9d0f191178d8ecc449227d8bf13ff",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "Two paid orders need blue medium shirts. The unpaid, shipped and cancelled orders stay out.",
+    "limitation": "Each row represents one shirt.",
+    "next_test": "Reconcile a multi-item, partially shipped order with a manual pick list."
+  },
+  "print-design": {
+    "version": "1.0.2",
+    "fingerprint": "982539b7de9408d0075d6eaea0ccfbd4e922dc774b6b87bb8c43d80d6c089062",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "A 180-micron line fails. A 320-micron line clears the 300-micron minimum.",
+    "limitation": "The sample assumes someone measured at final print size.",
+    "next_test": "Compare a scaled proof with a print operator’s measurements."
+  },
+  "product-management": {
+    "version": "1.0.2",
+    "fingerprint": "a478a0e85a41b77b7acbe911bc75dbe02c9e14cbc5056633f7ea7701e39d7b67",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "Four interviews clear the threshold of three. Two fall short.",
+    "limitation": "The totals can hide repeated mentions by one person.",
+    "next_test": "Have a second reviewer count unique interviews from redacted notes."
+  },
+  "saas-company": {
+    "version": "1.0.0",
+    "fingerprint": "4d92f34a4a11b1a6e092fe0920ffcbeccc58a0b0527d9cce45afd689e7362e57",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "Repeated notices for one payment hold a refund. Two distinct settlements go to billing review.",
+    "limitation": "Conflicting records still require a billing specialist.",
+    "next_test": "Compare a redacted payment timeline with a specialist’s reconciliation."
+  },
+  "saas-startup": {
+    "version": "1.0.0",
+    "fingerprint": "218138ed41b3463dfffe01df15b15e7535476c287aa9c90da793b622f01a98ad",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Experimental",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "A repair calls for three roles and a video ad calls for two. Distribution stays unmatched.",
+    "limitation": "The demo supplies task labels and assumes skills are available.",
+    "next_test": "Give a team an unlabelled brief. Compare its choices with the suggested roles and check availability."
+  },
+  "social-media-team": {
+    "version": "1.0.0",
+    "fingerprint": "2f7f96d3d8c8a852468fc37050c52d25db21a13eaf71e7e85b327d819a9df040",
+    "level": "Experimental",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Experimental",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Experimental"
+    },
+    "evidence": "The second draft replaces a generic opener and holds an unsupported metric. A different brand keeps its own voice.",
+    "limitation": "A reworded claim can still slip into the final copy.",
+    "next_test": "Have a second editor check every claim against its source before and after a revision.",
+    "practice": "The Teach It Once walkthrough records eight drafts sent for review. It doesn’t establish results for this version."
+  },
+  "trading-floor": {
+    "version": "1.0.0",
+    "fingerprint": "fce0e3a96ca6e8c0c1c7d6f6b4e18bf1d7d8a1f839a0e729daa9b2cd78a96cbc",
+    "level": "Example",
+    "maintainer": "Rigger maintainers",
+    "reviewed": "2026-12-24",
+    "board": {
+      "domain": "Example",
+      "product": "Example",
+      "qa": "Example",
+      "usability": "Example"
+    },
+    "evidence": "The paper ledger reconciles 100 plus 12 to 112, flags a reported 124 and holds a stale quote.",
+    "limitation": "A simulated ledger can’t establish live positions or prices.",
+    "next_test": "Compare a paper ledger with an independent calculation including both a buy and a sell."
+  }
+}
