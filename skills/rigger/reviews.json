@@ -18,19 +18,27 @@
   "content-team": {
     "version": "1.0.0",
     "fingerprint": "1d1bb8cc01932e14d71436f866c38495a450b0c916776f1e7b74e46aec2fc2a4",
-    "level": "Experimental",
+    "level": "Validated",
     "maintainer": "Rigger maintainers",
     "reviewed": "2026-12-24",
     "board": {
-      "domain": "Experimental",
-      "product": "Experimental",
-      "qa": "Example",
-      "usability": "Experimental"
+      "domain": "Validated",
+      "product": "Validated",
+      "qa": "Validated",
+      "usability": "Validated"
     },
     "evidence": "Only the revised room request has zero open findings. Three drafts stay on hold, including one with an outdated Design review.",
-    "limitation": "Counting findings can’t tell you what a reader understood.",
-    "next_test": "Compare two reviews of the same page. Ask a fresh reader what the button does, revise it and repeat on phone and desktop.",
-    "practice": "The starter credit traces this method to a product team’s editorial and design reviews. We have no measured reader outcome for this version."
+    "limitation": "Validated for Rigger Markdown documentation. Reader tests used AI simulations. Human comprehension and other projects remain untested.",
+    "next_test": "Have another team test recovery with unfamiliar readers on a different project.",
+    "practice": "Adapted from a product team’s editorial and design reviews.",
+    "trial": {
+      "project": "Rigger Markdown guides",
+      "baseline": "In v1.4.0, the contribution link was on line 164 and manual replacement steps were missing.",
+      "outcome": "The link moved to line 5. The team reproduced the example and restored a prior installation without losing a local file.",
+      "change": "We started at each action to check prerequisites. We restored credit instructions and fixed a loop in the draft recovery guide.",
+      "rerun": "At 6018b60, both exercises passed the repeated technical checks. Content and Design approved the same revision at 390 and 1200 pixels.",
+      "reference": "Rigger repository, docs/content-team-trial.md (e422a90 to 6018b60)"
+    }
   },
   "print-support": {
     "version": "1.0.2",

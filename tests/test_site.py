@@ -444,7 +444,10 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(html.count('<div class="rating">'), len(reviews))
                 for name, row in reviews.items():
                     item = html.split(f"<code>{name}</code>", 1)[1].split("</li>", 1)[0]
-                    self.assertIn(f'<b>{row["level"]}</b> · {row["version"]}', item)
+                    badge = " · Verified by Rigger" if row["verified"] else ""
+                    self.assertIn(f'<b>{row["level"]}{badge}</b> · {row["version"]}', item)
+                    if row["verified"]:
+                        self.assertIn(row["trial"]["rerun"], item)
                     self.assertIn(row["limitation"], item.split("<details>")[0])
                     self.assertIn(row["next_test"], item)
                     self.assertIn(row["evidence"], item)

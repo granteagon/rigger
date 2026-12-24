@@ -4,6 +4,8 @@ Start with a task a reader can finish. For example, can a contributor run the li
 
 Use [Content Team](../skills/rigger/blueprints/content-team.json) for every new or changed reader-facing Markdown file, including templates, release notes and generated docs. Review small edits in the surrounding task. For generated files, fix the source and check the output.
 
+[See the trial on four Rigger guides](content-team-trial.md)
+
 ## Before writing
 
 Content and Design independently read the request and the current document. Agree on [one brief](../site/content.md#one-brief-for-content-and-design). Name the reader, what they already know, what to keep, what to change and how to prove it. Pick one likely mistake. For an offer, ask Sales or Content why someone would switch from their current approach.

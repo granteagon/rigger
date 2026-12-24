@@ -3,7 +3,7 @@ Find a workflow by job, see what the Blueprint Review Board tested and try a sam
 <p><a href="#catalog">Browse all Blueprints</a> · <a href="#content-team">Try Content Team</a> · <a href="#adopt">Use one with your team</a></p>
 <h2 id="content-team">Try Content Team</h2>
 <p>“Book instantly” sounds like a confirmed reservation. But the form only sends a request. The revised page says “Request a meeting room” and explains that staff confirm by email.</p>
-<p><b>Experimental · 1.0.0</b> · This method comes from a working content team. We still need to see how well readers understand a page reviewed with this version.</p>
+<p><b>Validated · 1.0.0</b> for Rigger’s Markdown guides. The team found a missing recovery step and tested the fix on a real installation in a disposable project. The readers were AI simulations. <a href="#content-review">See the evidence</a>.</p>
 <p>With <b>Core 1.4</b>, try the built-in example offline.</p>
 <pre>$rigger Show me the Content Team example. Which draft can go to the owner, and why?</pre>
 <div class="answer"><b>What should pass?</b><p>Only the revised room request. A pricing guide hides where its sixth card leads. A setup guide has a Design review for an older draft. The demo counts recorded findings from a fictional review. It can’t tell what a real reader understood.</p></div>
@@ -13,7 +13,7 @@ Find a workflow by job, see what the Blueprint Review Board tested and try a sam
 <p>Check the five largest messages on phone and desktop. Compare every title with what it opens. Ask a fresh reader to explain the offer and their next step. Verify each claim against the product. Content and Design must both pass the same revision. You decide whether to publish.</p>
 <h2 id="catalog">Choose a Blueprint</h2>
 <p>Start with an <b>Example</b> to see a decision on invented data. Try an <b>Experimental</b> workflow with a reviewer. It comes from real work, but we still need results from this version.</p>
-<p>The <a href="@skills/rigger/references/blueprint-review.md">Blueprint Review Board</a> reviewed all 15 starters with four independent AI reviewers. None has earned <b>Verified by Rigger</b> yet.</p>
+<p>The <a href="@skills/rigger/references/blueprint-review.md">Blueprint Review Board</a> reviewed all 15 starters with four independent AI reviewers. Content Team earned <b>Verified by Rigger</b> for documentation after Core 1.4.0 shipped. That release still shows the earlier Experimental rating.</p>
 <details class="levels"><summary>What earns verification?</summary>
 <p><b>Validated</b> requires a real result, a comparison with the usual workflow and a successful rerun after a change. <b>Proven</b> also requires another team to repeat the result on a different project. Only these two qualify.</p>
 <p><b>Deprecated</b> means retire or replace it. A local copy with no matching decision shows <b>Unreviewed</b>. A bundle shows the levels of its individual starters.</p></details>
@@ -22,7 +22,7 @@ Find a workflow by job, see what the Blueprint Review Board tested and try a sam
 <p>SaaS Startup matches this task to creative and motion review. You choose which skills to use.</p>
 <h3 id="new">New in Core 1.4</h3>
 <ul>
-<li><a href="#content-team"><b>Content Team</b></a> <code>content-team</code> — Check a page’s promise, reading order and next action.{{review:content-team}}</li>
+<li><a id="content-review" href="#content-team"><b>Content Team</b></a> <code>content-team</code> — Check a page’s promise, reading order and next action.{{review:content-team}}</li>
 <li><b>SaaS Startup</b> <code>saas-startup</code> — Match your skills to a task, from fixing a bug to planning a video ad.{{review:saas-startup}}</li>
 </ul>
 <h3>Write, sell and plan</h3>

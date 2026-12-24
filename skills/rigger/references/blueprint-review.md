@@ -36,6 +36,10 @@ A maintainer records a reviewed decision in [reviews.json](../reviews.json) in a
 
 Run `python3 -I -B skills/rigger/scripts/exchange.py audit` from the checkout root. It reruns each sample, checks required fields and rejects missing, stale or orphaned decisions. Reviewers must still verify the evidence. Any change to the manifest, fixture or credit breaks the match, even with the same version. Recheck material behavior changes in Core too. Update the [starter list](starters.md) and Pages catalog together.
 
+## Reassessment · Content Team 1.0.0
+
+Four independent AI reviewers recommended **Validated** for Rigger Markdown documentation. The team compared the released guides with the revision, caught a missing prerequisite, then tested the same check on installation and recovery. The repaired instructions passed a new reader simulation and a real restore in a disposable project. See the [decision](../reviews.json) and `docs/content-team-trial.md` in the repository. Human comprehension and independent adoption remain open questions.
+
 ## First review · Core 1.4
 
 Four AI reviewers independently examined all 15 starters. They compared invented cases with manual checks and challenged failures. QA recommended Example across the board on demo evidence alone. The domain and usability reviewers also considered documented origins. Product recommended two pilots.
