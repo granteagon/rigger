@@ -431,7 +431,7 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(len(doc.find("a", **{"aria-current": "page"})), 1)
                 self.assertTrue(doc.find("button"))
                 self.assertNotRegex(html, r"\{\{|href=\"@|<pre>")
-                self.assertIn("v1.3.0", html)
+                self.assertIn("v1.4.0", html)
             if route == "/rigger/guide/blueprints/":
                 scripts = SITE["ROOT"] / "skills/rigger/scripts"
                 catalog = json.loads(subprocess.check_output(
@@ -441,7 +441,9 @@ class SiteTest(unittest.TestCase):
                 self.assertCountEqual(re.findall(r" · `([a-z-]+)`", starters), catalog)
                 self.assertTrue(doc.find("a", href="../../content-team.json"))
                 self.assertIn("Core 1.3", html)
-                self.assertIn("Core 1.4", html)
+                self.assertIn("New in Core 1.4", html)
+                self.assertNotIn("Core 1.4 preview", html)
+                self.assertIn("$rigger Install the Content Team Blueprint.", html)
             if route == "/rigger/guide/":
                 self.assertLess(html.index("npx skills add"), html.index(SITE["PROMPT"]))
                 self.assertTrue(doc.find("h2", id="results"))
