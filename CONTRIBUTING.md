@@ -34,7 +34,9 @@ Use the same factory ID and version in all three files. Run the validator on the
 
 ## Version a change
 
-Start at `1.0.0`. For an update, keep the factory and workflow IDs. Increase the patch for a compatible fix, the minor for an optional addition or the major for a breaking change. Explain how to migrate.
+Start at `1.0.0`. To update an installed starter, copy the installed files into the [submission layout](docs/blueprint-maintainers.md#review-a-blueprint-submission). Preserve credit and notices. If the credit file is missing, confirm the attribution and terms with the maintainer before preparing it.
+
+Keep the factory and workflow IDs. Increase the patch for a compatible fix, the minor for an optional addition or the major for a breaking change. Explain how to migrate.
 
 Use a trusted checkout with the old version installed. Replace `YOUR-ID` with the factory ID and `NAME` with the installed filename without `.json`. They can differ.
 
