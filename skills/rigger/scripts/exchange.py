@@ -10,8 +10,9 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from blueprint import CORE, compose, fingerprint, portable, unique, validate, version
 from contribute import ACTIONS, load
+from core_update import exclusive
 from examples import rehearse
-from setup import BUNDLES, ROOT, catalog, manifest
+from setup import BUNDLES, ROOT, catalog, expand, manifest
 from task import directory, publish, read, require, text
 from workspace import check_new_routes, configure, current, fields, identifier, space_path, versions
 
@@ -42,63 +43,210 @@ def diff(old, new):
     return "\n".join(difflib.unified_diff(lines(old), lines(new), "before", "after", lineterm=""))
 
 
-def library(create=False):
+def library(create=False, *, area="blueprints"):
     home = Path.home()
     require(home.is_absolute(), "expected an absolute home")
     root = home / ".rigger"
-    for path in (root, root / "blueprints"):
+    for path in (root, root / area):
         if not create and not path.exists() and not path.is_symlink():
             return None
         directory(path, create)
     return path
 
 
-def entry(key):
+def archive(key, create=False):
+    root = library(create, area="blueprint-history")
+    if not root or (not create and not (root / key).exists() and not (root / key).is_symlink()):
+        return None
+    return directory(root / key, create)
+
+
+class LibraryConflict(ValueError):
+    """Both the activity copy and its legacy source have changed."""
+
+
+def revision(key):
     require(identifier(key), "invalid Blueprint ID")
+    history = archive(key)
+    epochs = sorted(history.iterdir()) if history else []
+    for number, path in enumerate(epochs, 1):
+        require(directory(path).name == f"{number:08d}", "missing library history")
     root = library()
     if not root or not ((root / key).exists() or (root / key).is_symlink()):
-        return 0, None
-    files = versions(root / key)
-    if not files:
-        return 0, None
-    item = read(files[-1])
+        return (len(epochs), 0, 0), None
+    folder = root / key
+    legacy = versions(folder)
+    # Core 1.3 sees only direct JSON children. Once an entry forks, keep
+    # every subsequent revision together, even if it drops its activities.
+    nested = folder / "activities"
+    newer = versions(nested) if nested.exists() or nested.is_symlink() else []
+    index = (len(epochs), len(legacy), len(newer))
+    if newer:
+        record = read(newer[-1])
+        fields(record, ["legacy_revisions", "bundle"])
+        if record["legacy_revisions"] != len(legacy):
+            raise LibraryConflict(f"library conflict for {key}: an older Core changed the original copy")
+        item = record["bundle"]
+    elif legacy:
+        item = read(legacy[-1])
+    else:
+        return index, None
     # Older library entries must remain listable and replaceable after a Core upgrade.
     check(item, stored=True)
     require(item["manifest"]["id"] == key, "library identity mismatch")
-    return len(files), item
+    return index, item
+
+
+def entry(key):
+    (_, legacy, newer), item = revision(key)
+    return legacy + newer, item
+
+
+def local_plans(conflicts):
+    root = library()
+    for path in sorted(root.iterdir()) if root else ():
+        try:
+            _, item = entry(path.name)
+        except LibraryConflict:
+            conflicts.append(path.name)
+            continue
+        if item:
+            yield path.name, item["manifest"]
 
 
 def inventory():
-    root = library()
-    local = {}
-    if root:
-        for path in sorted(root.iterdir()):
-            _, item = entry(path.name)
-            if item:
-                local[path.name] = item["manifest"]["version"]
-    return {"installed": catalog(), "local": local}
+    conflicts = []
+    result = {"installed": catalog(), "local": {k: p["version"] for k, p in local_plans(conflicts)}}
+    if conflicts:
+        result["conflicts"] = conflicts
+    return result
 
 
-def store(operation, bundle, approval):
-    example = check(bundle)
+def browse(query=None):
+    def words(value):
+        return value.casefold().replace("-", " ").replace("_", " ").split()
+
+    wanted = words(query) if query is not None else []
+    require(query is None or wanted, "provide a search term")
+
+    def matches(values):
+        terms = " ".join(words(" ".join(values)))
+        return all(term in terms for term in wanted)
+
+    def results(plans):
+        found = {}
+        for name, plan in plans:
+            flow = plan["workflow"]
+            activities = plan.get("activities", {})
+            if matches([name, plan["id"], flow["id"], flow["purpose"], *plan["examples"],
+                        *plan["required"], *plan["optional"], *plan["sources"], *activities,
+                        *(activity["when"] for activity in activities.values())]):
+                found[name] = {k: plan[k] for k in ("id", "version", "workflow", "required", "optional")}
+        return found
+
+    bundled = results((k, manifest(k)) for k in catalog() if k not in BUNDLES)
+    bundles = {k: members for k, members in BUNDLES.items()
+               if matches([k]) or any(name in bundled for name in members)}
+    conflicts = []
+    result = {"bundled": bundled, "bundles": bundles, "local": results(local_plans(conflicts))}
+    if conflicts:
+        result["conflicts"] = conflicts
+    return result
+
+
+def starter(name):
+    require(name in catalog() and name not in BUNDLES, "choose one bundled starter")
+    bundle = {"manifest": manifest(name), "fixture": load(ROOT / "fixtures" / (name + ".json"))}
+    credit = ROOT / "credits" / (name + ".json")
+    if credit.exists() or credit.is_symlink():
+        bundle["credit"] = load(credit)
+    return bundle
+
+
+def show(key, local):
+    if local:
+        _, item = entry(key)
+        require(item, "unknown local Blueprint")
+        items = [item]
+    else:
+        items = [starter(name) for name in expand([key])]
+    rows = []
+    for item in items:
+        row = {"manifest": item["manifest"], "example": check(item)}
+        if "credit" in item:
+            row["credit"] = item["credit"]
+        rows.append(row)
+    return {"origin": "local" if local else "bundled", "name": key, "blueprints": rows}
+
+
+def edited(old, edits):
+    fields(edits, ["version"], ["purpose", "verification", "learning"])
+    require(len(edits) > 1, "supply a purpose, verification or learning change")
+    bundle = deepcopy(old)
     plan = bundle["manifest"]
-    key = plan["id"]
-    index, old = entry(key)
-    require((operation == "add") == (old is None), "use add for new IDs and update for existing ones")
-    if old:
+    for item in bundle.values():
+        item["version"] = edits["version"]
+    if "purpose" in edits:
+        plan["workflow"]["purpose"] = edits["purpose"]
+    for key in ("verification", "learning"):
+        if key in edits:
+            plan[key] = edits[key]
+    return bundle
+
+
+def library_digest(operation, index, *values):
+    return fingerprint([CORE, str(Path.home().resolve()), operation, index, *values])
+
+
+def store(operation, packet, approval, name=None):
+    if operation in ("add", "update", "install"):
+        bundle = starter(name) if operation == "install" else packet
+        example = check(bundle)
+        key = bundle["manifest"]["id"]
+        index, old = revision(key)
+        require((operation != "update") == (old is None), "use add for new IDs and update for existing ones")
+    else:
+        key = name
+        index, old = revision(key)
+        require(old, "unknown local Blueprint")
+        if operation == "uninstall":
+            bundle, example = None, None
+        else:
+            bundle = edited(old, packet) if operation == "edit" else old
+            example = check(bundle)
+    plan = (bundle or old)["manifest"]
+    if operation in ("update", "edit"):
         before = old["manifest"]
         require(before["workflow"]["id"] == plan["workflow"]["id"]
                 and version(plan["version"]) > version(before["version"]),
                 "preserve workflow identity and increase the version")
         require("credit" not in old or "credit" in bundle, "preserve attribution")
-    token = fingerprint([CORE, operation, index, old, bundle])
+    if operation in ("share", "install", "edit"):
+        require(len(wire(bundle)) <= LIMIT, "bundle exceeds recipient limit of 256 KiB")
+    token = library_digest(operation, index, name, old, bundle, packet if operation == "edit" else None)
+    result = {"id": key, "version": plan["version"], "workspace_changed": False}
+    if operation == "uninstall":
+        result.update(uninstalled=approval is not None, history_retained=True)
     if approval is None:
-        return {"digest": token, "diff": diff(old, bundle), "example": example,
-                "workspace_changed": False}
+        return dict(result, digest=token, diff=diff(None if operation == "share" else old, bundle),
+                    example=example, review_required=True)
     require(approval == token, "stale library preview")
-    folder = directory(library(True) / key, True)
-    publish(folder / f"{index + 1:08d}.json", bundle)
-    return {"id": key, "version": plan["version"], "workspace_changed": False}
+    if operation == "share":
+        return bundle
+    with exclusive(directory(Path.home() / ".rigger", True), wait=True):
+        require(revision(key) == (index, old), "stale library preview")
+        epoch, legacy, newer = index
+        folder = library(True) / key
+        if operation == "uninstall":
+            folder.rename(archive(key, True) / f"{epoch + 1:08d}")
+        else:
+            directory(folder, True)
+            if newer or "activities" in plan or bundle["fixture"]["rule"] == "activity-plan":
+                target = directory(folder / "activities", True)
+                publish(target / f"{newer + 1:08d}.json", {"legacy_revisions": legacy, "bundle": bundle})
+            else:
+                publish(folder / f"{legacy + 1:08d}.json", bundle)
+    return result
 
 
 def installed_base(spec, flow, workflow):
@@ -108,11 +256,7 @@ def installed_base(spec, flow, workflow):
         for name in sorted(set(catalog()) - BUNDLES.keys()):
             plan = manifest(name)
             if plan == pinned and plan["workflow"]["id"] == workflow:
-                bundle = {"manifest": plan, "fixture": load(ROOT / "fixtures" / (name + ".json"))}
-                credit = ROOT / "credits" / (name + ".json")
-                if credit.exists():
-                    bundle["credit"] = load(credit)
-                return bundle
+                return starter(name)
     return None
 
 
@@ -174,7 +318,7 @@ def export(space, workflow, edits, approval):
 
 def use(key, space, packet, approval):
     fields(packet, [], ["skills", "connections"])
-    _, bundle = entry(key)
+    index, bundle = revision(key)
     require(bundle, "unknown local Blueprint")
     check(bundle)
     report, spec = compose(dict(packet, blueprints=[bundle["manifest"]]), space)
@@ -184,12 +328,14 @@ def use(key, space, packet, approval):
     prior = previous.get("blueprints", {}).get(key, {}).get("manifest")
     report["diff"] = diff(prior, bundle["manifest"])
     if "digest" in report:
-        report["digest"] = fingerprint(["use", report["digest"], bundle])
+        report["digest"] = library_digest("use", index, report["digest"], bundle)
     if approval is None:
         return report
     require(report.get("digest") == approval, "blocked, unchanged or stale adoption")
     target = SimpleNamespace(command="revise" if space else "create", space=space, revision=report["revision"])
-    return configure(target, spec, importing=True)
+    with exclusive(directory(Path.home() / ".rigger"), wait=True):
+        require(revision(key) == (index, bundle), "stale adoption")
+        return configure(target, spec, importing=True)
 
 
 def main():
@@ -197,18 +343,30 @@ def main():
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("list")
     sub.add_parser("demo").add_argument("key")
-    for name in ("add", "update", "export", "use"):
+    sub.add_parser("browse")
+    sub.add_parser("search").add_argument("query")
+    details = sub.add_parser("show")
+    details.add_argument("key")
+    details.add_argument("--local", action="store_true")
+    for name in ("add", "update", "export", "use", "install", "edit", "uninstall", "share"):
         action = sub.add_parser(name)
         action.add_argument("--apply")
         if name == "export":
             action.add_argument("space")
             action.add_argument("workflow")
-        if name == "use":
+        if name in ("use", "install", "edit", "uninstall", "share"):
             action.add_argument("key")
+        if name == "use":
             action.add_argument("--space")
     args = parser.parse_args()
     if args.command == "list":
         return inventory()
+    if args.command in ("browse", "search"):
+        return browse(getattr(args, "query", None))
+    if args.command == "show":
+        return show(args.key, args.local)
+    if args.command in ("install", "share", "uninstall"):
+        return store(args.command, None, args.apply, args.key)
     if args.command == "demo":
         _, bundle = entry(args.key)
         require(bundle, "unknown local Blueprint")
@@ -220,7 +378,7 @@ def main():
         return export(args.space, args.workflow, packet, args.apply)
     if args.command == "use":
         return use(args.key, args.space, packet, args.apply)
-    return store(args.command, packet, args.apply)
+    return store(args.command, packet, args.apply, getattr(args, "key", None))
 
 
 if __name__ == "__main__":

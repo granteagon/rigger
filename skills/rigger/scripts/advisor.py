@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bindings import assess
-from blueprint import unique, valid_capability
+from blueprint import unique, valid_provider
 from exchange import LIMIT, use
 from inventory import available
 from setup import choice, preview
@@ -96,7 +96,7 @@ def recommend(packet):
     candidates = {}
     for scope in SCOPES:
         for role, name in mapping(packet.get(scope, {})).items():
-            require(valid_capability(name), "expected a verified skill ID")
+            require(valid_provider(name), "expected a verified skill ID")
             candidates.setdefault(role, {})[scope] = name
     # Even identical IDs may refer to different skills in two locations.
     choose = {role: names for role, names in candidates.items() if len(names) > 1}

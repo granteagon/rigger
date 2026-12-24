@@ -5,12 +5,12 @@ import knowledge
 from bindings import assess
 from blueprint import validate
 from task import ID, directory, history, read, require, text
-from workspace import SPACE, bindings, current, fields, handoff_token, identifier, mapping, space_path, validate_trace
+from workspace import SPACE, provider_id, bindings, current, fields, handoff_token, mapping, space_path, validate_trace
 
 
 def binding(reference):
     # Legacy specialist references can be paths or free-form instructions.
-    if identifier(reference):
+    if provider_id(reference):
         return reference
     return "opaque-" + knowledge.digest(reference)[:12]
 
@@ -35,6 +35,8 @@ def workflow_view(base, revision, spec, name, view, catalog, *, restricted=False
         plan = validate(pin["manifest"], compatible=False)
         require(plan["id"] == factory, "wrong Blueprint identity")
         result["blueprint"] = {k: plan[k] for k in ("id", "version", "verification")}
+        if "activities" in plan:
+            result["blueprint"]["activities"] = plan["activities"]
         result["settings"]["verification"] = f"blueprints.{factory}.manifest"
         result["local_overrides"] = [key for key, value in pin["generated"].items()
                                      if flow.get(key) != value]
@@ -42,7 +44,7 @@ def workflow_view(base, revision, spec, name, view, catalog, *, restricted=False
     attached = flow.get("specialists", [])
     if catalog is not None:
         fields(catalog, ["skills"], ["voice"])
-        require(all(map(identifier, mapping(catalog["skills"]).values()))
+        require(all(map(provider_id, mapping(catalog["skills"]).values()))
                 and ("voice" not in catalog or text(catalog["voice"])), "invalid catalog")
     elif attached:
         result["warnings"].append("No verified catalog supplied. Skill references are unconfirmed.")
@@ -56,7 +58,7 @@ def workflow_view(base, revision, spec, name, view, catalog, *, restricted=False
                 key for key, other in spec["workflows"].items() if bindings(spec, other).get(role) == ref)
             definition = f"workflows.{name}.bindings.{role}" if local else f"specialists.{role}"
             row.update(reference=binding(ref), definition=definition, status="referenced", uses=uses)
-            if catalog is not None and identifier(ref):
+            if catalog is not None and provider_id(ref):
                 row["status"] = "verified" if catalog["skills"].get(role) == ref else "missing"
         if row["status"] == "missing":
             result["warnings"].append(f"Check {role} for {name}. No matching binding.")

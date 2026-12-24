@@ -1,8 +1,14 @@
 # Updates and recovery
 
-Update Core to change the installed builder. Upgrade a factory to change one project’s workflow. You can do either independently. Core 1.3.0 supports factory contract 2.
+Update Core to change the installed builder. Upgrade a factory to change one project’s workflow. You can do either independently. Core 1.4.0 supports factory contract 2.
 
 First, run `$rigger version`. If you use an older version, check its migration notes below. Otherwise, [check for an update](#check-without-installing), [replace Core](#replace-core) or [upgrade one factory](#upgrade-one-factory).
+
+## Moving from 1.3.0
+
+Back up your installation, installer record and private Rigger data before updating. Core 1.4.0 requires no migration. Existing workspaces keep their pinned Blueprints. Ask Rigger to [preview SaaS Startup](../skills/rigger/references/profiles.md) for your first task. Review the matching skills before you save a private profile. [Sharing a Blueprint](../skills/rigger/references/exchange.md) leaves those choices out.
+
+Before rolling back, pause work that uses task-specific activities or private profiles. Also pause any workspace with a workflow override that names a plugin skill such as `kit:review`. Core 1.3.0 cannot open that workspace, even if it has no Blueprint. Preserve the records and return to Core 1.4.0 or later to resume.
 
 ## Moving from 1.2.0
 
@@ -51,6 +57,8 @@ Older installations lack the maintenance helper. Back up the complete installed 
 Start a fresh session and ask for `$rigger version`. Verify a personal command without taking external action. If needed, restore the original package and matching installer entry. The new rollback command cannot undo an installation it never recorded.
 
 ## Check without installing
+
+Release checks and automatic updates use anonymous GitHub requests. If the repository is private, use an account with access to check out the release tag and [install by hand](install.md#by-hand). Back up the previous package and installer record first. Restore both together to undo a manual replacement.
 
 | Request | Result |
 | --- | --- |

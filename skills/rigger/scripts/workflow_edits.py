@@ -3,7 +3,7 @@ from copy import deepcopy
 import re
 from types import SimpleNamespace
 
-from blueprint import fingerprint, valid_capability
+from blueprint import fingerprint, valid_provider
 from inspection import authorize, binding
 import knowledge
 from task import ID, directory, history, publish, read, require, text
@@ -22,7 +22,7 @@ def updated(spec, change):
     flow = result["workflows"][name]
     if kind == "binding":
         role = change["role"]
-        require(role in flow.get("specialists", []) and (value is None or valid_capability(value)),
+        require(role in flow.get("specialists", []) and (value is None or valid_provider(value)),
                 "select an attached role and a verified local skill ID")
         if value is None:
             flow.get("bindings", {}).pop(role, None)

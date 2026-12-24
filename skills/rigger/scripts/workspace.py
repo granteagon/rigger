@@ -22,6 +22,14 @@ def identifier(value):
     return isinstance(value, str) and re.fullmatch(r"[a-z][a-z0-9_-]{0,63}", value)
 
 
+def provider_id(value):
+    # Preserve older simple references. A colon alone does not make a URI a skill.
+    if identifier(value):
+        return True
+    from blueprint import valid_provider
+    return valid_provider(value)
+
+
 def fields(obj, required, optional=()):
     require(isinstance(obj, dict) and set(required) <= obj.keys() <= set(required) | set(optional),
             "missing or unexpected fields")
@@ -65,7 +73,7 @@ def layout(spec):
         roles = flow.get("specialists", [])
         require(strings(roles) and set(roles) <= specialists.keys(), "unknown specialist")
         local = mapping(flow.get("bindings", {}))
-        require(local.keys() <= set(roles) and all(map(identifier, local.values())), "invalid local binding")
+        require(local.keys() <= set(roles) and all(map(provider_id, local.values())), "invalid local binding")
         require("voice" not in flow or text(flow["voice"]), "empty voice override")
         checks = flow.get("checks", [])
         require(strings(checks) and all(map(identifier, checks)), "use distinct check IDs")
@@ -199,6 +207,8 @@ def snapshot(spec, name):
                 "required Blueprint capability missing from this workflow")
         guide["blueprint"] = {k: starter["manifest"][k] for k in
                               ("id", "version", "required", "optional", "sources", "learning", "verification")}
+        if "activities" in starter["manifest"]:
+            guide["blueprint"]["activities"] = starter["manifest"]["activities"]
     return {"factory": factory, **spec["factories"][factory], **guide,
             "specialists": bindings(spec, flow),
             "handoffs": flow.get("handoffs", {}),

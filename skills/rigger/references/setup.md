@@ -1,5 +1,7 @@
 # Optional setup
 
+For an explicit personal Blueprint, use [the private profile](profiles.md) before previewing a layout. Recheck the skills on resume.
+
 For bare `$rigger setup`, use `python3 -I -B "<skill-directory>/scripts/setup.py" options`. Lead with “Give me one task and the material to use.” Offer to [talk through a project](advisor.md), describe a repeatable outcome, browse the [installed starters](starters.md), or skip. No account, company, project or sign-in is needed. A task goes straight to [ordinary work](ordinary-tasks.md). Skip or cancel ends setup without creating a workspace. Without Python, offer one task or explain the local setup requirement.
 
 ## Reuse the project review
