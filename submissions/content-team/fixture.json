@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "blueprint": "content-team",
+  "version": "1.0.0",
+  "synthetic": true,
+  "authority": "draft-only",
+  "sources": ["reader-brief", "product-proof", "design-reference", "reader-journey"],
+  "needs_permission": {"approver": "owner", "action": "publication"},
+  "rule": "at-most",
+  "metric": "open review findings",
+  "limit": 0,
+  "records": [
+    {"item": "Room request v1 — instant booking claim and mistaken retelling", "value": 2},
+    {"item": "Room request v2 — staff confirmation clear and both verdicts recorded", "value": 0},
+    {"item": "Pricing guide — sixth title hides the destination", "value": 1},
+    {"item": "Setup guide — Design reviewed an earlier revision", "value": 1}
+  ],
+  "expected": ["Room request v2 — staff confirmation clear and both verdicts recorded"]
+}
