@@ -2,14 +2,14 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Blueprints · Rigger v1.4.0 docs</title>
-<meta name="description" content="Find a workflow by job and try it with sample data. Content Team helps you check whether readers understand a page and what happens next.">
+<meta name="description" content="Find a workflow by job, see what the Blueprint Review Board tested and try a sample before using it with your team.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://granteagon.github.io/rigger/guide/blueprints/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rigger">
 <meta property="og:url" content="https://granteagon.github.io/rigger/guide/blueprints/">
 <meta property="og:title" content="Blueprints · Rigger v1.4.0 docs">
-<meta property="og:description" content="Find a workflow by job and try it with sample data. Content Team helps you check whether readers understand a page and what happens next.">
+<meta property="og:description" content="Find a workflow by job, see what the Blueprint Review Board tested and try a sample before using it with your team.">
 <meta property="og:image" content="https://granteagon.github.io/rigger/social/guide-blueprints.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Rigger docs, chapter 07 — Blueprints">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Blueprints · Rigger v1.4.0 docs">
-<meta name="twitter:description" content="Find a workflow by job and try it with sample data. Content Team helps you check whether readers understand a page and what happens next.">
+<meta name="twitter:description" content="Find a workflow by job, see what the Blueprint Review Board tested and try a sample before using it with your team.">
 <meta name="twitter:image" content="https://granteagon.github.io/rigger/social/guide-blueprints.png">
 <meta name="twitter:image:alt" content="Rigger docs, chapter 07 — Blueprints">
 <link rel="icon" href="../../mark.svg" type="image/svg+xml">
@@ -32,9 +32,10 @@
 <aside><a class="skip" href="#article">Skip chapter list</a>
 <div class="chapters" id="chapters"><p class="kicker">Docs / v1.4.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/" aria-current="page">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
 <article class="chapter" id="article"><div class="row"><small>Docs / 07 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
-<h1>Blueprints</h1><p class="intro">Find a workflow by job and try it with sample data. Content Team helps you check whether readers understand a page and what happens next.</p><p><a href="#catalog">Browse all Blueprints</a> · <a href="#content-team">Try Content Team</a> · <a href="#adopt">Use one with your team</a></p>
+<h1>Blueprints</h1><p class="intro">Find a workflow by job, see what the Blueprint Review Board tested and try a sample before using it with your team.</p><p><a href="#catalog">Browse all Blueprints</a> · <a href="#content-team">Try Content Team</a> · <a href="#adopt">Use one with your team</a></p>
 <h2 id="content-team">Try Content Team</h2>
 <p>“Book instantly” sounds like a confirmed reservation. But the form only sends a request. The revised page says “Request a meeting room” and explains that staff confirm by email.</p>
+<p><b>Experimental · 1.0.0</b> · This method comes from a working content team. We still need to see how well readers understand a page reviewed with this version.</p>
 <p>With <b>Core 1.4</b>, try the built-in example offline.</p>
 <div class="command"><code>$rigger Show me the Content Team example. Which draft can go to the owner, and why?</code><button hidden data-copy aria-live="polite">Copy</button></div>
 <div class="answer"><b>What should pass?</b><p>Only the revised room request. A pricing guide hides where its sixth card leads. A setup guide has a Design review for an older draft. The demo counts recorded findings from a fictional review. It can’t tell what a real reader understood.</p></div>
@@ -43,45 +44,142 @@
 <p>Bring a reader brief, current product evidence, design references and the paths readers take. Content and Design plan the questions in order. Sales checks the buyer’s strongest objection, or Content covers it if you have no Sales reviewer.</p>
 <p>Check the five largest messages on phone and desktop. Compare every title with what it opens. Ask a fresh reader to explain the offer and their next step. Verify each claim against the product. Content and Design must both pass the same revision. You decide whether to publish.</p>
 <h2 id="catalog">Choose a Blueprint</h2>
+<p>Start with an <b>Example</b> to see a decision on invented data. Try an <b>Experimental</b> workflow with a reviewer. It comes from real work, but we still need results from this version.</p>
+<p>The <a href="https://github.com/granteagon/rigger/blob/v1.4.0/skills/rigger/references/blueprint-review.md">Blueprint Review Board</a> reviewed all 15 starters with four independent AI reviewers. None has earned <b>Verified by Rigger</b> yet.</p>
+<details class="levels"><summary>What earns verification?</summary>
+<p><b>Validated</b> requires a real result, a comparison with the usual workflow and a successful rerun after a change. <b>Proven</b> also requires another team to repeat the result on a different project. Only these two qualify.</p>
+<p><b>Deprecated</b> means retire or replace it. A local copy with no matching decision shows <b>Unreviewed</b>. A bundle shows the levels of its individual starters.</p></details>
 <p>Ask <code>$rigger setup</code> to see what your installed version includes. Core 1.4 includes 15 starters and two bundles. Search by job or name.</p>
 <div class="command"><code>$rigger Find a Blueprint for a video ad.</code><button hidden data-copy aria-live="polite">Copy</button></div>
 <p>SaaS Startup matches this task to creative and motion review. You choose which skills to use.</p>
 <h3 id="new">New in Core 1.4</h3>
 <ul>
-<li><a href="#content-team"><b>Content Team</b></a> <code>content-team</code> — Check a page’s promise, reading order and next action.</li>
-<li><b>SaaS Startup</b> <code>saas-startup</code> — Match your skills to a task, from fixing a bug to planning a video ad.</li>
+<li><a href="#content-team"><b>Content Team</b></a> <code>content-team</code> — Check a page’s promise, reading order and next action.
+<div class="rating"><b>Experimental</b> · 1.0.0
+<p>Counting findings can’t tell you what a reader understood.</p>
+<details><summary>Why this rating? <span>(content-team)</span></summary>
+<p>The starter credit traces this method to a product team’s editorial and design reviews. We have no measured reader outcome for this version.</p><p><b>Sample result</b> · Only the revised room request has zero open findings. Three drafts stay on hold, including one with an outdated Design review.</p>
+<p><b>Next test</b> · Compare two reviews of the same page. Ask a fresh reader what the button does, revise it and repeat on phone and desktop.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
+<li><b>SaaS Startup</b> <code>saas-startup</code> — Match your skills to a task, from fixing a bug to planning a video ad.
+<div class="rating"><b>Example</b> · 1.0.0
+<p>The demo supplies task labels and assumes skills are available.</p>
+<details><summary>Why this rating? <span>(saas-startup)</span></summary>
+<p><b>Sample result</b> · A repair calls for three roles and a video ad calls for two. Distribution stays unmatched.</p>
+<p><b>Next test</b> · Give a team an unlabelled brief. Compare its choices with the suggested roles and check availability.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
 </ul>
 <h3>Write, sell and plan</h3>
 <ul>
-<li><b>Social Media Team</b> <code>social-media-team</code> — Draft launch posts and catch unsupported claims.</li>
-<li><b>Marketing</b> <code>marketing</code> — Pick campaigns to revisit based on qualified replies.</li>
-<li><b>Business Strategy</b> <code>business-strategy</code> — Check whether a new offer meets your margin target.</li>
-<li><b>Product Management</b> <code>product-management</code> — Spot a recurring question in interviews.</li>
+<li><b>Social Media Team</b> <code>social-media-team</code> — Draft launch posts and catch unsupported claims.
+<div class="rating"><b>Experimental</b> · 1.0.0
+<p>A reworded claim can still slip into the final copy.</p>
+<details><summary>Why this rating? <span>(social-media-team)</span></summary>
+<p>The Teach It Once walkthrough records eight drafts sent for review. It doesn’t establish results for this version.</p><p><b>Sample result</b> · The second draft replaces a generic opener and holds an unsupported metric. A different brand keeps its own voice.</p>
+<p><b>Next test</b> · Have a second editor check every claim against its source before and after a revision.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
+<li><b>Marketing</b> <code>marketing</code> — Pick campaigns to revisit based on qualified replies.
+<div class="rating"><b>Example</b> · 1.0.2
+<p>The demo accepts the supplied counts without checking for duplicate replies.</p>
+<details><summary>Why this rating? <span>(marketing)</span></summary>
+<p><b>Sample result</b> · Seven qualified replies clear the bar of five. Three fall short.</p>
+<p><b>Next test</b> · Have a second reviewer count distinct qualified replies over equal periods.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
+<li><b>Business Strategy</b> <code>business-strategy</code> — Check whether a new offer meets your margin target.
+<div class="rating"><b>Example</b> · 1.0.2
+<p>The demo accepts the margin someone entered.</p>
+<details><summary>Why this rating? <span>(business-strategy)</span></summary>
+<p><b>Sample result</b> · Pickup meets the 30% margin floor exactly. Rush delivery at 19% falls short.</p>
+<p><b>Next test</b> · Recalculate margins from costs and compare with the owner’s decision.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
+<li><b>Product Management</b> <code>product-management</code> — Spot a recurring question in interviews.
+<div class="rating"><b>Example</b> · 1.0.2
+<p>The totals can hide repeated mentions by one person.</p>
+<details><summary>Why this rating? <span>(product-management)</span></summary>
+<p><b>Sample result</b> · Four interviews clear the threshold of three. Two fall short.</p>
+<p><b>Next test</b> · Have a second reviewer count unique interviews from redacted notes.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
 </ul>
 <h3>Build and support software</h3>
 <ul>
-<li><b>Engineering</b> <code>engineering</code> — See which changes still have failing tests.</li>
-<li><b>Engineering Department</b> <code>engineering-department</code> — Catch an API change that breaks a mobile app.</li>
-<li><b>SaaS Company</b> <code>saas-company</code> — Investigate a possible double charge and draft a reply.</li>
+<li><b>Engineering</b> <code>engineering</code> — See which changes still have failing tests.
+<div class="rating"><b>Example</b> · 1.0.2
+<p>Zero failures can hide a missing or unfinished test.</p>
+<details><summary>Why this rating? <span>(engineering)</span></summary>
+<p><b>Sample result</b> · Navigation has zero reported failures. Search has two and stays on hold.</p>
+<p><b>Next test</b> · Compare required checks with completed checks on the same revision. Hold a pending run.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
+<li><b>Engineering Department</b> <code>engineering-department</code> — Catch an API change that breaks a mobile app.
+<div class="rating"><b>Example</b> · 1.0.0
+<p>A field can keep its name and change type.</p>
+<details><summary>Why this rating? <span>(engineering-department)</span></summary>
+<p><b>Sample result</b> · The mobile contract check catches two missing fields even when both test suites pass.</p>
+<p><b>Next test</b> · Replay the response with a real client decoder and a null total.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
+<li><b>SaaS Company</b> <code>saas-company</code> — Investigate a possible double charge and draft a reply.
+<div class="rating"><b>Example</b> · 1.0.0
+<p>Conflicting records still require a billing specialist.</p>
+<details><summary>Why this rating? <span>(saas-company)</span></summary>
+<p><b>Sample result</b> · Repeated notices for one payment hold a refund. Two distinct settlements go to billing review.</p>
+<p><b>Next test</b> · Compare a redacted payment timeline with a specialist’s reconciliation.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
 </ul>
 <h3>Run a shop</h3>
 <ul>
-<li><b>Print Design</b> <code>print-design</code> — Compare two proofs against a minimum line width.</li>
-<li><b>Packing</b> <code>packing</code> — Count paid orders by size and color.</li>
-<li><b>Customer Care</b> <code>customer-care</code> — Draft a return reply or flag a missing purchase date.</li>
+<li><b>Print Design</b> <code>print-design</code> — Compare two proofs against a minimum line width.
+<div class="rating"><b>Example</b> · 1.0.2
+<p>The sample assumes someone measured at final print size.</p>
+<details><summary>Why this rating? <span>(print-design)</span></summary>
+<p><b>Sample result</b> · A 180-micron line fails. A 320-micron line clears the 300-micron minimum.</p>
+<p><b>Next test</b> · Compare a scaled proof with a print operator’s measurements.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
+<li><b>Packing</b> <code>packing</code> — Count paid orders by size and color.
+<div class="rating"><b>Example</b> · 1.0.2
+<p>Each row represents one shirt.</p>
+<details><summary>Why this rating? <span>(packing)</span></summary>
+<p><b>Sample result</b> · Two paid orders need blue medium shirts. The unpaid, shipped and cancelled orders stay out.</p>
+<p><b>Next test</b> · Reconcile a multi-item, partially shipped order with a manual pick list.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
+<li><b>Customer Care</b> <code>customer-care</code> — Draft a return reply or flag a missing purchase date.
+<div class="rating"><b>Example</b> · 1.0.2
+<p>The reply assumes a policy and purchase date.</p>
+<details><summary>Why this rating? <span>(customer-care)</span></summary>
+<p><b>Sample result</b> · The demo accepts an unworn item on day 7 and holds day 19 and a missing date.</p>
+<p><b>Next test</b> · Check a redacted exception against a dated policy and a support lead’s reply.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
 </ul>
 <h3>Check a decision</h3>
 <ul>
-<li><b>Essentials</b> <code>essentials</code> — Choose an errand that fits the time available.</li>
-<li><b>Garden</b> <code>garden</code> — Check which beds need cover before a frost.</li>
-<li><b>Trading Floor</b> <code>trading-floor</code> — Reconcile a simulated trade ledger and flag stale quotes.</li>
+<li><b>Essentials</b> <code>essentials</code> — Choose an errand that fits the time available.
+<div class="rating"><b>Example</b> · 1.0.2
+<p>The demo considers one task at a time and omits travel.</p>
+<details><summary>Why this rating? <span>(essentials)</span></summary>
+<p><b>Sample result</b> · A 20-minute errand fits the half hour. A 45-minute repair does not.</p>
+<p><b>Next test</b> · Time the whole trip and compare it with the original estimate.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
+<li><b>Garden</b> <code>garden</code> — Check which beds need cover before a frost.
+<div class="rating"><b>Example</b> · 1.0.2
+<p>The same cutoff may be wrong for another crop.</p>
+<details><summary>Why this rating? <span>(garden)</span></summary>
+<p><b>Sample result</b> · A current 3°C reading falls below the 4°C cutoff and prompts cover. A reading over 30 minutes old needs a new observation.</p>
+<p><b>Next test</b> · Check the sensor time and compare the decision with a grower’s crop-specific rule.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
+<li><b>Trading Floor</b> <code>trading-floor</code> — Reconcile a simulated trade ledger and flag stale quotes.
+<div class="rating"><b>Example</b> · 1.0.0
+<p>A simulated ledger can’t establish live positions or prices.</p>
+<details><summary>Why this rating? <span>(trading-floor)</span></summary>
+<p><b>Sample result</b> · The paper ledger reconciles 100 plus 12 to 112, flags a reported 124 and holds a stale quote.</p>
+<p><b>Next test</b> · Compare a paper ledger with an independent calculation including both a buy and a sell.</p>
+<small>Rigger maintainers · Reviewed 2026-12-24</small></details></div></li>
 </ul>
 <h3>Combine starters in a bundle</h3>
+<p>Check each starter separately. Bundles have no rating of their own.</p>
 <ul>
 <li><b>Solo Founder</b> <code>solo-founder</code> — Review margins, interviews, tests and campaign results in <a href="../#sample">one plan</a>.</li>
 <li><b>Independent print shop</b> <code>print-shop</code> — Check proofs, pack orders and draft return replies.</li>
 </ul>
 <h2 id="adopt">Use a Blueprint with your team</h2>
+<p>Before installing, try asking <q>$rigger Compare Content Team with our current review on the same draft.</q> Agree on the reader’s task and compare what each review caught.</p>
 <p>In Core 1.4, ask for a private copy. Review the preview before saving it. If you already saved Content Team on 1.3, use that copy.</p>
 <div class="command"><code>$rigger Install the Content Team Blueprint.</code><button hidden data-copy aria-live="polite">Copy</button></div>
 <p>Projects that share your local Rigger library can use the same copy. Choose a workspace and preview the skills and sources it needs. For example, after saving Content Team, try this in an existing workspace.</p>

@@ -14,7 +14,7 @@
 - [Disciplines and layered factories](https://granteagon.github.io/rigger/guide/disciplines/): A factory brings together the skills, sources and checks for recurring work.
 - [Shared memory](https://granteagon.github.io/rigger/guide/memory/): Shared memory lets you approve a decision once for selected jobs.
 - [Shared skills and sources](https://granteagon.github.io/rigger/guide/skills/): Rigger can reuse your existing skills without editing them.
-- [Blueprints](https://granteagon.github.io/rigger/guide/blueprints/): Find a workflow by job and try it with sample data.
+- [Blueprints](https://granteagon.github.io/rigger/guide/blueprints/): Find a workflow by job, see what the Blueprint Review Board tested and try a sample before using it with your team..
 - [The Rigger ecosystem](https://granteagon.github.io/rigger/guide/ecosystem/): Rigger connects the skills, sources and people a job needs.
 - [Updates and recovery](https://granteagon.github.io/rigger/guide/operations/): Check your installed version before you update.
 
