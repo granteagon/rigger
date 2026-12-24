@@ -7,14 +7,14 @@
 - [Rigger](https://granteagon.github.io/rigger/): Learn how Rigger combines your skills, sources and approved checks for recurring work.
 - [Quickstart](https://granteagon.github.io/rigger/guide/): Install Rigger and revise two social posts from one brief.
 
-## Core v1.1.0 documentation
+## Core v1.3.0 documentation
 
 - [Use Rigger with ChatGPT and Claude](https://granteagon.github.io/rigger/guide/assistants/): Use Rigger in an assistant that supports skills.
 - [Learning loops](https://granteagon.github.io/rigger/guide/learning/): To catch the same mistake next time, tell Rigger what to check and which jobs it applies to.
 - [Disciplines and layered factories](https://granteagon.github.io/rigger/guide/disciplines/): A factory brings together the skills, sources and checks for recurring work.
 - [Shared memory](https://granteagon.github.io/rigger/guide/memory/): Shared memory lets you approve a decision once for selected jobs.
 - [Shared skills and sources](https://granteagon.github.io/rigger/guide/skills/): Rigger can reuse your existing skills without editing them.
-- [Blueprints](https://granteagon.github.io/rigger/guide/blueprints/): A Blueprint gives you a workflow to try with sample data.
+- [Blueprints](https://granteagon.github.io/rigger/guide/blueprints/): Find a workflow by job and try it with sample data.
 - [The Rigger ecosystem](https://granteagon.github.io/rigger/guide/ecosystem/): Rigger connects the skills, sources and people a job needs.
 - [Updates and recovery](https://granteagon.github.io/rigger/guide/operations/): Check your installed version before you update.
 

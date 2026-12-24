@@ -1,0 +1,101 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "content-team",
+    "version": "1.0.0",
+    "core": {
+      "min": "1.3.0",
+      "before": "2.0.0"
+    },
+    "contract": 2,
+    "visibility": "private",
+    "workflow": {
+      "id": "draft-reader-journey",
+      "purpose": "Draft a page or guide around one reader decision. Return the copy, layout, evidence and separate Content and Design verdicts for the same revision."
+    },
+    "required": [
+      "content-editing",
+      "visual-design",
+      "product-verification",
+      "fresh-reader"
+    ],
+    "optional": [
+      "sales-review"
+    ],
+    "sources": {
+      "reader-brief": "Who arrives here, what do they already know, what do they do today and what decision should they be able to make? Which needs are observed and which are assumptions?",
+      "product-proof": "Which dated sources show current behavior, eligibility, costs and limits? Which claims or assets have been withdrawn?",
+      "design-reference": "Which brand, components, interaction states and accessibility expectations apply to this project?",
+      "reader-journey": "Which entry points, actions, destinations and companion materials belong to this review? What worked in the previous version or a comparable piece?"
+    },
+    "examples": [
+      "Which drafts can go to the owner for review? Use the recorded findings. For the meeting room, staff must confirm each request.",
+      "Room request, first draft. The largest words say 'Book instantly'. The reader thinks the room is reserved. The next screen only accepts a request.",
+      "Room request, revised. Lead with 'Request a meeting room'. Show 'Staff confirm by email' before 'Open request form'. The reader expects a request form and finds one. Both reviewers pass the same revision.",
+      "Sales brief. A coordinator already takes bookings by email. Why change? The form collects room, time and headcount together. Show the completed request. Keep the staff confirmation step visible. Avoid claiming time savings without measurements.",
+      "Pricing guide. The sixth card says 'Continue'. With the caption hidden the reader cannot tell that it opens plan comparison.",
+      "Try a second task. Can a newcomer follow a guide to change a delivery date, verify the new date and recover if the order has already shipped?"
+    ],
+    "verification": [
+      "Before drafting, Content and Design read the brief or earlier version separately. Compare the reader's goal with what draws attention first. Share one private brief with the revision, entry point, prior knowledge, intended outcome, what to keep, what to change and a plausible misunderstanding.",
+      "Before outlining, explain the product and benefit without the example. For an offer, Sales or Content names the user, buyer, current workaround and strongest objection. Compare the same job with and without the product. Show evidence for the difference, say when the workaround suffices and flag assumptions. Choose one next action and an observable result.",
+      "Content maps each section to what the visitor knows, the question they ask, the answer and evidence, and the question that follows. Show a complete example on the same object from starting state through action to visible result. Explain conditions before choices. Check direct arrivals, exceptions and recovery.",
+      "Before drafting, Content and Design pair each answer with its visual evidence. Plan headings, controls and reading order together using local components. Put the task and object in the most prominent words. The writer drafts the whole journey. The editor reads it aloud, checking for missing steps, unexplained terms and changes of subject.",
+      "After layout, compare the result with the brief and earlier version. Cover illustrations, examples and small labels. Quote the remaining words that explain the offer, why it matters and how the same job changes.",
+      "Design records the revision, date, dimensions and rendered views. On phone and desktop, transcribe the five largest messages in attention order, including competing artwork, or all if fewer. From those words alone, can a newcomer name the offer, benefit and next step? Check focus, contrast and keyboard order.",
+      "Cover supporting copy and art. Test every title in each group of cards or steps, including those beyond the first five. Record what the reader expects, then follow each action and compare the actual screen or result. Check alternative links, signed-out entry and one failure case.",
+      "A fresh reader sees only the finished work at its entry point. Ask what they would tell a colleague and what they would do next. For a guide, ask them to teach the task. Record their exact words and first hesitation before comparing with the brief. Label simulations as internal review. Keep this reading independent of the isolated title tests.",
+      "Product or QA ties each promise to dated evidence of shipped behavior, who acts, who sees the result and any plan, price or access limits. Distinguish samples and proposals from available features. Compare the page with any demo, share preview and final handout at reading size.",
+      "Content and Design each record pass or hold on the same revision. Log each hold, missing check, missing verdict, mistaken reading or defect as an open finding. Hold for any finding. Assign the first break, repair it and repeat affected checks on the new revision, with a fresh reading after a material change. Only a clear draft goes to the owner. Publication requires separate permission."
+    ],
+    "learning": "Compare the first misunderstanding before and after a repair. Try the change on a different task, record a counterexample and propose any reusable lesson for owner review."
+  },
+  "fixture": {
+    "schema": 1,
+    "blueprint": "content-team",
+    "version": "1.0.0",
+    "synthetic": true,
+    "authority": "draft-only",
+    "sources": [
+      "reader-brief",
+      "product-proof",
+      "design-reference",
+      "reader-journey"
+    ],
+    "needs_permission": {
+      "approver": "owner",
+      "action": "publication"
+    },
+    "rule": "at-most",
+    "metric": "open review findings",
+    "limit": 0,
+    "records": [
+      {
+        "item": "Room request v1 — instant booking claim and mistaken retelling",
+        "value": 2
+      },
+      {
+        "item": "Room request v2 — staff confirmation clear and both verdicts recorded",
+        "value": 0
+      },
+      {
+        "item": "Pricing guide — sixth title hides the destination",
+        "value": 1
+      },
+      {
+        "item": "Setup guide — Design reviewed an earlier revision",
+        "value": 1
+      }
+    ],
+    "expected": [
+      "Room request v2 — staff confirmation clear and both verdicts recorded"
+    ]
+  },
+  "credit": {
+    "blueprint": "content-team",
+    "version": "1.0.0",
+    "author": "Grant Eagon",
+    "origin": "Adapted from a product team's editorial and design review practice. All examples are fictional.",
+    "terms": "MIT. Copyright (c) 2026 Grant Eagon."
+  }
+}
