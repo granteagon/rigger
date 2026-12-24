@@ -12,7 +12,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 EXAMPLES = ROOT / "examples/workflows"
 REPO = "https://github.com/granteagon/rigger"
-STABLE = REPO + "/blob/v1.1.0/"
+STABLE = REPO + "/blob/v1.3.0/"
+CONTRIBUTING = REPO + "/blob/codex/launch/CONTRIBUTING.md"
 BASE = "https://granteagon.github.io/rigger/"
 
 
@@ -118,7 +119,7 @@ def page(out, route, title, description, content, public, *, image_alt):
 <a href="{REPO}">GitHub ↗</a>{action}</div></nav></header>
 <main id="main">{scene_library(content)}{content}</main>
 <footer class="wrap">{logo}<div class="links"><a href="{REPO}/releases">Releases</a>
-<a href="{STABLE}CONTRIBUTING.md">Contribute</a><a href="{rel}guide/">Core v1.1.0 docs</a></div></footer>
+<a href="{CONTRIBUTING}">Contribute</a><a href="{rel}guide/">Core v1.3.0 docs</a></div></footer>
 </body></html>""", encoding="utf-8")
 
 
@@ -238,10 +239,10 @@ def documentation(out, install, public):
             body = body.replace("{{social}}", social_team("learning/#packing"))
         body = commands(body)
         route = "guide/" if slug == "start" else f"guide/{slug}/"
-        page(out, route, f"{heading} · Rigger v1.1.0 docs", answer,
+        page(out, route, f"{heading} · Rigger v1.3.0 docs", answer,
              f"""<div class="wrap manual">
 <aside><a class="skip" href="#article">Skip chapter list</a>
-<div class="chapters" id="chapters"><p class="kicker">Docs / v1.1.0</p>{menu}</div></aside>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.3.0</p>{menu}</div></aside>
 <article class="chapter" id="article"><div class="row"><small>Docs / {i+1:02} of {len(GUIDES):02}</small><a class="jump" href="#chapters">All chapters ↓</a></div>
 <h1>{heading}</h1><p class="intro">{answer}</p>{body}
 <div class="row pager">{''.join(links)}</div></article></div>""", public,
@@ -258,6 +259,12 @@ def build(origin, public=False, *, account_guide=False):
     (out / "social").mkdir()
     for name in ("preview.js", "style.css", "rig.svg", "mark.svg", "launch.json", "content.json"):
         shutil.copyfile(HERE / name, out / name)
+    # Offer the reviewed starter to clients that support exchange before it ships in Core.
+    package = ROOT / "skills/rigger"
+    bundle = {field: json.loads((package / folder / "content-team.json").read_bytes())
+              for field, folder in (("manifest", "blueprints"), ("fixture", "fixtures"), ("credit", "credits"))}
+    (out / "content-team.json").write_text(json.dumps(bundle, indent=2, ensure_ascii=False) + "\n",
+                                           encoding="utf-8")
     readers = {
         "components": "Developers", "brand": "Brand teams", "garden": "Farmers",
         "printer": "3D printing enthusiasts", "network": "Home network builders",
@@ -344,7 +351,7 @@ def build(origin, public=False, *, account_guide=False):
 <h2>Who’s Rigger for?</h2><p class="intro"><a href="examples/components/">Developers</a> can check a release across three apps. <a href="#demo">Solo founders</a> can roll out a new price. See what a team set up for your work could do.</p></div>
 <div class="grid">{''.join(cards)}
 <div class="invite"><h3>Have a method worth sharing?</h3><p>Turn a check that saved you time into a <a href="guide/blueprints/">Blueprint</a>. Include a fictional example so someone else can try it safely.</p>
-<a href="{STABLE}CONTRIBUTING.md">Contribute a Blueprint ↗</a></div></div></section>""", public,
+<a href="{CONTRIBUTING}">Contribute a Blueprint ↗</a></div></div></section>""", public,
          image_alt="Rigger — AI workflows that learn from mistakes. A crane lifts a checklist and a megaphone.")
     if public:
         write_guides(origin, chapters, account_guide)
@@ -359,7 +366,7 @@ def write_guides(origin, chapters, account_guide):
 - [Rigger]({BASE}): Learn how Rigger combines your skills, sources and approved checks for recurring work.
 - [Quickstart]({BASE}guide/): Install Rigger and revise two social posts from one brief.
 
-## Core v1.1.0 documentation
+## Core v1.3.0 documentation
 
 {guide_links}
 

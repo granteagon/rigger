@@ -1,17 +1,59 @@
 Blueprints
-A Blueprint gives you a workflow to try with sample data. Preview the skills and sources you’ll need before you adopt it.
-<h2>Choose a starting point</h2>
-<table><thead><tr><th>What you have</th><th>What to ask for</th></tr></thead><tbody>
-<tr><td>One clear task</td><td>Give Rigger the task and source directly.</td></tr>
-<tr><td>An outcome that repeats</td><td>Use <code>$rigger setup</code> to describe it, browse starters or skip.</td></tr>
-<tr><td>Several related jobs</td><td>Preview the Blueprints together to see shared skills, missing sources and conflicts.</td></tr></tbody></table>
-<h2>Try the Solo Founder example</h2>
-<p>Ask what to tackle next. Rigger can turn margins, customer interviews, test results and campaign replies into <a href="../#sample">one action plan</a>. You can also use any one of these Blueprints on its own.</p>
-<pre>$rigger Show me the Solo Founder example. What needs my attention?</pre>
-<h2>Preview before you adopt</h2>
-<pre>$rigger I have an order export and a table reader. Can I preview packing and customer care together?</pre>
-<p>Both jobs can use your table reader. Customer care also needs a returns policy. Before you adopt either workflow, verify that the reader can open the export.</p>
-<p>Approval creates private definitions. It does not connect a service, run a job or subscribe you to future changes. When a starter changes, review the version, local edits and unresolved conflicts. Existing runs stay pinned.</p>
+Find a workflow by job and try it with sample data. Content Team helps you check whether readers understand a page and what happens next.
+<p><a href="#catalog">Browse all Blueprints</a> · <a href="#content-team">Try Content Team</a> · <a href="#adopt">Use one with your team</a></p>
+<h2 id="content-team">Try Content Team</h2>
+<p>“Book instantly” sounds like a confirmed reservation. But the form only sends a request. The revised page says “Request a meeting room” and explains that staff confirm by email.</p>
+<p>Ask <code>$rigger version</code> to check your copy.</p>
+<p><b>Core 1.3</b> · <a href="../../content-team.json" download>Download Content Team (JSON)</a> and attach it to your chat. Ask Rigger to preview the file for your private library. Review the changes and the <a href="https://github.com/granteagon/rigger/blob/codex/launch/LICENSE">MIT license</a> before saving a copy.</p>
+<p><b>Core 1.4 preview</b> · Ask for the built-in example.</p>
+<pre>$rigger Show me the Content Team example. Which draft can go to the owner, and why?</pre>
+<div class="answer"><b>What should pass?</b><p>Only the revised room request. A pricing guide hides where its sixth card leads. A setup guide has a Design review for an older draft. The demo counts recorded findings from a fictional review. It can’t tell what a real reader understood.</p></div>
+<h3>Review your own page</h3>
+<p>Bring a reader brief, current product evidence, design references and the paths readers take. Content and Design plan the questions in order. Sales checks the buyer’s strongest objection, or Content covers it if you have no Sales reviewer.</p>
+<p>Check the five largest messages on phone and desktop. Compare every title with what it opens. Ask a fresh reader to explain the offer and their next step. Verify each claim against the product. Content and Design must both pass the same revision. You decide whether to publish.</p>
+<h2 id="catalog">Choose a Blueprint</h2>
+<p>Ask <code>$rigger setup</code> to see what your installed version includes. These starters come with Core 1.3. <a href="#new">See what’s coming in 1.4</a>.</p>
+<h3>Write, sell and plan</h3>
+<ul>
+<li><b>Social Media Team</b> <code>social-media-team</code> — Draft launch posts and catch unsupported claims.</li>
+<li><b>Marketing</b> <code>marketing</code> — Pick campaigns to revisit based on qualified replies.</li>
+<li><b>Business Strategy</b> <code>business-strategy</code> — Check whether a new offer meets your margin target.</li>
+<li><b>Product Management</b> <code>product-management</code> — Spot a recurring question in interviews.</li>
+</ul>
+<h3>Build and support software</h3>
+<ul>
+<li><b>Engineering</b> <code>engineering</code> — See which changes still have failing tests.</li>
+<li><b>Engineering Department</b> <code>engineering-department</code> — Catch an API change that breaks a mobile app.</li>
+<li><b>SaaS Company</b> <code>saas-company</code> — Investigate a possible double charge and draft a reply.</li>
+</ul>
+<h3>Run a shop</h3>
+<ul>
+<li><b>Print Design</b> <code>print-design</code> — Compare two proofs against a minimum line width.</li>
+<li><b>Packing</b> <code>packing</code> — Count paid orders by size and color.</li>
+<li><b>Customer Care</b> <code>customer-care</code> — Draft a return reply or flag a missing purchase date.</li>
+</ul>
+<h3>Check a decision</h3>
+<ul>
+<li><b>Essentials</b> <code>essentials</code> — Choose an errand that fits the time available.</li>
+<li><b>Garden</b> <code>garden</code> — Check which beds need cover before a frost.</li>
+<li><b>Trading Floor</b> <code>trading-floor</code> — Reconcile a simulated trade ledger and flag stale quotes.</li>
+</ul>
+<h3>Combine starters in a bundle</h3>
+<ul>
+<li><b>Solo Founder</b> <code>solo-founder</code> — Review margins, interviews, tests and campaign results in <a href="../#sample">one plan</a>.</li>
+<li><b>Independent print shop</b> <code>print-shop</code> — Check proofs, pack orders and draft return replies.</li>
+</ul>
+<h2 id="new">New in the Core 1.4 preview</h2>
+<ul>
+<li><a href="#content-team"><b>Content Team</b></a> <code>content-team</code> — Check a page’s promise, reading order and next action.</li>
+<li><b>SaaS Startup</b> <code>saas-startup</code> — Match your skills to a task, from fixing a bug to planning a video ad.</li>
+</ul>
+<h2 id="adopt">Use a Blueprint with your team</h2>
+<p>In Core 1.4, ask for a private copy. Review the preview before saving it. If you already saved Content Team on 1.3, use that copy.</p>
+<pre>$rigger Install the Content Team Blueprint.</pre>
+<p>Projects that share your local Rigger library can use the same copy. Choose a workspace and preview the skills and sources it needs. For example, after saving Content Team, try this in an existing workspace.</p>
+<pre>$rigger Preview my local Content Team Blueprint in this workspace. Which skills and sources are missing?</pre>
+<p>Review conflicts and local edits before approving. Adoption saves a private workflow. It won’t connect services or start a job. Each team chooses when to upgrade. Earlier runs keep their original version.</p>
 <h2>Share a method with someone else</h2>
-<p>Export a draft. Replace private sources with questions. Add a fictional example the recipient can try offline. Review the bundle, attribution and redistribution rights. Publication needs separate approval.</p>
-<p><a href="@skills/rigger/references/starters.md">Starter catalog</a> · <a href="@skills/rigger/references/exchange.md">Exchange guide</a> · <a href="@CONTRIBUTING.md">Contribute a Blueprint</a></p>
+<p>Replace private sources with questions and include an invented example. Check the whole export, attribution and reuse terms before deciding who can receive it.</p>
+<p><a href="@skills/rigger/references/exchange.md">Exchange guide</a> · <a href="https://github.com/granteagon/rigger/blob/codex/launch/CONTRIBUTING.md">Contribute a Blueprint</a></p>

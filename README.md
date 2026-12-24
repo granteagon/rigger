@@ -35,6 +35,8 @@ Your answer sets both the billing terms and the reply Support sends. After you a
 
 ## Getting started
 
+[Browse all Blueprints](skills/rigger/references/starters.md) · [Try Content Team](skills/rigger/references/starters.md#content-team)
+
 ### One brief. Your first social posts.
 
 **Without Rigger**, you pick the skills, connect your tools and brief Strategy, Brand, Marketing, Ad Production and Social Media. Change the angle and you’re back in every chat.
@@ -127,7 +129,7 @@ Group related factories under a **discipline**. Use a **workspace** to connect t
 
 In the [price change example](site/launch.json), five jobs use one review skill to check the same offer. The budget review never receives the price. [Compare the reviews](https://granteagon.github.io/rigger/guide/disciplines/).
 
-Ask `$rigger structure` to inspect your setup. [Explore a workspace](skills/rigger/references/workspaces.md) · [Share a decision](skills/rigger/references/shared-knowledge.md) · [Browse all Blueprints](skills/rigger/references/starters.md) · [Try Content Team](skills/rigger/references/starters.md#content-team)
+Ask `$rigger structure` to inspect your setup. [Explore a workspace](skills/rigger/references/workspaces.md) · [Share a decision](skills/rigger/references/shared-knowledge.md)
 
 ### Share a lesson with your team
 

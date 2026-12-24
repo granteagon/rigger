@@ -2,6 +2,12 @@
 
 Rigger helps your AI assistant use several skills on one job. It remembers the checks you approve so you don’t have to explain them again.
 
+## Find a Blueprint
+
+[Browse the starter catalog](../skills/rigger/references/starters.md) for individual workflows and bundles. Ask `$rigger setup` what your installed version includes. Use **Social Media Team** for launch posts and **Content Team** to check whether readers understand a page and its next step.
+
+[Try Content Team](../skills/rigger/references/starters.md#content-team) in Core 1.4. The sample catches a promise of instant booking on a page that only takes requests. Try the example first, then preview the skills and sources your workspace would need.
+
 ## Your first social posts
 
 **Without Rigger**, you find the skills, connect your tools and brief each specialist. A new opening means another round of instructions to every writer and designer.

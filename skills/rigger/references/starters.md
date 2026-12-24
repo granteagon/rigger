@@ -7,7 +7,7 @@ Run `python3 -I -B "<skill-directory>/scripts/examples.py" print-shop`. Substitu
 | Starter | What you get from the sample |
 | --- | --- |
 | Business Strategy · `business-strategy` | Pickup meets the margin floor. Rush delivery falls short. |
-| Content Team · `content-team` | Compare a promise of instant booking with what the request form actually does. |
+| [Content Team](#content-team) · `content-team` | Compare a promise of instant booking with what the request form actually does. |
 | Customer Care · `customer-care` | Draft a reply for an eligible return and hold one with a missing purchase date. |
 | Engineering Department · `engineering-department` | Catch an API change that breaks a mobile client even when both test suites pass. |
 | Engineering · `engineering` | Navigation is ready for review. Search has two failing checks. |
@@ -32,6 +32,8 @@ Run `python3 -I -B "<skill-directory>/scripts/examples.py" print-shop`. Substitu
 The print shop combines `print-design`, `packing` and `customer-care`. Try each alone or pass several names together. Overlapping bundles reuse each component once. Different workflows can share a reader without sharing permission to read real data.
 
 ## Content Team
+
+Bundled from Core 1.4. Run `python3 -I -B "<skill-directory>/scripts/examples.py" content-team` or ask in chat.
 
 > $rigger Show me the Content Team example. Which draft can go to the owner, and why?
 

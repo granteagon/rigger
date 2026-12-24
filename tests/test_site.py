@@ -431,7 +431,17 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(len(doc.find("a", **{"aria-current": "page"})), 1)
                 self.assertTrue(doc.find("button"))
                 self.assertNotRegex(html, r"\{\{|href=\"@|<pre>")
-                self.assertIn("v1.1.0", html)
+                self.assertIn("v1.3.0", html)
+            if route == "/rigger/guide/blueprints/":
+                scripts = SITE["ROOT"] / "skills/rigger/scripts"
+                catalog = json.loads(subprocess.check_output(
+                    [sys.executable, "-I", "-B", scripts / "setup.py", "options"]))["starters"]
+                self.assertCountEqual(re.findall(r"<li>.*?<code>([a-z-]+)</code>", html), catalog)
+                starters = (scripts.parent / "references/starters.md").read_text()
+                self.assertCountEqual(re.findall(r" · `([a-z-]+)`", starters), catalog)
+                self.assertTrue(doc.find("a", href="../../content-team.json"))
+                self.assertIn("Core 1.3", html)
+                self.assertIn("Core 1.4", html)
             if route == "/rigger/guide/":
                 self.assertLess(html.index("npx skills add"), html.index(SITE["PROMPT"]))
                 self.assertTrue(doc.find("h2", id="results"))
@@ -538,6 +548,17 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(url.netloc, urlsplit(BASE).netloc)
                 self.assertTrue(url.path.startswith("/rigger/"))
                 if tag == "a":
+                    if url.path == "/rigger/content-team.json":
+                        media, data = get(url.path)
+                        self.assertTrue(media.startswith("application/json"))
+                        bundle = json.loads(data)
+                        package = SITE["ROOT"] / "skills/rigger"
+                        self.assertEqual(set(bundle), {"manifest", "fixture", "credit"})
+                        for key, directory in (("manifest", "blueprints"), ("fixture", "fixtures"),
+                                               ("credit", "credits")):
+                            source = package / directory / "content-team.json"
+                            self.assertEqual(bundle[key], json.loads(source.read_bytes()))
+                        continue
                     if url.path == "/rigger/content.json":
                         layout = json.loads(get(url.path)[1])
                         self.assertEqual(layout, json.loads((SITE["HERE"] / "content.json").read_text()))
