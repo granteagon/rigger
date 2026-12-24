@@ -14,7 +14,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 EXAMPLES = ROOT / "examples/workflows"
 REPO = "https://github.com/granteagon/rigger"
-STABLE = REPO + "/blob/v1.4.0/"
+CORE_VERSION = json.loads((ROOT / "skills/rigger/core.json").read_text())["version"]
+STABLE = f"{REPO}/blob/v{CORE_VERSION}/"
 CONTRIBUTING = REPO + "/blob/codex/launch/CONTRIBUTING.md"
 BASE = "https://granteagon.github.io/rigger/"
 
@@ -121,7 +122,7 @@ def page(out, route, title, description, content, public, *, image_alt):
 <a href="{REPO}">GitHub ↗</a>{action}</div></nav></header>
 <main id="main">{scene_library(content)}{content}</main>
 <footer class="wrap">{logo}<div class="links"><a href="{REPO}/releases">Releases</a>
-<a href="{CONTRIBUTING}">Contribute</a><a href="{rel}guide/">Core v1.4.0 docs</a></div></footer>
+<a href="{CONTRIBUTING}">Contribute</a><a href="{rel}guide/">Core v{CORE_VERSION} docs</a></div></footer>
 </body></html>""", encoding="utf-8")
 
 
@@ -262,6 +263,7 @@ def documentation(out, install, public):
             links.append(chapter_link(nxt, chapters[nxt][0] + " →"))
         else:
             links.append('<a href="../../#examples">Explore examples →</a>')
+        body = body.replace("{{version}}", CORE_VERSION)
         body = body.replace('href="@', f'href="{STABLE}')
         body = body.replace("{{install}}", command(install)).replace("{{task}}", starter())
         if slug == "blueprints":
@@ -270,10 +272,10 @@ def documentation(out, install, public):
             body = body.replace("{{social}}", social_team("learning/#packing"))
         body = commands(body)
         route = "guide/" if slug == "start" else f"guide/{slug}/"
-        page(out, route, f"{heading} · Rigger v1.4.0 docs", answer,
+        page(out, route, f"{heading} · Rigger v{CORE_VERSION} docs", answer,
              f"""<div class="wrap manual">
 <aside><a class="skip" href="#article">Skip chapter list</a>
-<div class="chapters" id="chapters"><p class="kicker">Docs / v1.4.0</p>{menu}</div></aside>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v{CORE_VERSION}</p>{menu}</div></aside>
 <article class="chapter" id="article"><div class="row"><small>Docs / {i+1:02} of {len(GUIDES):02}</small><a class="jump" href="#chapters">All chapters ↓</a></div>
 <h1>{heading}</h1><p class="intro">{answer}</p>{body}
 <div class="row pager">{''.join(links)}</div></article></div>""", public,
@@ -397,7 +399,7 @@ def write_guides(origin, chapters, account_guide):
 - [Rigger]({BASE}): Learn how Rigger combines your skills, sources and approved checks for recurring work.
 - [Quickstart]({BASE}guide/): Install Rigger and revise two social posts from one brief.
 
-## Core v1.4.0 documentation
+## Core v{CORE_VERSION} documentation
 
 {guide_links}
 

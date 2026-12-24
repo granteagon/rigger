@@ -1,5 +1,11 @@
 # Rigger changes
 
+## 1.4.1 (Unreleased)
+
+- The [manual installation guide](docs/install.md#by-hand) now explains how to replace an existing copy and restore it if verification fails. [Contributors](CONTRIBUTING.md#check-the-cutoff) can try a failing example and fix it before opening a pull request.
+- Content Team 1.0.0 earned **Verified by Rigger** at the **Validated** level for Rigger’s Markdown guides. In [the trial](docs/content-team-trial.md), we restored an installation with a local file intact. The readers were AI simulations. Human comprehension and use on another project remain untested.
+- No migration from 1.4.0 is required. Factory contract 2, Blueprint schema 1 and pinned versions stay unchanged. [Rolling back to 1.4.0](docs/updates.md#moving-from-140) restores the earlier Experimental rating.
+
 ## 1.4.0 (2026-12-24)
 
 - Check the [Blueprint Review Board’s decisions](skills/rigger/references/blueprint-review.md) before choosing a starter. All 15 have version-specific reviews. Content Team and Social Media Team are Experimental. The other 13 are Examples. None has earned verification yet.

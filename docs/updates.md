@@ -4,7 +4,7 @@ Run `$rigger version` first. **Core** is the installed skill. A **factory** is o
 
 - [Update Core](#replace-core) or [undo a Core update](#undo-a-core-update).
 - [Upgrade or restore one factory](#upgrade-one-factory) in its checkout.
-- [Check your starting version](#version-notes) before switching versions. Core 1.4.0 supports factory contract 2.
+- [Check your starting version](#version-notes) before switching versions. Core 1.4.1 supports factory contract 2.
 
 ## Check without installing
 
@@ -58,6 +58,12 @@ To undo the latest change or recover an interruption, run `$rigger upgrade --rol
 ## Version notes
 
 Start at your installed version and check each intervening release. Back up private state, including `~/.rigger/tasks/`, `~/.rigger/setup/`, `~/.rigger/workspaces/` and `~/.rigger/blueprints/`. Keep pinned selections and history intact. No factory migration is required for these Core updates.
+
+### Moving from 1.4.0
+
+[Preview the Core update](#replace-core) to 1.4.1. Content Team stays at 1.0.0. Its [Validated rating](content-team-trial.md) covers Rigger’s Markdown guides. No factory migration is needed.
+
+[Rolling Core back](#undo-a-core-update) restores the Experimental rating in 1.4.0. For a manual replacement, [restore your backup](install.md#by-hand).
 
 ### Moving from 1.3.0
 

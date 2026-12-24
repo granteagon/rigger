@@ -19,7 +19,7 @@ Choose your assistant if prompted. Open a fresh session.
 
 ## Check the installation
 
-Ask **Codex** for `$rigger version` or **Claude Code** for `/rigger version`. The offline check reports the installed Core version and, when available, the selected factory format. For a copy from tag `v1.4.0`, expect Core 1.4.0.
+Ask **Codex** for `$rigger version` or **Claude Code** for `/rigger version`. The offline check reports the installed Core version and, when available, the selected factory format. For a copy from tag `v1.4.1`, expect Core 1.4.1.
 
 If Rigger is missing, [check the client folder](#choose-a-client). Confirm that it contains the complete skill, including `SKILL.md`, `core.json`, `scripts/` and `references/`. Restart the session in the intended project and try again.
 

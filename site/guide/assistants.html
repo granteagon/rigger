@@ -9,7 +9,7 @@ Use Rigger in an assistant that supports skills. Choose Codex or Claude Code for
 <pre>/rigger version</pre>
 <p>Look for the Core version and factory contract. If Rigger is missing, check which client you selected. Restart that client. Try again. <a href="@docs/install.md">Manual installation and troubleshooting</a></p>
 <h2>ChatGPT and Claude on the web</h2>
-<p>Web workspaces need a separate installation. If yours supports custom skills, review the <a href="https://github.com/granteagon/rigger/tree/v1.4.0/skills/rigger">complete Rigger folder</a>. Keep its scripts, references, fixtures and Blueprints together. To create the ZIP, run this command in the <code>skills</code> directory of a trusted checkout.</p>
+<p>Web workspaces need a separate installation. If yours supports custom skills, review the <a href="https://github.com/granteagon/rigger/tree/v{{version}}/skills/rigger">complete Rigger folder</a>. Keep its scripts, references, fixtures and Blueprints together. To create the ZIP, run this command in the <code>skills</code> directory of a trusted checkout.</p>
 <pre>zip -r rigger.zip rigger</pre>
 <dl><dt>ChatGPT</dt><dd>Open Skills, choose Add, then upload the skill from your computer. After the scan, select Rigger with <code>@</code> in a new chat. <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">ChatGPT skill settings</a></dd>
 <dt>Claude</dt><dd>Enable code execution if your workspace permits it. Open Skills, choose the upload option, add the ZIP and enable Rigger. Ask Claude to use Rigger by name. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude skill settings</a></dd></dl>
