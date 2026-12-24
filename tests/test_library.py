@@ -27,6 +27,31 @@ class LibraryTest(WorkspaceCase):
             self.assertFalse(preview["workspace_changed"])
         return self.exchange(*args, "--apply", preview["digest"], data=data, **kwargs)
 
+    def test_content_team_preview_install_and_demo(self):
+        key = "content-team"
+        self.assertIn(key, self.exchange("search", "content team")["bundled"])
+        self.assertIn(key, self.call("options", script="setup")["starters"])
+        entry = self.exchange("show", key)["blueprints"][0]
+        demo = entry["example"]
+        self.assertEqual(len(demo["first"]["held"]), 3)
+        self.assertEqual(len(demo["first"]["draft"]), 1)
+        self.assertTrue(demo["first"]["draft"][0].startswith("Room request v2"))
+        self.assertFalse(demo["action_authorized"])
+        self.assertEqual(entry["credit"]["version"], entry["manifest"]["version"])
+        self.exchange("install", key)
+        self.assertFalse(self.root.exists())
+        self.apply("install", key)
+        self.assertEqual(self.exchange("demo", key), demo)
+        self.assertEqual(self.exchange("show", key, "--local")["blueprints"], [entry])
+        self.assertFalse(self.exchange("use", key)["ready"])
+        plan = entry["manifest"]
+        inventory = {"connections": list(plan["sources"]),
+                     "skills": {role: "example-" + role for role in plan["required"]}}
+        preview = self.exchange("use", key, data=inventory)
+        self.assertTrue(preview["ready"])
+        self.assertEqual(preview["missing_optional"], ["sales-review"])
+        self.assertFalse((self.root / "workspaces").exists())
+
     def test_discovery_and_install_are_explicit(self):
         found = self.exchange("browse")
         self.assertEqual(found["local"], {})

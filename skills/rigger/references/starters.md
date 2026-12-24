@@ -6,20 +6,42 @@ Run `python3 -I -B "<skill-directory>/scripts/examples.py" print-shop`. Substitu
 
 | Starter | What you get from the sample |
 | --- | --- |
-| Essentials · `essentials` | A 20-minute errand fits. A 45-minute repair exceeds the time available. |
-| Engineering · `engineering` | Navigation is ready for review. Search has two failing checks. |
-| Marketing · `marketing` | The workshop invitation clears five qualified replies. Outreach stays on hold. |
 | Business Strategy · `business-strategy` | Pickup meets the margin floor. Rush delivery falls short. |
+| Content Team · `content-team` | Compare a promise of instant booking with what the request form actually does. |
+| Customer Care · `customer-care` | Draft a reply for an eligible return and hold one with a missing purchase date. |
+| Engineering Department · `engineering-department` | Catch an API change that breaks a mobile client even when both test suites pass. |
+| Engineering · `engineering` | Navigation is ready for review. Search has two failing checks. |
+| Essentials · `essentials` | A 20-minute errand fits. A 45-minute repair exceeds the time available. |
+| Marketing · `marketing` | The workshop invitation clears five qualified replies. Outreach stays on hold. |
+| Packing · `packing` | Count paid shirts by size and color. Leave unpaid and shipped orders out. |
+| Print Design · `print-design` | Check which proof meets a minimum line width of 300 microns. |
 | Product Management · `product-management` | Pickup timing comes up in four interviews and merits a closer look. |
 | SaaS Company · `saas-company` | Investigate a double-charge report, draft a Support reply and hand the open question to Engineering. |
+| SaaS Startup · `saas-startup` | Match skills to a bug fix and a video ad. Hold distribution until a task matches. |
+| Sensor-informed garden · `garden` | With frost forecast, propose covering east bed seedlings. Request a new west bed reading. |
 | Social Media Team · `social-media-team` | Draft two launch posts. Find the claim the brief cannot support. |
-| Engineering Department · `engineering-department` | Catch an API change that breaks a mobile client even when both test suites pass. |
 | Trading Floor · `trading-floor` | Reconcile a paper ledger. Find a duplicate fill and a stale quote. |
+
+## Bundles
+
+| Bundle | What you get from the sample |
+| --- | --- |
 | Solo Founder · `solo-founder` | Combine strategy, product, engineering and marketing. Choose just the pieces you want. |
 | Independent print shop · `print-shop` | Compare two proofs, pick paid shirts and draft a return reply. |
-| Sensor-informed garden · `garden` | With frost forecast, propose covering east bed seedlings. Request a new west bed reading. |
 
 The print shop combines `print-design`, `packing` and `customer-care`. Try each alone or pass several names together. Overlapping bundles reuse each component once. Different workflows can share a reader without sharing permission to read real data.
+
+## Content Team
+
+> $rigger Show me the Content Team example. Which draft can go to the owner, and why?
+
+The [offline example](../fixtures/content-team.json) uses invented review findings. “Book instantly” makes a reader think the room is theirs. The form only takes a request. The revised page says “Request a meeting room” and explains that staff confirm by email. Only this revision has zero open findings. A vague sixth card and a Design review of an older revision hold the other two guides. The demo counts supplied findings. Real reviewers still have to inspect the page.
+
+To use the [workflow](../blueprints/content-team.json), preview `content-team` in the intended workspace. Bring a reader brief, product evidence, design references and the paths readers take. Match skills for editing, visual design, product verification and a fresh reading. Sales review is optional. Content answers buyer objections when Sales is absent.
+
+After adoption, ask Rigger to use `draft-reader-journey` on one page. Map each reader question to an answer and evidence. Compare the five largest messages on phone and desktop, test every title against its destination and record a fresh reader’s explanation. Content and Design must both pass the same revision. The owner decides whether to publish.
+
+[Preview a private copy or workspace change](exchange.md) · [Credit and terms](../credits/content-team.json)
 
 ## “I clicked twice. Was I charged twice?”
 

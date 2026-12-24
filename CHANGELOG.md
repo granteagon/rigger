@@ -1,6 +1,8 @@
 # Rigger changes
 
-## 1.4.0 (2026-12-22)
+## 1.4.0 (unreleased)
+
+- [Try Content Team](skills/rigger/references/starters.md#content-team) before you publish a page. See why “Book instantly” misleads a reader when staff still have to confirm the request. Review the draft with Content and Design before deciding what to publish.
 
 - Ask Rigger to find a Blueprint for a video ad. [Browse the library](skills/rigger/references/exchange.md), try an example, install a local copy and adjust its checks. Review a portable copy before sharing it. Uninstalling leaves existing workspaces and their history intact.
 - [Start a SaaS project](skills/rigger/references/profiles.md) with a brief. Choose which skills to reuse for each task. Rigger checks those choices against the next project's available skills. Personal choices stay out of shared copies.

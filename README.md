@@ -127,7 +127,7 @@ Group related factories under a **discipline**. Use a **workspace** to connect t
 
 In the [price change example](site/launch.json), five jobs use one review skill to check the same offer. The budget review never receives the price. [Compare the reviews](https://granteagon.github.io/rigger/guide/disciplines/).
 
-Ask `$rigger structure` to inspect your setup. [Explore a workspace](skills/rigger/references/workspaces.md) · [Share a decision](skills/rigger/references/shared-knowledge.md) · [Browse Blueprints](skills/rigger/references/blueprints.md)
+Ask `$rigger structure` to inspect your setup. [Explore a workspace](skills/rigger/references/workspaces.md) · [Share a decision](skills/rigger/references/shared-knowledge.md) · [Browse all Blueprints](skills/rigger/references/starters.md) · [Try Content Team](skills/rigger/references/starters.md#content-team)
 
 ### Share a lesson with your team
 

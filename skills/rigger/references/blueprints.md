@@ -4,6 +4,8 @@ A Blueprint is an optional, versioned workflow template. Start ordinary tasks im
 
 For portable bundles, local library versions or a reviewed export from one workflow, use [private Blueprint exchange](exchange.md).
 
+[Browse all starters and bundles](starters.md) or [try Content Team](starters.md#content-team) to check whether a page delivers what its headings promise.
+
 ## Try it
 
 > Rigger, preview the packing and customer care Blueprints together. I already have a table reader and an order export. What else would I need?
