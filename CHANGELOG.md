@@ -1,6 +1,6 @@
 # Rigger changes
 
-## 1.4.1 (Unreleased)
+## 1.4.1 (2026-12-24)
 
 - The [manual installation guide](docs/install.md#by-hand) now explains how to replace an existing copy and restore it if verification fails. Contributors can [run the working example](CONTRIBUTING.md#start-from-a-working-example), then break it and fix it before opening a pull request.
 - Content Team 1.0.0 earned **Verified by Rigger** at the **Validated** level for Rigger’s Markdown guides. In [the trial](docs/content-team-trial.md), we restored an installation with a local file intact. The readers were AI simulations. Human comprehension and use on another project remain untested.
