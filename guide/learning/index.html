@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learning loops · Rigger v1.3.0 docs</title>
+<title>Learning loops · Rigger v1.4.0 docs</title>
 <meta name="description" content="To catch the same mistake next time, tell Rigger what to check and which jobs it applies to. Rigger saves the rule only if you approve it.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://granteagon.github.io/rigger/guide/learning/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rigger">
 <meta property="og:url" content="https://granteagon.github.io/rigger/guide/learning/">
-<meta property="og:title" content="Learning loops · Rigger v1.3.0 docs">
+<meta property="og:title" content="Learning loops · Rigger v1.4.0 docs">
 <meta property="og:description" content="To catch the same mistake next time, tell Rigger what to check and which jobs it applies to. Rigger saves the rule only if you approve it.">
 <meta property="og:image" content="https://granteagon.github.io/rigger/social/guide-learning.png">
 <meta property="og:image:type" content="image/png">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rigger docs, chapter 03 — Learning loops">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Learning loops · Rigger v1.3.0 docs">
+<meta name="twitter:title" content="Learning loops · Rigger v1.4.0 docs">
 <meta name="twitter:description" content="To catch the same mistake next time, tell Rigger what to check and which jobs it applies to. Rigger saves the rule only if you approve it.">
 <meta name="twitter:image" content="https://granteagon.github.io/rigger/social/guide-learning.png">
 <meta name="twitter:image:alt" content="Rigger docs, chapter 03 — Learning loops">
@@ -30,7 +30,7 @@
 <a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
 <main id="main"><div class="wrap manual">
 <aside><a class="skip" href="#article">Skip chapter list</a>
-<div class="chapters" id="chapters"><p class="kicker">Docs / v1.3.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/" aria-current="page">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.4.0</p><a href="../">Quickstart</a><a href="../assistants/">Use Rigger with ChatGPT and Claude</a><a href="../learning/" aria-current="page">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
 <article class="chapter" id="article"><div class="row"><small>Docs / 03 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
 <h1>Learning loops</h1><p class="intro">To catch the same mistake next time, tell Rigger what to check and which jobs it applies to. Rigger saves the rule only if you approve it.</p><h2>Turn one correction into a check</h2>
 <p>Suppose you change a button style that several pages share. The tests pass, but you still want to see the button.</p>
@@ -53,7 +53,7 @@
 <tr><td>12 paid</td><td>Pack</td><td><b>Send for proof</b></td></tr>
 <tr><td>18 paid</td><td>Pack</td><td><b>Send for proof</b></td></tr>
 <tr><td>20 unpaid</td><td>Hold</td><td>Hold</td></tr></tbody></table>
-<p>Only the two orders that needed proofs changed. Both agents sent the two standard orders to packing. The <a href="https://github.com/granteagon/rigger/blob/v1.3.0/examples/learning-study/cases.json">orders</a> and <a href="https://github.com/granteagon/rigger/blob/v1.3.0/examples/learning-study/observed.json">recorded replies</a> show all six decisions.</p>
+<p>Only the two orders that needed proofs changed. Both agents sent the two standard orders to packing. The <a href="https://github.com/granteagon/rigger/blob/v1.4.0/examples/learning-study/cases.json">orders</a> and <a href="https://github.com/granteagon/rigger/blob/v1.4.0/examples/learning-study/observed.json">recorded replies</a> show all six decisions.</p>
 <h3>How many decisions matched the answer key?</h3>
 <table><thead><tr><th>Queue</th><th>Before</th><th>With feedback</th></tr></thead><tbody>
 <tr><td>Component review</td><td>4 of 6 correct</td><td>6 of 6 correct</td></tr>
@@ -63,7 +63,7 @@
 <h2>Replay the recorded answers</h2>
 <p>From the root of a Rigger checkout, run this command. It checks saved answers without calling a model.</p>
 <div class="command"><code>python3 -I -B examples/learning-study/replay.py</code><button hidden data-copy aria-live="polite">Copy</button></div>
-<p>Compare component reviews before and after approval (c0 and c1). For packing, compare p0 and p1, then check p2 after withdrawal. The errands (e0 and e1) should stay the same. <a href="https://github.com/granteagon/rigger/blob/v1.3.0/examples/learning-study/README.md">Read the protocol and limitations</a>.</p>
+<p>Compare component reviews before and after approval (c0 and c1). For packing, compare p0 and p1, then check p2 after withdrawal. The errands (e0 and e1) should stay the same. <a href="https://github.com/granteagon/rigger/blob/v1.4.0/examples/learning-study/README.md">Read the protocol and limitations</a>.</p>
 <h2 id="editorial">How we use Rigger to write about Rigger</h2>
 <p>Our editor used Humanizer to check this guide before Design reviewed the layout. Here’s how the opening changed.</p>
 <dl><dt>First draft</dt><dd>Fixing a draft changes that draft. To change the next review, decide which part of the correction should apply again.</dd>
@@ -76,5 +76,5 @@
 
 <div class="row pager"><a href="../assistants/">← Use Rigger with ChatGPT and Claude</a><a href="../disciplines/">Disciplines and layered factories →</a></div></article></div></main>
 <footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
-<a href="https://github.com/granteagon/rigger/blob/codex/launch/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.3.0 docs</a></div></footer>
+<a href="https://github.com/granteagon/rigger/blob/codex/launch/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.4.0 docs</a></div></footer>
 </body></html>
