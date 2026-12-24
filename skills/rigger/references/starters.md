@@ -14,7 +14,7 @@ The [Blueprint Review Board](blueprint-review.md) found 13 synthetic Examples an
 | Engineering Department · `engineering-department` | Example | Catch an API change that breaks a mobile client even when both test suites pass. |
 | Engineering · `engineering` | Example | Navigation is ready for review. Search has two failing checks. |
 | Essentials · `essentials` | Example | A 20-minute errand fits. A 45-minute repair exceeds the time available. |
-| Marketing · `marketing` | Example | The workshop invitation clears five qualified replies. Outreach stays on hold. |
+| Marketing · `marketing` | Example | The workshop invitation clears the five-reply threshold. The product update falls short. Outreach still needs approval. |
 | Packing · `packing` | Example | Count paid shirts by size and color. Leave unpaid and shipped orders out. |
 | Print Design · `print-design` | Example | Check which proof meets a minimum line width of 300 microns. |
 | Product Management · `product-management` | Example | Pickup timing comes up in four interviews and merits a closer look. |
