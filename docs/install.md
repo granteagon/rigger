@@ -1,6 +1,6 @@
 # Install Rigger
 
-Install the skill once for yourself or add it to a single project. A version check tells you which copy your assistant found without starting a job.
+Install the skill once for yourself or add it to a single project. A version check tells you which version your assistant loaded without starting a job.
 
 Already installed? [Update or roll back Rigger](updates.md). For a manual copy, [install by hand](#by-hand).
 
@@ -35,14 +35,16 @@ Local checkpoints, workspaces and maintenance need Python 3.9 or newer and a pri
 
 ## By hand
 
-Clone Rigger separately. Check out the [release tag](https://github.com/granteagon/rigger/releases) you want. For a project install, run these commands in the target project after replacing `/path/to/rigger` with the clone location.
+Clone Rigger separately. Check out the [release tag](https://github.com/granteagon/rigger/releases) you want. If you’re replacing a manual copy, back up the complete package, installer record (if present) and private data. Move the old folder outside the assistant’s skill directories. Keep it until you’ve verified the replacement. If verification fails, move the new folder aside and restore both the old package and its matching installer record.
+
+For a project install, run these commands in the target project after replacing `/path/to/rigger` with the clone location.
 
 ```sh
 mkdir -p .agents/skills
 test ! -e .agents/skills/rigger && cp -R /path/to/rigger/skills/rigger .agents/skills/
 ```
 
-An existing folder stops the copy. Compare the full installation before [updating](updates.md). For another client, copy the complete folder to its skill directory. If you used `code-factory-builder`, reinstall under the new name. [Check the installation](#check-the-installation) in a fresh session.
+An existing folder stops the copy. Check the destination before trying again. For another client, copy the complete folder to its skill directory. If you used `code-factory-builder`, reinstall under the new name. [Check the installation](#check-the-installation) in a fresh session.
 
 ## Versions and update notices
 

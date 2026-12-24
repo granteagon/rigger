@@ -6,7 +6,7 @@ Share one job another team can repeat. Include an offline example that shows whe
 
 ## Start from a working example
 
-Use Python 3.9 or newer in a trusted Rigger checkout. From the repository root, copy the [template](examples/blueprint-template) into a new folder. If `submissions/library` already exists, use a fresh checkout.
+Use Python 3.9 or newer in a trusted Rigger checkout. From the repository root, copy the [library example files](examples/blueprint-template) into a new folder. If `submissions/library` already exists, use a fresh checkout.
 
 ```sh
 mkdir -p submissions

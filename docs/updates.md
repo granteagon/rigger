@@ -8,7 +8,9 @@ Run `$rigger version` first. **Core** is the installed skill. A **factory** is o
 
 ## Check without installing
 
-From Core 0.2.0, `$rigger check` compares your copy with the latest stable release. It reports differences, installer conflicts and compatibility. For an offline check, use `$rigger version`.
+**Installed version** — `$rigger version` reads your copy offline.
+
+**Available release** — From Core 0.2.0, `$rigger check` contacts GitHub to compare your copy with the latest stable release. It reports differences, installer conflicts and compatibility.
 
 Checks and updates contact public GitHub endpoints anonymously. GitHub can see your IP address. Rigger sends no project data, instructions or credentials. If a check fails or hits a rate limit, keep the current copy and retry later. Development builds without a matching release cannot be verified automatically.
 
