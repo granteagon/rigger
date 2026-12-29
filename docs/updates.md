@@ -4,7 +4,7 @@ Run `$rigger version` first. **Core** is the installed skill. A **factory** is o
 
 - [Update Core](#replace-core) or [undo a Core update](#undo-a-core-update).
 - [Upgrade or restore one factory](#upgrade-one-factory) in its checkout.
-- [Check your starting version](#version-notes) before switching versions. Core 1.5.0 supports factory contract 2.
+- [Check your starting version](#version-notes) before switching versions. Core 1.5.1 supports factory contract 2.
 
 ## Check without installing
 
@@ -14,7 +14,7 @@ Run `$rigger version` first. **Core** is the installed skill. A **factory** is o
 
 Checks and updates contact public GitHub endpoints anonymously. GitHub can see your IP address. Rigger sends no project data, instructions or credentials. If a check fails or hits a rate limit, keep the current copy and retry later. Development builds without a matching release cannot be verified automatically.
 
-Weekly reminders are off by default. With Unix `fcntl` locking, `$rigger notices on` checks during ordinary use at most once a week and shows a new release once. Network errors skip the reminder. Nothing runs in the background. `$rigger notices off` removes the preference and cache in `~/.rigger/notices.json`.
+Weekly release notices are separate from [prompt reminders](install.md#optional-reminders). Release notices are off by default. With Unix `fcntl` locking, `$rigger notices on` checks during ordinary use at most once a week and shows a new release once. Network errors skip the notice. Nothing runs in the background. `$rigger notices off` removes the preference and cache in `~/.rigger/notices.json`.
 
 ## Replace Core
 
@@ -27,6 +27,14 @@ If client copies share a lock, update them together through the installer. For f
 1. Ask for `$rigger update`. Review the versions, files, notes and full commit ID. The preview installs nothing.
 2. Use `$rigger update --apply <commit>` with that exact ID. If it changes, preview again. Local edits, unsupported sources or invalid downloads stop the update.
 3. Restart your assistant. Compare `$rigger version` with the release and try your personal commands.
+
+**Updating from 1.5.0 or earlier?** The older updater can’t offer [prompt reminders](install.md#optional-reminders). After restarting, use `$rigger setup` in Codex or `/rigger setup` in Claude Code. You can also ask Rigger directly for a task that allows changes.
+
+Starting with 1.5.1, the updater offers reminders after a successful Core update. Version checks, release checks, previews and failed updates skip the offer.
+
+The hook reads prompts locally across projects. Review the command and file separately for each eligible personal install in Codex or Claude Code. Rigger skips existing connections.
+
+You can decline without changing that client’s settings. A reminder setup failure leaves the Core update intact. Call Rigger directly until you [verify the connection in a new chat](install.md#verify-each-connection).
 
 Core checks GitHub’s release metadata, tag, archive revision, manifest and Git tree over HTTPS. This relies on GitHub and the repository. There is no independent publisher signature.
 
@@ -58,6 +66,10 @@ To undo the latest change or recover an interruption, run `$rigger upgrade --rol
 ## Version notes
 
 Start at your installed version and check each intervening release. Back up private state, including `~/.rigger/tasks/`, `~/.rigger/setup/`, `~/.rigger/workspaces/` and `~/.rigger/blueprints/`. Keep pinned selections and history intact. No factory migration is required for these Core updates.
+
+### Moving from 1.5.0
+
+Core 1.5.1 offers to connect each client separately. Existing reminders keep their settings. [Returning to 1.5.0](#undo-a-core-update) keeps the reminders and removes the automatic offer. Back up `~/.rigger/activation/` with your private state.
 
 ### Moving from 1.4.1
 
