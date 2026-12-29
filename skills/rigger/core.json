@@ -1,5 +1,5 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "factory_contract": 2,
-  "changes": "Content Team 1.0.0 is now rated Validated for Rigger’s Markdown guides. The contribution guide opens with an offline example. The installation guide explains how to replace or restore a manual copy. No factory migration is needed."
+  "changes": "Ask for edits in the same chat without repeating Rigger’s name. Skip one request, pause this chat or turn automatic help off and back on for this checkout. Client reminders are optional. No factory migration is needed."
 }

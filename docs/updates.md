@@ -4,7 +4,7 @@ Run `$rigger version` first. **Core** is the installed skill. A **factory** is o
 
 - [Update Core](#replace-core) or [undo a Core update](#undo-a-core-update).
 - [Upgrade or restore one factory](#upgrade-one-factory) in its checkout.
-- [Check your starting version](#version-notes) before switching versions. Core 1.4.1 supports factory contract 2.
+- [Check your starting version](#version-notes) before switching versions. Core 1.5.0 supports factory contract 2.
 
 ## Check without installing
 
@@ -58,6 +58,14 @@ To undo the latest change or recover an interruption, run `$rigger upgrade --rol
 ## Version notes
 
 Start at your installed version and check each intervening release. Back up private state, including `~/.rigger/tasks/`, `~/.rigger/setup/`, `~/.rigger/workspaces/` and `~/.rigger/blueprints/`. Keep pinned selections and history intact. No factory migration is required for these Core updates.
+
+### Moving from 1.4.1
+
+Core 1.5.0 uses [Conversation by default](install.md#activation). Ask for edits in the same chat without repeating Rigger’s name. The update installs no prompt hooks. Factory contract 2 stays current.
+
+Before [rolling back to 1.4.1](#undo-a-core-update), [disconnect any reminders](install.md#optional-reminders) in each client. Otherwise the client may try to run a missing helper. Keep `~/.rigger/activation/` in your private backup. Core 1.4.1 ignores those settings.
+
+If you’re returning to an older development build with activation support, undo `$rigger off` with `$rigger on` first. Use `/rigger on` in Claude Code.
 
 ### Moving from 1.4.0
 

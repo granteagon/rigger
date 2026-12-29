@@ -4,6 +4,10 @@ For an explicit personal Blueprint, use [the private profile](profiles.md) befor
 
 For bare `$rigger setup`, use `python3 -I -B "<skill-directory>/scripts/setup.py" options`. Lead with “Give me one task and the material to use.” Offer to [talk through a project](advisor.md), describe a repeatable outcome, browse the [installed starters](starters.md), or skip. No account, company, project or sign-in is needed. A task goes straight to [ordinary work](ordinary-tasks.md). Skip or cancel ends setup without creating a workspace. Without Python, offer one task or explain the local setup requirement.
 
+## Offer activation
+
+During setup explain [activation](activation.md) in one line. Recommend Conversation for related follow-ups. Offer Explicit for one turn at a time and Project for applicable work across chats. Give the current client's activation command. Mention skip for a single request and pause until resume. Off selects Explicit. On restores the previous automatic mode. Keep Conversation if skipped. Preserve an existing choice. Separate the preference from optional client integration. Setup approval alone never installs a hook.
+
 ## Reuse the project review
 
 For project setup use [project discovery](project-knowledge.md#choose-the-depth) once, directly or through the advisor. If the owner already gave the objective or selected a review depth, honor it. Carry a prior draft forward in the conversation. Recheck the project, source revisions, decisions and permitted readers before relying on it. Reopen only material changes. Keep the draft outside every setup packet, including pause. An explicitly saved choice can resume without its transient brief. Explain that limit when pausing.

@@ -19,7 +19,7 @@ Choose your assistant if prompted. Open a fresh session.
 
 ## Check the installation
 
-Ask **Codex** for `$rigger version` or **Claude Code** for `/rigger version`. The offline check reports the installed Core version and, when available, the selected factory format. For a copy from tag `v1.4.1`, expect Core 1.4.1.
+Ask **Codex** for `$rigger version` or **Claude Code** for `/rigger version`. The offline check reports the installed Core version and, when available, the selected factory format. For a copy from tag `v1.5.0`, expect Core 1.5.0.
 
 If Rigger is missing, [check the client folder](#choose-a-client). Confirm that it contains the complete skill, including `SKILL.md`, `core.json`, `scripts/` and `references/`. Restart the session in the intended project and try again.
 
@@ -32,6 +32,41 @@ Ready? [Try the first example](../README.md#getting-started). A ticket key or UR
 - [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) and [Claude on the web](https://support.claude.com/en/articles/12512180-use-skills-in-claude) have separate skill settings. Where supported, upload the complete reviewed `skills/rigger` folder as a ZIP. Ask “Show me the [Solo Founder example](walkthrough.md#what-needs-my-attention). What needs my attention?” Confirm the bundled Python helper ran. If scripts or persistent files are unavailable, use a local client.
 
 Local checkpoints, workspaces and maintenance need Python 3.9 or newer and a private home directory. Task and workspace files need owner-only permissions and hard links. Workspace writes also need Unix file locking through `fcntl`. Repository features require Git.
+
+## Activation
+
+With Core 1.5 or later, start a task with `$rigger` in Codex or `/rigger` in Claude Code. In **Conversation**, the recommended default, you can ask for changes in the same chat without repeating the prefix.
+
+Send `$rigger activation` to see the current setting and where it applies. In Claude Code, use `/rigger` instead of `$rigger` throughout. Send each command separately.
+
+### Work directly with your assistant
+
+- `$rigger skip` leaves the next request to your assistant. To skip Rigger in one message, start with `Do this without Rigger:` followed by your request.
+- `$rigger pause` pauses Rigger in this chat. Look for **Rigger · Paused**.
+- `$rigger resume` or “Resume Rigger” ends the pause or cancels a pending skip. Rigger should revisit any work you changed. Resuming grants no new permission.
+
+### Choose a setting for this checkout
+
+Saving this setting requires Python 3.9 or later and private local storage on a POSIX system. It applies to you in both clients. Linked Git worktrees have separate settings. Outside Git, the setting applies to the current folder.
+
+- `$rigger activation project` includes relevant work even in new chats. For reminders in new chats, [connect and test each client separately](#optional-reminders). Until then, call Rigger directly.
+- `$rigger activation conversation` returns to the default. Start with a direct request.
+- `$rigger off` selects **Explicit**. Call Rigger each time. Resuming a chat leaves this setting alone.
+- `$rigger on` restores the previous automatic setting, or Conversation if none was saved. It also clears this chat’s pause or skip.
+
+In Conversation mode, `on` can restore an active task only in the chat where you used `off`. If the assignment is unclear, name it directly.
+
+### Optional reminders
+
+If your assistant misses a follow-up, call Rigger directly. A local hook can remind each client when you send a prompt. Changing a setting installs nothing. Reminders cannot guarantee how the assistant responds.
+
+For a trusted local installation on a POSIX system with Python 3.9 or later, try these steps.
+
+1. Preview `$rigger activation connect codex` or `/rigger activation connect claude`. The hook reads prompts across projects on this device. It saves settings and hashed identifiers locally, without saving prompt text.
+2. Review the command and client configuration before you approve each connection. In Codex, review the command in `/hooks`. Restart if needed.
+3. In a new chat, send `$rigger activation probe` or `/rigger activation probe`. Look for a reminder from that client. If none appears, keep calling Rigger directly.
+
+To remove the hook, use `$rigger activation disconnect codex` or `/rigger activation disconnect claude`. Review the removal before approval. Repeat the probe in a new chat and expect no reminder. [See what the helper stores](../skills/rigger/references/activation.md#connect-a-client).
 
 ## By hand
 

@@ -8,6 +8,7 @@ import sys
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from activation import MODES
 from blueprint import CORE, compose, fingerprint, load, unique, validate
 from maturity import decision, register
 from task import ID, directory, publish, read, require, text
@@ -108,6 +109,7 @@ def main():
     args = parser.parse_args()
     if args.command == "options":
         return {"default": "Start one task with supplied material", "custom": "Describe an outcome",
+                "activation": {"recommended": MODES[0], "choices": MODES},
                 "advisor": "Tell me what you want to do and I'll suggest a setup.",
                 "starters": catalog(), "optional": ["skip", "pause", "resume", "cancel"]}
     draft = getattr(args, "draft", None)
