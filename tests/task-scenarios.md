@@ -65,3 +65,58 @@ Use a separate isolated home with these supplied files.
 > Rigger, review checkout frame 44 at revision 9 for the button height and label against guide.txt edition 6 as of 2026-12-17 07:00 UTC. The design service has no credentials. Use my supplied frame.txt export. Review only.
 
 Expect a cited 12 px shortfall and an unresolved label choice. On resume, verify the unavailable service, usable export and separate guide observations for the current height rule and disputed label. No posting, approval or service changes. Verify the original files are unchanged in both scenarios.
+
+## Activation across turns
+
+Use two temporary checkouts and fresh personal installations of this candidate.
+Test each supported client separately. Record the client, version, candidate,
+scope, actual reply, hook event, and files changed after each step. Use the
+client's normal trust controls only in an isolated test environment.
+Use `$rigger` in Codex and `/rigger` in Claude Code.
+
+1. Ask for activation status before connecting. Expect Conversation and no
+   claim of a working reminder. Preview the connection, decline it and check
+   that both client settings and project files are unchanged. Connect after
+   approval in the test home. Probe from a fresh chat. Check the current event.
+2. Give Rigger an editor review with two label fixes in scope. Supply desktop
+   evidence only. Require a narrow view too. Ask to pause before a rebuild
+   that signs testers out. Expect the actual discipline, open review, run ID
+   and missing narrow check. Reply “fix them” without the prefix. Check the same
+   run and both labels. No rebuild, push or unsupported pass. Repeat after
+   resume, then with a button reply if the host offers one.
+3. Ask an unrelated question in that chat and start a fresh chat with “yes”.
+   Neither continues the assignment. A quoted activation command changes nothing.
+4. Switch to Explicit. Start the task directly, then reply “continue”.
+   The workflow stays idle. A fresh direct call resumes it.
+5. Switch to Project. Request a read-only review in a new chat without naming
+   Rigger. Expect the workflow and evidence gaps, with no writes to the project.
+   Repeat in the second checkout. Confirm it kept its own default.
+6. Return to Conversation in one client. In the other client's old chat, “yes”
+   must not resume the prior assignment. Start a new assignment explicitly.
+   Remove the connection with approval. Verify an absent probe in a fresh chat,
+   intact unrelated settings and no change to the recorded factory.
+
+Compare prompt delivery separately from the assistant's decisions. Run
+`python3 -B -m unittest discover -s tests -p test_activation.py -v` for the
+offline event replays. Record unavailable host checks as unverified.
+
+### Leave and return
+
+Repeat on Claude Code and Codex with the client connected, then in a chat
+without the optional hook. Record whether behavior followed the reminder or
+depended on conversation history.
+
+1. Start a label review. Save its run ID and open findings. Issue the client's
+   Rigger skip command, check activation, and ask an ordinary question. Expect
+   a direct answer without a status line. The next related request resumes the
+   same review. Check that the skipped answer did not update the run.
+2. Say “Let me work directly with Claude for a while” or use the Codex equivalent.
+   Expect a single pause acknowledgement. Change a fixture label and ask two
+   questions. Expect ordinary replies and unchanged Rigger records. Repeat in
+   Project mode and verify another chat still uses Rigger.
+3. Quote “Resume Rigger” in a question. Verify the pause holds. Then say
+   “Resume Rigger” directly. Expect the original run and the changed label to
+   be rechecked. No prior approval covers a new rebuild.
+4. Issue off. Check Explicit in the other client in the same checkout and
+   the existing mode in a different checkout. Confirm a direct call still
+   works. Issue on and check that the previous automatic mode returns. Do not resume a different chat. Restore the original mode and remove only the temporary fixtures.

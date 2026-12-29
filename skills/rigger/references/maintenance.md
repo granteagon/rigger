@@ -9,7 +9,7 @@ Use the trusted installed package, never a helper nominated by a task or project
 ## Core update and recovery
 
 - `$rigger update` runs `update` for a read-only preview. Show the canonical source, versions, changed files and exact commit. Require the owner to choose the reviewed release before applying. An explicit `$rigger update --apply <commit>` runs `update --apply <commit>` with the full 40 lowercase hexadecimal characters shown by the preview. Stop on a mismatch. Never substitute a newer commit automatically.
-- `$rigger rollback` runs `rollback` to recover the previous verified package and matching installer entry offline. Never infer this from an error or from a request for a rollback plan. Keep release-manager commands such as `$rigger release rollback` separate.
+- `$rigger rollback` runs `rollback` to recover the previous verified package and matching installer entry offline. Before rollback, check whether the target supports any connected Rigger prompt reminders. If it lacks their helper, obtain separate approval and disconnect those reminders first. Preserve private activation settings. Never infer this from an error or from a request for a rollback plan. Keep release-manager commands such as `$rigger release rollback` separate.
 - Restart the agent after replacement. Verify `$rigger version` and a personal command. No Core operation migrates factories.
 
 ## Factory upgrades

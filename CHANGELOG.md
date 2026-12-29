@@ -1,5 +1,11 @@
 # Rigger changes
 
+## 1.5.0 (2026-12-29)
+
+- [Choose when Rigger joins in](docs/install.md#activation). By default, call Rigger once for a task and ask for edits in the same chat. Choose Project to include relevant work in new chats or Explicit to call Rigger each time.
+- Skip one request or pause this chat. Use `$rigger off` and `$rigger on` for the whole checkout. In Claude Code, use `/rigger`.
+- No factory migration is needed. Contract 2 stays current. Client reminders are optional. Disconnect them before [returning to 1.4.1](docs/updates.md#moving-from-141).
+
 ## 1.4.1 (2026-12-24)
 
 - The [manual installation guide](docs/install.md#by-hand) now explains how to replace an existing copy and restore it if verification fails. Contributors can [run the working example](CONTRIBUTING.md#start-from-a-working-example), then break it and fix it before opening a pull request.

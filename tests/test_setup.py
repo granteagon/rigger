@@ -21,6 +21,8 @@ class SetupTest(WorkspaceCase):
 
     def test_skip_cancel_or_preview_without_state(self):
         options = self.setup_cli("options")
+        self.assertEqual(options["activation"], {
+            "recommended": "conversation", "choices": ["conversation", "explicit", "project"]})
         self.assertIn("packing", options["starters"])
         self.assertIn("one task", options["default"])
         self.assertIn("suggest a setup", options["advisor"])

@@ -468,12 +468,20 @@ class SiteTest(unittest.TestCase):
                 self.assertIn("$rigger Install the Content Team Blueprint.", html)
             if route == "/rigger/guide/":
                 self.assertLess(html.index("npx skills add"), html.index(SITE["PROMPT"]))
+                self.assertTrue(doc.find("a", href="assistants/#activation"))
+                self.assertIn("Shorten the LinkedIn post. Keep the link.", html)
                 self.assertTrue(doc.find("h2", id="results"))
                 self.assertIn(SITE["social_team"]("learning/#packing"), html)
                 self.check_starter(html)
                 self.assertTrue(doc.find("a", href="learning/#evidence"))
             if route == "/rigger/guide/assistants/":
-                for command in ("$rigger version", "/rigger version", "zip -r rigger.zip rigger"):
+                self.assertTrue(doc.find("h2", id="activation"))
+                self.assertIn("“Resume Rigger” leaves automatic help off", html)
+                self.assertIn("Conversation if none was saved", html)
+                self.assertIn("connect and test each client separately", html)
+                for command in ("$rigger version", "/rigger version", "zip -r rigger.zip rigger",
+                                "$rigger skip", "$rigger pause", "$rigger off", "$rigger on",
+                                "$rigger activation project", "$rigger activation conversation"):
                     self.assertIn(f"<code>{command}</code>", html)
                 self.assertIn("If the assistant can’t run", html)
                 self.assertIn("ChatGPT", html)

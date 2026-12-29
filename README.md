@@ -37,7 +37,9 @@ $rigger Build me a social media team that sounds like my brand. Keep going until
 /rigger Build me a social media team that sounds like my brand. Keep going until my first posts are ready to review.
 ```
 
-You get drafts to review. You decide what goes live. For an offline test, [try Solo Founder](docs/walkthrough.md#what-needs-my-attention) and [trace a hold to the test report](docs/walkthrough.md#why-was-the-search-update-on-hold).
+You decide what goes live. In the same chat, try “Shorten the LinkedIn post. Keep the link.” By default, you can ask for edits without typing Rigger’s name again. [Pause Rigger or choose when it joins in](docs/install.md#activation).
+
+For an offline test, [try Solo Founder](docs/walkthrough.md#what-needs-my-attention) and [trace a hold to the test report](docs/walkthrough.md#why-was-the-search-update-on-hold).
 
 ## Who’s Rigger for?
 
