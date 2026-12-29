@@ -1,5 +1,6 @@
 """Run with python3 -I -B from the installed skill. No arbitrary source or path arguments."""
 import argparse
+import json
 import sys
 from pathlib import Path
 from zipfile import BadZipFile
@@ -32,7 +33,16 @@ def main(root):
             return factory.rollback()
         return factory.apply(args.apply)
     if args.command == "update":
-        return core_update.update(root, args.apply)
+        if core_update.update(root, args.apply):
+            # The verified replacement is complete. Optional setup cannot undo it.
+            try:
+                import reminders
+                offers = reminders.offer()
+                if offers:
+                    print("Optional prompt reminders:", json.dumps(offers))
+            except (OSError, ImportError, ValueError, RuntimeError):
+                print("Prompt reminder setup unavailable. Call Rigger directly.")
+        return
     if args.command == "rollback":
         return core_update.rollback(root)
     if args.command == "check":

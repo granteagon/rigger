@@ -262,9 +262,9 @@ def prompt(client, event):
     return {}
 
 
-def config(client):
+def config(client, script=None):
     require(os.name == "posix", "automatic hook preview requires a POSIX shell")
-    command = shlex.join([sys.executable, "-I", "-B", str(Path(__file__).absolute()),
+    command = shlex.join([sys.executable, "-I", "-B", str(script or Path(__file__).absolute()),
                           "hook", client])
     hook = {"type": "command", "command": command, "timeout": 5}
     return {"hooks": {EVENT: [{"hooks": [hook]}]}}

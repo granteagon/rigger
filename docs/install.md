@@ -15,13 +15,15 @@ You need [Node.js and npx](https://github.com/vercel-labs/skills). Choose where 
 npx skills add granteagon/rigger --skill rigger -g
 ```
 
-Choose your assistant if prompted. Open a fresh session.
+Choose your assistant if prompted. The installer copies the skill files. It leaves your client’s prompt settings alone. Open a fresh session.
 
 ## Check the installation
 
 Ask **Codex** for `$rigger version` or **Claude Code** for `/rigger version`. The offline check reports the installed Core version and, when available, the selected factory format. For a copy from tag `v1.5.0`, expect Core 1.5.0.
 
 If Rigger is missing, [check the client folder](#choose-a-client). Confirm that it contains the complete skill, including `SKILL.md`, `core.json`, `scripts/` and `references/`. Restart the session in the intended project and try again.
+
+**Coming after Core 1.5.0** — On a personal install, Rigger will offer [optional prompt reminders](#optional-reminders) during setup or your first direct Rigger task that allows changes. The version check skips this step.
 
 Ready? [Try the first example](../README.md#getting-started). A ticket key or URL starts work and can create a project workflow. For setup alone, ask for `$rigger setup only`.
 
@@ -58,13 +60,34 @@ In Conversation mode, `on` can restore an active task only in the chat where you
 
 ### Optional reminders
 
-If your assistant misses a follow-up, call Rigger directly. A local hook can remind each client when you send a prompt. Changing a setting installs nothing. Reminders cannot guarantee how the assistant responds.
+A local hook reminds your assistant when to use Rigger. It reads prompts across projects on this device. Rigger saves settings and hashed identifiers in `~/.rigger/activation/` without saving prompt text. [Weekly release notices](updates.md#check-without-installing) are separate.
 
-For a trusted local installation on a POSIX system with Python 3.9 or later, try these steps.
+Use a trusted personal installation on a POSIX system with Python 3.9 or later. Both clients can link to the same personal copy. For automatic offers, keep trusted personal settings outside repositories. A project-only install won’t offer to change account settings. Custom client directories may need manual review.
 
-1. Preview `$rigger activation connect codex` or `/rigger activation connect claude`. The hook reads prompts across projects on this device. It saves settings and hashed identifiers locally, without saving prompt text.
-2. Review the command and client configuration before you approve each connection. In Codex, review the command in `/hooks`. Restart if needed.
-3. In a new chat, send `$rigger activation probe` or `/rigger activation probe`. Look for a reminder from that client. If none appears, keep calling Rigger directly.
+**Coming after Core 1.5.0** — In a fresh session, use `$rigger setup` in Codex or `/rigger setup` in Claude Code. You can also ask Rigger directly for a task that allows changes. Rigger will offer reminders on first use or after a [successful Core update](updates.md#replace-core).
+
+Rigger skips the offer during read-only checks and shared sessions, while paused, or when you ask to skip Rigger. Clients that already have a reminder won’t get a duplicate.
+
+Review the exact file and command for each client with a matching personal installation. You can choose **Connect** for Codex and **Not now** for Claude Code.
+
+- **Connect** approves the change for that client only.
+- **Not now** skips the offer for the rest of this version.
+- **Don’t ask again** keeps that choice across updates until you connect the client manually.
+
+Declining leaves that client’s settings alone.
+
+**On Core 1.5.0 or to connect later**, preview `$rigger activation connect codex` or `/rigger activation connect claude`. Review the file and command before you approve the change.
+
+#### Verify each connection
+
+Review any trust request yourself. In Codex, check the command in `/hooks`. Restart the client if needed.
+
+The setup helper can confirm the hook is configured. To see whether the client ran it, open a new chat there.
+
+- In Codex, send `$rigger activation probe`.
+- In Claude Code, send `/rigger activation probe`.
+
+Look for a reminder from that client. If setup fails or the probe finds no reminder, call Rigger directly. Review the existing settings before retrying. Even a successful probe can’t guarantee how the assistant responds.
 
 To remove the hook, use `$rigger activation disconnect codex` or `/rigger activation disconnect claude`. Review the removal before approval. Repeat the probe in a new chat and expect no reminder. [See what the helper stores](../skills/rigger/references/activation.md#connect-a-client).
 

@@ -297,3 +297,4 @@ def update(root, apply=None):
             if r.git_hash(r.package_files(tmp)) in (record["before"]["tree"], record["after"]["tree"]):
                 shutil.rmtree(tmp)
     print(f"Installed Core {stable}. Restart the agent. Backup: {backup}")
+    return True

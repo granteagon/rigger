@@ -14,7 +14,7 @@ Run `$rigger version` first. **Core** is the installed skill. A **factory** is o
 
 Checks and updates contact public GitHub endpoints anonymously. GitHub can see your IP address. Rigger sends no project data, instructions or credentials. If a check fails or hits a rate limit, keep the current copy and retry later. Development builds without a matching release cannot be verified automatically.
 
-Weekly reminders are off by default. With Unix `fcntl` locking, `$rigger notices on` checks during ordinary use at most once a week and shows a new release once. Network errors skip the reminder. Nothing runs in the background. `$rigger notices off` removes the preference and cache in `~/.rigger/notices.json`.
+Weekly release notices are separate from [prompt reminders](install.md#optional-reminders). Release notices are off by default. With Unix `fcntl` locking, `$rigger notices on` checks during ordinary use at most once a week and shows a new release once. Network errors skip the notice. Nothing runs in the background. `$rigger notices off` removes the preference and cache in `~/.rigger/notices.json`.
 
 ## Replace Core
 
@@ -27,6 +27,14 @@ If client copies share a lock, update them together through the installer. For f
 1. Ask for `$rigger update`. Review the versions, files, notes and full commit ID. The preview installs nothing.
 2. Use `$rigger update --apply <commit>` with that exact ID. If it changes, preview again. Local edits, unsupported sources or invalid downloads stop the update.
 3. Restart your assistant. Compare `$rigger version` with the release and try your personal commands.
+
+**Coming after Core 1.5.0** — The new updater will offer [prompt reminders](install.md#optional-reminders) after a successful Core update. Version checks, release checks, previews and failed updates skip the offer.
+
+**Updating from 1.5.0 or earlier?** The earlier updater can’t show the offer. After restarting, run setup or ask Rigger directly for a task that allows changes. You’ll see the offer then.
+
+The hook reads prompts locally across projects. Review the command and file separately for each eligible personal install in Codex or Claude Code. Rigger skips existing connections.
+
+You can decline without changing that client’s settings. A reminder setup failure leaves the Core update intact. Call Rigger directly until you [verify the connection in a new chat](install.md#verify-each-connection).
 
 Core checks GitHub’s release metadata, tag, archive revision, manifest and Git tree over HTTPS. This relies on GitHub and the repository. There is no independent publisher signature.
 
