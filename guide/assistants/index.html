@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Use Rigger with ChatGPT and Claude · Rigger v1.5.0 docs</title>
+<title>Use Rigger with ChatGPT and Claude · Rigger v1.5.1 docs</title>
 <meta name="description" content="Use Rigger in an assistant that supports skills. Choose Codex or Claude Code for local files, Git and saved runs. On the web, check which tools your workspace supports.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://granteagon.github.io/rigger/guide/assistants/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Rigger">
 <meta property="og:url" content="https://granteagon.github.io/rigger/guide/assistants/">
-<meta property="og:title" content="Use Rigger with ChatGPT and Claude · Rigger v1.5.0 docs">
+<meta property="og:title" content="Use Rigger with ChatGPT and Claude · Rigger v1.5.1 docs">
 <meta property="og:description" content="Use Rigger in an assistant that supports skills. Choose Codex or Claude Code for local files, Git and saved runs. On the web, check which tools your workspace supports.">
 <meta property="og:image" content="https://granteagon.github.io/rigger/social/guide-assistants.png">
 <meta property="og:image:type" content="image/png">
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Rigger docs, chapter 02 — Use Rigger with ChatGPT and Claude">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Use Rigger with ChatGPT and Claude · Rigger v1.5.0 docs">
+<meta name="twitter:title" content="Use Rigger with ChatGPT and Claude · Rigger v1.5.1 docs">
 <meta name="twitter:description" content="Use Rigger in an assistant that supports skills. Choose Codex or Claude Code for local files, Git and saved runs. On the web, check which tools your workspace supports.">
 <meta name="twitter:image" content="https://granteagon.github.io/rigger/social/guide-assistants.png">
 <meta name="twitter:image:alt" content="Rigger docs, chapter 02 — Use Rigger with ChatGPT and Claude">
@@ -30,7 +30,7 @@
 <a href="https://github.com/granteagon/rigger">GitHub ↗</a><a class="button" href="../../#start">Get started</a></div></nav></header>
 <main id="main"><div class="wrap manual">
 <aside><a class="skip" href="#article">Skip chapter list</a>
-<div class="chapters" id="chapters"><p class="kicker">Docs / v1.5.0</p><a href="../">Quickstart</a><a href="../assistants/" aria-current="page">Use Rigger with ChatGPT and Claude</a><a href="../learning/">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
+<div class="chapters" id="chapters"><p class="kicker">Docs / v1.5.1</p><a href="../">Quickstart</a><a href="../assistants/" aria-current="page">Use Rigger with ChatGPT and Claude</a><a href="../learning/">Learning loops</a><a href="../disciplines/">Disciplines and layered factories</a><a href="../memory/">Shared memory</a><a href="../skills/">Shared skills and sources</a><a href="../blueprints/">Blueprints</a><a href="../ecosystem/">The Rigger ecosystem</a><a href="../operations/">Updates and recovery</a></div></aside>
 <article class="chapter" id="article"><div class="row"><small>Docs / 02 of 09</small><a class="jump" href="#chapters">All chapters ↓</a></div>
 <h1>Use Rigger with ChatGPT and Claude</h1><p class="intro">Use Rigger in an assistant that supports skills. Choose Codex or Claude Code for local files, Git and saved runs. On the web, check which tools your workspace supports.</p><h2>Codex and Claude Code</h2>
 <p>Install Node.js with npx and Python 3.9 or later. Run this command in a terminal. When prompted, select your client.</p>
@@ -39,17 +39,24 @@
 <dt>Claude Code</dt><dd>Open your project and type <code>/rigger</code>. Use that in place of <code>$rigger</code> at the start of each example. A personal install belongs under <code>~/.claude/skills/rigger/</code>. <a href="https://code.claude.com/docs/en/skills">Claude Code skill discovery</a></dd></dl>
 <div class="command"><code>$rigger version</code><button hidden data-copy aria-live="polite">Copy</button></div>
 <div class="command"><code>/rigger version</code><button hidden data-copy aria-live="polite">Copy</button></div>
-<p>Look for the Core version and factory contract. If Rigger is missing, check which client you selected. Restart that client. Try again. <a href="https://github.com/granteagon/rigger/blob/v1.5.0/docs/install.md">Manual installation and troubleshooting</a></p>
+<p>Look for the Core version and factory contract. If Rigger is missing, check which client you selected. Restart that client. Try again. <a href="https://github.com/granteagon/rigger/blob/v1.5.1/docs/install.md">Manual installation and troubleshooting</a></p>
+<h2 id="reminders">Choose which clients get reminders</h2>
+<p>On a personal install with Python 3.9 or later and private storage on a POSIX system, use <code>$rigger setup</code> in Codex or <code>/rigger setup</code> in Claude Code. Rigger also offers reminders the first time you ask it directly to make changes. The version check skips this step.</p>
+<p>The hook reads prompts locally across projects. It saves settings and hashed identifiers without saving prompt text. Review the file and command for each client. Choose <b>Connect</b>, <b>Not now</b> to skip this version, or <b>Don’t ask again</b> to skip future offers.</p>
+<p>Review any trust request yourself. Restart if needed. In a new chat, check whether the reminder ran.</p>
+<dl><dt>Codex</dt><dd>Review the command in <code>/hooks</code>. Send <code>$rigger activation probe</code>.</dd>
+<dt>Claude Code</dt><dd>Send <code>/rigger activation probe</code>.</dd></dl>
+<p>If you see no reminder, call Rigger directly. You can <a href="https://github.com/granteagon/rigger/blob/v1.5.1/docs/install.md#optional-reminders">connect a client later</a>.</p>
 <h2 id="activation">When does Rigger join in?</h2>
 <p>With Core 1.5 or later, start a task with <code>$rigger</code> in Codex or <code>/rigger</code> in Claude Code. In <b>Conversation</b>, the default, ask for edits in the same chat without repeating the prefix.</p>
 <p>To save a setting, you need Python 3.9 or later and private local storage on a POSIX system. Send each command on its own. In Claude Code, use <code>/rigger</code> in place of <code>$rigger</code>.</p>
 <dl><dt>One request</dt><dd>Send <code>$rigger skip</code> before your request. Or start the request with <code>Do this without Rigger:</code> and add your question.</dd>
 <dt>This chat</dt><dd>Use <code>$rigger pause</code> to work directly with your assistant. Say “Resume Rigger” to return. Rigger should recheck anything you changed.</dd>
 <dt>This checkout</dt><dd>Use <code>$rigger off</code> to select Explicit. Both clients then need a direct request each time. “Resume Rigger” leaves automatic help off. Use <code>$rigger on</code> to restore the previous automatic setting, or Conversation if none was saved. It also clears this chat’s pause or skip.</dd>
-<dt>New chats</dt><dd>To include relevant work in new chats here, choose <code>$rigger activation project</code>. For reminders in new chats, <a href="https://github.com/granteagon/rigger/blob/v1.5.0/docs/install.md#optional-reminders">connect and test each client separately</a>. Until then, call Rigger directly. To return to the default, use <code>$rigger activation conversation</code>.</dd></dl>
-<p><a href="https://github.com/granteagon/rigger/blob/v1.5.0/docs/install.md#activation">Check your setting</a>. Each client needs separate approval for reminders.</p>
+<dt>New chats</dt><dd>To include relevant work in new chats here, choose <code>$rigger activation project</code>. For reminders in new chats, <a href="https://github.com/granteagon/rigger/blob/v1.5.1/docs/install.md#optional-reminders">connect and test each client separately</a>. Until then, call Rigger directly. To return to the default, use <code>$rigger activation conversation</code>.</dd></dl>
+<p><a href="https://github.com/granteagon/rigger/blob/v1.5.1/docs/install.md#activation">Check your setting</a>. Each client needs separate approval for reminders.</p>
 <h2>ChatGPT and Claude on the web</h2>
-<p>Web workspaces need a separate installation. If yours supports custom skills, review the <a href="https://github.com/granteagon/rigger/tree/v1.5.0/skills/rigger">complete Rigger folder</a>. Keep its scripts, references, fixtures and Blueprints together. To create the ZIP, run this command in the <code>skills</code> directory of a trusted checkout.</p>
+<p>Web workspaces need a separate installation. If yours supports custom skills, review the <a href="https://github.com/granteagon/rigger/tree/v1.5.1/skills/rigger">complete Rigger folder</a>. Keep its scripts, references, fixtures and Blueprints together. To create the ZIP, run this command in the <code>skills</code> directory of a trusted checkout.</p>
 <div class="command"><code>zip -r rigger.zip rigger</code><button hidden data-copy aria-live="polite">Copy</button></div>
 <dl><dt>ChatGPT</dt><dd>Open Skills, choose Add, then upload the skill from your computer. After the scan, select Rigger with <code>@</code> in a new chat. <a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">ChatGPT skill settings</a></dd>
 <dt>Claude</dt><dd>Enable code execution if your workspace permits it. Open Skills, choose the upload option, add the ZIP and enable Rigger. Ask Claude to use Rigger by name. <a href="https://support.claude.com/en/articles/12512180-use-skills-in-claude">Claude skill settings</a></dd></dl>
@@ -61,5 +68,5 @@
 
 <div class="row pager"><a href="../">← Quickstart</a><a href="../learning/">Learning loops →</a></div></article></div></main>
 <footer class="wrap"><a class="logo" href="../../"><img src="../../mark.svg" alt="">Rigger</a><div class="links"><a href="https://github.com/granteagon/rigger/releases">Releases</a>
-<a href="https://github.com/granteagon/rigger/blob/codex/launch/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.5.0 docs</a></div></footer>
+<a href="https://github.com/granteagon/rigger/blob/codex/launch/CONTRIBUTING.md">Contribute</a><a href="../../guide/">Core v1.5.1 docs</a></div></footer>
 </body></html>
