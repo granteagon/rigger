@@ -4,7 +4,7 @@ Run `$rigger version` first. **Core** is the installed skill. A **factory** is o
 
 - [Update Core](#replace-core) or [undo a Core update](#undo-a-core-update).
 - [Upgrade or restore one factory](#upgrade-one-factory) in its checkout.
-- [Check your starting version](#version-notes) before switching versions. Core 1.5.0 supports factory contract 2.
+- [Check your starting version](#version-notes) before switching versions. Core 1.5.1 supports factory contract 2.
 
 ## Check without installing
 
@@ -28,9 +28,9 @@ If client copies share a lock, update them together through the installer. For f
 2. Use `$rigger update --apply <commit>` with that exact ID. If it changes, preview again. Local edits, unsupported sources or invalid downloads stop the update.
 3. Restart your assistant. Compare `$rigger version` with the release and try your personal commands.
 
-**Coming after Core 1.5.0** — The new updater will offer [prompt reminders](install.md#optional-reminders) after a successful Core update. Version checks, release checks, previews and failed updates skip the offer.
+**Updating from 1.5.0 or earlier?** The older updater can’t offer [prompt reminders](install.md#optional-reminders). After restarting, use `$rigger setup` in Codex or `/rigger setup` in Claude Code. You can also ask Rigger directly for a task that allows changes.
 
-**Updating from 1.5.0 or earlier?** The earlier updater can’t show the offer. After restarting, run setup or ask Rigger directly for a task that allows changes. You’ll see the offer then.
+Starting with 1.5.1, the updater offers reminders after a successful Core update. Version checks, release checks, previews and failed updates skip the offer.
 
 The hook reads prompts locally across projects. Review the command and file separately for each eligible personal install in Codex or Claude Code. Rigger skips existing connections.
 
@@ -66,6 +66,10 @@ To undo the latest change or recover an interruption, run `$rigger upgrade --rol
 ## Version notes
 
 Start at your installed version and check each intervening release. Back up private state, including `~/.rigger/tasks/`, `~/.rigger/setup/`, `~/.rigger/workspaces/` and `~/.rigger/blueprints/`. Keep pinned selections and history intact. No factory migration is required for these Core updates.
+
+### Moving from 1.5.0
+
+Core 1.5.1 offers to connect each client separately. Existing reminders keep their settings. [Returning to 1.5.0](#undo-a-core-update) keeps the reminders and removes the automatic offer. Back up `~/.rigger/activation/` with your private state.
 
 ### Moving from 1.4.1
 

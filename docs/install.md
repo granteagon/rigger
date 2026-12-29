@@ -19,11 +19,11 @@ Choose your assistant if prompted. The installer copies the skill files. It leav
 
 ## Check the installation
 
-Ask **Codex** for `$rigger version` or **Claude Code** for `/rigger version`. The offline check reports the installed Core version and, when available, the selected factory format. For a copy from tag `v1.5.0`, expect Core 1.5.0.
+Ask **Codex** for `$rigger version` or **Claude Code** for `/rigger version`. The offline check reports the installed Core version and, when available, the selected factory format. For a copy from tag `v1.5.1`, expect Core 1.5.1.
 
 If Rigger is missing, [check the client folder](#choose-a-client). Confirm that it contains the complete skill, including `SKILL.md`, `core.json`, `scripts/` and `references/`. Restart the session in the intended project and try again.
 
-**Coming after Core 1.5.0** — On a personal install, Rigger will offer [optional prompt reminders](#optional-reminders) during setup or your first direct Rigger task that allows changes. The version check skips this step.
+On a personal install, Rigger offers [optional prompt reminders](#optional-reminders) during setup or your first direct Rigger task that allows changes. The version check skips this step.
 
 Ready? [Try the first example](../README.md#getting-started). A ticket key or URL starts work and can create a project workflow. For setup alone, ask for `$rigger setup only`.
 
@@ -64,7 +64,7 @@ A local hook reminds your assistant when to use Rigger. It reads prompts across 
 
 Use a trusted personal installation on a POSIX system with Python 3.9 or later. Both clients can link to the same personal copy. For automatic offers, keep trusted personal settings outside repositories. A project-only install won’t offer to change account settings. Custom client directories may need manual review.
 
-**Coming after Core 1.5.0** — In a fresh session, use `$rigger setup` in Codex or `/rigger setup` in Claude Code. You can also ask Rigger directly for a task that allows changes. Rigger will offer reminders on first use or after a [successful Core update](updates.md#replace-core).
+**Just installed 1.5.1 or updated from 1.5.0?** Start a fresh session and use `$rigger setup` in Codex or `/rigger setup` in Claude Code. You can also ask Rigger directly for a task that allows changes. Either path gives you the choice. [See when the updater asks](updates.md#replace-core).
 
 Rigger skips the offer during read-only checks and shared sessions, while paused, or when you ask to skip Rigger. Clients that already have a reminder won’t get a duplicate.
 

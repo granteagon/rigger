@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.5.1",
   "factory_contract": 2,
-  "changes": "Ask for edits in the same chat without repeating Rigger’s name. Skip one request, pause this chat or turn automatic help off and back on for this checkout. Client reminders are optional. No factory migration is needed."
+  "changes": "Choose prompt reminders separately for Codex and Claude Code. After updating from 1.5.0, restart and run setup to see the offer. No factory migration is needed."
 }

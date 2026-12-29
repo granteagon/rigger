@@ -1,5 +1,10 @@
 # Rigger changes
 
+## 1.5.1 (2026-12-29)
+
+- [Choose prompt reminders](docs/install.md#optional-reminders) separately for Codex and Claude Code. Connect now, skip this version or decline future offers.
+- Updating from 1.5.0? Restart and run setup or ask Rigger directly to make a change. [Rolling back to 1.5.0](docs/updates.md#moving-from-150) keeps existing connections. No factory migration is needed.
+
 ## 1.5.0 (2026-12-29)
 
 - [Choose when Rigger joins in](docs/install.md#activation). By default, call Rigger once for a task and ask for edits in the same chat. Choose Project to include relevant work in new chats or Explicit to call Rigger each time.
