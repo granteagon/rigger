@@ -40,8 +40,10 @@ ENTRY = Path(__file__).resolve().parents[1] / "SKILL.md"
 
 def guidance(client):
     if client == "claude":
-        load_skill = ("Before doing the work, use the Skill tool with skill name 'rigger' "
-                      "for the original task, unless already loaded. Only if unavailable, "
+        load_skill = ('First action for an applicable task: call the Skill tool with {"skill":"rigger"} '
+                      "before answering, even when the supplied evidence is sufficient. "
+                      "Use the original request. Skip loading if already active. "
+                      "If the skill is unavailable and reading it is permitted, "
                       f"read {json.dumps(str(ENTRY))}. ")
     else:
         load_skill = (f"Read and follow the installed Rigger skill at {json.dumps(str(ENTRY))} "
@@ -59,6 +61,10 @@ GUIDANCE = (
 
 
 def project_reminder(client):
+    if client == "claude":
+        return ("Rigger Project mode. Apply /rigger to this project's tasks, including "
+                "read-only reviews. Exclude unrelated chat, opt-outs and activation controls. "
+                + guidance(client))
     invocation = "$rigger" if client == "codex" else "/rigger"
     return (
         "Rigger Project mode. For this project's tasks, including read-only reviews, "

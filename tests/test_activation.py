@@ -76,6 +76,10 @@ class ActivationTest(unittest.TestCase):
                 self.assertNotIn("/unrelated", reminder)
                 if host == "claude":
                     self.assertLess(reminder.index("Skill tool"), reminder.index(entry))
+            if host == "claude":
+                self.assertIn('Skill tool with {"skill":"rigger"}', fresh)
+                self.assertIn("supplied evidence", fresh)
+                self.assertIn("opt-outs", fresh)
             self.assertIn("read-only reviews", fresh)
             self.assertIn("$rigger" if host == "codex" else "/rigger", fresh)
             self.assertNotIn(entry, self.prompt("Do this without Rigger: check it", host))
