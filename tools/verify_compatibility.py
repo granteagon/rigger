@@ -25,6 +25,7 @@ RELEASES = {
     "1.4.0": "e422a90710ff325165bc4c383dd9ee26fafc7421",
     "1.4.1": "896e9c8dc03844089ee69c63b410afe9347e9375",
     "1.5.0": "318e7f5f17b16b33f850bed4eb7d3809a0a4950f",
+    "1.5.1": "03cc75b7232f9523121e589c99acc33ba1e9385e",
 }
 
 
@@ -106,6 +107,12 @@ def trial(old_version):
         lock = updater.lock_path(root)
         lock.write_text(json.dumps({"version": 3, "skills": {"other": {}, "rigger": entry}}))
         registry = {old_version: (before, old), new_version: (sha, new)}
+        if old_version == "1.5.1":
+            hooks = home / ".codex/hooks.json"
+            hooks.parent.mkdir()
+            legacy = cli(root, "activation", "config", "codex")
+            hooks.write_text(legacy)
+            (home / ".cursor").mkdir()
         # Simulate only the remote registry. The starting tag supplies the actual updater.
         with patch.object(releases, "latest", return_value=new_version), \
                 patch.object(releases, "release", side_effect=registry.__getitem__), \
@@ -125,6 +132,11 @@ def trial(old_version):
             edited = plugin_override(root, space)
             workflow = edited["definition"]["workflows"]["pack"]
             check(workflow["bindings"]["review"] == "kit:review", "plugin override lost")
+        if old_version == "1.5.1":
+            check(hooks.read_text() == legacy, "changed hooks without approval")
+            check((root / "codex-plugin/plugin.json").is_file(), "missing branded plugin")
+            preview = json.loads(cli(root, "reminders", "preview", "cursor"))
+            check(preview["event"] == "sessionStart", "missing Cursor offer")
         cli(root, "maintenance", "rollback")
         check(releases.package_files(root) == old, "rollback drift")
         if old_version == "1.3.0":

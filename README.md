@@ -37,7 +37,7 @@ $rigger Build me a social media team that sounds like my brand. Keep going until
 /rigger Build me a social media team that sounds like my brand. Keep going until my first posts are ready to review.
 ```
 
-On a personal install, Core 1.5.1 offers [prompt reminders](docs/install.md#optional-reminders) during setup or the first time you ask Rigger directly to make changes. You can connect Codex and skip Claude Code.
+Want Rigger to join a new chat without typing its name? [Connect your assistant](docs/install.md#optional-reminders), choose Project mode and [test a fresh chat](docs/install.md#verify-each-connection). You approve each connection separately.
 
 You decide what goes live. In the same chat, try “Shorten the LinkedIn post. Keep the link.” By default, you can ask for edits without typing Rigger’s name again. [Pause Rigger or choose when it joins in](docs/install.md#activation).
 

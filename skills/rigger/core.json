@@ -1,5 +1,5 @@
 {
-  "version": "1.5.1",
+  "version": "1.6.0-dev.3",
   "factory_contract": 2,
-  "changes": "Choose prompt reminders separately for Codex and Claude Code. After updating from 1.5.0, restart and run setup to see the offer. No factory migration is needed."
+  "changes": "Try project health reviews and private intake. Connect the Rigger plugin for Codex, Claude Code prompt reminders or Cursor Project reminders separately. Review client trust and test in a fresh chat."
 }

@@ -18,9 +18,9 @@ Check your installed version before you update. You can update Rigger Core witho
 <li>Try a workflow you know.</li></ol>
 <h2>When will I see the reminder offer?</h2>
 <p>If you updated from 1.5.0 or earlier, the old updater couldn’t ask. After restarting, run <code>$rigger setup</code> in Codex or <code>/rigger setup</code> in Claude Code. You can also ask Rigger directly to make a change. Starting with 1.5.1, the updater can ask after a successful update.</p>
-<p>On a personal install, <a href="../assistants/#reminders">choose and test reminders for each client</a>. The hook reads prompts locally across projects. Skipping the offer leaves Core installed. Your weekly release notices stay the same.</p>
+<p>On a personal install, <a href="../assistants/#reminders">choose and test reminders for each client</a>. Codex and Claude Code read prompts locally across projects. Cursor checks Project mode at chat start. Skipping the offer leaves Core installed. Your weekly release notices stay the same.</p>
 <h2>What if I roll back?</h2>
-<p>Core 1.5.0 supports existing reminders. Before returning to 1.4.1 or earlier, <a href="@docs/updates.md#moving-from-141">disconnect reminders</a>.</p>
+<p>Before returning to 1.5.1 or earlier, <a href="@docs/updates.md#moving-from-151">disconnect Cursor and the bundled Codex plugin</a>. Preserve unrelated hooks. Before returning to 1.4.1 or earlier, <a href="@docs/updates.md#moving-from-141">disconnect reminders</a>.</p>
 <p>Rolling back Core preserves later runs and factory changes. If an older version can’t read them, keep the records and restore a compatible version. Manual installations need a matching backup.</p>
 <h2>Where does the work live?</h2>
 <p>Ordinary tasks and workspaces use private directories under your home directory. A private repository factory uses Git’s common directory, so linked worktrees share it. Review any proposed team definitions before committing. Personal commands stay outside Core.</p>

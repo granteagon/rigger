@@ -486,6 +486,9 @@ class SiteTest(unittest.TestCase):
                 self.assertIn("If the assistant can’t run", html)
                 self.assertIn("ChatGPT", html)
                 self.assertIn("Claude Code", html)
+                self.assertIn("From Plugins → Rigger", html)
+                self.assertIn("/rigger activation connect cursor", html)
+                self.assertIn("single folder", html)
             if route == "/rigger/guide/disciplines/":
                 self.assertIn("How do skills share memories?", html)
                 self.assertIn("no access to the support conversation", html)

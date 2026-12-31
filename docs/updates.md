@@ -4,7 +4,7 @@ Run `$rigger version` first. **Core** is the installed skill. A **factory** is o
 
 - [Update Core](#replace-core) or [undo a Core update](#undo-a-core-update).
 - [Upgrade or restore one factory](#upgrade-one-factory) in its checkout.
-- [Check your starting version](#version-notes) before switching versions. Core 1.5.1 supports factory contract 2.
+- [Check your starting version](#version-notes) before switching versions. Factory contract 2 stays current.
 
 ## Check without installing
 
@@ -32,7 +32,7 @@ If client copies share a lock, update them together through the installer. For f
 
 Starting with 1.5.1, the updater offers reminders after a successful Core update. Version checks, release checks, previews and failed updates skip the offer.
 
-The hook reads prompts locally across projects. Review the command and file separately for each eligible personal install in Codex or Claude Code. Rigger skips existing connections.
+Review [what each connection reads](install.md#what-the-hooks-read) and the proposed changes to your client settings. If you already have the Codex hook in User config, [review the move to the Rigger plugin](#moving-from-151).
 
 You can decline without changing that client’s settings. A reminder setup failure leaves the Core update intact. Call Rigger directly until you [verify the connection in a new chat](install.md#verify-each-connection).
 
@@ -40,7 +40,7 @@ Core checks GitHub’s release metadata, tag, archive revision, manifest and Git
 
 ## Undo a Core update
 
-Read the [rollback limits](#version-notes) for the older version first. Keep workspace history intact. Pause incompatible tasks before switching.
+Before returning to 1.5.1 or earlier, [disconnect the new integrations](#moving-from-151). Read the [rollback limits](#version-notes) for the older version first. Keep workspace history intact. Pause incompatible tasks before switching.
 
 Run `$rigger rollback` from the same installation. It works offline for the latest recorded switch, including an interruption before the installer record was saved. It refuses to overwrite later edits.
 
@@ -66,6 +66,18 @@ To undo the latest change or recover an interruption, run `$rigger upgrade --rol
 ## Version notes
 
 Start at your installed version and check each intervening release. Back up private state, including `~/.rigger/tasks/`, `~/.rigger/setup/`, `~/.rigger/workspaces/` and `~/.rigger/blueprints/`. Keep pinned selections and history intact. No factory migration is required for these Core updates.
+
+### Moving from 1.5.1
+
+The [development build](../CHANGELOG.md) bundles a Codex plugin and adds a Cursor connection. The stable updater won’t install a development build. For a local trial, keep your existing copy and its installer record in a private backup and [install the reviewed package by hand](install.md#by-hand).
+
+**Already using the Codex hook?** Ask for `$rigger activation connect codex`. In the preview, check which entry Rigger proposes to remove from User config and which plugin it will install. Approve the move only if the old entry matches the 1.5.1 command. If it differs or the install fails, check both User config and From Plugins before retrying. Keep only one Rigger prompt hook. [Trust and test the plugin](install.md#codex) in a fresh session.
+
+**Other clients.** Keep an existing Claude Code connection. [Connect Cursor](install.md#cursor) separately if you want a reminder when a Project chat starts. [Verify each connection](install.md#verify-each-connection) after the update.
+
+**Before rolling back**, [disconnect Cursor](install.md#disconnect-a-client) first. The 1.5.1 helper can’t handle Cursor events. Uninstall the Rigger plugin and remove only its entry from the personal marketplace. You can leave the source copy in `~/.codex/plugins/rigger/` or remove it after verifying that it’s unchanged. If you want the older Codex connection, review it after the rollback. Check for an existing hook before adding one. Keep a backup of `~/.rigger/activation/`.
+
+Pause any [brain dump](../skills/rigger/references/intake.md) work and preserve `~/.rigger/intake/` with its task and workspace records. Core 1.5.1 can’t reconcile those requests. After returning to a compatible version, use `$rigger reconcile` and check what actually started before resuming. Older versions ignore [recurring reviews](../skills/rigger/references/ways-of-working.md#choose-a-review). Use `$rigger reviews off` before rollback if you want them to stay off when you return.
 
 ### Moving from 1.5.0
 
