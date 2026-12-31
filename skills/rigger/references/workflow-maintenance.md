@@ -69,6 +69,8 @@ If prerequisites are missing, report the gap. Never execute a candidate package.
 
 ## Preview a direct edit
 
+Use [preconditions](preconditions.md) to make a check blocking. Preview the impact on pending runs before adoption or restoration. A named check alone remains advisory.
+
 Use `edit SPACE` with one setting from the inspector. For example, use this change to select a verified local skill for Social.
 
 ```json

@@ -16,7 +16,7 @@ Use `MAJOR.MINOR.PATCH`. Increment the patch for compatible fixes and the minor 
 3. Run the [compatibility matrix](compatibility.md) with all historical tags available. Record the package tree and any unverified environments. Run the following with the proposed stable tag. A development version must fail this check.
 
 ```sh
-tag=v1.5.1
+tag=v1.6.0
 python3 - "$tag" <<'PY'
 import json, re, sys
 from pathlib import Path
@@ -39,4 +39,4 @@ Get separate release authorization before tagging or publishing.
 
 Passing checks never authorize a push or release.
 
-[Returning to 1.5.0](updates.md#moving-from-150) keeps connected reminders. Before returning to 1.4.1 or earlier, [disconnect optional reminders](updates.md#moving-from-141). To recover a previous Core, preserve the current installation and restore the backed-up package or a verified earlier tag. Confirm it understands the current factory contract before continuing. A Core rollback does not reverse a factory migration.
+Before returning to 1.5.1, [pause guarded work and restore the previous settings](updates.md#moving-from-151). [Returning to 1.5.0](updates.md#moving-from-150) keeps connected reminders. Before returning to 1.4.1 or earlier, [disconnect optional reminders](updates.md#moving-from-141). To recover a previous Core, preserve the current installation and restore the backed-up package or a verified earlier tag. Confirm it understands the current factory contract before continuing. A Core rollback does not reverse a factory migration.

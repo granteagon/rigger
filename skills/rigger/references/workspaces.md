@@ -143,6 +143,8 @@ Omit resources and uses for a workflow without repositories or persistent source
 
 ## Route and resume
 
+For a configured workflow follow [blocking preconditions](preconditions.md) before the first dependent action. Supply one subject per item, review the current evidence and guard each step. The next checkpoint alone gives no permission to start creative work.
+
 Use [shared knowledge](shared-knowledge.md) to check the selected workflow's authorized decisions. Check `knowledge` on start and resume. Apply relevant decisions and cite the ID and revision in the run. Stop on conflicts, changed reader context or stale dependencies. Never use another owner’s run ID as permission to read their history.
 
 For approved project standards, [check each deliverable](#check-each-deliverable) and include applicable checks at start. An outcome with no applicable standards needs no discovery interview.

@@ -1,16 +1,17 @@
 # What survives a Rigger upgrade?
 
-Updating Core replaces the installed skill. Your factories, notice settings, pinned starters and reader permissions stay unchanged. Core 1.5 supports factory contract 2 and Blueprint schema 1.
+Updating Core replaces the installed skill. Your factories, notice settings, pinned starters and reader permissions stay unchanged. Core 1.6 supports factory contract 2 and Blueprint schema 1.
 
 Check your installed version with `$rigger version`. Find the part you want to change below, then follow the [update or recovery steps](updates.md).
 
 | Surface | Supported behavior in Core 1.x | If it does not match |
 | --- | --- | --- |
-| Core | A clean, stable 0.2.0 through 1.5.0 installation can preview a direct update. Canonical GitHub installs use a global v3 or project v2 installer record. Clean manual copies are supported. | For 0.1.0 use [manual replacement](updates.md#first-update-from-010). Preserve edits and reconcile pinned, shared or ambiguous installs manually. |
+| Core | A clean, stable 0.2.0 through 1.5.1 installation can preview a direct update. Canonical GitHub installs use a global v3 or project v2 installer record. Clean manual copies are supported. | For 0.1.0 use [manual replacement](updates.md#first-update-from-010). Preserve edits and reconcile pinned, shared or ambiguous installs manually. |
 | Activation | Core 1.5.0 adds [chat and checkout controls](install.md#activation). Core 1.5.1 offers [optional reminders](install.md#optional-reminders) per client. | Core 1.5.0 supports existing connections. [Disconnect reminders before returning to 1.4.1 or earlier](updates.md#moving-from-141). |
 | Factory | Contract 2 is current. Unversioned and contract 1 pointers with unambiguous private or team bindings can be previewed and migrated separately. | Leave newer contracts, missing catalogs and ambiguous paths untouched. Keep a complete backup. |
 | Personal commands | The optional owner-controlled `~/.rigger/extensions.md` entry point remains outside Core. Personal commands precede ticket intake. Built-in maintenance and explicit owner permissions retain priority. | An unsafe or unreadable file stops routing. Fix its ownership or permissions before retrying. |
 | Blueprints | Schema 1, contract 2, private visibility. Core must be at least the manifest minimum and strictly below its upper bound. The original 1.0.2 starters cover Core 0.4 through 1.x. The four team demonstrations require Core 1.1 or later. Content Team ships with Core 1.4 and works as an imported bundle on 1.3. SaaS Startup, task-specific activities and private profiles require Core 1.4 or later. | No silent range widening. List or replace incompatible library entries. Reject future schemas, contracts, downgrades and unresolved conflicts. |
+| Blocking checks | [Preconditions](../skills/rigger/references/preconditions.md) are optional in Core 1.6.0. A protected step needs current reviews and an explicit request to produce. | [Restore earlier settings before downgrading](updates.md#moving-from-151). Keep a compatible reader for guarded history. |
 | Tasks and workspaces | Existing task checkpoints and workspace runs keep their original selections. Reader context, conflicts and revoked decisions are checked again. | Core 1.3.0 cannot open a workspace with a plugin-qualified workflow override such as `kit:review`. Preserve newer state on rollback. Use the compatible Core before resuming library or retired workflow operations. |
 
 ## Deprecation policy
@@ -19,7 +20,7 @@ During 1.x, preserve these supported entry points and readable formats. Announce
 
 ## Reproduce the checks
 
-Use a full Git clone with all twelve stable tags through v1.5.0, Python 3.9 or newer, owner-only storage, hard links and atomic directory exchange. The commands use disposable homes. The first command tests **committed HEAD** in a new local clone. It rejects moved tags.
+Use a full Git clone with all thirteen stable tags through v1.5.1, Python 3.9 or newer, owner-only storage, hard links and atomic directory exchange. The commands use disposable homes. The first command tests **committed HEAD** in a new local clone. It rejects moved tags.
 
 ```sh
 python3 -I -B tools/verify_compatibility.py
@@ -29,11 +30,12 @@ python3 -B -m unittest discover -s tests -v
 The first command prints the commit and package tree. It uses local Git objects in place of release metadata and downloads.
 
 - **0.1** keeps a complete copy for manual recovery.
-- **0.2–1.5.0** switch real files and installer records. The candidate then rolls back offline.
-- **0.3–1.5.0** also resume a task and save evidence. The trial checks that the evidence survives rollback.
+- **0.2–1.5.1** switch real files and installer records. The candidate then rolls back offline.
+- **0.3–1.5.1** also resume a task and save evidence. The trial checks that the evidence survives rollback.
 
 | Additional behavior | Regression evidence |
 | --- | --- |
+| Blocking and advisory checks, retries, handoffs and restoration | [Preconditions](../tests/test_preconditions.py) |
 | Reminder choices, repeat offers, changed settings and update failures | [Prompt reminders](../tests/test_reminders.py) |
 | Chat controls, checkout settings and simulated client prompts | [Activation](../tests/test_activation.py) |
 | Interrupted switch, later edits, independent offline recovery, global and project locks | [Core recovery](../tests/test_updates.py) |

@@ -36,6 +36,14 @@ def directory(path, create=False):
     return private(path, stat.S_ISDIR)
 
 
+def unique(pairs):
+    result = {}
+    for name, value in pairs:
+        require(name not in result, "duplicate JSON key")
+        result[name] = value
+    return result
+
+
 def read(path):
     return json.loads(private(path, stat.S_ISREG).read_text(encoding="utf-8"))
 

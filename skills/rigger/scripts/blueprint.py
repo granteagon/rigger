@@ -11,7 +11,7 @@ import sys
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from task import require, text
+from task import require, text, unique
 from workspace import bindings, configure, current, fields, identifier, layout, mapping, space_path, strings
 
 CORE = json.loads((Path(__file__).resolve().parents[1] / "core.json").read_bytes())
@@ -68,14 +68,6 @@ def load(path):
     portable(data)
     require(not ACTIONS.search(json.dumps(data, ensure_ascii=False)), "remove action instructions")
     return data
-
-
-def unique(pairs):
-    result = {}
-    for name, value in pairs:
-        require(name not in result, "duplicate JSON key")
-        result[name] = value
-    return result
 
 
 def basic_credentials(value):

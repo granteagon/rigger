@@ -4,7 +4,7 @@ Run `$rigger version` first. **Core** is the installed skill. A **factory** is o
 
 - [Update Core](#replace-core) or [undo a Core update](#undo-a-core-update).
 - [Upgrade or restore one factory](#upgrade-one-factory) in its checkout.
-- [Check your starting version](#version-notes) before switching versions. Core 1.5.1 supports factory contract 2.
+- [Check your starting version](#version-notes) before switching versions. Core 1.6.0 supports factory contract 2.
 
 ## Check without installing
 
@@ -66,6 +66,12 @@ To undo the latest change or recover an interruption, run `$rigger upgrade --rol
 ## Version notes
 
 Start at your installed version and check each intervening release. Back up private state, including `~/.rigger/tasks/`, `~/.rigger/setup/`, `~/.rigger/workspaces/` and `~/.rigger/blueprints/`. Keep pinned selections and history intact. No factory migration is required for these Core updates.
+
+### Moving from 1.5.1
+
+Core 1.6.0 keeps existing workflow checks advisory. To require proof before a step, [try the offline example](../examples/customer-claim/README.md) first. Pause affected queues and update every host and worker. Connect the reviewers and guard each protected action. [Preview the change](../skills/rigger/references/preconditions.md#migrate-and-roll-back) with the owner. Save the restore point. Older runs may need a new request and fresh reviews.
+
+**Before returning to 1.5.1**, pause protected work. Restore the earlier settings with Core 1.6.0 and keep a copy of 1.6.0 to read protected history. Older versions cannot enforce the guard. Leave affected work paused until you verify equivalent protection. Then [undo the Core update](#undo-a-core-update).
 
 ### Moving from 1.5.0
 
