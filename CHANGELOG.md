@@ -1,6 +1,6 @@
 # Rigger changes
 
-## 1.6.0 (Unreleased)
+## 1.6.0 (2026-12-31)
 
 - [Require current evidence](skills/rigger/references/preconditions.md) before assigning work and again when a worker runs it. Missing or expired reviews hold the affected item. [Try the offline example](examples/customer-claim/README.md) to see why the MCP roundup stops while a webhook lesson can proceed.
 - Existing checks stay advisory by default. Connect your host to cover direct requests, scheduled jobs and delegated work. `READY` grants no permission to spend or publish.
