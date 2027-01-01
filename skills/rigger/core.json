@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "factory_contract": 2,
-  "changes": "Connect the Rigger plugin in Codex, load Rigger with Claude Code’s Skill tool or get a reminder when a Cursor Project chat starts. Approve each client separately. Capture private drafts and check project health. Existing safeguards stay in place. No factory migration is required."
+  "changes": "Rehearse a standing assignment, ask for a private priorities briefing or check loose ends. Rigger checks available evidence before asking you to decide. Schedules need separate approval on each machine. No factory migration is required."
 }

@@ -114,6 +114,13 @@ def delivered(base, key, header, flow):
         if (child.get("run") == base.name + "/" + token and child.get("layout") == header["layout"]
                 and child["selection"]["workflow"] == target
                 and child.get("handoff") == {"from": pinned["workflow"], "deliverable": label}):
+            if "incident" in child:
+                from incidents import access
+                revision, spec = current(base)
+                try:
+                    access(base, child, target, spec, revision)
+                except ValueError:
+                    continue
             sent.append(target)
     return sorted(sent)
 
@@ -122,6 +129,10 @@ def authorized_history(base, key, name, spec, view):
     require(re.fullmatch(re.escape(base.name) + "/" + ID, key), "wrong workspace")
     folder = directory(directory(base / "runs") / key.split("/")[1])
     header = read(folder / "00000000.json")
+    if "incident" in header:
+        from incidents import access
+        revision, live = current(base)
+        access(base, header, name, live, revision)
     authorize(header, name, spec, view)
     records, pending = history(folder, key)
     require(records[0] == header, "changed run")

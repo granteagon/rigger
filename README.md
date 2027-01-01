@@ -89,6 +89,10 @@ A workspace connects factories. You choose which jobs can read each decision. In
 
 Ask `$rigger share` to prepare local changes. Approve each lesson, review the files and commit them. Teammates can use those checks in [team mode](skills/rigger/references/factory-lifecycle.md#share-with-the-team). Conversations and run histories stay private.
 
+## On another machine
+
+Use the [same install command](docs/install.md#with-the-skills-cli), then [check the version](docs/install.md#check-the-installation) in a fresh chat. Try `$rigger assignments` in Codex or `/rigger assignments` in Claude Code or Cursor. [Private records and schedules](docs/install.md#on-a-second-machine) stay on the original machine.
+
 ## More help
 
 [Website](https://granteagon.github.io/rigger/) · [Documentation](https://granteagon.github.io/rigger/guide/) · [Examples](https://granteagon.github.io/rigger/#examples) · [Updates and recovery](docs/updates.md) · [Releases](https://github.com/granteagon/rigger/releases)

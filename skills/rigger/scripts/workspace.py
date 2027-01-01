@@ -1,5 +1,6 @@
 """Opt-in local routing. Run with python3 -I -B. No workspace discovery."""
 import argparse
+from contextlib import contextmanager, nullcontext
 import hashlib
 import json
 import os
@@ -122,6 +123,23 @@ def layout(spec):
         require(leaves, "cyclic handoff")
         pending = {name: edges - leaves for name, edges in pending.items() if name not in leaves}
     return spec
+
+
+@contextmanager
+def control_lock(base, required=False):
+    # Controls and header creation share this lock. A process death releases it.
+    try:
+        import fcntl
+    except ImportError:
+        require(not required, "assignment controls require local filesystem locking")
+        yield
+        return
+    fd = os.open(base, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)
 
 
 def space_path(space, create=False):
@@ -278,6 +296,7 @@ def handoff_token(key, target):
 
 def handoff(key, target, brief):
     folder = run_folder(key)
+    require("incident" not in read(folder / "00000000.json"), "use the incident offer and receiver acceptance")
     records, allowed = history(folder, key)
     require(not allowed or allowed == ["learning"], "review the source draft before handoff")
     if records[0].get("criteria") or gates.applicable(records[0]["selection"], records[0].get("subject", {})):
@@ -334,6 +353,18 @@ def prepare(base, revision, spec, name, brief):
             checks.update(names)
         require(len(checks) <= 100, "split work into smaller reviews")
         first["criteria"] = criteria
+    return first, view
+
+
+def require_unprotected(spec, name):
+    require(not protected(spec, name), "protected workflows require a manual guarded start")
+
+
+def prepare_start(base, revision, spec, name, brief, token=None):
+    """Assignments and incident transfers cannot supply a guarded dependency chain."""
+    require_unprotected(spec, name)
+    first, view = prepare(base, revision, spec, name, brief)
+    first["run"] = base.name + "/" + (token or secrets.token_hex(8))
     return first, view
 
 
@@ -573,6 +604,21 @@ def perform(key, step, request, action, *, workflow=None):
 
 def advance(args):
     folder = run_folder(args.run)
+    header = read(folder / "00000000.json")
+    raw = sys.stdin.read() if args.command in ("save", "bind") else None
+    if "incident" in header or args.reader is not None:
+        from incidents import access
+        base = folder.parent.parent
+        with control_lock(base, required=True):
+            revision, spec = current(base)
+            if args.command == "resume" and args.reader != header["selection"]["workflow"]:
+                return {"status": "restricted"}
+            access(base, header, args.reader, spec, revision)
+            return checkpoint(args, folder, raw, locked=True)
+    return checkpoint(args, folder, raw)
+
+
+def checkpoint(args, folder, raw, locked=False):
     records, allowed = history(folder, args.run)
     if args.command == "verify":
         result = {}
@@ -590,6 +636,7 @@ def advance(args):
     if args.command == "resume":
         return report(args.run, records, allowed, base, resume=True)
     require(args.index == len(records) and args.step in allowed, "stale or invalid step, resume first")
+    require(not getattr(args, "deliver_to", None) or args.step == "reviewed", "select a recipient during review")
     sources = records[0]["content"]["sources"]
     resources = records[0]["selection"]["resources"]
     record = {"run": args.run, "step": args.step}
@@ -600,12 +647,34 @@ def advance(args):
                                     or records[0].get("criteria")
                                     or gates.applicable(selection, records[0].get("subject", {}))):
         require(trace, "record workflow checks with reviewed --trace")
-    if args.command == "bind":
-        content = json.load(sys.stdin, object_pairs_hook=unique)
+    with_outcome = getattr(args, "outcome", False)
+    require(not with_outcome or (args.step == "learning" and args.reader), "select a reader and the learning checkpoint")
+    if args.step == "learning":
+        from datetime import datetime, timezone
+        import outcome_review
+        at = datetime.now(timezone.utc)
+        if with_outcome:
+            packet = json.loads(raw, object_pairs_hook=unique)
+            fields(packet, ["summary", "outcome"])
+            content = packet["summary"]
+            outcome = outcome_review.close_report(packet["outcome"], records, at)
+            if outcome.get("resolves"):
+                outcome_review.check_resolutions(base, args.reader, outcome)
+        else:
+            content = raw.strip()
+            outcome = outcome_review.unknown(records[0])
+        record.update(closed_at=at.isoformat(), outcome=outcome)
+    elif args.command == "bind":
+        content = json.loads(raw, object_pairs_hook=unique)
         require(isinstance(content, dict), "expected structured evidence")
-    elif args.step == "reviewed" and (resources or trace):
-        review = json.load(sys.stdin, object_pairs_hook=unique)
-        fields(review, ["summary", "checks"] + (["trace"] if trace else []))
+    elif args.step == "reviewed" and (resources or trace or getattr(args, "deliver_to", None)):
+        review = json.loads(raw, object_pairs_hook=unique)
+        target = args.deliver_to
+        fields(review, ["summary", "checks"] + (["trace"] if trace else []) + (["deliverable"] if target else []))
+        if target:
+            require("incident" in records[0] and target in records[0]["selection"]["handoffs"], "undeclared incident handoff")
+            validate("start", review["deliverable"])
+            record["delivery"] = {"target": target, "brief": review["deliverable"]}
         if trace:
             record["trace"] = validate_trace(review["trace"], records[0])
         checks = review["checks"]
@@ -617,9 +686,9 @@ def advance(args):
         content = review["summary"]
     else:
         require(args.step != "evidence" or len(sources) == 1, "use bind for multi-source evidence")
-        content = sys.stdin.read().strip()
+        content = raw.strip()
     validate(args.step, content, sources)
-    with exclusive(base, wait=True):
+    with nullcontext() if locked else exclusive(base, wait=True):
         spec = current(base)[1]
         if args.step in ("draft", "revise") or (args.step == "reviewed" and
                 record.get("trace", {}).get("outcome", "ready") == "ready"):
@@ -627,6 +696,8 @@ def advance(args):
         check_knowledge(base, spec, records[0])
         publish(folder / f"{args.index:08d}.json", dict(record, content=content))
     result = report(args.run, *history(folder, args.run), base)
+    if "outcome" in record:
+        result["outcome"] = record["outcome"]
     usage = record.get("trace", {})
     if usage.get("holds") or any(o["result"] != "pass" for o in usage.get("observations", [])):
         result["maintenance_review"] = {"runs": {selection["workflow"]: [args.run]}}
@@ -651,6 +722,10 @@ def main():
         lookup = sub.add_parser(command)
         lookup.add_argument("space")
         lookup.add_argument("name")
+    daily = sub.add_parser("daily")
+    daily.add_argument("space")
+    daily.add_argument("--reader", required=True)
+    daily.add_argument("--as-of", required=True, help="timezone-aware cutoff for the UTC review day")
     sub.add_parser("create")
     revise = sub.add_parser("revise")
     revise.add_argument("space")
@@ -668,14 +743,19 @@ def main():
         gate.add_argument("--workflow")
         if command == "guard":
             gate.add_argument("step", choices=gates.STEPS)
-    sub.add_parser("resume").add_argument("run")
-    sub.add_parser("verify").add_argument("run")
+    for name in ("resume", "verify"):
+        query = sub.add_parser(name)
+        query.add_argument("run")
+        query.add_argument("--reader")
     for command in ("bind", "save"):
         step = sub.add_parser(command)
         step.add_argument("run")
         step.add_argument("index", type=int)
+        step.add_argument("--reader")
         if command == "save":
             step.add_argument("step", choices=list(NEXT)[1:])
+            step.add_argument("--deliver-to", metavar="WORKFLOW")
+            step.add_argument("--outcome", action="store_true", help="record outcome evidence at run close")
             step.add_argument("--trace", action="store_true", help="record structured usage at review")
         else:
             step.set_defaults(step="evidence")
@@ -698,6 +778,10 @@ def main():
     if args.command in ("save", "resume", "bind", "verify"):
         return advance(args)
     base = space_path(args.space)
+    if args.command == "daily":
+        import outcome_review
+        with control_lock(base, required=True):
+            return outcome_review.daily(base, args.reader, args.as_of)
     if args.command == "decide":
         row = json.load(sys.stdin, object_pairs_hook=unique)
         with exclusive(base, wait=True):

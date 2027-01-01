@@ -50,6 +50,7 @@ class IntakeTest(WorkspaceCase):
         self.assertEqual(result["items"]["release"]["waiting"], ["audit"])
         self.assertEqual(list(self.intake("inbox")["items"]), ["arrows"])
         self.assertEqual(len(self.intake("open-loops")["items"]), 9)
+        self.assertEqual(self.intake("loose-ends"), self.intake("open-loops"))
         self.assertEqual(self.intake("receipt", "tour")["receipt"]["brief"], brief)
         self.assertEqual(self.intake("capture", 0, data=brief), result)
         self.intake("capture", 1, data=dict(brief, units={"a": "Changed"}), ok=False)

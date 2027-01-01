@@ -32,6 +32,17 @@ class PreconditionsTest(WorkspaceCase):
         self.delivery = self.request("lesson")
         self.subject = self.delivery["subject"]
 
+    def test_assignments_cannot_skip_a_guard_or_its_handoff(self):
+        self.simple["workflows"]["ordinary"] = dict(factory="shop", purpose="Other work")
+        self.create(self.simple)
+        for route in ("lessons", "pack"):
+            for action in ("create", "rehearse"):
+                self.assertIn("protected workflows", self.call(action, self.space, "jobs", route,
+                              data={}, script="assignment", ok=False))
+        self.assertFalse((self.base / "assignments").exists())
+        self.call("create", self.space, "jobs", "ordinary", script="assignment")
+        self.assertIn("run", self.start("ordinary"))
+
     def request(self, case):
         subject = self.cases[case]["subject"]
         return dict(task=subject["request"], sources=["guide"], subject=subject)

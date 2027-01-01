@@ -19,13 +19,21 @@ Choose your assistant if prompted. The installer copies the skill files. It leav
 
 ## Check the installation
 
-Send `$rigger version` in **Codex** or `/rigger version` in **Claude Code** or **Cursor**. The offline check reports the installed Core version and, when available, the selected factory format. For a copy from tag `v1.7.0`, expect Core 1.7.0.
+Send `$rigger version` in **Codex** or `/rigger version` in **Claude Code** or **Cursor**. The offline check reports the installed Core version and, when available, the selected factory format. For this release, expect Core 1.8.0.
 
 If Rigger is missing, [check the client folder](#choose-a-client). Confirm that it contains the complete skill, including `SKILL.md`, `core.json`, `scripts/` and `references/`. Restart the session in the intended project and try again.
 
 A version check skips setup. For automatic activation, [connect your client](#optional-reminders) and [verify the connection](#verify-each-connection).
 
 Ready? [Try the first example](../README.md#getting-started). A ticket key or URL starts work and can create a project workflow. For setup alone, ask for `$rigger setup only`.
+
+## On a second machine
+
+Run the [same personal install command](#with-the-skills-cli) on the new machine. Check the version in a fresh chat. For local assignments and briefings, use Python 3.9 or newer and a private home directory on a POSIX system.
+
+Try `$rigger assignments` in Codex or `/rigger assignments` in Claude Code or Cursor. You should see [what you can rehearse](../skills/rigger/references/standing-assignments.md#try-one-item) without starting a job. In a Git checkout, ask for “today’s priorities” with the Rigger prefix to save a private briefing. The separate Product Owner skill is optional.
+
+The installer leaves your first machine’s assignments, approvals, reports and client settings there. [Connect each client](#optional-reminders) on the new machine if you want reminders. If a host already runs your reports, leave that schedule in one place. Two machines can run the same job twice.
 
 ## Choose a client
 
@@ -61,7 +69,7 @@ In Conversation mode, `on` can restore an active task only in the chat where you
 
 ### Optional reminders
 
-**Check your version first.** Core 1.7.0 bundles the Codex plugin and adds a Cursor connection. Already using a Codex hook from 1.5.1 or 1.6.0? [Review the move to the plugin](updates.md#moving-from-160) before adding a hook.
+**Check your version first.** Core 1.7.0 and later include the Codex plugin and Cursor connection. Keep existing 1.7.0 connections when you update. Already using a Codex hook from 1.5.1 or 1.6.0? [Review the move to the plugin](updates.md#moving-from-160) before adding a hook.
 
 Use a trusted personal install on a POSIX system with Python 3.9 or later. Keep client settings outside repositories. A project-only install leaves account settings alone. You can always call Rigger directly.
 

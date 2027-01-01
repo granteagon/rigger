@@ -1,5 +1,12 @@
 # Rigger changes
 
+## 1.8.0 (2027-01-01)
+
+- [Rehearse a standing assignment](skills/rigger/references/standing-assignments.md) before approving it. Inspect a start, pause new starts or retry the same item after an interruption.
+- Ask `$rigger priorities` for a private project briefing or [`$rigger loose-ends`](skills/rigger/references/intake.md#check-loose-ends) for unfinished work. Reports run on request. Recurring reports need an approved schedule on the host.
+- [Before asking you to decide](skills/rigger/SKILL.md#before-asking-the-owner), Rigger checks prior answers and available evidence. Work that needs your approval still waits.
+- [Install on another machine](docs/install.md#on-a-second-machine) with the usual command. Private records stay on the original machine. Factory contract 2 stays current. No migration is required. [Pause scheduled work before rollback](docs/updates.md#moving-from-170).
+
 ## 1.7.0 (2026-12-31)
 
 - [Connect Rigger](docs/install.md#optional-reminders) separately in each client. Codex gets a named Rigger plugin. Claude Code can load Rigger through its Skill tool. Cursor can remind you at the start of a chat in Project mode.

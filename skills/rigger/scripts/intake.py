@@ -317,7 +317,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope")
     commands = parser.add_subparsers(dest="action", required=True)
-    for name in ("inspect", "inbox", "open-loops", "reconcile"):
+    for name in ("inspect", "inbox", "open-loops", "loose-ends", "reconcile"):
         commands.add_parser(name)
     commands.add_parser("receipt").add_argument("dump")
     for name in ("capture", "capture-only", "advance", "adopt", "dismiss"):
@@ -326,6 +326,8 @@ def main():
         if name in ("adopt", "dismiss"):
             cmd.add_argument("dump")
     args = parser.parse_args()
+    if args.action == "loose-ends":
+        args.action = "open-loops"
     event = None
     if hasattr(args, "index"):
         raw = sys.stdin.buffer.read(LIMIT + 1)
