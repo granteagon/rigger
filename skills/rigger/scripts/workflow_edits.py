@@ -64,7 +64,7 @@ def impact(base, spec, name, view):
 def preview(base, change, *, restoring=None, trial=None):
     fields(change, ["workflow", "setting", "value"], ["role"])
     kind, name = change["setting"], change["workflow"]
-    require(kind in ("voice", "binding", "checks") or
+    require(kind in ("voice", "binding", "checks", "preconditions") or
             (kind == "review_blueprint" and (trial or restoring)), "unsupported setting")
     require((kind == "binding") == ("role" in change), "specify role only for binding edits")
     rev, spec = current(base)
@@ -82,6 +82,11 @@ def preview(base, change, *, restoring=None, trial=None):
               "unavailable_runs": withheld, "conflicts": conflicts, "before": local(flow, change),
               "change": change, "restore_of": restoring, "trial": trial, "shared_uses": [],
               "caution": "Existing runs stay pinned. Layout changes can pause pending handoffs."}
+    if kind == "preconditions" or flow.get("preconditions"):
+        report["caution"] = ("History stays pinned. Changed protected selections pause production and "
+                             "dependent handoffs. Recheck in a new run or restore the exact selection.")
+        report["requires_recheck"] = active
+        report["dependent_handoffs"] = sorted(flow.get("handoffs", {}))
     if kind == "binding":
         role = change["role"]
         old = bindings(spec, flow)[role]

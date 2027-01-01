@@ -1,0 +1,39 @@
+{
+  "roundup": {
+    "subject": {
+      "item": "mcp-roundup", "scope": "roundup", "revision": "install-guide-1",
+      "promise": "Customers can install Example Cloud MCP and connect their account.",
+      "intent": "discover", "request": "Could we include Example Cloud MCP in the developer roundup?"
+    },
+    "returns": [
+      {
+        "role": "product", "worker": "fixture-a", "receipt": "product-1", "isolated": true,
+        "source": "customer-path", "outcome": "PRODUCT GAP",
+        "decision": "Evaluate an API-based skill or prioritize shipping MCP?",
+        "reason": "No customer install or account connection is available.",
+        "evidence": ["Three local fixture events only", "The working API does not establish MCP access"]
+      }
+    ]
+  },
+  "lesson": {
+    "subject": {
+      "item": "nested-json", "scope": "lesson", "revision": "webhook-guide-2",
+      "promise": "A customer can inspect a nested JSON value in a webhook event.",
+      "intent": "produce", "request": "Draft the nested JSON webhook lesson."
+    },
+    "returns": [
+      {
+        "role": "product", "worker": "fixture-b", "receipt": "product-2", "isolated": true,
+        "source": "customer-path", "outcome": "READY",
+        "reason": "Reproduced from a new customer account.",
+        "evidence": ["Created endpoint, sent order payload and expanded order.id in event 42"]
+      },
+      {
+        "role": "content", "worker": "fixture-c", "receipt": "content-2", "isolated": true,
+        "source": "claim-review", "outcome": "READY",
+        "reason": "Independently reproduced the exact claim without private tools.",
+        "evidence": ["Public guide step 3 and second account event 61 both show order.id"]
+      }
+    ]
+  }
+}

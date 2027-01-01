@@ -13,16 +13,24 @@ from blueprint import unique
 from participation import plan, ids, validate
 from reconciliation import reconcile, validate_result
 from task import require, text
-from workspace import current, fields, identifier, mapping, space_path
+from workspace import current, fields, guard, identifier, mapping, protected, space_path
 
 
 def scope_view(context):
-    fields(context, ["space", "workflow", "layout"])
+    fields(context, ["space", "workflow", "layout"], ["run", "subject", "read_only"])
+    require(type(context.get("read_only", False)) is bool, "invalid consultation scope")
     require(text(context["space"]) and identifier(context["workflow"]) and
             type(context["layout"]) is int, "invalid workspace context")
     base = space_path(context["space"])
     version, spec = current(base)
     require(version == context["layout"], "workspace changed, recheck authority")
+    if "run" in context:
+        require(text(context["run"]) and context["run"].startswith(base.name + "/")
+                and isinstance(context.get("subject"), dict) and not context.get("read_only"),
+                "supply the parent run and current subject")
+    else:
+        require("subject" not in context and (context.get("read_only") or
+                not protected(spec, context["workflow"])), "bind a parent run or select a read-only review")
     view = knowledge.recall(spec, knowledge.journal(base)[0], context["workflow"])
     require(not view["conflicts"], "resolve conflicting decisions first")
     return view
@@ -250,7 +258,8 @@ def transition(state, brief, event):
             require(not state["paused"] and status == "reserved" and text(event["worker"])
                     and event["worker"].strip() == event["worker"]
                     and type(event["isolated"]) is bool, "expected a live assignment receipt")
-            require(not row.get("independent") or event["isolated"], "independent channel required")
+            if row.get("independent") or brief.get("workspace", {}).get("read_only"):
+                require(event["isolated"], "independent channel required")
             require(event["worker"] not in row.get("authors", []), "author cannot review own work")
             # A declined or withdrawn recipient has still seen their packet.
             for other in state["assignments"]:
@@ -340,6 +349,35 @@ def replay(brief, events):
     return state
 
 
+def dispatch_status(brief, state, event=None, *, scheduled=False):
+    """Check live authority outside replay. Past events remain readable after expiry."""
+    context = brief.get("workspace", {})
+    if context.get("read_only"):
+        state["authority"] = "read-only consultation"
+        for packet in state["packets"].values():
+            packet.update(read_only=True, independent=True)
+    if "run" not in context:
+        return
+    op = (event or {}).get("op")
+    committing = op in ("defer", "wake", "reserve", "assign", "resume")
+    subject = context["subject"]
+    require(subject.get("revision") == state["revision"] and subject.get("scope") == state["scope"],
+            "scope or revision differs from the parent subject, start a new review")
+    steps = ["assign"]
+    if op == "defer":
+        steps.append("queue")
+    if op == "wake" or scheduled:
+        steps.append("execute")
+    for step in steps:
+        result = guard(context["run"], step, subject, workflow=context["workflow"], preview=not committing)
+        if result["outcome"] != "READY":
+            require(not committing, json.dumps(result))
+            state.update(ready=[], packets={}, preflight=result)
+            return
+    for packet in state["packets"].values():
+        packet["parent_run"] = context["run"]
+
+
 def agenda(runs):
     """Return due work only for selected records. A clock tick cannot dispatch a review."""
     now = int(time.time())
@@ -349,10 +387,11 @@ def agenda(runs):
         brief, events = store.load(run)
         check_scope(brief)
         state = replay(brief, events)
+        dispatch_status(brief, state, scheduled=True)
         for name, row in state["jobs"].items():
             if row["status"] == "deferred":
                 schedule.append(dict(run=run, index=state["index"], job=name, until=row["until"],
-                                     due=now >= row["until"] and not state["paused"]))
+                                     due=now >= row["until"] and not state["paused"] and "preflight" not in state))
     return sorted(schedule, key=lambda row: row["until"])
 
 
@@ -386,7 +425,9 @@ def preview(data, consultation):
             for job in request["needs"].values():
                 if not job.get("advisory"):
                     job["independent"] = True
-    return replay(brief, data["events"])
+    state = replay(brief, data["events"])
+    dispatch_status(brief, state)
+    return state
 
 
 def main():
@@ -410,6 +451,7 @@ def main():
     if args.command == "start":
         brief = bind_scope(packet())
         state = replay(brief, [])
+        dispatch_status(brief, state)
         return dict(state, run=store.create(brief))
 
     brief, events = store.load(args.run)
@@ -422,11 +464,13 @@ def main():
             event["observed"] = int(time.time())
         state = replay(brief, events + [event])
         check_scope(brief)
+        dispatch_status(brief, state, event)
         store.append(args.run, args.index, event)
     else:
         state = replay(brief, events)
         if args.command == "history":
             return dict(run=args.run, brief=brief, events=events)
+        dispatch_status(brief, state)
     return dict(state, run=args.run)
 
 

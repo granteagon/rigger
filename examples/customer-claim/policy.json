@@ -1,0 +1,11 @@
+{
+  "workflow": "lessons",
+  "setting": "preconditions",
+  "value": {
+    "product-readiness": {
+      "reviewers": {"product": "customer-path", "content": "claim-review"},
+      "max_age_seconds": 86400,
+      "decision": "Revise the lesson or wait for customer access?"
+    }
+  }
+}

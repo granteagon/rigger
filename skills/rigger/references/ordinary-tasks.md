@@ -2,6 +2,8 @@
 
 > From these orders, draft tomorrow’s packing list. Show anything that needs my attention.
 
+If the host has selected a project with [blocking preconditions](preconditions.md), use its workspace guard for the direct request and subsequent production. A standalone task checkpoint cannot clear that requirement.
+
 Use the supplied material and the user's goal. Infer a short workflow name, such as “Prepare orders for packing”. No interview, folder choice, discipline, coding skill or tracker is needed. A factory here is one reusable workflow with a private ID. A run is one attempt with its own inputs, drafts, reviews and proposed lesson.
 
 ## Work in the same conversation

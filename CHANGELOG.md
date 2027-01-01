@@ -1,5 +1,11 @@
 # Rigger changes
 
+## 1.6.0 (2026-12-31)
+
+- [Require current evidence](skills/rigger/references/preconditions.md) before assigning work and again when a worker runs it. Missing or expired reviews hold the affected item. [Try the offline example](examples/customer-claim/README.md) to see why the MCP roundup stops while a webhook lesson can proceed.
+- Existing checks stay advisory by default. Connect your host to cover direct requests, scheduled jobs and delegated work. `READY` grants no permission to spend or publish.
+- Factory contract 2 stays current. No factory migration is required. If you enabled the guard, pause affected queues and [restore the previous workflow settings](docs/updates.md#moving-from-151) before returning to 1.5.1.
+
 ## 1.5.1 (2026-12-29)
 
 - [Choose prompt reminders](docs/install.md#optional-reminders) separately for Codex and Claude Code. Connect now, skip this version or decline future offers.

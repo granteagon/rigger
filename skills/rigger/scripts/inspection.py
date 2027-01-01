@@ -24,10 +24,11 @@ def workflow_view(base, revision, spec, name, view, catalog, *, restricted=False
               "memory": view, "skills": {}, "warnings": [],
               "settings": {"owner": f"factories.{factory}", "workflow": f"workflows.{name}",
                            "memory": "owner decision journal, scoped to this workflow"}}
+    result["preconditions"] = flow.get("preconditions", {})
     result["workflow_checks"] = flow.get("checks", [])
     result["review_blueprint"] = flow.get("review_blueprint")
     if not restricted:
-        result["edit"] = {"workflow": name, "settings": ["binding", "voice", "checks"]}
+        result["edit"] = {"workflow": name, "settings": ["binding", "voice", "checks", "preconditions"]}
     result["settings"]["local"] = f"workflows.{name}"
     requested = {}
     pin = spec.get("blueprints", {}).get(factory)
@@ -149,7 +150,7 @@ def changes_since(header, spec, view, revision):
     return {"revision": revision, "skills": differences(old, now),
             "decisions": differences(header["decisions"], knowledge.dependencies(view))
             if "decisions" in header else "unknown",
-            "settings": [k for k in ("voice", "checks", "review_blueprint") if pinned.get(k) != flow.get(k)],
+            "settings": [k for k in ("voice", "checks", "preconditions", "review_blueprint") if pinned.get(k) != flow.get(k)],
             "blueprint": differences({k: (prior or {}).get(k) for k in ("id", "version")},
                                      {k: (pin or {}).get(k) for k in ("id", "version")}),
             "resource_checks": differences({k: v["checks"] for k, v in pinned["resources"].items()},
@@ -181,6 +182,7 @@ def run_view(base, key, name, spec, view, summary=False, *, restricted=False, re
                          if r["step"] in ("draft", "reviewed")])
     data["observations"] = trace.get("observations", [])
     data["job"] = trace.get("job")
+    data["preconditions"] = pinned.get("preconditions", {})
     data["workflow_checks"] = pinned.get("checks", [])
     data["review_blueprint"] = pinned.get("review_blueprint")
     data["source_gaps"] = []

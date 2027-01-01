@@ -1,5 +1,5 @@
 {
-  "version": "1.5.1",
+  "version": "1.6.0",
   "factory_contract": 2,
-  "changes": "Choose prompt reminders separately for Codex and Claude Code. After updating from 1.5.0, restart and run setup to see the offer. No factory migration is needed."
+  "changes": "Require current evidence for the exact request before assigning work and again when a worker runs it. Missing or expired reviews hold that item. The guard is optional and needs host integration. Spending and publication still require separate permission. No factory migration is required."
 }

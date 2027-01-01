@@ -10,10 +10,11 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from task import ID, NEXT, directory, history, publish, read, require, text, validate
+from task import ID, NEXT, directory, history, publish, read, require, text, unique, validate
 from bindings import assess
 from core_update import exclusive
 import knowledge
+import preconditions as gates
 
 SPACE = "w-" + ID
 
@@ -69,7 +70,7 @@ def layout(spec):
             require(all(map(text, item.values())), "missing reference or revision")
     for flow in mapping(spec["workflows"]).values():
         fields(flow, ["factory", "purpose"], ["uses", "specialists", "handoffs", "bindings",
-                                                 "voice", "checks", "review_blueprint"])
+                                                 "voice", "checks", "preconditions", "review_blueprint"])
         roles = flow.get("specialists", [])
         require(strings(roles) and set(roles) <= specialists.keys(), "unknown specialist")
         local = mapping(flow.get("bindings", {}))
@@ -86,6 +87,26 @@ def layout(spec):
                     and strings(guide["verification"]) and guide["verification"]
                     and strings(guide["required"]) and set(guide["required"]) <= set(roles),
                     "invalid review Blueprint or missing capability")
+        if "preconditions" in flow:
+            rules = mapping(flow["preconditions"])
+            blueprint_check = flow.get("review_blueprint", {}).get("check")
+            names = set(checks).union(rules)
+            if blueprint_check:
+                names.add(blueprint_check)
+            require(rules and blueprint_check not in rules and len(names) <= 100,
+                    "use distinct blocking check IDs within the review limit")
+            for rule in rules.values():
+                fields(rule, ["reviewers", "max_age_seconds", "decision"], ["steps", "except_scopes"])
+                reviewers = mapping(rule["reviewers"])
+                require(reviewers and reviewers.keys() <= set(roles) and all(map(identifier, reviewers.values())),
+                        "attach each reviewer and specify its evidence source ID")
+                require(type(rule["max_age_seconds"]) is int and rule["max_age_seconds"] > 0
+                        and text(rule["decision"]), "specify freshness and one owner decision")
+                steps = rule.get("steps", list(gates.STEPS))
+                exempt = rule.get("except_scopes", [])
+                require(strings(steps) and steps and set(steps) <= set(gates.STEPS)
+                        and ("queue" in steps) == ("execute" in steps), "invalid protected steps")
+                require(strings(exempt) and all(map(identifier, exempt)), "invalid exempt scopes")
         for target, output in mapping(flow.get("handoffs", {})).items():
             require(target in spec["workflows"] and text(output), "invalid handoff")
         require(identifier(flow["factory"]) and flow["factory"] in spec["factories"]
@@ -201,7 +222,7 @@ def snapshot(spec, name):
             item["revision"] = git(root, "--verify", "HEAD^{commit}")
         resources[key] = item
     starter = spec.get("blueprints", {}).get(factory)
-    guide = {key: flow[key] for key in ("voice", "checks", "review_blueprint") if key in flow}
+    guide = {key: flow[key] for key in ("voice", "checks", "preconditions", "review_blueprint") if key in flow}
     if starter and starter["manifest"]["workflow"]["id"] == name:
         require(set(starter["manifest"]["required"]) <= set(flow.get("specialists", [])),
                 "required Blueprint capability missing from this workflow")
@@ -259,7 +280,7 @@ def handoff(key, target, brief):
     folder = run_folder(key)
     records, allowed = history(folder, key)
     require(not allowed or allowed == ["learning"], "review the source draft before handoff")
-    if records[0].get("criteria"):
+    if records[0].get("criteria") or gates.applicable(records[0]["selection"], records[0].get("subject", {})):
         review = next(row for row in reversed(records) if row["step"] == "reviewed")
         require(review.get("trace", {}).get("outcome") == "ready",
                 "resolve held project checks before handoff")
@@ -277,22 +298,29 @@ def handoff(key, target, brief):
     return {"run": child["run"], "target": target}
 
 
-def begin(base, revision, spec, name, brief, token=None, receipt=None, parent=None):
+def prepare(base, revision, spec, name, brief):
+    require(isinstance(brief, dict), "expected a task brief")
+    brief = dict(brief)
+    subject = brief.pop("subject", None)
+    if subject is not None:
+        fields(subject, ["item", "promise", "scope", "revision", "intent", "request"])
+        require(identifier(subject["item"]) and identifier(subject["scope"]) and all(map(text, subject.values()))
+                and subject["intent"] in ("discover", "produce"), "invalid production subject")
+
     criteria = {}
-    if isinstance(brief, dict) and "criteria" in brief:
-        brief = dict(brief)
+    if "criteria" in brief:
         criteria = mapping(brief.pop("criteria"))
         require(criteria, "supply at least one project criterion")
     validate("start", brief)
     view = knowledge.recall(spec, knowledge.journal(base)[0], name)
     require(not view["conflicts"], "conflicting decisions, use recall before starting")
     selected = snapshot(spec, name)
-    key = base.name + "/" + (token or secrets.token_hex(8))
-    folder = directory(base / "runs") / key.split("/")[1]
-    first = {"run": key, "step": "start", "content": brief, "layout": revision, "selection": selected,
+    first = {"step": "start", "content": brief, "layout": revision, "selection": selected,
              "decisions": knowledge.dependencies(view)}
+    if subject:
+        first["subject"] = subject
     if criteria:
-        checks = set(selected.get("checks", []))
+        checks = set(selected.get("checks", [])) | set(selected.get("preconditions", {}))
         if "review_blueprint" in selected:
             checks.add(selected["review_blueprint"]["check"])
         for decision, criterion in criteria.items():
@@ -306,13 +334,29 @@ def begin(base, revision, spec, name, brief, token=None, receipt=None, parent=No
             checks.update(names)
         require(len(checks) <= 100, "split work into smaller reviews")
         first["criteria"] = criteria
+    return first, view
+
+
+def begin(base, revision, spec, name, brief, token=None, receipt=None, parent=None):
+    first, view = prepare(base, revision, spec, name, brief)
+    key = base.name + "/" + (token or secrets.token_hex(8))
+    folder = directory(base / "runs") / key.split("/")[1]
+    first["run"] = key
     if receipt:
         first["handoff"] = receipt
+        if protected(spec, parent["selection"]["workflow"]) or parent.get("upstream"):
+            first["upstream"] = parent["run"]
+        if parent.get("subject"):
+            require(first.get("subject") == parent["subject"], "preserve the approved subject across handoffs")
     # Resolve inputs and Git resources before serializing the final local checks.
     with exclusive(base, wait=True):
         require(current(base)[1] == spec, "layout changed, recheck the selected reader")
         if parent:
             check_knowledge(base, spec, parent)
+            sender, _ = history(run_folder(parent["run"]), parent["run"])
+            enforce(base, spec, sender, "handoff")
+            if first["selection"].get("preconditions"):
+                enforce(base, spec, [first], "handoff")
         check_knowledge(base, spec, first)
         try:
             folder.mkdir(mode=0o700)
@@ -321,13 +365,23 @@ def begin(base, revision, spec, name, brief, token=None, receipt=None, parent=No
             require(receipt and first == prior, "handoff already started with different inputs")
         else:
             publish(folder / "00000000.json", first)
-    return dict(report(key, *history(folder, key)), knowledge=view)
+    return dict(report(key, *history(folder, key), base), knowledge=view)
 
 
-def report(key, records, allowed):
+def report(key, records, allowed, base, *, resume=False):
     start = records[0]
     result = {"run": key, "layout": start["layout"], "selection": start["selection"],
               "index": len(records), "next": allowed}
+    if resume or (allowed and allowed[0] in ("draft", "revise")):
+        spec = current(base)[1]
+        if resume:
+            header = {k: v for k, v in start.items() if k != "upstream"}
+            result.update(check_knowledge(base, spec, start, False), history=[header, *records[1:]])
+        decision = disposition(base, spec, records, "resume" if resume else allowed[0])
+        if decision:
+            result["preflight"] = decision
+            if decision["outcome"] != "READY":
+                result["next"] = [step for step in allowed if step in ("evidence", "learning", "reviewed")]
     if len(records) > 1 and isinstance(records[1]["content"], dict):
         result["assessment"] = assess(records[1]["content"], start["content"]["sources"])
     return result
@@ -388,11 +442,15 @@ def validate_trace(trace, start):
                     "attribute checks only to used roles")
         seen.add(check)
     selection = start["selection"]
-    required = set(selection.get("checks", []))
+    blocking = gates.applicable(selection, start.get("subject", {}))
+    required = set(selection.get("checks", [])) | blocking.keys()
     if "review_blueprint" in selection:
         required.add(selection["review_blueprint"]["check"])
     require(required <= seen, "missing workflow check result")
     results = {o["check"]: o["result"] for o in observations}
+    for name in blocking:
+        require(results[name] == "pass" or (trace["outcome"] == "held" and name in trace["holds"]),
+                "hold each failed blocking check by ID")
     for decision, criterion in start.get("criteria", {}).items():
         require(trace["decisions"].get(decision) == criterion["revision"],
                 "cite the applicable project decision")
@@ -402,6 +460,115 @@ def validate_trace(trace, start):
                     (trace["outcome"] == "held" and name in trace["holds"]),
                     "hold each unverified deliverable by check ID")
     return trace
+
+
+def protected(spec, name):
+    """A receiver may have a dependency even when its own workflow has no rules."""
+    pending = [key for key, flow in spec["workflows"].items() if flow.get("preconditions")]
+    seen = set()
+    while pending:
+        key = pending.pop()
+        if key == name:
+            return True
+        if key not in seen:
+            seen.add(key)
+            pending.extend(spec["workflows"][key].get("handoffs", {}))
+    return False
+
+
+def disposition(base, spec, records, step, reviews=None):
+    """Re-read the entire dependency chain without forwarding another owner's evidence."""
+    first = records[0]
+    selected = first["selection"]
+    name = selected["workflow"]
+    flow = spec["workflows"].get(name, {})
+    if "upstream" in first:
+        parent = first["upstream"]
+        require(parent.split("/")[0] == base.name and handoff_token(parent, name) == first["run"].split("/")[1],
+                "invalid upstream dependency")
+        sender, _ = history(run_folder(parent), parent)
+        upstream = disposition(base, spec, sender, "handoff")
+        if upstream and upstream["outcome"] != "READY":
+            return gates.hold("upstream", "Sending workflow requires a fresh review")
+    elif first.get("handoff") and protected(spec, first["handoff"]["from"]):
+        return gates.hold("upstream", "Start a new handoff with a verified dependency")
+    if not selected.get("preconditions") and not flow.get("preconditions"):
+        if first.get("subject", {}).get("intent") == "discover":
+            return gates.hold("intent", "Discovery only", "Request production for this exact scope?")
+        return None
+    check = next(iter(selected.get("preconditions") or flow["preconditions"]))
+    if not first.get("subject"):
+        return gates.hold(check, "Start a scoped run with an explicit subject")
+    try:
+        check_knowledge(base, spec, first)
+        require(snapshot(spec, name) == selected, "Workflow, reviewer or resource revision changed")
+        for row in records:
+            if row["step"] == "reviewed" and gates.applicable(selected, first["subject"]):
+                trace = validate_trace(row.get("trace"), first)
+                require(trace["outcome"] == "ready", "Resolve the held review in a new run")
+        return gates.evaluate(base, records, step, reviews)
+    except (OSError, subprocess.CalledProcessError, ValueError, OverflowError) as exc:
+        return gates.hold(check, str(exc) if isinstance(exc, ValueError) else "Inputs unavailable")
+
+
+def enforce(base, spec, records, step):
+    result = disposition(base, spec, records, step)
+    if result:
+        gates.record(base, records[0], step, result)
+        require(result["outcome"] == "READY", json.dumps(result))
+
+
+def guard(key, step, request, *, workflow=None, preview=False, reviews=None):
+    """Direct requests supply the full brief. Run calls supply the current subject."""
+    require(step in gates.STEPS or step == "premise", "unknown production step")
+    space, sep, _ = key.partition("/")
+    require(reviews is None or not sep, "live project returns require a direct request")
+    base = space_path(space)
+    with exclusive(base, wait=True):
+        revision, spec = current(base)
+        if sep:
+            records, _ = history(run_folder(key), key)
+            first = records[0]
+            require(workflow is None or workflow == first["selection"]["workflow"], "wrong workflow")
+        else:
+            require(identifier(workflow) and workflow in spec["workflows"], "select an explicit workflow")
+            try:
+                first, _ = prepare(base, revision, spec, workflow, request)
+            except (ValueError, OSError, subprocess.CalledProcessError) as exc:
+                rules = spec["workflows"][workflow].get("preconditions")
+                if not rules or step == "premise":
+                    raise
+                reason = str(exc) if isinstance(exc, ValueError) else "Inputs unavailable"
+                result = gates.hold(next(iter(rules)), reason)
+                if not preview:
+                    gates.record(base, {"selection": {"workflow": workflow}}, step, result)
+                return result
+            records = [first]
+        subject = first.get("subject", {})
+        if step == "premise":
+            require(subject, "specify the item and requested scope")
+            pin = gates.binding(space, records)
+            return {"bindings": {name: knowledge.digest([pin, name])
+                                 for name in gates.applicable(first["selection"], subject)}}
+        if sep and request != first.get("subject"):
+            result = gates.hold("subject", "Changed request or inputs. Start a new review.")
+        else:
+            result = disposition(base, spec, records, step, reviews)
+        if reviews is not None and (not result or (result["outcome"] == "READY" and not result["evidence"])):
+            result = gates.hold("policy", "Expected a protected step for live project returns")
+        if not result:
+            return {"outcome": "READY", "evidence": []}
+        if not preview:
+            gates.record(base, first, step, result)
+        return result
+
+
+def perform(key, step, request, action, *, workflow=None):
+    """Host adapter. Call once per side effect, including inside the queued worker."""
+    decision = guard(key, step, request, workflow=workflow)
+    if decision.get("outcome") == "READY":
+        action()
+    return decision
 
 
 def advance(args):
@@ -421,8 +588,7 @@ def advance(args):
         return {"run": args.run, "resources": result}
     base = folder.parent.parent
     if args.command == "resume":
-        status = check_knowledge(base, current(base)[1], records[0], False)
-        return dict(report(args.run, records, allowed), history=records, **status)
+        return report(args.run, records, allowed, base, resume=True)
     require(args.index == len(records) and args.step in allowed, "stale or invalid step, resume first")
     sources = records[0]["content"]["sources"]
     resources = records[0]["selection"]["resources"]
@@ -431,13 +597,14 @@ def advance(args):
     require(not trace or args.step == "reviewed", "record usage at review only")
     selection = records[0]["selection"]
     if args.step == "reviewed" and (selection.get("checks") or selection.get("review_blueprint")
-                                    or records[0].get("criteria")):
+                                    or records[0].get("criteria")
+                                    or gates.applicable(selection, records[0].get("subject", {}))):
         require(trace, "record workflow checks with reviewed --trace")
     if args.command == "bind":
-        content = json.load(sys.stdin)
+        content = json.load(sys.stdin, object_pairs_hook=unique)
         require(isinstance(content, dict), "expected structured evidence")
     elif args.step == "reviewed" and (resources or trace):
-        review = json.load(sys.stdin)
+        review = json.load(sys.stdin, object_pairs_hook=unique)
         fields(review, ["summary", "checks"] + (["trace"] if trace else []))
         if trace:
             record["trace"] = validate_trace(review["trace"], records[0])
@@ -453,9 +620,13 @@ def advance(args):
         content = sys.stdin.read().strip()
     validate(args.step, content, sources)
     with exclusive(base, wait=True):
-        check_knowledge(base, current(base)[1], records[0])
+        spec = current(base)[1]
+        if args.step in ("draft", "revise") or (args.step == "reviewed" and
+                record.get("trace", {}).get("outcome", "ready") == "ready"):
+            enforce(base, spec, records, args.step)
+        check_knowledge(base, spec, records[0])
         publish(folder / f"{args.index:08d}.json", dict(record, content=content))
-    result = report(args.run, *history(folder, args.run))
+    result = report(args.run, *history(folder, args.run), base)
     usage = record.get("trace", {})
     if usage.get("holds") or any(o["result"] != "pass" for o in usage.get("observations", [])):
         result["maintenance_review"] = {"runs": {selection["workflow"]: [args.run]}}
@@ -491,6 +662,12 @@ def main():
         route.add_argument("--factory")
         route.add_argument("--workflow")
         route.add_argument("--resource")
+    for command in ("premise", "guard"):
+        gate = sub.add_parser(command)
+        gate.add_argument("key")
+        gate.add_argument("--workflow")
+        if command == "guard":
+            gate.add_argument("step", choices=gates.STEPS)
     sub.add_parser("resume").add_argument("run")
     sub.add_parser("verify").add_argument("run")
     for command in ("bind", "save"):
@@ -503,19 +680,26 @@ def main():
         else:
             step.set_defaults(step="evidence")
     args = parser.parse_args()
+    if args.command in ("premise", "guard"):
+        request = None if args.command == "premise" and "/" in args.key else json.load(
+            sys.stdin, object_pairs_hook=unique)
+        result = guard(args.key, getattr(args, "step", "premise"), request, workflow=args.workflow)
+        if args.command == "guard" and result["outcome"] != "READY":
+            sys.exit(json.dumps(result))
+        return result
     if args.command == "structure":
         return structure(args)
     if args.command == "handoff":
-        return handoff(args.run, args.target, json.load(sys.stdin))
+        return handoff(args.run, args.target, json.load(sys.stdin, object_pairs_hook=unique))
     if args.command in ("create", "revise"):
-        return configure(args, json.load(sys.stdin))
+        return configure(args, json.load(sys.stdin, object_pairs_hook=unique))
     if args.command == "preview-adoption":
         return adoption(args.task)
     if args.command in ("save", "resume", "bind", "verify"):
         return advance(args)
     base = space_path(args.space)
     if args.command == "decide":
-        row = json.load(sys.stdin)
+        row = json.load(sys.stdin, object_pairs_hook=unique)
         with exclusive(base, wait=True):
             revision, spec = current(base)
             return knowledge.decide(base, revision, spec, row, args.approve, args.broaden)
@@ -530,7 +714,7 @@ def main():
     name = candidates[0]
     if args.command == "route":
         return {"workflow": name, "factory": spec["workflows"][name]["factory"], "layout": revision}
-    return begin(base, revision, spec, name, json.load(sys.stdin))
+    return begin(base, revision, spec, name, json.load(sys.stdin, object_pairs_hook=unique))
 
 
 if __name__ == "__main__":
