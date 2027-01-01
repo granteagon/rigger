@@ -86,6 +86,21 @@ class ActivationTest(unittest.TestCase):
             self.call("set", "explicit")
             self.assertNotIn(entry, self.prompt("review the patch", host))
 
+    def test_owner_input_check_reaches_active_clients_only(self):
+        skill = (self.script.parents[1] / "SKILL.md").read_text()
+        self.assertIn("owner_input.py", skill)
+        self.assertTrue(self.script.with_name("owner_input.py").is_file())
+        for host, command in (("claude", "/rigger"), ("codex", "$rigger")):
+            self.call("set", "conversation")
+            for prompt in (command + " fix the freeze", "continue"):
+                self.assertIn("owner_input.py", self.prompt(prompt, host))
+            self.call("set", "project")
+            self.assertIn("owner_input.py", self.prompt("fix the freeze", host))
+            self.assertNotIn("owner_input.py", self.prompt("Do this without Rigger: check it", host))
+        cursor = self.call("hook", "cursor", data=dict(hook_event_name="sessionStart",
+                                                       workspace_roots=[str(self.cwd)]))
+        self.assertIn("owner_input.py", cursor["additional_context"])
+
     def test_cursor_session_is_read_only_and_only_for_one_project_root(self):
         event = dict(hook_event_name="sessionStart", workspace_roots=[str(self.cwd)])
         def start(**changes):

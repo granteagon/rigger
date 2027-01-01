@@ -1,5 +1,10 @@
 # Rigger changes
 
+## 1.8.0-dev.1 (local trial)
+
+- [Try a standing assignment](skills/rigger/references/standing-assignments.md) or ask for a private Product Owner briefing. Scheduling requires separate approval. Reviews leave project settings alone.
+- Use [loose ends](skills/rigger/references/intake.md#check-loose-ends) to find unfinished work or explicitly capture a follow-up. A lookup starts nothing.
+
 ## 1.7.0 (2026-12-31)
 
 - [Connect Rigger](docs/install.md#optional-reminders) separately in each client. Codex gets a named Rigger plugin. Claude Code can load Rigger through its Skill tool. Cursor can remind you at the start of a chat in Project mode.

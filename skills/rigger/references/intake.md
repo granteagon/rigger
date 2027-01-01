@@ -63,7 +63,15 @@ Use `advance INDEX` with one event per write. Use only returned indices. Send ea
 
 Claim **before** starting. Wait for a successful claim response. A separate claim marker detects a missing last start. After a backup restore or lost state, reconcile against the actual work and child receipts even if an item appears ready. A claim reserves an attempt, it does not prove dispatch. Use the subject, revision and attempt as the recovery reference. Link the actual child as soon as available. After a change or hold, you can still attach a verified receipt to the existing attempt without resuming it. If interrupted, inspect the original child or host receipts before continuing. Never restart an uncertain action. Record `{"op":"hold","key":"checkout","evidence":"Missing sandbox","next":"Check when access returns"}` for a blocker, or `resume` with the same fields after verification. Reuse an existing child. Mark done only after checking the actual outcome against the request. For new work discovered, capture linked follow-ups. Continue independent eligible work. No automatic permission to send, publish, spend or change a service.
 
-Return the dump ID, count and a compact receipt grouping actual results, current work, context, proposed decisions and deferred items. Include owner, next step, evidence or blocker for each. Distinguish intended work from verified starts. Ask only material questions. Offer “What happened to DUMP?” for follow-up.
+Return the dump ID and count. Group the receipt by what actually changed, what’s underway and what still needs follow-up. Keep decisions, context and deferred work visible. For a plan alone, state what remains to be done, who owns it and what would start it. Include the evidence or blocker. Ask only material questions. Offer “What happened to DUMP?” for follow-up.
+
+## Check loose ends
+
+For `$rigger loose-ends` alone or “What’s still unfinished?”, use the selected owner and [intake scope](#choose-the-boundary). Run `python3 -I -B "<skill-directory>/scripts/intake.py" SCOPE loose-ends`. This is a read-only alias for `open-loops`. Compare receipts with the actual work, including linked runs and delivery evidence available in scope. A closed receipt alone cannot prove delivery.
+
+Give the owner, next action and any blocker for each open item. Say how far it got. A plan, a local change, an installed copy and a shipped release each need their own evidence. Mark the outcome unknown if you can’t verify it. Never resume, repair or start work from this view.
+
+If the owner explicitly asks to save new loose ends, use [normal capture](#capture-before-dispatch). For “Save a reminder to check the mobile screenshot before release”, use `defer` with that trigger. For a choice waiting on the owner, use `decide`. Use only those two routes without separate authorization. Return the receipt and stop. Saving a follow-up never schedules it or starts the work.
 
 ## Look up a past request
 
