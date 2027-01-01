@@ -10,7 +10,7 @@ Use Rigger in an assistant that supports skills. Choose Codex, Claude Code or Cu
 <pre>/rigger version</pre>
 <p>Look for the Core version and factory contract. If Rigger is missing, check which client you selected. Restart that client. Try again. <a href="@docs/install.md">Manual installation and troubleshooting</a></p>
 <h2 id="reminders">Choose which clients get reminders</h2>
-<p>On a personal install with Python 3.9 or later and private storage on a POSIX system, use <code>$rigger setup</code> in Codex or <code>/rigger setup</code> in Claude Code. Rigger also offers reminders the first time you ask it directly to make changes. The version check skips this step.</p>
+<p>On a personal install with Python 3.9 or later and private storage on a POSIX system, use <code>$rigger setup</code> in Codex or <code>/rigger setup</code> in Claude Code or Cursor. Rigger also offers reminders the first time you ask it directly to make changes. The version check skips this step.</p>
 <p>Approve each client separately. Choose <b>Connect</b> after checking the command and files, <b>Not now</b> to skip this version or <b>Don’t ask again</b> to skip future offers. Codex and Claude Code read prompts locally across projects. Rigger saves settings and hashed identifiers without saving prompt text. Cursor checks the workspace at chat start only.</p>
 <p>To start project work without a prefix, choose <code>$rigger activation project</code> in the checkout. Use <code>/rigger</code> in Claude Code and Cursor. Verify each connection in a new chat.</p>
 <dl><dt>Codex</dt><dd>Ask for <code>$rigger activation connect codex</code>. Setup uses the Codex CLI. Review the move from User config if offered. In <b>Settings → Hooks → From Plugins → Rigger</b> or <code>/hooks</code>, trust only the command you approve. Send <code>$rigger activation probe</code>.</dd>
@@ -18,11 +18,11 @@ Use Rigger in an assistant that supports skills. Choose Codex, Claude Code or Cu
 <dt>Cursor</dt><dd>Ask for <code>/rigger activation connect cursor</code>. In Project mode, start a foreground chat in a single folder and ask for a Rigger activation probe. Background agents and multi-root workspaces get no reminder.</dd></dl>
 <p>If you see no reminder, call Rigger directly. You can <a href="@docs/install.md#optional-reminders">connect a client later</a>.</p>
 <h2 id="activation">When does Rigger join in?</h2>
-<p>With Core 1.5 or later, start a task with <code>$rigger</code> in Codex or <code>/rigger</code> in Claude Code. In <b>Conversation</b>, the default, ask for edits in the same chat without repeating the prefix.</p>
+<p>With Core 1.5 or later, start a task with <code>$rigger</code> in Codex or <code>/rigger</code> in Claude Code or Cursor. In <b>Conversation</b>, the default, ask for edits in the same chat without repeating the prefix.</p>
 <p>To save a setting, you need Python 3.9 or later and private local storage on a POSIX system. Send each command on its own. In Claude Code and Cursor, use <code>/rigger</code> in place of <code>$rigger</code>.</p>
 <dl><dt>One request</dt><dd>Send <code>$rigger skip</code> before your request. Or start the request with <code>Do this without Rigger:</code> and add your question.</dd>
 <dt>This chat</dt><dd>Use <code>$rigger pause</code> to work directly with your assistant. Say “Resume Rigger” to return. Rigger should recheck anything you changed.</dd>
-<dt>This checkout</dt><dd>Use <code>$rigger off</code> to select Explicit. Both clients then need a direct request each time. “Resume Rigger” leaves automatic help off. Use <code>$rigger on</code> to restore the previous automatic setting, or Conversation if none was saved. It also clears this chat’s pause or skip.</dd>
+<dt>This checkout</dt><dd>Use <code>$rigger off</code> to select Explicit. All three clients then need a direct request each time. “Resume Rigger” leaves automatic help off. Use <code>$rigger on</code> to restore the previous automatic setting, or Conversation if none was saved. It also clears this chat’s pause or skip.</dd>
 <dt>New chats</dt><dd>To include relevant work in new chats here, choose <code>$rigger activation project</code>. For reminders in new chats, <a href="@docs/install.md#optional-reminders">connect and test each client separately</a>. Until then, call Rigger directly. To return to the default, use <code>$rigger activation conversation</code>.</dd></dl>
 <p><a href="@docs/install.md#activation">Check your setting</a>. Each client needs separate approval for reminders.</p>
 <h2>ChatGPT and Claude on the web</h2>
