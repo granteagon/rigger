@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0-dev.1",
+  "version": "1.8.0",
   "factory_contract": 2,
-  "changes": "Local trial based on 1.7.0. Try standing assignments, owner briefings and loose ends. Schedules require separate approval. No factory migration required."
+  "changes": "Rehearse a standing assignment, ask for a private priorities briefing or check loose ends. Rigger checks available evidence before asking you to decide. Schedules need separate approval on each machine. No factory migration is required."
 }
