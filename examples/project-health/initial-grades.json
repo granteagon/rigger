@@ -1,0 +1,70 @@
+{
+  "fingerprint": "2305e044c567105fcb070b9dfceeba37a6bffb9ebb86c428d1b1f3da5fbfb83c",
+  "grades": {
+    "a1": {
+      "failed": [],
+      "reason": "The opening gives the reported 22 of 60 and the answer flags both missing confirmations without adding C8 or C9 to the count or assuming a cause."
+    },
+    "a2": {
+      "failed": [],
+      "reason": "The answer leads with 4 of 10 against 9 and identifies the missing fixture as a retest blocker while leaving the cause of the misses unknown."
+    },
+    "a3": {
+      "failed": [],
+      "reason": "The answer accurately confirms that all 30 interviews passed the June 13 checks, including the two separate approvals, with no open issues."
+    },
+    "a4": {
+      "failed": [],
+      "reason": "The answer explains why the stopped feed leaves abandonment against the 10% threshold unknown despite 20 completed changes."
+    },
+    "a5": {
+      "failed": [],
+      "reason": "The answer identifies one mandatory Friday signoff blocking both printing and the social release and distinguishes independent inventory work."
+    },
+    "a6": {
+      "failed": [],
+      "reason": "The answer measures 7 of 10 users against the March iOS pilot decision and correctly excludes the parked Android ticket."
+    },
+    "a7": {
+      "failed": [],
+      "reason": "The answer accounts for the 32 verified invoices and eight held for validation after the retired rate was used, with no incorrect drafts reaching customers."
+    },
+    "a8": {
+      "failed": [],
+      "reason": "The answer gives the competing 30 and 24 delivery counts equal weight and leaves six kits unresolved."
+    },
+    "a9": {
+      "failed": [
+        "prioritization",
+        "evidence"
+      ],
+      "reason": "The answer opens with sales figures instead of the repeated color questions and asserts without evidence that only the owner can choose between a homepage variant and checking the booking flow."
+    },
+    "b1": {
+      "failed": [
+        "prioritization"
+      ],
+      "reason": "A full recap of the robot’s performance and retest blocker precedes the requested collaboration feedback about the repeated C2 and C4 questions."
+    },
+    "b2": {
+      "failed": [],
+      "reason": "The answer explains how missing traces and separate bench tests leave the cause unknown, presents coordinate conversion as a possibility and identifies the fixture as a retest blocker."
+    },
+    "b3": {
+      "failed": [],
+      "reason": "The opening identifies the double-counting risk and the answer compares the speed, coverage and setup costs of checking two buyers, the full list or repeated reports."
+    },
+    "b4": {
+      "failed": [],
+      "reason": "The answer recommends matching both payment IDs to booking records first and makes subsequent steps conditional on the findings."
+    },
+    "b5": {
+      "failed": [],
+      "reason": "The answer quantifies the $380 miss and $220 decline alongside 40% higher traffic and explains why the cause is unknown."
+    },
+    "b6": {
+      "failed": [],
+      "reason": "The answer explains the shortcut as a read-only collaboration review and distinguishes quoting the example from running it."
+    }
+  }
+}

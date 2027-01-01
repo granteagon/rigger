@@ -45,3 +45,7 @@ Use [workspace structure](workspaces.md#show-the-structure) to read the selected
 Once the workspace exists, offer a separate [decision review](shared-knowledge.md#from-a-project-brief) for the selected entries. Show what will change for each reader. The owner can edit, defer, decline, use an exception for this task alone or approve the exact permanent change. Saving a layout never saves a brief. Leave workspaces without retained knowledge usable.
 
 For an established project, show the current brief from authorized workflow recall and dated observations from the selected sources. Label observations with their date and freshness. Identify disputed subjects, open research questions and coverage gaps separately. Keep raw discovery outside the workspace. Confirm what actually changed by checking the approved reader view.
+
+## Offer a check-in
+
+After guided setup establishes the goal and selects a project, offer [Project Health Review](ways-of-working.md#choose-a-review) once. “Would you like a project health review that flags what’s stuck and which goals are at risk? Ask anytime, or choose a weekly, monthly or quarterly review when you return.” Default to on demand. Skip on direct tasks, cancellation, demos, a prior choice or an explicit skip. Never bundle reviews with layout approval or a saved draft.

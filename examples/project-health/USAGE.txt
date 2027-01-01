@@ -1,0 +1,46 @@
+Project Health Review evaluation
+
+From examples/project-health with Python 3.9 or newer, replay the saved judgments.
+
+    python3 -I -B evaluate.py score
+
+The scorer runs offline. It validates the review inputs and counts the grader's
+decisions. A replay cannot tell you how a new model or skill will answer.
+
+To test a change, record the installed revision and model first. Keep the
+cases, key and rubric fixed. For each ID in cases.json, start a fresh private
+session with that skill, no project store and no access to this directory.
+Give it only the prompt and synthetic evidence from a command like this one.
+
+    python3 -I -B evaluate.py prompt a2
+
+Preserve each first answer, including mistakes, as a string in a JSON object
+keyed by case ID. Give a separate reviewer the packet from the next command.
+Keep that reviewer unaware of which revision produced the answers.
+
+    python3 -I -B evaluate.py review --answers new.json
+
+Ask the reviewer to return an object with the packet's fingerprint and a
+grades object keyed by case ID. Each grade needs a failed array of lowercase
+rubric dimensions (empty if all pass) and a reason string addressing the
+observed answer. See grades.json for the format. Retain the originals.
+
+    python3 -I -B evaluate.py score --answers new.json --grades review.json
+
+Exit 0 means every case passed. Exit 1 identifies a failed judgment. Exit 2
+indicates missing, invalid or changed review inputs. The fingerprint binds
+the prompts, key, rubric and answers. It cannot verify grader independence,
+model identity or whether the evaluation ran on the intended installation.
+
+The 1.6.0-dev.2 trial used one isolated Codex response per case and a separate
+AI grader per round, with the host's configured model. The original 15
+responses missed the opening of both collaboration requests. One invented
+an owner-only decision. To reproduce that result, expect exit 1 here.
+
+    python3 -I -B evaluate.py score --answers initial-answers.json --grades initial-grades.json
+
+After the follow-up instructions changed, all 15 cases ran again. The saved
+answers.json and grades.json are that second round. The exercise tests
+conversation behavior with supplied evidence. It does not establish user
+satisfaction, tool access or real-world reliability. Run the check-in and
+review-cycle tests separately for the private journal and recurrence controls.

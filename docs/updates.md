@@ -4,7 +4,7 @@ Run `$rigger version` first. **Core** is the installed skill. A **factory** is o
 
 - [Update Core](#replace-core) or [undo a Core update](#undo-a-core-update).
 - [Upgrade or restore one factory](#upgrade-one-factory) in its checkout.
-- [Check your starting version](#version-notes) before switching versions. Core 1.6.0 supports factory contract 2.
+- [Check your starting version](#version-notes) before switching versions. Factory contract 2 stays current.
 
 ## Check without installing
 
@@ -28,11 +28,11 @@ If client copies share a lock, update them together through the installer. For f
 2. Use `$rigger update --apply <commit>` with that exact ID. If it changes, preview again. Local edits, unsupported sources or invalid downloads stop the update.
 3. Restart your assistant. Compare `$rigger version` with the release and try your personal commands.
 
-**Updating from 1.5.0 or earlier?** The older updater can’t offer [prompt reminders](install.md#optional-reminders). After restarting, use `$rigger setup` in Codex or `/rigger setup` in Claude Code. You can also ask Rigger directly for a task that allows changes.
+**Updating from 1.5.0 or earlier?** The older updater can’t offer [prompt reminders](install.md#optional-reminders). After restarting, use `$rigger setup` in Codex or `/rigger setup` in Claude Code or Cursor. You can also ask Rigger directly for a task that allows changes.
 
 Starting with 1.5.1, the updater offers reminders after a successful Core update. Version checks, release checks, previews and failed updates skip the offer.
 
-The hook reads prompts locally across projects. Review the command and file separately for each eligible personal install in Codex or Claude Code. Rigger skips existing connections.
+Review [what each connection reads](install.md#what-the-hooks-read) and the proposed changes to your client settings. If you already have the Codex hook in User config, [review the move to the Rigger plugin](#moving-from-160).
 
 You can decline without changing that client’s settings. A reminder setup failure leaves the Core update intact. Call Rigger directly until you [verify the connection in a new chat](install.md#verify-each-connection).
 
@@ -40,7 +40,7 @@ Core checks GitHub’s release metadata, tag, archive revision, manifest and Git
 
 ## Undo a Core update
 
-Read the [rollback limits](#version-notes) for the older version first. Keep workspace history intact. Pause incompatible tasks before switching.
+Before returning to 1.6.0 or earlier, [disconnect Cursor and the Codex plugin and preserve unfinished work](#moving-from-160). For 1.5.1 or earlier, also [restore any guarded workflows](#moving-from-151). For 1.4.1 or earlier, [disconnect all remaining reminders](#moving-from-141). Keep workspace history intact. Pause incompatible tasks before switching.
 
 Run `$rigger rollback` from the same installation. It works offline for the latest recorded switch, including an interruption before the installer record was saved. It refuses to overwrite later edits.
 
@@ -67,15 +67,29 @@ To undo the latest change or recover an interruption, run `$rigger upgrade --rol
 
 Start at your installed version and check each intervening release. Back up private state, including `~/.rigger/tasks/`, `~/.rigger/setup/`, `~/.rigger/workspaces/` and `~/.rigger/blueprints/`. Keep pinned selections and history intact. No factory migration is required for these Core updates.
 
+### Moving from 1.6.0
+
+These connection steps also apply if you’re updating directly from 1.5.1. Core 1.7.0 keeps your activation mode and any safeguards you enabled in 1.6.0.
+
+**Already using the Codex hook?** Ask for `$rigger activation connect codex`. In the preview, check which entry Rigger proposes to remove from User config and which plugin it will install. Approve the move only if the old entry matches the original command from 1.5.1 or 1.6.0. If it differs or the install fails, check both User config and From Plugins before retrying. Keep only one Rigger prompt hook. [Review and trust the plugin hook](install.md#codex) yourself.
+
+**Other clients.** Keep an existing Claude Code connection. [Connect Cursor](install.md#cursor) separately if you want a reminder when a Project chat starts. [Verify each connection](install.md#verify-each-connection) after the update.
+
+**Before rolling back to 1.6.0 or earlier**, [disconnect Cursor](install.md#disconnect-a-client) first. Older helpers can’t handle Cursor events. Uninstall the Rigger plugin and remove only its entry from the personal marketplace. You can leave the source copy in `~/.codex/plugins/rigger/` or remove it after verifying that it’s unchanged. If you want the older Codex connection, review it after the rollback. Check for an existing hook before adding one. Keep a backup of `~/.rigger/activation/`.
+
+Pause any [brain dump](../skills/rigger/references/intake.md) work and preserve `~/.rigger/intake/` with its task and workspace records. Older releases can’t reconcile those requests. After returning to a compatible version, use `$rigger reconcile` and check what actually started before resuming. Older versions ignore [recurring reviews](../skills/rigger/references/ways-of-working.md#choose-a-review). Use `$rigger reviews off` before rollback if you want them to stay off when you return.
+
 ### Moving from 1.5.1
+
+Going straight to 1.7.0? [Review your client connections](#moving-from-160), especially the move from User config to the Rigger plugin.
 
 Core 1.6.0 keeps existing workflow checks advisory. To require proof before a step, [try the offline example](../examples/customer-claim/README.md) first. Pause affected queues and update every host and worker. Connect the reviewers and guard each protected action. [Preview the change](../skills/rigger/references/preconditions.md#migrate-and-roll-back) with the owner. Save the restore point. Older runs may need a new request and fresh reviews.
 
-**Before returning to 1.5.1**, pause protected work. Restore the earlier settings with Core 1.6.0 and keep a copy of 1.6.0 to read protected history. Older versions cannot enforce the guard. Leave affected work paused until you verify equivalent protection. Then [undo the Core update](#undo-a-core-update).
+**Before returning to 1.5.1 or earlier**, pause protected work. Restore the earlier settings with Core 1.6.0 or later and keep a compatible copy to read protected history. Older versions cannot enforce the guard. Leave affected work paused until you verify equivalent protection. Then [undo the Core update](#undo-a-core-update).
 
 ### Moving from 1.5.0
 
-Core 1.5.1 offers to connect each client separately. Existing reminders keep their settings. [Returning to 1.5.0](#undo-a-core-update) keeps the reminders and removes the automatic offer. Back up `~/.rigger/activation/` with your private state.
+Core 1.5.1 offers to connect each client separately. Existing reminders keep their settings. [Returning to 1.5.0](#undo-a-core-update) keeps the original Codex and Claude Code hooks and removes the automatic offer. Back up `~/.rigger/activation/` with your private state.
 
 ### Moving from 1.4.1
 

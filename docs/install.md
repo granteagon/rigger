@@ -19,11 +19,11 @@ Choose your assistant if prompted. The installer copies the skill files. It leav
 
 ## Check the installation
 
-Ask **Codex** for `$rigger version` or **Claude Code** for `/rigger version`. The offline check reports the installed Core version and, when available, the selected factory format. For a copy from tag `v1.6.0`, expect Core 1.6.0.
+Send `$rigger version` in **Codex** or `/rigger version` in **Claude Code** or **Cursor**. The offline check reports the installed Core version and, when available, the selected factory format. For a copy from tag `v1.7.0`, expect Core 1.7.0.
 
 If Rigger is missing, [check the client folder](#choose-a-client). Confirm that it contains the complete skill, including `SKILL.md`, `core.json`, `scripts/` and `references/`. Restart the session in the intended project and try again.
 
-On a personal install, Rigger offers [optional prompt reminders](#optional-reminders) during setup or your first direct Rigger task that allows changes. The version check skips this step.
+A version check skips setup. For automatic activation, [connect your client](#optional-reminders) and [verify the connection](#verify-each-connection).
 
 Ready? [Try the first example](../README.md#getting-started). A ticket key or URL starts work and can create a project workflow. For setup alone, ask for `$rigger setup only`.
 
@@ -31,15 +31,16 @@ Ready? [Try the first example](../README.md#getting-started). A ticket key or UR
 
 - [Codex](https://learn.chatgpt.com/docs/build-skills) looks for personal skills in `~/.agents/skills/`. Type `$` to select Rigger.
 - [Claude Code](https://code.claude.com/docs/en/skills) uses `~/.claude/skills/`. Substitute `/rigger` for `$rigger` in examples.
+- [Cursor](https://cursor.com/docs/skills) reads `~/.agents/skills/` and `~/.cursor/skills/`. Use `/rigger`. If you share the Codex copy, keep a single installation.
 - [ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) and [Claude on the web](https://support.claude.com/en/articles/12512180-use-skills-in-claude) have separate skill settings. Where supported, upload the complete reviewed `skills/rigger` folder as a ZIP. Ask “Show me the [Solo Founder example](walkthrough.md#what-needs-my-attention). What needs my attention?” Confirm the bundled Python helper ran. If scripts or persistent files are unavailable, use a local client.
 
 Local checkpoints, workspaces and maintenance need Python 3.9 or newer and a private home directory. Task and workspace files need owner-only permissions and hard links. Workspace writes also need Unix file locking through `fcntl`. Repository features require Git.
 
 ## Activation
 
-With Core 1.5 or later, start a task with `$rigger` in Codex or `/rigger` in Claude Code. In **Conversation**, the recommended default, you can ask for changes in the same chat without repeating the prefix.
+Start a task with `$rigger` in Codex. Use `/rigger` in Claude Code and Cursor. In **Conversation**, the recommended default, you can ask for changes in the same chat without repeating the prefix.
 
-Send `$rigger activation` to see the current setting and where it applies. In Claude Code, use `/rigger` instead of `$rigger` throughout. Send each command separately.
+Send `$rigger activation` to see the current setting and where it applies. Use the slash prefix in Claude Code and Cursor. Send each command separately.
 
 ### Work directly with your assistant
 
@@ -49,7 +50,7 @@ Send `$rigger activation` to see the current setting and where it applies. In Cl
 
 ### Choose a setting for this checkout
 
-Saving this setting requires Python 3.9 or later and private local storage on a POSIX system. It applies to you in both clients. Linked Git worktrees have separate settings. Outside Git, the setting applies to the current folder.
+Saving this setting requires Python 3.9 or later and private local storage on a POSIX system. Your clients share the setting for that checkout. Linked Git worktrees have separate settings. Outside Git, the setting applies to the current folder.
 
 - `$rigger activation project` includes relevant work even in new chats. For reminders in new chats, [connect and test each client separately](#optional-reminders). Until then, call Rigger directly.
 - `$rigger activation conversation` returns to the default. Start with a direct request.
@@ -60,42 +61,61 @@ In Conversation mode, `on` can restore an active task only in the chat where you
 
 ### Optional reminders
 
-A local hook reminds your assistant when to use Rigger. It reads prompts across projects on this device. Rigger saves settings and hashed identifiers in `~/.rigger/activation/` without saving prompt text. [Weekly release notices](updates.md#check-without-installing) are separate.
+**Check your version first.** Core 1.7.0 bundles the Codex plugin and adds a Cursor connection. Already using a Codex hook from 1.5.1 or 1.6.0? [Review the move to the plugin](updates.md#moving-from-160) before adding a hook.
 
-Use a trusted personal installation on a POSIX system with Python 3.9 or later. Both clients can link to the same personal copy. For automatic offers, keep trusted personal settings outside repositories. A project-only install won’t offer to change account settings. Custom client directories may need manual review.
+Use a trusted personal install on a POSIX system with Python 3.9 or later. Keep client settings outside repositories. A project-only install leaves account settings alone. You can always call Rigger directly.
 
-**Just installed Core or updated from 1.5.0?** Start a fresh session and use `$rigger setup` in Codex or `/rigger setup` in Claude Code. You can also ask Rigger directly for a task that allows changes. Either path gives you the choice. [See when the updater asks](updates.md#replace-core).
+Start a fresh chat and ask for `$rigger setup` or `/rigger setup`. Rigger can also offer connections on your first direct task that allows changes or [after an update](updates.md#replace-core). Read-only checks, shared sessions, pauses and skips bypass the offer.
 
-Rigger skips the offer during read-only checks and shared sessions, while paused, or when you ask to skip Rigger. Clients that already have a reminder won’t get a duplicate.
+Review [what each hook reads](#what-the-hooks-read), the command and the files it changes. **Connect** approves that client alone. **Not now** skips this version. **Don’t ask again** survives updates. You can still request a preview with the commands below.
 
-Review the exact file and command for each client with a matching personal installation. You can choose **Connect** for Codex and **Not now** for Claude Code.
+#### Codex
 
-- **Connect** approves the change for that client only.
-- **Not now** skips the offer for the rest of this version.
-- **Don’t ask again** keeps that choice across updates until you connect the client manually.
+Ask for `$rigger activation connect codex`. Automatic setup needs the Codex CLI and Python 3.9 or newer at `/usr/bin/python3`. Review the proposed files and installation command before you approve.
 
-Declining leaves that client’s settings alone.
+Rigger copies its bundled plugin to `~/.codex/plugins/rigger/` by default, registers that copy in `~/.agents/plugins/marketplace.json` and asks the CLI to install it. If you use a custom `CODEX_HOME`, check the destination in the preview. Leave an existing plugin in place until you’ve checked it.
 
-**On Core 1.5.0 or to connect later**, preview `$rigger activation connect codex` or `/rigger activation connect claude`. Review the file and command before you approve the change.
+Open **Settings → Hooks → From Plugins → Rigger** or use `/hooks` in the CLI. [Review the hook](https://developers.openai.com/codex/hooks/) that ends in `hook codex`. Trust just that command if you approve it. If you see two Rigger entries, stop and [check the older connection](updates.md#moving-from-160).
+
+#### Claude Code
+
+Ask for `/rigger activation connect claude`. Review the proposed `UserPromptSubmit` command in `~/.claude/settings.json`. On relevant work the reminder directs Claude Code to load Rigger with its Skill tool.
+
+#### Cursor
+
+Open Cursor once so it creates its settings folder. Ask for `/rigger activation connect cursor`. Review the `sessionStart` command in `~/.cursor/hooks.json`. For automatic activation, select **Project** and open a new local chat with one project folder. Background agents and workspaces with multiple roots get no reminder.
+
+#### What the hooks read
+
+Codex and Claude Code run a local hook on submitted prompts across projects. Rigger stores settings and hashed identifiers in `~/.rigger/activation/` without saving prompt text. Cursor checks the project setting at [chat start](https://cursor.com/docs/agent/hooks) only. Its hook reads no prompts or transcripts. [Weekly release notices](updates.md#check-without-installing) are separate.
 
 #### Verify each connection
 
-Review any trust request yourself. In Codex, check the command in `/hooks`. Restart the client if needed.
+Restart the client if needed. Check your [current mode](#activation) first. Switching modes affects all your clients in this checkout and clears previous chat markers.
 
-The setup helper can confirm the hook is configured. To see whether the client ran it, open a new chat there.
+First check that the reminder arrives. Choose **Project** with `$rigger activation project` in Codex or `/rigger activation project` in Claude Code or Cursor. Open a fresh chat there.
 
-- In Codex, send `$rigger activation probe`.
-- In Claude Code, send `/rigger activation probe`.
+- **Codex** — Send `$rigger activation probe`.
+- **Claude Code** — Send `/rigger activation probe`.
+- **Cursor** — Ask “Rigger activation probe” and check for the Project reminder from the start of this chat.
 
-Look for a reminder from that client. If setup fails or the probe finds no reminder, call Rigger directly. Review the existing settings before retrying. Even a successful probe can’t guarantee how the assistant responds.
+Look for confirmation that the client delivered the reminder. If it’s missing, check the selected folder, mode and hook trust before retrying. Use direct calls while you investigate. Adding another hook can deliver the same prompt twice.
 
-To remove the hook, use `$rigger activation disconnect codex` or `/rigger activation disconnect claude`. Review the removal before approval. Repeat the probe in a new chat and expect no reminder. [See what the helper stores](../skills/rigger/references/activation.md#connect-a-client).
+Open another chat in the same project. Try this without the prefix.
+
+> Review our editor for handoff. Save must be visible on desktop and mobile. The desktop screenshot shows Save. We have no mobile screenshot or test. What can we sign off? Use only these facts. Make no changes.
+
+Look for **Rigger** in the review. Desktop visibility is confirmed. Mobile should stay unverified. Reply “Now a mobile screenshot shows Save clipped off-screen.” Mobile should change to a failure. Compare with the same request prefixed by `$rigger` or `/rigger` in another fresh chat. Keep Project for automatic activation. If you switched only for this test, [restore your previous setting](#choose-a-setting-for-this-checkout).
+
+#### Disconnect a client
+
+Ask for `$rigger activation disconnect codex`, `/rigger activation disconnect claude` or `/rigger activation disconnect cursor`. Review the removal before approving it. Keep the same mode for the [fresh chat probe](#verify-each-connection) and expect no reminder. [See what the helper stores](../skills/rigger/references/activation.md#connect-a-client).
 
 ## By hand
 
 Clone Rigger separately. Check out the [release tag](https://github.com/granteagon/rigger/releases) you want. If you’re replacing a manual copy, back up the complete package, installer record (if present) and private data. Move the old folder outside the assistant’s skill directories. Keep it until you’ve verified the replacement. If verification fails, move the new folder aside and restore both the old package and its matching installer record.
 
-For a project install, run these commands in the target project after replacing `/path/to/rigger` with the clone location.
+For a project install, run these commands in the target project. For a personal install in `~/.agents/skills/`, run them from your home directory instead. Replace `/path/to/rigger` with the clone location.
 
 ```sh
 mkdir -p .agents/skills

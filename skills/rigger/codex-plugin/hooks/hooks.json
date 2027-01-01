@@ -1,0 +1,17 @@
+{
+  "description": "Rigger activation and follow-ups",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I -B \"$HOME/.agents/skills/rigger/scripts/activation.py\" hook codex",
+            "statusMessage": "Rigger · Check project activation and follow-ups",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
