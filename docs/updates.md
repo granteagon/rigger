@@ -40,6 +40,8 @@ Core checks GitHub’s release metadata, tag, archive revision, manifest and Git
 
 ## Undo a Core update
 
+Before returning to 1.7.0 or earlier, [pause standing assignments and their host schedules](#moving-from-170). Back up private records before switching.
+
 Before returning to 1.6.0 or earlier, [disconnect Cursor and the Codex plugin and preserve unfinished work](#moving-from-160). For 1.5.1 or earlier, also [restore any guarded workflows](#moving-from-151). For 1.4.1 or earlier, [disconnect all remaining reminders](#moving-from-141). Keep workspace history intact. Pause incompatible tasks before switching.
 
 Run `$rigger rollback` from the same installation. It works offline for the latest recorded switch, including an interruption before the installer record was saved. It refuses to overwrite later edits.
@@ -67,6 +69,14 @@ To undo the latest change or recover an interruption, run `$rigger upgrade --rol
 
 Start at your installed version and check each intervening release. Back up private state, including `~/.rigger/tasks/`, `~/.rigger/setup/`, `~/.rigger/workspaces/` and `~/.rigger/blueprints/`. Keep pinned selections and history intact. No factory migration is required for these Core updates.
 
+### Moving from 1.7.0
+
+Your client connections, activation mode and project safeguards stay in place. No factory migration is required. Try `$rigger assignments` for a preview or [check loose ends](../skills/rigger/references/intake.md#check-loose-ends). The update creates no schedule. On another machine, [install a clean copy](install.md#on-a-second-machine).
+
+**Before rolling back**, pause the host schedule first. Then [pause each assignment and report routine](../skills/rigger/references/standing-assignments.md#before-rolling-back). Check any work already in progress. Preserve `~/.rigger/workspaces/`, `~/.rigger/briefings/` and `~/.rigger/intake/` with your private backup. Core 1.7.0 can’t resume standing assignments. Use `$rigger open-loops` there for unfinished requests.
+
+After restoring a compatible Core, check the original receipts against what actually ran before resuming. Keep a single active schedule for each job.
+
 ### Moving from 1.6.0
 
 These connection steps also apply if you’re updating directly from 1.5.1. Core 1.7.0 keeps your activation mode and any safeguards you enabled in 1.6.0.
@@ -81,7 +91,7 @@ Pause any [brain dump](../skills/rigger/references/intake.md) work and preserve 
 
 ### Moving from 1.5.1
 
-Going straight to 1.7.0? [Review your client connections](#moving-from-160), especially the move from User config to the Rigger plugin.
+Going straight to 1.7.0 or later? [Review your client connections](#moving-from-160), especially the move from User config to the Rigger plugin.
 
 Core 1.6.0 keeps existing workflow checks advisory. To require proof before a step, [try the offline example](../examples/customer-claim/README.md) first. Pause affected queues and update every host and worker. Connect the reviewers and guard each protected action. [Preview the change](../skills/rigger/references/preconditions.md#migrate-and-roll-back) with the owner. Save the restore point. Older runs may need a new request and fresh reviews.
 

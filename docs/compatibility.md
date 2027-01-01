@@ -1,12 +1,13 @@
 # What survives a Rigger upgrade?
 
-Updating Core replaces the installed skill. Your factories, notice settings, pinned starters and reader permissions stay unchanged. Core 1.7.0 supports factory contract 2 and Blueprint schema 1.
+Updating Core replaces the installed skill. Your factories, notice settings, pinned starters and reader permissions stay unchanged. Core 1.8.0 supports factory contract 2 and Blueprint schema 1.
 
 Check your installed version with `$rigger version`. Find the part you want to change below, then follow the [update or recovery steps](updates.md).
 
 | Surface | Supported behavior in Core 1.x | If it does not match |
 | --- | --- | --- |
-| Core | A clean, stable 0.2.0 through 1.6.0 installation can preview a direct update to a newer stable release. Canonical GitHub installs use a global v3 or project v2 installer record. Clean manual copies are supported. | For 0.1.0 use [manual replacement](updates.md#first-update-from-010). Preserve edits and reconcile pinned, shared or ambiguous installs manually. |
+| Core | A clean, stable 0.2.0 through 1.7.0 installation can preview a direct update to a newer stable release. Canonical GitHub installs use a global v3 or project v2 installer record. Clean manual copies are supported. | For 0.1.0 use [manual replacement](updates.md#first-update-from-010). Preserve edits and reconcile pinned, shared or ambiguous installs manually. |
+| Standing assignments | Core 1.8.0 adds [local assignments and reports](../skills/rigger/references/standing-assignments.md). The host owns the schedule. | [Pause schedules and assignments](updates.md#moving-from-170) before returning to 1.7.0 or earlier. |
 | Activation | Core 1.5.0 adds [chat and checkout controls](install.md#activation). Core 1.5.1 offers [per-client reminders](install.md#optional-reminders). Core 1.7.0 adds a Codex plugin and Cursor chat-start reminders. | [Disconnect new integrations before returning to 1.6.0 or earlier](updates.md#moving-from-160). [Disconnect all reminders before returning to 1.4.1 or earlier](updates.md#moving-from-141). |
 | Brain dumps and reviews | Core 1.7.0 adds private drafts, follow-up views and optional recurring reviews. | [Preserve unfinished work](updates.md#moving-from-160) before rollback. Earlier releases ignore review preferences. |
 | Factory | Contract 2 is current. Unversioned and contract 1 pointers with unambiguous private or team bindings can be previewed and migrated separately. | Leave newer contracts, missing catalogs and ambiguous paths untouched. Keep a complete backup. |
@@ -21,7 +22,7 @@ During 1.x, preserve these supported entry points and readable formats. Announce
 
 ## Reproduce the checks
 
-Use a full Git clone with all fourteen stable tags through v1.6.0, Python 3.9 or newer, owner-only storage, hard links and atomic directory exchange. The commands use disposable homes. The first command tests **committed HEAD** in a new local clone. It rejects moved tags.
+Use a full Git clone with all fifteen stable tags through v1.7.0, Python 3.9 or newer, owner-only storage, hard links and atomic directory exchange. The commands use disposable homes. The first command tests **committed HEAD** in a new local clone. It rejects moved tags.
 
 ```sh
 python3 -I -B tools/verify_compatibility.py
@@ -31,11 +32,12 @@ python3 -B -m unittest discover -s tests -v
 The first command prints the commit and package tree. It uses local Git objects in place of release metadata and downloads.
 
 - **0.1** keeps a complete copy for manual recovery.
-- **0.2–1.6.0** switch real files and installer records. The candidate then rolls back offline.
-- **0.3–1.6.0** also resume a task and save evidence. The trial checks that the evidence survives rollback.
+- **0.2–1.7.0** switch real files and installer records. The candidate then rolls back offline.
+- **0.3–1.7.0** also resume a task and save evidence. The trial checks that the evidence survives rollback.
 
 | Additional behavior | Regression evidence |
 | --- | --- |
+| Assignment limits, private reports and requests for a decision | [Controls](../tests/test_assignment_controls.py), [briefings](../tests/test_briefing.py) and [owner input](../tests/test_owner_input.py) |
 | Blocking and advisory checks, retries, handoffs and restoration | [Preconditions](../tests/test_preconditions.py) |
 | Reminder choices, repeat offers, changed settings and update failures | [Prompt reminders](../tests/test_reminders.py) |
 | Drafts, recovery and recurring reviews | [Intake](../tests/test_intake.py), [project health](../tests/test_check_in.py) and [review timing](../tests/test_review_cycle.py) |

@@ -1,9 +1,11 @@
 # Rigger changes
 
-## 1.8.0-dev.1 (local trial)
+## 1.8.0 (2027-01-01)
 
-- [Try a standing assignment](skills/rigger/references/standing-assignments.md) or ask for a private Product Owner briefing. Scheduling requires separate approval. Reviews leave project settings alone.
-- Use [loose ends](skills/rigger/references/intake.md#check-loose-ends) to find unfinished work or explicitly capture a follow-up. A lookup starts nothing.
+- [Rehearse a standing assignment](skills/rigger/references/standing-assignments.md) before approving it. Inspect a start, pause new starts or retry the same item after an interruption.
+- Ask `$rigger priorities` for a private project briefing or [`$rigger loose-ends`](skills/rigger/references/intake.md#check-loose-ends) for unfinished work. Reports run on request. Recurring reports need an approved schedule on the host.
+- [Before asking you to decide](skills/rigger/SKILL.md#before-asking-the-owner), Rigger checks prior answers and available evidence. Work that needs your approval still waits.
+- [Install on another machine](docs/install.md#on-a-second-machine) with the usual command. Private records stay on the original machine. Factory contract 2 stays current. No migration is required. [Pause scheduled work before rollback](docs/updates.md#moving-from-170).
 
 ## 1.7.0 (2026-12-31)
 
