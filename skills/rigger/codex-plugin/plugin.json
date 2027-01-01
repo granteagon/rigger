@@ -1,0 +1,15 @@
+{
+  "name": "rigger",
+  "version": "1.0.0",
+  "description": "Load the local Rigger skill for project work and related follow-ups using your activation settings.",
+  "interface": {
+    "displayName": "Rigger",
+    "shortDescription": "Apply Rigger workflows to project work and follow-ups.",
+    "developerName": "Rigger",
+    "category": "Productivity",
+    "brandColor": "#FF7847",
+    "composerIcon": "./assets/mark.svg",
+    "logo": "./assets/mark.svg"
+  },
+  "hooks": "./hooks/hooks.json"
+}

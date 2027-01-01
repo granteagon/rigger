@@ -13,10 +13,11 @@ Use `MAJOR.MINOR.PATCH`. Increment the patch for compatible fixes and the minor 
 1. Select an exact commit. Review the changes to the complete skill directory for private material, undeclared dependencies and portability. Update the manifest and [changelog](../CHANGELOG.md) in the candidate. Document applicable factory formats, any explicit migration, recovery instructions and known limitations.
    Run `python3 -I -B skills/rigger/scripts/exchange.py audit`. Revisit Board evidence when Core changes the behavior of a starter.
 2. From a clean checkout run `python3 -B -m unittest discover -s tests -v`. The tests install the package in disposable homes and use local Git fixtures. Exercise a fresh agent session with and without a personal command as a separate routing check.
-3. Run the [compatibility matrix](compatibility.md) with all historical tags available. Record the package tree and any unverified environments. Run the following with the proposed stable tag. A development version must fail this check.
+3. Test [activation](install.md#optional-reminders) on a fresh personal install and updates from both 1.5.1 and 1.6.0. Start with the packaged `skills/rigger/` alone. Verify one branded Codex plugin hook after an approved move from User config, Claude Code skill loading and Cursor’s Project reminder in a new single-folder chat. Compare a direct review with the same unprefixed request and follow-up. Test a declined connection, a missing trust approval and [rollback](updates.md#undo-a-core-update).
+4. Run the [compatibility matrix](compatibility.md) on the proposed stable revision with all historical tags available. Record the package tree and any unverified environments. Replace the example tag below with the proposed stable tag. A development version must fail this check.
 
 ```sh
-tag=v1.6.0
+tag=v1.7.0
 python3 - "$tag" <<'PY'
 import json, re, sys
 from pathlib import Path
@@ -26,7 +27,7 @@ if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", version) or sys
 PY
 ```
 
-4. Record the tested commit and tag, the factory contract, and test results. Check that the default branch used by unpinned installs contains the intended package. A GitHub Release alone does not change what the installer serves.
+5. Record the tested commit and tag, the factory contract, and test results. Check that the default branch used by unpinned installs contains the intended package. A GitHub Release alone does not change what the installer serves.
 
 ## Publication and recovery
 
@@ -39,4 +40,10 @@ Get separate release authorization before tagging or publishing.
 
 Passing checks never authorize a push or release.
 
-Before returning to 1.5.1, [pause guarded work and restore the previous settings](updates.md#moving-from-151). [Returning to 1.5.0](updates.md#moving-from-150) keeps connected reminders. Before returning to 1.4.1 or earlier, [disconnect optional reminders](updates.md#moving-from-141). To recover a previous Core, preserve the current installation and restore the backed-up package or a verified earlier tag. Confirm it understands the current factory contract before continuing. A Core rollback does not reverse a factory migration.
+Before rolling back, check each limit that applies.
+
+- **1.6.0 or earlier** — [Disconnect Cursor and the bundled Codex plugin, then preserve unfinished work](updates.md#moving-from-160).
+- **1.5.1 or earlier** — [Pause guarded work and restore the previous settings](updates.md#moving-from-151).
+- **1.4.1 or earlier** — [Disconnect remaining reminders](updates.md#moving-from-141).
+
+Preserve the current installation and [restore the backed-up package](updates.md#undo-a-core-update) or a verified earlier tag. Confirm it understands the current factory contract before continuing. A Core rollback does not reverse a factory migration.

@@ -1,5 +1,13 @@
 # Rigger changes
 
+## 1.7.0 (2026-12-31)
+
+- [Connect Rigger](docs/install.md#optional-reminders) separately in each client. Codex gets a named Rigger plugin. Claude Code can load Rigger through its Skill tool. Cursor can remind you at the start of a chat in Project mode.
+- Using the Codex hook from 1.5.1 or 1.6.0? [Review the proposed move](docs/updates.md#moving-from-160), trust the Rigger plugin hook yourself and [test it in a new chat](docs/install.md#verify-each-connection). Conversation stays the default.
+- Send several requests together or use [`$rigger brain-dump`](skills/rigger/references/intake.md). Add `--capture-only` to save a private draft without starting work. Find drafts in `$rigger inbox`, check unfinished work with `$rigger open-loops` and spot conflicts with `$rigger reconcile`.
+- Ask [`$rigger check-in`](skills/rigger/references/ways-of-working.md) what’s stuck. Ask `$rigger ways-of-working` for feedback on how you work together. If you enable weekly, monthly or quarterly reviews, Rigger checks for a due review at the end of ordinary work.
+- Factory contract 2 stays current. No factory migration is needed. [Check rollback limits](docs/updates.md#moving-from-160) before switching back.
+
 ## 1.6.0 (2026-12-31)
 
 - [Require current evidence](skills/rigger/references/preconditions.md) before assigning work and again when a worker runs it. Missing or expired reviews hold the affected item. [Try the offline example](examples/customer-claim/README.md) to see why the MCP roundup stops while a webhook lesson can proceed.

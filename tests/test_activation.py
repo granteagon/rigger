@@ -62,6 +62,51 @@ class ActivationTest(unittest.TestCase):
             if f.is_file():
                 self.assertNotIn("PRIVATE", f.read_text())
 
+    def test_active_reminders_locate_the_same_skill_without_a_skill_listing(self):
+        entry = str(self.script.parents[1] / "SKILL.md")
+        for host, command in (("codex", "[$rigger](/unrelated/SKILL.md)"),
+                              ("claude", "/rigger")):
+            self.call("set", "conversation")
+            direct = self.prompt(command + " review the patch", host)
+            follow_up = self.prompt("check it again", host)
+            self.call("set", "project")
+            fresh = self.prompt("review the patch", host, "new")
+            for reminder in (direct, follow_up, fresh):
+                self.assertIn(entry, reminder)
+                self.assertNotIn("/unrelated", reminder)
+                if host == "claude":
+                    self.assertLess(reminder.index("Skill tool"), reminder.index(entry))
+            if host == "claude":
+                self.assertIn('Skill tool with {"skill":"rigger"}', fresh)
+                self.assertIn("supplied evidence", fresh)
+                self.assertIn("opt-outs", fresh)
+            self.assertIn("read-only reviews", fresh)
+            self.assertIn("$rigger" if host == "codex" else "/rigger", fresh)
+            self.assertNotIn(entry, self.prompt("Do this without Rigger: check it", host))
+            self.call("set", "explicit")
+            self.assertNotIn(entry, self.prompt("review the patch", host))
+
+    def test_cursor_session_is_read_only_and_only_for_one_project_root(self):
+        event = dict(hook_event_name="sessionStart", workspace_roots=[str(self.cwd)])
+        def start(**changes):
+            return self.call("hook", "cursor", data={**event, **changes})
+
+        self.assertEqual(start(), {})
+        self.assertFalse(self.state.exists())
+        self.call("set", "project")
+        result = start()
+        self.assertEqual(set(result), {"additional_context"})
+        self.assertIn(str(self.script.parents[1] / "SKILL.md"), result["additional_context"])
+        self.assertIn("Project mode", result["additional_context"])
+        self.assertEqual(start(workspace_roots=[]), {})
+        self.assertEqual(start(workspace_roots=[str(self.cwd), str(self.home)]), {})
+        self.assertEqual(start(workspace_roots=[str(self.home)]), {})
+        self.assertEqual(start(is_background_agent=True), {})
+        self.assertEqual(start(hook_event_name="beforeSubmitPrompt", prompt="/rigger off"), {})
+        self.assertEqual(self.call("status")["mode"], "project")
+        self.call("set", "explicit")
+        self.assertEqual(start(), {})
+
     def test_switching_and_scopes(self):
         sub = self.cwd / "src"
         sub.mkdir()

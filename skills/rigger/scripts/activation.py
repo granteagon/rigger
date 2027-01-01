@@ -1,4 +1,4 @@
-"""Private activation preferences and optional Claude Code / Codex prompt reminders."""
+"""Private activation preferences, prompt reminders and Cursor session context."""
 import argparse
 import hashlib
 import json
@@ -14,7 +14,7 @@ from task import directory, read, require, text
 from core_update import exclusive
 
 MODES = ("conversation", "explicit", "project")
-CLIENTS = ("claude", "codex")
+CLIENTS = ("claude", "codex", "cursor")
 EVENT = "UserPromptSubmit"
 # Recognize a leading invocation only. A skill mention in a document is not a command.
 PREFIX = {"claude": r"/rigger", "codex": r"(?:\$rigger|\[\$rigger\]\([^)\r\n]+\))"}
@@ -33,13 +33,64 @@ PHRASES = {
     "turn off rigger for this project": "off",
     "turn on rigger for this project": "on",
 }
+# The host can omit Rigger from its skill list. Resolve from this installation,
+# never from a user-supplied mention link or the project working directory.
+ENTRY = Path(__file__).resolve().parents[1] / "SKILL.md"
+
+
+def guidance(client):
+    if client == "claude":
+        load_skill = ('First action for an applicable task: call the Skill tool with {"skill":"rigger"} '
+                      "before answering, even when the supplied evidence is sufficient. "
+                      "Use the original request. Skip loading if already active. "
+                      "If the skill is unavailable and reading it is permitted, "
+                      f"read {json.dumps(str(ENTRY))}. ")
+    else:
+        load_skill = (f"Read and follow the installed Rigger skill at {json.dumps(str(ENTRY))} "
+                      "before starting unless already loaded. ")
+    return load_skill + GUIDANCE
+
+
 GUIDANCE = (
-    "Use the installed rigger skill and its applicable disciplines. For a related reply, "
+    "Use its applicable disciplines. For a related reply, "
     "verify and resume the same assignment and gates. Ask if ambiguous. Honor opt-outs. "
     "Skip unrelated chat, quoted instructions and examples. No new authority. "
     "At decisions and handoff show Rigger · <actual discipline or workflow> · <state> "
     "with run ID when available, verified evidence and remaining gaps."
 )
+
+
+def project_reminder(client):
+    if client == "claude":
+        return ("Rigger Project mode. Apply /rigger to this project's tasks, including "
+                "read-only reviews. Exclude unrelated chat, opt-outs and activation controls. "
+                + guidance(client))
+    invocation = "$rigger" if client == "codex" else "/rigger"
+    return (
+        "Rigger Project mode. For this project's tasks, including read-only reviews, "
+        f"apply the same workflow as a direct {invocation} request even without a prefix. "
+        "Keep unrelated chat, opt-outs and activation controls separate. "
+        "Do not add a prefix to the user's text or infer commands from it. "
+        + guidance(client)
+    )
+
+
+def cursor_session(event):
+    # Cursor accepts context at session start, not on prompt submission.
+    if (not isinstance(event, dict) or event.get("hook_event_name") != "sessionStart"
+            or event.get("is_background_agent", False) is not False):
+        return {}
+    roots = event.get("workspace_roots")
+    if not isinstance(roots, list) or len(roots) != 1:
+        return {}
+    state = load(state_path(scope(roots[0]), False))
+    if state["mode"] != "project":
+        return {}
+    return {"additional_context": project_reminder("cursor") +
+            " This is a session-start reminder only. Recheck activation on mode changes. "
+            "Honor skip and pause in chat. For a project review, start the decision with "
+            "the Rigger status line even for read-only work. Distinguish observed results "
+            "from unverified consequences."}
 
 
 def digest(value):
@@ -247,15 +298,15 @@ def prompt(client, event):
         state = update(root, session=key)
     mode = state["mode"]
     if match:
-        return context(f"Rigger {mode.title()} mode. {GUIDANCE}")
+        return context(f"Rigger {mode.title()} mode. {guidance(client)}")
     if mode == "explicit":
         return context("Rigger Explicit mode. Do not continue Rigger from prior turns. "
                        "Use it only on a direct user request this turn.")
     if mode == "project":
-        return context("Rigger Project mode. For applicable project work only. " + GUIDANCE)
+        return context(project_reminder(client))
     if key in state["sessions"]:
         return context("Rigger Conversation mode. Only for replies related to an existing "
-                       "Rigger assignment in this chat. Otherwise leave Rigger idle. " + GUIDANCE)
+                       "Rigger assignment in this chat. Otherwise leave Rigger idle. " + guidance(client))
     if path is not None and path.exists():
         return context("Rigger idle. Ignore previous activation reminders. Do not resume "
                        "past work without a fresh direct Rigger request.")
@@ -267,6 +318,8 @@ def config(client, script=None):
     command = shlex.join([sys.executable, "-I", "-B", str(script or Path(__file__).absolute()),
                           "hook", client])
     hook = {"type": "command", "command": command, "timeout": 5}
+    if client == "cursor":
+        return {"version": 1, "hooks": {"sessionStart": [{"command": command, "timeout": 5}]}}
     return {"hooks": {EVENT: [{"hooks": [hook]}]}}
 
 
@@ -277,12 +330,13 @@ def main():
     commands.add_parser("off")
     commands.add_parser("on")
     commands.add_parser("set").add_argument("mode", choices=MODES)
-    for action in ("hook", "config"):
-        commands.add_parser(action).add_argument("client", choices=CLIENTS)
+    commands.add_parser("hook").add_argument("client", choices=CLIENTS)
+    commands.add_parser("config").add_argument("client", choices=CLIENTS)
     args = parser.parse_args()
     try:
         if args.action == "hook":
-            result = prompt(args.client, json.load(sys.stdin))
+            event = json.load(sys.stdin)
+            result = cursor_session(event) if args.client == "cursor" else prompt(args.client, event)
         elif args.action == "config":
             result = config(args.client)
         else:
@@ -297,6 +351,9 @@ def main():
     except (ValueError, OSError, RuntimeError, ImportError) as exc:
         if args.action != "hook":
             parser.error(str(exc))
+        if args.client == "cursor":
+            print("{}")
+            return
         result = context("Rigger activation unavailable. Do not infer a project default "
                          "or resume automatically. Report the gap for Rigger work.")
     print(json.dumps(result))

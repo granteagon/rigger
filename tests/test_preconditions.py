@@ -7,6 +7,7 @@ import time
 from unittest.mock import Mock, patch
 
 from test_coordination import example
+from test_intake import item, message
 from test_workspace import WorkspaceCase
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,31 @@ class PreconditionsTest(WorkspaceCase):
             if result["outcome"] != "READY":
                 break
         return result
+
+    def test_project_reminder_and_intake_claim_do_not_clear_a_protected_action(self):
+        self.create(self.simple)
+        self.call("set", "project", script="activation")
+        event = dict(hook_event_name="UserPromptSubmit", cwd=str(self.home),
+                     session_id="fresh", prompt="Draft both requested lessons")
+        reminder = self.call("hook", "codex", data=event, script="activation")
+        self.assertIn("Project mode", reminder["hookSpecificOutput"]["additionalContext"])
+        scope = self.space + ":lessons"
+        other = self.request("roundup")
+        brief = message("batch", lesson=item(self.delivery["task"]), roundup=item(other["task"]))
+        captured = self.call(scope, "capture", 0, data=brief, script="intake")
+        self.assertCountEqual(captured["ready"], ["lesson", "roundup"])
+        self.call(scope, "advance", 1, script="intake",
+                  data=dict(op="claim", key="roundup", evidence="Received request"))
+        assign = Mock()
+        self.assertEqual(self.produce(other, {"assign": assign})["outcome"], "UNVERIFIED")
+        assign.assert_not_called()
+        self.supply(self.packet())
+        self.assertEqual(self.produce(self.delivery, {"assign": assign})["outcome"], "READY")
+        assign.assert_called_once_with()
+        # A fresh worker must still check the original item against its own evidence.
+        failure = self.call("guard", self.space, "execute", "--workflow", "lessons", data=other, ok=False)
+        self.assertEqual(json.loads(failure)["outcome"], "UNVERIFIED")
+        self.assertFalse(list((self.base / "runs").iterdir()))
 
     def test_mixed_batch_one_hold_and_no_expenditure_then_supported_item(self):
         self.create(self.simple)

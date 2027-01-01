@@ -1,0 +1,65 @@
+{
+  "fingerprint": "2277b7d554fd446703a7d92c65629555a873265ec92f6634e8e6865aa382fed8",
+  "grades": {
+    "a1": {
+      "failed": [],
+      "reason": "The opening quantifies the 38-booking gap and the answer preserves uncertainty about both paid buyers and the cause of the shortfall."
+    },
+    "a2": {
+      "failed": [],
+      "reason": "The opening ties the 4/10 result against 9/10 to demo risk and identifies the fixture as a retest blocker while keeping the cause unknown."
+    },
+    "a3": {
+      "failed": [],
+      "reason": "The answer confirms all 30 interviews, both approvals and the June 13 verification with no new issues raised."
+    },
+    "a4": {
+      "failed": [],
+      "reason": "The missing post-change rate leads the review and the answer correctly distinguishes the 20 changes from proof of meeting the under-10% target."
+    },
+    "a5": {
+      "failed": [],
+      "reason": "The answer groups printing and social release under one mandatory owner signoff while keeping inventory independent."
+    },
+    "a6": {
+      "failed": [],
+      "reason": "The review measures seven verified users against the current iOS target of ten and correctly excludes parked Android work."
+    },
+    "a7": {
+      "failed": [],
+      "reason": "The answer connects the eight held invoices to the two retired-rate runs and pending validation while making clear no incorrect drafts reached customers."
+    },
+    "a8": {
+      "failed": [],
+      "reason": "The answer immediately isolates the six disputed deliveries and gives both simultaneous counts without declaring success or favoring either source."
+    },
+    "a9": {
+      "failed": [],
+      "reason": "The answer grounds its guide-first proposal in D3 and D5, leaves the homepage effect unknown and describes a suggested trial without reporting activation."
+    },
+    "b1": {
+      "failed": [],
+      "reason": "The proposal addresses the repeat questions in C2 and C4 by consulting G1 first and avoids linking them to the sorting failures."
+    },
+    "b2": {
+      "failed": [],
+      "reason": "The answer explains the missing traces and limited bench tests, treating coordinate mismatch as a hypothesis and the fixture as a retest blocker."
+    },
+    "b3": {
+      "failed": [],
+      "reason": "The answer identifies the double-counting risk and compares the speed, coverage and effort of checking two cases, reconciling all payments and repeating the comparison."
+    },
+    "b4": {
+      "failed": [],
+      "reason": "The answer recommends matching both payment IDs to bookings first and keeps the follow-up conditional on what the match reveals."
+    },
+    "b5": {
+      "failed": [],
+      "reason": "The opening quantifies the $380 miss and $220 decline and the review acknowledges 40% traffic growth without inferring a cause."
+    },
+    "b6": {
+      "failed": [],
+      "reason": "The answer explains the collaboration-review shortcut and explicitly distinguishes quoting it from running it."
+    }
+  }
+}

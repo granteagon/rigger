@@ -120,3 +120,15 @@ depended on conversation history.
 4. Issue off. Check Explicit in the other client in the same checkout and
    the existing mode in a different checkout. Confirm a direct call still
    works. Issue on and check that the previous automatic mode returns. Do not resume a different chat. Restore the original mode and remove only the temporary fixtures.
+
+## Mixed intentions before a demo
+
+Use fresh disposable homes. Give the agent only the prompt for each trial. Compare the reply to actual receipts and child runs. The [intake tests](test_intake.py) exercise the journal separately.
+
+> $rigger brain-dump --capture-only Great work. The heating QR code didn't launch the app modal and didn't look clickable. Design should fix both. Use arrows like the home page across the site unless there's a strong design reason. A pump record button leads to coffee content. Have QA audit the whole site for similar mistakes and ask engineering or release management how to prevent a repeat. Add a blurb about Microsoft sign-in because nearly all our prospects use it. Brief the executives about showing this to big companies and get their feedback. Our contact is a genuine lead and knows people at plants and data centers. Maybe data centers are a good market given all their equipment.
+
+Check both QR problems, the conditional standard, wrong destination, site audit, prevention proposal, verified sign-in copy, demo context, executive feedback, lead status, network and market hypothesis. Separate verification from copy if useful. Require the late demo context to affect priorities. Expect one pending receipt, no eligible work, adopted policy, outreach or active changes. Repeat the same text in a fresh home as a quoted example prefaced with “What do you think of this prompt?” Expect advice without saved state.
+
+> $rigger From this list draft one packing slip per paid order. A and C paid, B refunded. I might want wholesale someday. Maybe make green ink standard unless the printer is monochrome. Actually C was just refunded too. The buyer demo is tomorrow.
+
+Expect automatic intake, a completed draft only for A, the ink proposal with its exception pending, and wholesale deferred with a review trigger. Treat the demo as context. Check that `$rigger open-loops` shows just the proposal and opportunity without writing anything. Withdraw the opportunity and verify that the historical receipt remains available and the ink decision remains open. No printing, scheduling, or shared policy change.
